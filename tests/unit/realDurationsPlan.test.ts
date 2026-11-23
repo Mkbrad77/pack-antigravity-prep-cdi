@@ -32,14 +32,14 @@ describe('Planning recalé sur les vraies durées Udemy (D-25)', () => {
     const exams = tasks.filter((t) => t.type === 'certification');
     expect(exams.map((t) => `${t.cert_code}:S${t.original_week}`)).toEqual(['CLF-C02:S5', 'DBT:S11', 'DEA-C01:S20']);
     for (const t of exams) expect(t.original_week).toBe(CERT_PHASES[t.cert_code!].examWeek);
-    expect(DEFAULT_EXAM_DATES).toEqual({ 'CLF-C02': '2026-12-11', DBT: '2027-01-22', 'DEA-C01': '2027-03-26' });
+    expect(DEFAULT_EXAM_DATES).toEqual({ 'CLF-C02': '2026-12-18', DBT: '2027-01-29', 'DEA-C01': '2027-04-02' });
   });
 
-  it('commence par la progression réelle : Merico leçons 1 à 35 dans W01-C1', () => {
+  it('commence par la progression réelle : Merico leçons 1 à 45 faites (semaine 1 terminée)', () => {
     const c1 = tasks.find((t) => t.id === 'W01-C1')!;
     expect([c1.course_key, c1.first_lecture, c1.last_lecture]).toEqual(['merico', 1, 35]);
     const done = course('merico').items.filter((i) => i.done && i.type === 'lec').map((i) => i.n);
-    expect(done).toEqual(Array.from({ length: 35 }, (_, i) => i + 1));
+    expect(done).toEqual(Array.from({ length: 45 }, (_, i) => i + 1));
   });
 
   it('couvre chaque leçon obligatoire une seule fois, avant l\'examen correspondant', () => {

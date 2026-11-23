@@ -1033,13 +1033,13 @@ export function getTaskActionGuide(task: UnifiedTask): TaskActionGuide {
  */
 export function getSnowflakeAccountForWeek(week: number): string {
   if (week <= 3) {
-    return "ton essai Snowflake standard 30 jours (créé en semaine 1). À partir du 28 novembre, tu peux aussi utiliser l'essai 120 jours de Fred";
+    return "ton essai Snowflake standard 30 jours (créé en semaine 1). À partir du 5 décembre, tu peux aussi utiliser l'essai 120 jours de Fred";
   }
   if (week >= 14 && week <= 17) {
     return "ton essai Cortex Code 30 jours (activé en semaine 14) pour les labs Cortex et GenAI, sinon ton essai 120 jours de Fred, ou dans dbt Cloud";
   }
   if (week >= 21) {
-    return "ton 2e essai Snowflake standard 30 jours (créé le 27 mars, tâche W20-C3), car l'essai 120 jours de Fred a expiré";
+    return "ton 2e essai Snowflake standard 30 jours (créé le 3 avril, tâche W20-C5), car l'essai 120 jours de Fred a expiré";
   }
   return "ton essai Snowflake 120 jours de Fred (400 $, AWS us-west-2), ou dans dbt Cloud pour les labs dbt";
 }

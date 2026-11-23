@@ -291,9 +291,9 @@ export function computeProportionalCompressedDuration(
 /**
  * Ordre de priorite stricte pour l'application du Principe 2 (Priorite a l'examen le plus proche).
  * Ordre officiel (D-25, voir src/domain/phases.ts) :
- * 1. S1-S5 : AWS CLF-C02 (examen 11 déc. 2026), démarrage dbt le week-end de S5
- * 2. S5-S11 : dbt Analytics Engineering (examen 22 janv. 2027)
- * 3. S11-S20 : AWS DEA-C01 + Quickstarts Snowflake ML (examen 26 mars 2027)
+ * 1. S1-S5 : AWS CLF-C02 (examen 18 déc. 2026), démarrage dbt le week-end de S5
+ * 2. S5-S11 : dbt Analytics Engineering (examen 29 janv. 2027)
+ * 3. S11-S20 : AWS DEA-C01 + Quickstarts Snowflake ML (examen 2 avril 2027)
  */
 export function getTaskExamPriorityRank(task: UnifiedTask, currentWeek: number): number {
   if (task.priority === 'bonus') return 100;

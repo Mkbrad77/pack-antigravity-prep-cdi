@@ -52,9 +52,9 @@ const COURSE_CERT: Record<CourseKey, string> = {
 };
 
 const PODCAST_CERTS: Array<{ code: CertCode; label: string; weeks: string; exam: string; total: number }> = [
-  { code: 'CLF-C02', label: 'AWS CLF-C02', weeks: CERT_PHASES['CLF-C02'].label, exam: '11 déc. 2026', total: 12 },
-  { code: 'DBT', label: 'dbt', weeks: CERT_PHASES.DBT.label, exam: '22 janv. 2027', total: 16 },
-  { code: 'DEA-C01', label: 'AWS DEA-C01', weeks: CERT_PHASES['DEA-C01'].label, exam: '26 mars 2027', total: 16 },
+  { code: 'CLF-C02', label: 'AWS CLF-C02', weeks: CERT_PHASES['CLF-C02'].label, exam: '18 déc. 2026', total: 12 },
+  { code: 'DBT', label: 'dbt', weeks: CERT_PHASES.DBT.label, exam: '29 janv. 2027', total: 16 },
+  { code: 'DEA-C01', label: 'AWS DEA-C01', weeks: CERT_PHASES['DEA-C01'].label, exam: '2 avril 2027', total: 16 },
 ];
 
 function formatRanges(ranges?: LectureRangeRef[]): string {
@@ -505,7 +505,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
             </div>
             <p className="text-secondary small" style={{ marginTop: 0 }}>
               Active-les l'un après l'autre : l'essai standard 30 jours dès la semaine 1 pour les premiers Quickstarts,
-              l'essai 120 jours de Fred le 28 novembre (fin de semaine 3), l'essai Cortex Code 30 jours en semaine 14, puis un 2e essai standard 30 jours le 27 mars pour la semaine 21.
+              l'essai 120 jours de Fred le 5 décembre (fin de semaine 3), l'essai Cortex Code 30 jours en semaine 14, puis un 2e essai standard 30 jours le 3 avril pour la semaine 21.
             </p>
             <div className="grid-2" style={{ gap: '0.75rem' }}>
               {hubData.free_trials.map((trial) => (
@@ -534,7 +534,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               <div>
                 <h2 className="card-title">Parcours officiel dbt Analytics Engineering</h2>
                 <p className="muted small" style={{ margin: '0.2rem 0 0' }}>
-                  Semaines 5 à 11, examen le 22 janvier 2027 : modules learn.getdbt.com, guide d'étude, retours Devoteam et examens blancs.
+                  Semaines 5 à 11, examen le 29 janvier 2027 : modules learn.getdbt.com, guide d'étude, retours Devoteam et examens blancs.
                 </p>
               </div>
               <span className="badge badge-warning">Urgence n°1</span>

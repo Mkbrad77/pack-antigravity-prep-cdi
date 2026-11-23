@@ -281,3 +281,15 @@
 - **Données :** migration v9 (dates d'examen par défaut remplacées si elles n'avaient pas été modifiées, états de tâches remis à zéro sauf entretiens et W01-C4 à W01-C7, W01-C1 marquée faite, progression Udemy réinitialisée sur Merico 1 à 35).
 - **Moteur :** les scénarios (score blanc faible, échec, fatigue) calculent les semaines et dates à partir des tâches d'examen et des réglages, au lieu d'identifiants et de dates figés.
 - **Contrôle :** `tests/unit/realDurationsPlan.test.ts` (examens en S5, S11, S20 ; chaque leçon obligatoire couverte avant son examen ; leçons existantes uniquement ; minutes recalculées ; plafonds).
+
+## 26. Décision D-26 : Semaine perdue, planning décalé d'une semaine
+
+- **Date :** 23 novembre 2026, demandé par Auren.
+- **Demande :** la semaine du 23 novembre devient la semaine 2, la semaine 1 est considérée comme entièrement faite, tout le reste est décalé d'une semaine. Le dépassement de la fin du contrat est accepté.
+- **Calendrier :** S1 commence le 16/11/2026 (`PROGRAM_START_ISO`), toutes les semaines sont décalées de 7 jours, S22 se termine le 16/04/2027.
+- **Dates d'examen :** CLF-C02 le vendredi 18/12/2026 (S5), dbt le vendredi 29/01/2027 (S11), DEA-C01 le vendredi 02/04/2027 (S20, dernier jour du contrat).
+- **Noël :** les semaines allégées (360 min) sont désormais S6 et S7. Le contenu dbt de S6 à S8 est réparti leçon par leçon : S6 Toth 21 à 43 et QS#2 (347 min), S7 Toth 44 à 47, podcasts dbt 01 à 08 et QS#3 (356 min), S8 Toth 48 à 72 et 83 à 90, dbt Learn et QS#1 (617 min).
+- **Contenus inchangés :** S2 à S5 et S9 à S22 gardent leurs tâches, seules les dates bougent. Les textes datés (activation de l'essai 120 jours le 5 décembre, 2e essai standard le 3 avril) sont mis à jour.
+- **Progression :** toutes les tâches de la semaine 1 (cours et entretiens) sont marquées faites, Merico leçons 1 à 45 cochées.
+- **Données :** migration v10 (dates d'examen par défaut remplacées si elles n'avaient pas été modifiées, états des tâches W06 à W08 hors entretiens remis à zéro, semaine 1 marquée faite).
+

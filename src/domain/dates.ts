@@ -3,10 +3,10 @@
  *
  * - Par defaut : la vraie date du jour (fuseau Europe/Paris), donc l'appli avance seule
  *   de semaine en semaine, sur PC comme sur mobile.
- * - Avant le depart du parcours (lundi 9 novembre 2026), on affiche le jour du depart.
+ * - Avant le depart du parcours (lundi 16 novembre 2026 depuis D-26), on affiche le jour du depart.
  * - Si une date simulee est renseignee dans les Reglages, elle est prioritaire (mode test).
  */
-export const PROGRAM_START_ISO = '2026-11-09';
+export const PROGRAM_START_ISO = '2026-11-16';
 
 export function getRealTodayIso(now: Date = new Date()): string {
   try {

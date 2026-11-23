@@ -1,9 +1,9 @@
 import { CertCode } from './types';
 
 /**
- * Découpage du parcours en phases (D-25, planning recalé sur les vraies durées Udemy).
- * Examens : CLF-C02 le vendredi 11/12/2026 (S5), dbt le vendredi 22/01/2027 (S11),
- * DEA-C01 le vendredi 26/03/2027 (S20). Chaque nouvelle préparation démarre le week-end
+ * Découpage du parcours en phases (D-25, décalé d'une semaine par D-26 : la semaine 1 commence le 16/11/2026).
+ * Examens : CLF-C02 le vendredi 18/12/2026 (S5), dbt le vendredi 29/01/2027 (S11),
+ * DEA-C01 le vendredi 02/04/2027 (S20, dernier jour du contrat). Chaque nouvelle préparation démarre le week-end
  * qui suit l'examen précédent, d'où les semaines partagées S5 et S11.
  */
 export interface CertPhase {
@@ -26,9 +26,9 @@ export const RESERVE_PHASE = { fromWeek: 21, toWeek: 22, label: 'S21 à S22' };
 
 /** Dates d'examen par défaut (réglages), alignées sur le planning. */
 export const DEFAULT_EXAM_DATES: Record<CertCode, string> = {
-  'CLF-C02': '2026-12-11',
-  DBT: '2027-01-22',
-  'DEA-C01': '2027-03-26',
+  'CLF-C02': '2026-12-18',
+  DBT: '2027-01-29',
+  'DEA-C01': '2027-04-02',
 };
 
 /** Certification dont la préparation occupe la semaine (la semaine d'examen reste à l'examen en cours). */

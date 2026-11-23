@@ -1,17 +1,17 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Parcours utilisateur complet Phase 2 (E2E Navigateur + SQLite)', () => {
-  test('Ouvrir, vérifier S1 (2 nov 2026) et départ à 0 % sur toutes les certifications, cocher tâche Udemy, reporter tâche, saisir examen blanc, sauvegarder, tout supprimer, restaurer et vérifier', async ({
+  test('Ouvrir, vérifier S1 (16 nov 2026) et départ à 0 % sur toutes les certifications, cocher tâche Udemy, reporter tâche, saisir examen blanc, sauvegarder, tout supprimer, restaurer et vérifier', async ({
     page,
     request,
   }) => {
     // Nettoyage initial pour partir d'un etat vierge reproductible (0 % partout)
     await request.post('/api/reset');
 
-    // 1. Ouvrir l'application et verifier la Semaine 1 (2 novembre 2026) + progression initiale a 0 %
+    // 1. Ouvrir l'application et verifier la Semaine 1 (16 novembre 2026) + progression initiale a 0 %
     await page.goto('/');
     await expect(page.getByTestId('dashboard-week-heading')).toContainText('Semaine 1');
-    await expect(page.getByTestId('dashboard-week-heading')).toContainText('2026-11-02');
+    await expect(page.getByTestId('dashboard-week-heading')).toContainText('2026-11-16');
 
     const clfPctText = await page.getByTestId('cert-progress-pct-CLF-C02').textContent();
     const deaPctText = await page.getByTestId('cert-progress-pct-DEA-C01').textContent();

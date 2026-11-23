@@ -31,9 +31,9 @@ const defaultSettings: AppSettings = {
   max_compressed_minutes: 30,
   time_factors: { merico: 1.15, maarek: 1.4, nikolai: 1.3, toth: 1.4, weigel: 1.2 },
   exam_dates: {
-    'CLF-C02': '2026-12-11',
-    DBT: '2027-01-22',
-    'DEA-C01': '2027-03-26',
+    'CLF-C02': '2026-12-18',
+    DBT: '2027-01-29',
+    'DEA-C01': '2027-04-02',
   },
   readiness_rules: DEFAULT_READINESS_RULES,
   last_backup_at: null,
@@ -41,9 +41,9 @@ const defaultSettings: AppSettings = {
   simulated_today: '2026-11-09',
 };
 
-describe('Moteur de replanification dynamique (planning D-25 : CLF 11/12, dbt 22/01, DEA 26/03)', () => {
+describe('Moteur de replanification dynamique (planning D-26 : CLF 18/12, dbt 29/01, DEA 02/04, Noël en S6 et S7)', () => {
   const tasks = () => buildUnifiedTasks(planningHebdo, planningEntretiens);
-  const capOf = (w: number) => (w === 7 || w === 8 ? 360 : 660);
+  const capOf = (w: number) => (w === 6 || w === 7 ? 360 : 660);
 
   it('Scénario 1 : séance d\'entretien ratée en S4 -> reportée sur la première semaine qui a la place, sans dépasser aucun plafond', () => {
     const result = reschedulePlanning(tasks(), planningHebdo, defaultSettings, {
@@ -54,8 +54,8 @@ describe('Moteur de replanification dynamique (planning D-25 : CLF 11/12, dbt 22
     const moved = result.updatedTasks.find((t) => t.id === 'W04-I3')!;
     expect(moved.status).toBe('postponed');
     expect(moved.target_week).toBeGreaterThan(4);
-    // Les semaines de préparation sont pleines : seule la réserve (S21) peut l'accueillir.
-    expect(moved.target_week).toBe(21);
+    // Première semaine avec de la place : S8 (marge laissée par la réorganisation de Noël).
+    expect(moved.target_week).toBe(8);
     expect(result.changes).toHaveLength(1);
     for (let w = 1; w <= 22; w++) {
       expect(result.weekSummaries[w].totalActiveMinutes, `S${w}`).toBeLessThanOrEqual(capOf(w));
@@ -74,12 +74,12 @@ describe('Moteur de replanification dynamique (planning D-25 : CLF 11/12, dbt 22
     const movedCore = result.changes.filter((c) => c.action === 'postpone');
     expect(movedCore.length).toBeGreaterThan(0);
     for (const c of movedCore) expect(c.toWeek).toBeGreaterThan(6);
+    expect(result.weekSummaries[6].totalActiveMinutes).toBeLessThanOrEqual(360);
     expect(result.weekSummaries[7].totalActiveMinutes).toBeLessThanOrEqual(360);
-    expect(result.weekSummaries[8].totalActiveMinutes).toBeLessThanOrEqual(360);
     for (let w = 1; w <= 22; w++) {
       expect(result.weekSummaries[w].totalActiveMinutes, `S${w}`).toBeLessThanOrEqual(capOf(w));
     }
-    expect(result.updatedExamDates['DBT']).toBe('2027-01-22');
+    expect(result.updatedExamDates['DBT']).toBe('2027-01-29');
   });
 
   it('Scénario 3 : semaine d\'examen dbt (S11) avec fatigue -> entretiens réduits à 20 min de relecture', () => {
@@ -95,15 +95,15 @@ describe('Moteur de replanification dynamique (planning D-25 : CLF 11/12, dbt 22
     );
   });
 
-  it('Scénario 4 : score blanc dbt < 80 % en S10 -> examen dbt +7 jours (29/01), DEA reportée au 02/04 via la réserve', () => {
+  it('Scénario 4 : score blanc dbt < 80 % en S10 -> examen dbt +7 jours (05/02), DEA reportée au 09/04 via la réserve', () => {
     const result = reschedulePlanning(tasks(), planningHebdo, defaultSettings, {
       type: 'low_mock_score',
       week: 10,
       certCode: 'DBT',
       scorePct: 72,
     });
-    expect(result.updatedExamDates['DBT']).toBe('2027-01-29');
-    expect(result.updatedExamDates['DEA-C01']).toBe('2027-04-02');
+    expect(result.updatedExamDates['DBT']).toBe('2027-02-05');
+    expect(result.updatedExamDates['DEA-C01']).toBe('2027-04-09');
     const exam = result.updatedTasks.find((t) => t.type === 'certification' && t.cert_code === 'DBT')!;
     expect(exam.target_week).toBe(12);
     const promoted = result.changes.find((c) => c.action === 'promote');
@@ -117,16 +117,16 @@ describe('Moteur de replanification dynamique (planning D-25 : CLF 11/12, dbt 22
     expect(result.updatedTasks.find((t) => t.id === deaStart!.taskId)!.cert_code).toBe('DEA-C01');
   });
 
-  it('Scénario 5 : échec à l\'examen dbt du 22/01 -> repassage à J+14 (05/02, S13) et DEA décalée d\'une semaine', () => {
+  it('Scénario 5 : échec à l\'examen dbt du 29/01 -> repassage à J+14 (12/02, S13) et DEA décalée d\'une semaine', () => {
     const result = reschedulePlanning(tasks(), planningHebdo, defaultSettings, {
       type: 'exam_failure',
       week: 11,
       certCode: 'DBT',
       rawScore: 62,
-      failedDateIso: '2027-01-22',
+      failedDateIso: '2027-01-29',
     });
-    expect(result.updatedExamDates['DBT']).toBe('2027-02-05');
-    expect(result.updatedExamDates['DEA-C01']).toBe('2027-04-02');
+    expect(result.updatedExamDates['DBT']).toBe('2027-02-12');
+    expect(result.updatedExamDates['DEA-C01']).toBe('2027-04-09');
     const dbtExam = result.updatedTasks.find((t) => t.type === 'certification' && t.cert_code === 'DBT')!;
     const deaExam = result.updatedTasks.find((t) => t.type === 'certification' && t.cert_code === 'DEA-C01')!;
     expect(dbtExam.target_week).toBe(13);
@@ -142,14 +142,14 @@ describe('Moteur de replanification dynamique (planning D-25 : CLF 11/12, dbt 22
     expect(result.weekSummaries[7].totalActiveMinutes).toBe(before.totalActiveMinutes);
   });
 
-  it('Scénario 7 : score blanc DEA-C01 < 80 % -> examen DEA +7 jours (02/04, fin du contrat)', () => {
+  it('Scénario 7 : score blanc DEA-C01 < 80 % -> examen DEA +7 jours (09/04, après la fin du contrat)', () => {
     const result = reschedulePlanning(tasks(), planningHebdo, defaultSettings, {
       type: 'low_mock_score',
       week: 19,
       certCode: 'DEA-C01',
       scorePct: 70,
     });
-    expect(result.updatedExamDates['DEA-C01']).toBe('2027-04-02');
+    expect(result.updatedExamDates['DEA-C01']).toBe('2027-04-09');
     expect(result.updatedTasks.find((t) => t.type === 'certification' && t.cert_code === 'DEA-C01')!.target_week).toBe(21);
   });
 });

@@ -611,6 +611,76 @@ export class LocalSqliteStore {
         throw err;
       }
     }
+
+    const v10Applied = this.db
+      .prepare('SELECT version FROM schema_migrations WHERE version = 10')
+      .get() as { version: number } | undefined;
+
+    if (!v10Applied) {
+      this.db.exec('BEGIN IMMEDIATE;');
+      try {
+        // D-26 : semaine du 16/11 perdue, tout le planning décalé d'une semaine (semaine 1 terminée).
+        const now = new Date().toISOString();
+        const settingsRow = this.db
+          .prepare('SELECT value_json FROM settings WHERE key = ?')
+          .get('app_settings') as { value_json: string } | undefined;
+        if (settingsRow) {
+          try {
+            const parsed = JSON.parse(settingsRow.value_json) as AppSettings;
+            const old: Record<string, string> = { 'CLF-C02': '2026-12-11', DBT: '2027-01-22', 'DEA-C01': '2027-03-26' };
+            const next = { ...parsed.exam_dates };
+            for (const code of Object.keys(old) as Array<keyof typeof next>) {
+              if (!next[code] || next[code] === old[code]) next[code] = DEFAULT_EXAM_DATES[code];
+            }
+            parsed.exam_dates = next;
+            this.db
+              .prepare('UPDATE settings SET value_json = ?, updated_at = ? WHERE key = ?')
+              .run(JSON.stringify(parsed), now, 'app_settings');
+          } catch {
+            // ignore parse error
+          }
+        }
+
+        // Les semaines 6 à 8 ont été réorganisées (Noël) : leurs tâches de certification repartent de zéro.
+        this.db.exec(`
+          DELETE FROM task_states
+          WHERE task_id NOT LIKE '%-I%'
+            AND (task_id LIKE 'W06-%' OR task_id LIKE 'W07-%' OR task_id LIKE 'W08-%');
+        `);
+
+        // Semaine 1 entièrement terminée (tâches de certification et entretiens).
+        const doneState = this.db.prepare(`
+          INSERT OR REPLACE INTO task_states
+          (task_id, status, target_week, custom_duration_min, completed_at, notes, updated_at)
+          VALUES (?, 'done', 1, NULL, ?, ?, ?)
+        `);
+        const week1 = [
+          ...(this.staticData.planningHebdo.weeks.find((w) => w.week === 1)?.tasks ?? []),
+          ...(this.staticData.planningEntretiens.weeks.find((w) => w.week === 1)?.tasks ?? []),
+        ];
+        for (const t of week1) {
+          if (t.id) doneState.run(t.id, now, 'Semaine 1 terminée (D-26)', now);
+        }
+
+        // Leçons cochées d'après le catalogue (Merico 1 à 45).
+        const seed = this.db.prepare(
+          'INSERT OR REPLACE INTO lesson_progress (course_key, item_index, done, updated_at) VALUES (?, ?, 1, ?)'
+        );
+        for (const course of this.staticData.catalogue.udemy_courses) {
+          for (const item of course.items) {
+            if (item.done) seed.run(course.key, item.i, now);
+          }
+        }
+
+        this.db
+          .prepare('INSERT INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)')
+          .run(10, 'v10_lost_week_shift', now);
+        this.db.exec('COMMIT;');
+      } catch (err) {
+        this.db.exec('ROLLBACK;');
+        throw err;
+      }
+    }
   }
 
   /**

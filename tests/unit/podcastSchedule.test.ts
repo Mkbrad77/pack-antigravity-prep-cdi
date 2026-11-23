@@ -31,8 +31,8 @@ describe('programme d\'écoute des podcasts', () => {
     ]);
     const p05 = parseScheduleDays(episodes.find((e) => e.id === 'DBT-AUDIO-05')!);
     expect(p05.map((p) => [p.week, p.day, p.listen])).toEqual([
-      [6, 4, 1],
-      [7, 0, 2],
+      [7, 4, 1],
+      [8, 0, 2],
       [11, null, 3],
     ]);
     const p16 = parseScheduleDays(episodes.find((e) => e.id === 'DEA-AUDIO-16')!);

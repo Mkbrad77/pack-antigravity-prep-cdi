@@ -6,7 +6,8 @@
    "Les durées sont celles affichées par Udemy (minutes de vidéo). Le temps réel d'étude est estimé avec un coefficient par cours.",
    "L'en-tête Udemy peut afficher un nombre d'éléments différent de celui compté ici (ex. cours Toth : 55 sur 196 affiché, 56 sur 206 comptés). Les listes de leçons sont complètes (numérotation sans trou).",
    "Les contenus des cours sont protégés : l'application ne doit pas les reproduire, seulement les référencer (cours, numéro de leçon, titre).",
-   "Progression réelle au 11/11/2026 : Merico leçons 1 à 35 terminées (champ done). Vitesse de lecture retenue : 1,25x pour Merico, Toth et Weigel (champ playback_speed), appliquée aux durées vidéo estimées."
+   "Progression réelle au 11/11/2026 : Merico leçons 1 à 35 terminées (champ done). Vitesse de lecture retenue : 1,25x pour Merico, Toth et Weigel (champ playback_speed), appliquée aux durées vidéo estimées.",
+   "Progression réelle au 23/11/2026 : semaine 1 terminée, Merico leçons 1 à 45 (D-26)."
   ],
   "time_factors": {
    "merico": 1.15,
@@ -3762,13 +3763,13 @@
    "instructor": "Amadou Merico",
    "lang": "fr",
    "role": "CLF-C02 : cours principal",
-   "header_progress": "35 sur 210 terminés",
+   "header_progress": "45 sur 210 terminés",
    "platform": "Udemy",
    "stats": {
     "items": 237,
-    "done_items": 38,
+    "done_items": 48,
     "minutes_total": 1512,
-    "minutes_remaining": 1259
+    "minutes_remaining": 1152
    },
    "blocks": [
     {
@@ -3789,7 +3790,7 @@
      "priority": "indispensable",
      "items": 41,
      "minutes_total": 340,
-     "minutes_remaining": 231
+     "minutes_remaining": 124
     },
     {
      "id": "M03",
@@ -4319,7 +4320,7 @@
      "title": "36. Groupe de sécurité",
      "type": "lec",
      "minutes": 19,
-     "done": false,
+     "done": true,
      "block": "M02",
      "hands_on": false
     },
@@ -4329,7 +4330,7 @@
      "title": "37. [Lab] Groupe de sécurité",
      "type": "lec",
      "minutes": 12,
-     "done": false,
+     "done": true,
      "block": "M02",
      "hands_on": true
     },
@@ -4339,7 +4340,7 @@
      "title": "38. Volumes EBS",
      "type": "lec",
      "minutes": 3,
-     "done": false,
+     "done": true,
      "block": "M02",
      "hands_on": false
     },
@@ -4349,7 +4350,7 @@
      "title": "39. Types d'instances",
      "type": "lec",
      "minutes": 6,
-     "done": false,
+     "done": true,
      "block": "M02",
      "hands_on": false
     },
@@ -4359,7 +4360,7 @@
      "title": "40. [Lab] Choisir type d'instance",
      "type": "lec",
      "minutes": 11,
-     "done": false,
+     "done": true,
      "block": "M02",
      "hands_on": true
     },
@@ -4369,7 +4370,7 @@
      "title": "41. [Lab] Changer de type d'instance",
      "type": "lec",
      "minutes": 6,
-     "done": false,
+     "done": true,
      "block": "M02",
      "hands_on": true
     },
@@ -4379,7 +4380,7 @@
      "title": "42. Mise à l'échelle",
      "type": "lec",
      "minutes": 9,
-     "done": false,
+     "done": true,
      "block": "M02",
      "hands_on": false
     },
@@ -4389,7 +4390,7 @@
      "title": "43. EC2 AutoScaling",
      "type": "lec",
      "minutes": 9,
-     "done": false,
+     "done": true,
      "block": "M02",
      "hands_on": false
     },
@@ -4399,7 +4400,7 @@
      "title": "44. [Lab] EC2 AutoScaling - Partie 1",
      "type": "lec",
      "minutes": 20,
-     "done": false,
+     "done": true,
      "block": "M02",
      "hands_on": true
     },
@@ -4409,7 +4410,7 @@
      "title": "45. [Lab] EC2 AutoScaling - Partie 2",
      "type": "lec",
      "minutes": 12,
-     "done": false,
+     "done": true,
      "block": "M02",
      "hands_on": true
     },

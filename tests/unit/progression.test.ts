@@ -23,8 +23,8 @@ const planningEntretiens: PlanningEntretiensData = JSON.parse(
   fs.readFileSync(path.join(rootDir, 'data', 'planning_entretiens.json'), 'utf-8')
 );
 
-describe('Calcul de progression pondérée par les minutes (Données réelles, Merico 1 à 35 faites)', () => {
-  it('part des leçons Merico 1 à 35 déjà faites (progression réelle au 11/11/2026)', () => {
+describe('Calcul de progression pondérée par les minutes (Données réelles, Merico 1 à 45 faites)', () => {
+  it('part des leçons Merico 1 à 45 déjà faites (semaine 1 terminée)', () => {
     const merico = catalogue.udemy_courses.find((c) => c.key === 'merico')!;
     expect(merico).toBeDefined();
 
@@ -37,9 +37,9 @@ describe('Calcul de progression pondérée par les minutes (Données réelles, M
     );
 
     expect(stats.totalItems).toBe(237);
-    expect(stats.doneItems).toBe(38);
+    expect(stats.doneItems).toBe(48);
     expect(stats.videoMinutesTotal).toBe(1512);
-    expect(stats.videoMinutesRemaining).toBe(1512 - 253);
+    expect(stats.videoMinutesRemaining).toBe(1512 - 360);
 
     const b1 = stats.blocks.find((b) => b.blockId === 'M01')!;
     const b4 = stats.blocks.find((b) => b.blockId === 'M04')!;

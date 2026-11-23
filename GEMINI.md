@@ -21,7 +21,7 @@ Auren repart strictement de **0 %** sur l'ensemble des 5 cours Udemy, des 3 cert
 - Ne jamais exclure les premières leçons du planning hebdomadaire.
 
 **Ordre des certifications et planning hebdomadaire réel (Départ Lundi 9 novembre 2026) :**
-- **Planning D-25 (recalé le 11/11/2026 sur les vraies durées Udemy, voir `src/domain/phases.ts`) :** `CLF-C02` en S1 à S5 (examen vendredi 11/12/2026, Merico 1 à 35 déjà faites), `DBT` en S5 à S11 (examen vendredi 22/01/2027, Toth puis Weigel « The Complete dbt Certification Course »), `DEA-C01` en S11 à S20 (examen vendredi 26/03/2027, Maarek & Kane, Nikolai en bonus), S21 et S22 en réserve.
+- **Planning D-26 (décalé d'une semaine le 23/11/2026, début au 16/11, voir `src/domain/phases.ts`) :** `CLF-C02` en S1 à S5 (examen vendredi 18/12/2026, semaine 1 et Merico 1 à 45 faites), `DBT` en S5 à S11 (examen vendredi 29/01/2027, Toth puis Weigel « The Complete dbt Certification Course »), `DEA-C01` en S11 à S20 (examen vendredi 02/04/2027, Maarek & Kane, Nikolai en bonus), S21 et S22 en réserve.
 - **Semaines 20 à 22 :** Réserve, Quickstart Agents IA Cortex & Sprint final CDI (9 avril 2027).
 
 **Synchronisation automatique & Auto-renommage Audio :**

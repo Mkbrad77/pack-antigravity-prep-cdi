@@ -14,7 +14,7 @@
       "credits_usd": "Crédits d'essai standard Snowflake (sans carte bancaire)",
       "url": "https://signup.snowflake.com/",
       "recommended_week": 1,
-      "activation_advice": "À créer dès la semaine 1 (tâche W01-C6) pour démarrer les Quickstarts tout de suite. Il sert pendant les semaines 1 à 3, puis l'essai 120 jours de Fred prend le relais le 28 novembre.",
+      "activation_advice": "À créer dès la semaine 1 (tâche W01-C6) pour démarrer les Quickstarts tout de suite. Il sert pendant les semaines 1 à 3, puis l'essai 120 jours de Fred prend le relais le 5 décembre.",
       "priority": "core"
     },
     {
@@ -25,7 +25,7 @@
       "credits_usd": "$400 de compute (Cloud : AWS, Région : us-west-2)",
       "url": "https://signup.snowflake.com/?trial=student&cloud=aws&region=us-west-2&utm_source=coursera&utm_campaign=devdaybootcamp2025",
       "recommended_week": 3,
-      "activation_advice": "À activer le week-end des 28 et 29 novembre 2026 (fin de la semaine 3, juste après l'examen CLF-C02), comme prévu dans la tâche W03-C3. Avec 120 jours de validité et 400$ de crédits, ce compte prend le relais de l'essai standard 30 jours et couvre tes labs dbt Cloud + Snowflake et les Quickstarts Snowflake ML jusqu'à fin mars 2027.",
+      "activation_advice": "À activer le week-end des 5 et 6 décembre 2026 (fin de la semaine 3), comme prévu dans la tâche W03-C7. Avec 120 jours de validité et 400$ de crédits, ce compte prend le relais de l'essai standard 30 jours et couvre tes labs dbt Cloud + Snowflake et les Quickstarts Snowflake ML jusqu'à début avril 2027.",
       "priority": "core"
     },
     {
@@ -36,7 +36,7 @@
       "credits_usd": "40$ Cortex Code (CoCo) + 360$ de compute",
       "url": "https://signup.snowflake.com/cortex-code",
       "recommended_week": 14,
-      "activation_advice": "Attention : ce compte ne dure que 30 jours ! Ne l'active surtout pas en novembre. Garde-le précieusement pour la Semaine 14 (février 2027, tâche W14-C3) lorsque tu feras les Quickstarts GenAI / Cortex Search / Cortex Analyst / RAG.",
+      "activation_advice": "Attention : ce compte ne dure que 30 jours ! Ne l'active surtout pas en novembre. Garde-le précieusement pour la Semaine 14 (février 2027, tâche W14-C2) lorsque tu feras les Quickstarts GenAI / Cortex Search / Cortex Analyst / RAG.",
       "priority": "core"
     },
     {
@@ -47,7 +47,7 @@
       "credits_usd": "Crédits d'essai standard Snowflake (sans carte bancaire)",
       "url": "https://signup.snowflake.com/",
       "recommended_week": 20,
-      "activation_advice": "À créer le samedi 27 mars 2027 (tâche W20-C3), juste avant l'expiration de l'essai 120 jours de Fred. Il sert aux Quickstarts de la semaine 21, après l'examen DEA-C01 du 26 mars. Si Snowflake refuse ta première adresse, utilise une autre adresse e-mail. Choisis AWS US West (Oregon) pour avoir accès à Cortex.",
+      "activation_advice": "À créer le samedi 3 avril 2027 (tâche W20-C5), juste avant l'expiration de l'essai 120 jours de Fred. Il sert aux Quickstarts de la semaine 21, après l'examen DEA-C01 du 2 avril. Si Snowflake refuse ta première adresse, utilise une autre adresse e-mail. Choisis AWS US West (Oregon) pour avoir accès à Cortex.",
       "priority": "core"
     }
   ],
@@ -284,7 +284,7 @@
       "title": "Quickstart for dbt Cloud and Snowflake (Guide officiel dbt)",
       "url": "https://docs.getdbt.com/guides/snowflake?step=1",
       "est_min": 60,
-      "recommended_week": 6,
+      "recommended_week": 8,
       "priority": "core",
       "description": "Premier lab pratique obligatoire : connecte dbt à ton compte Snowflake Free Trial 120j, crée tes premiers modèles staging/marts, tests et documentation."
     },
@@ -295,7 +295,7 @@
       "title": "Accelerating Data Teams with Snowflake and dbt Cloud Hands-On Lab",
       "url": "https://quickstarts.snowflake.com/guide/accelerating_data_teams_with_snowflake_and_dbt_cloud_hands_on_lab/index.html?index=..%2F..index#0",
       "est_min": 60,
-      "recommended_week": 7,
+      "recommended_week": 6,
       "priority": "core",
       "description": "Lab officiel Snowflake + dbt : gestion des environnements dev/prod, warehousings dédiés Snowflake, macros, tests de qualité et déploiement."
     },
@@ -306,7 +306,7 @@
       "title": "Data Engineering with Snowpark Python and dbt",
       "url": "https://quickstarts.snowflake.com/guide/data_engineering_with_snowpark_python_and_dbt/index.html#0",
       "est_min": 60,
-      "recommended_week": 8,
+      "recommended_week": 7,
       "priority": "core",
       "description": "Combinaison de modèles SQL et de modèles Python Snowpark (.py) dans un même DAG dbt exécuté nativement dans Snowflake."
     },
