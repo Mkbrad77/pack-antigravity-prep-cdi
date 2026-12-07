@@ -4,7 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { validateBackupPayload } from '../../src/domain/backupValidator';
 import { DEFAULT_READINESS_RULES } from '../../src/domain/readiness';
-import { BackupPayload } from '../../src/domain/types';
+import { BackupPayload, CourseKey } from '../../src/domain/types';
 import { LocalSqliteStore } from '../../src/server/db';
 
 describe('Validation de sauvegarde et restauration JSON', () => {
@@ -57,7 +57,7 @@ describe('Validation de sauvegarde et restauration JSON', () => {
         compression_factor: 0.5,
         min_compressed_minutes: 15,
         max_compressed_minutes: 30,
-        time_factors: { merico: 1.15, maarek: 1.4, nikolai: 1.3, toth: 1.4, weigel: 1.2 },
+        time_factors: { merico: 1.15, maarek: 1.4, nikolai: 1.3, toth: 1.4, weigel: 1.2 } as Record<CourseKey, number>, // sauvegarde antérieure à D-27
         exam_dates: { 'CLF-C02': '2026-11-20', 'DEA-C01': '2027-02-05', DBT: '2027-03-19' },
         readiness_rules: DEFAULT_READINESS_RULES,
         last_backup_at: '2026-11-02T18:00:00.000Z',

@@ -178,7 +178,7 @@ erDiagram
 ### 4.2 Moteur de Replanification Sans Dette (`src/domain/rescheduler.ts`)
 Implémente la spécification corrigée de `docs/05_planning_entretiens_et_replanification.md` :
 1. **Plafond strict (Principe 1) :** `max_weekly_minutes = 660` (11 h) en semaine normale, `360` (6 h) en semaine allégée (`light_week = true`, semaines 7 de Noël et 8 du Nouvel An).
-2. **Priorité à l'examen le plus proche (Principe 2 corrigé) :** Les tâches à replanifier sont triées selon la phase en cours (`getTaskExamPriorityRank`) : semaines 1 à 5, `CLF-C02` (18 déc. 2026) > `dbt` > Entretiens ; semaines 6 à 11, `dbt` (29 janv. 2027) > Entretiens > `DEA-C01` ; semaines 12 à 22, `DEA-C01` (2 avril 2027) > Entretiens. Les bornes viennent de `src/domain/phases.ts` (D-26).
+2. **Priorité à l'examen le plus proche (Principe 2 corrigé) :** Les tâches à replanifier sont triées selon la phase en cours (`getTaskExamPriorityRank`) : semaines 1 à 7, `CLF-C02` (22 janv. 2027) > `dbt` > Liora > Entretiens ; semaines 8 à 12, `dbt` (26 févr. 2027) > Liora > Entretiens ; ensuite examens (Docker DCA) > Liora > Entretiens > formations Udemy. La `DEA-C01` est mise de côté. Les bornes viennent de `src/domain/phases.ts` (D-27).
 3. **Sacrifice des Bonus en premier (Principe 3) :** En cas de dépassement du plafond ou de retard, toutes les tâches `bonus` de la semaine courante et des semaines d'absorption passent automatiquement au statut `skipped` avant toute compression du socle `core`.
 4. **Compression proportionnelle des chapitres d'entretien (Principe 4 corrigé) :** Au lieu d'une durée fixe arbitraire de 15 minutes, lorsqu'une tâche d'entretien doit être compressée en « mode fiche mémo » pour tenir dans le plafond après purge des bonus, sa durée est multipliée par un facteur de compression configurable (par défaut `0.5`, soit 50 % de la durée initiale, avec un plancher minimal de `15` minutes et un plafond de `30` minutes par fiche condensée).
 5. **Explicabilité totale :** Chaque exécution retourne un journal structuré (`changes[]` et `explanation_fr`) expliquant à l'utilisateur quelles tâches bonus ont été sacrifiées, quelles tâches Core ont été déplacées et dans quelle semaine, et quel est le nouveau total d'heures de chaque semaine impactée.
@@ -218,8 +218,8 @@ Le dossier `src/workers/` définit dès la Phase 2 l'architecture d'exécution i
 pack-antigravity-prep-cdi/
 ├── data/                                 # Données statiques de référence (lecture seule)
 │   ├── catalogue_formations.json         # 5 cours Udemy (~1 300 leçons) + AWS Skill Builder
-│   ├── planning_hebdo.json               # Planning certifications (22 semaines)
-│   ├── planning_entretiens.json          # Planning entretiens (22 semaines, 2 400 min)
+│   ├── planning_hebdo.json               # Planning certifications et formations (26 semaines, D-27)
+│   ├── planning_entretiens.json          # Planning entretiens (26 semaines, 2 350 min)
 │   ├── carte_des_sujets.json             # Correspondance sujets techniques <-> leçons
 │   ├── skillbuilder_aws.json             # Ressources officielles AWS Skill Builder
 │   ├── planning_hebdo_lisible.md         # Version lisible du planning
@@ -290,6 +290,6 @@ Le même code métier tourne aussi en ligne pour l'usage mobile : Worker Cloudfl
 ## Interface (refonte de novembre 2026, décision D-20)
 
 - **Coque** : `src/App.tsx` gère 9 destinations (`src/ui/navigation.ts`). Les 5 principales sont dans la barre du bas (téléphone, moins de 768 px) ou le rail latéral (tablette et PC) ; les 4 secondaires dans le menu profil. Les cibles de tâches (`TaskNavigationTarget`, format historique) sont traduites par `resolveTarget()`.
-- **Écrans** : `DashboardView` (Aujourd'hui), `PlanningView`, `CoursHubView` (qui regroupe `CertificationsView` pour CLF-C02, dbt et DEA-C01, et `CoursesView` en mode `snowflake` ou `udemy`), `InterviewsHubView` (Pratique), `CoursesView` en mode `podcasts`.
+- **Écrans** : `DashboardView` (Aujourd'hui), `PlanningView`, `CoursHubView` (qui regroupe `CertificationsView` pour CLF-C02, dbt et DEA-C01 mise de côté, `CoursesView` en mode `snowflake` ou `udemy` et `LioraView` pour les sprints de l'école), `InterviewsHubView` (Pratique), `CoursesView` en mode `podcasts`.
 - **Composants partagés** : `TaskCard` (carte de tâche commune à Aujourd'hui et au Planning), `DocBrowser` (liste plus lecture, repliable sur téléphone), `MarkdownViewer` (rendu Markdown commun : listes, tableaux défilants, encadrés, code), `PodcastPlayerBar` (mini-lecteur persistant et lecteur plein écran).
 - **Thème** : `src/ui/theme.ts` et le script en tête de `index.html` (appliqué avant le premier rendu). Les variables des deux thèmes sont dans `src/index.css` ; ajouter une couleur, c'est ajouter une variable dans les deux blocs `[data-theme]`.

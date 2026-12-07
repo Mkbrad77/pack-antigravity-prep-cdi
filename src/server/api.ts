@@ -9,6 +9,7 @@ import {
   computeWeekLoadSummary,
   reschedulePlanning,
   RescheduleTrigger,
+  getLastPlanningWeek,
 } from '../domain/rescheduler';
 import { evaluateCertificationReadiness } from '../domain/readiness';
 import {
@@ -87,7 +88,7 @@ export function buildFullAppStatePayload(store: LocalSqliteStore, rt: ApiRuntime
   const dueFlashcards = getDueFlashcards(flashcards, getEffectiveTodayIso(settings));
 
   const weekSummaries: Record<number, ReturnType<typeof computeWeekLoadSummary>> = {};
-  for (let w = 1; w <= 22; w++) {
+  for (let w = 1; w <= getLastPlanningWeek(staticData.planningHebdo); w++) {
     weekSummaries[w] = computeWeekLoadSummary(w, tasks, staticData.planningHebdo, settings);
   }
 
@@ -470,7 +471,7 @@ export async function handleApiRequest(
         const card = createFlashcardInput({
           id: `fc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           topic_id: String(body.topic_id || 's3'),
-          cert_code: (body.cert_code as CertCode | 'INTERVIEW') || 'DEA-C01',
+          cert_code: (body.cert_code as CertCode | 'INTERVIEW') || 'CLF-C02',
           front: String(body.front || ''),
           back: String(body.back || ''),
           provenance: body.provenance as never,

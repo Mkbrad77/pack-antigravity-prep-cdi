@@ -18,7 +18,7 @@ import { certColor, CERT_SHORT_LABEL } from '../ui/navigation';
 import { TaskCard } from './TaskCard';
 import { TodayListeningCard } from './ListeningPlan';
 import { weekdayIndex } from '../domain/podcastSchedule';
-import { CERT_PHASES } from '../domain/phases';
+import { ActiveCertCode, CERT_PHASES, CONTRACT_END_ISO } from '../domain/phases';
 
 interface DashboardViewProps {
   state: AppStateResponse;
@@ -40,11 +40,11 @@ interface DashboardViewProps {
 }
 
 const WEEKDAYS_FR = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
-const CERT_ORDER: CertCode[] = ['CLF-C02', 'DBT', 'DEA-C01'];
-const CERT_WEEKS: Record<CertCode, string> = {
+// D-27 : la DEA-C01 est mise de côté, seules CLF-C02 et dbt ont une page de certification.
+const CERT_ORDER: ActiveCertCode[] = ['CLF-C02', 'DBT'];
+const CERT_WEEKS: Record<ActiveCertCode, string> = {
   'CLF-C02': CERT_PHASES['CLF-C02'].label,
   DBT: CERT_PHASES.DBT.label,
-  'DEA-C01': CERT_PHASES['DEA-C01'].label,
 };
 
 function daysBetween(fromIso: string, toIso: string): number {
@@ -142,7 +142,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     return scored[0];
   }, [openTasks, isCurrentWeek, todayWeekday]);
 
-  const nextExamCode = CERT_ORDER.find((c) => daysBetween(todayIso, state.settings.exam_dates[c]) >= 0) || 'DEA-C01';
+  const nextExamCode = CERT_ORDER.find((c) => daysBetween(todayIso, state.settings.exam_dates[c]) >= 0) || null;
+  // Examen Docker Certified Associate : date et semaine fixées par le planning (pas de page de certification).
+  const dcaExam = state.staticData.planningHebdo.metadata?.exams?.find((e) => e.code === 'DCA');
+  const dcaProgress = state.progress.courses.docker?.weightedPercent ?? 0;
 
   const podcastToResume = useMemo(() => {
     const ready = (state.podcasts || []).filter((p) => p.file_exists);
@@ -150,7 +153,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     return inProgress ? { ep: inProgress, resume: true } : null;
   }, [state.podcasts, activeEpisodeId]);
 
-  const contractEndDays = daysBetween(todayIso, '2027-04-02');
+  const contractEndDays = daysBetween(todayIso, CONTRACT_END_ISO);
   const dueCards = state.dueFlashcards.length;
 
   const renderTask = (task: UnifiedTask) => (
@@ -382,9 +385,44 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   </button>
                 );
               })}
+              {dcaExam?.target_date && (
+                <button
+                  type="button"
+                  className="item-card"
+                  style={{ ['--cert-color' as string]: certColor('UDEMY'), gap: '0.4rem', padding: '0.75rem 0.85rem', background: nextExamCode === null ? 'var(--bg-inset)' : 'transparent' } as React.CSSProperties}
+                  onClick={() => onNavigateToTarget({ tab: 'courses', courseKey: 'docker', label: 'Docker' })}
+                >
+                  <span className="row-between" style={{ width: '100%' }}>
+                    <span className="cluster" style={{ gap: '0.45rem' }}>
+                      <span className="cert-dot" aria-hidden="true" />
+                      <strong>Docker DCA</strong>
+                      <span className="muted small">S{dcaExam.week}</span>
+                    </span>
+                    <span className="mono" style={{ fontWeight: 750, fontSize: nextExamCode === null ? '1.15rem' : '0.95rem' }}>
+                      {daysBetween(todayIso, dcaExam.target_date) >= 0 ? `J-${daysBetween(todayIso, dcaExam.target_date)}` : 'Passé'}
+                    </span>
+                  </span>
+                  <span className="progress-track" style={{ margin: '0.1rem 0', display: 'block' }} aria-hidden="true">
+                    <span className="progress-fill" style={{ display: 'block', width: `${dcaProgress}%` }} />
+                  </span>
+                  <span className="muted small">
+                    {formatShortDate(dcaExam.target_date)}, cours Docker{' '}
+                    <strong className="mono" style={{ color: 'var(--text-primary)' }} data-testid="cert-progress-pct-DCA">
+                      {dcaProgress} %
+                    </strong>
+                  </span>
+                </button>
+              )}
             </div>
             <p className="muted small" style={{ margin: '0.85rem 0 0' }}>
-              Fin du contrat d'alternance dans <strong className="mono">J-{contractEndDays}</strong> (2 avril 2027).
+              {contractEndDays >= 0 ? (
+                <>
+                  Fin du contrat d'alternance dans <strong className="mono">J-{contractEndDays}</strong> (2 avril 2027) : Udemy
+                  Devoteam gratuit jusque-là.
+                </>
+              ) : (
+                <>Contrat terminé le 2 avril 2027 : les cours Udemy restants se suivent sur ton compte personnel.</>
+              )}
             </p>
           </section>
 

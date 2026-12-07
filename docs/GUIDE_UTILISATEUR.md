@@ -26,10 +26,10 @@ L'application démarre sur `http://127.0.0.1:5173`. Toutes vos données personne
 ## 2. Routine quotidienne recommandée (8h à 10h par semaine)
 
 ### A. Début de séance : écran « Aujourd'hui »
-1. Vérifiez la **Semaine active** (Semaine 1 à partir du lundi 9 novembre 2026, calculée selon la date) ainsi que les **comptes à rebours** jusqu'à vos trois examens (D-25) :
-   - **AWS CLF-C02** : vendredi 18 décembre 2026
-   - **dbt Analytics Engineering** : vendredi 29 janvier 2027
-   - **AWS DEA-C01** : vendredi 2 avril 2027
+1. Vérifiez la **Semaine active** (Semaine 1 à partir du lundi 7 décembre 2026, calculée selon la date) ainsi que les **comptes à rebours** jusqu'à vos trois examens (D-27) :
+   - **AWS CLF-C02** : vendredi 22 janvier 2027
+   - **dbt Analytics Engineering** : vendredi 26 février 2027
+   - **Docker Certified Associate (DCA)** : vendredi 16 avril 2027 (la certification AWS DEA-C01 est mise de côté)
 2. Consultez vos tâches de la semaine, séparées en deux colonnes (**Certifications** et **Entretiens Techniques**) et hiérarchisées par priorité :
    - **CORE (obligatoire)** : à traiter en priorité absolue.
    - **BONUS (sacrifiable)** : à faire uniquement si le bloc `core` est terminé et que la jauge hebdomadaire reste sous le plafond de 10h (600 min, ou 360 min en semaine de fêtes).
@@ -44,8 +44,8 @@ L'application démarre sur `http://127.0.0.1:5173`. Toutes vos données personne
 
 ### C. Fin de séance : validation ou replanification
 1. Retournez sur **Aujourd'hui** et cliquez sur **Terminer** en face de la tâche achevée.
-2. Si vous manquez de temps pour finir une tâche cette semaine, cliquez sur **Reporter** : le **moteur de replanification dynamique** déplace la tâche sans décaler vos 22 semaines, sacrifie d'abord les tâches `bonus` si le plafond de 600 min est atteint, ou comprime proportionnellement à 50 % un chapitre d'entretien en protégeant l'examen le plus proche.
-3. Si vous avez eu un imprévu majeur (semaine entière manquée, report d'examen CLF-C02, ou re-tentative DEA-C01 à J+14) ou au contraire de l'avance, ouvrez **2. Planning & Replanification** et cliquez sur le bouton du scénario correspondant : un encadré vous explique en détail chaque décision prise par l'algorithme.
+2. Si vous manquez de temps pour finir une tâche cette semaine, cliquez sur **Reporter** : le **moteur de replanification dynamique** déplace la tâche sans décaler vos 26 semaines, sacrifie d'abord les tâches `bonus` si le plafond de 600 min est atteint, ou comprime proportionnellement à 50 % un chapitre d'entretien en protégeant l'examen le plus proche.
+3. Si vous avez eu un imprévu majeur (semaine entière manquée, report d'examen CLF-C02 ou dbt, ou nouvelle tentative à J+14) ou au contraire de l'avance, ouvrez **2. Planning & Replanification** et cliquez sur le bouton du scénario correspondant : un encadré vous explique en détail chaque décision prise par l'algorithme.
 
 ---
 

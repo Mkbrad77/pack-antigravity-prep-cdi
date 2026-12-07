@@ -25,7 +25,7 @@ import {
   requestPersistentStorage,
 } from '../pwa/offlineAudio';
 import { certColor } from '../ui/navigation';
-import { CERT_PHASES } from '../domain/phases';
+import { CERT_PHASES, TOTAL_WEEKS } from '../domain/phases';
 
 export type CoursesViewMode = 'podcasts' | 'snowflake' | 'udemy';
 
@@ -42,19 +42,40 @@ interface CoursesViewProps {
   onPlayEpisode?: (episode: PodcastEpisode) => void;
 }
 
-const COURSE_KEYS: CourseKey[] = ['merico', 'toth', 'weigel', 'maarek', 'nikolai'];
+// D-27 : cours du planning dans l'ordre, puis les cours DEA-C01 mis de côté (les sprints Liora ont leur propre section).
+const COURSE_KEYS: CourseKey[] = ['merico', 'toth', 'weigel', 'llm', 'docker', 'n8n', 'cahier', 'datascience', 'maarek', 'nikolai'];
+const PARKED_COURSES: CourseKey[] = ['maarek', 'nikolai'];
+const COURSE_LABEL: Record<CourseKey, string> = {
+  merico: 'Merico',
+  toth: 'Toth',
+  weigel: 'Weigel',
+  llm: 'LLM Engineering',
+  docker: 'Docker DCA',
+  n8n: 'n8n',
+  cahier: 'Cahier des charges',
+  datascience: 'Data Science',
+  liora: 'Liora',
+  maarek: 'Maarek',
+  nikolai: 'Nikolai',
+};
 const COURSE_CERT: Record<CourseKey, string> = {
   merico: 'CLF-C02',
   toth: 'DBT',
   weigel: 'DBT',
+  llm: 'UDEMY',
+  docker: 'UDEMY',
+  n8n: 'UDEMY',
+  cahier: 'UDEMY',
+  datascience: 'UDEMY',
+  liora: 'LIORA',
   maarek: 'DEA-C01',
   nikolai: 'DEA-C01',
 };
 
 const PODCAST_CERTS: Array<{ code: CertCode; label: string; weeks: string; exam: string; total: number }> = [
-  { code: 'CLF-C02', label: 'AWS CLF-C02', weeks: CERT_PHASES['CLF-C02'].label, exam: '18 déc. 2026', total: 12 },
-  { code: 'DBT', label: 'dbt', weeks: CERT_PHASES.DBT.label, exam: '29 janv. 2027', total: 16 },
-  { code: 'DEA-C01', label: 'AWS DEA-C01', weeks: CERT_PHASES['DEA-C01'].label, exam: '2 avril 2027', total: 16 },
+  { code: 'CLF-C02', label: 'AWS CLF-C02', weeks: CERT_PHASES['CLF-C02'].label, exam: '22 janv. 2027', total: 12 },
+  { code: 'DBT', label: 'dbt', weeks: CERT_PHASES.DBT.label, exam: '26 févr. 2027', total: 16 },
+  { code: 'DEA-C01', label: 'AWS DEA-C01 (de côté)', weeks: 'hors planning', exam: 'non planifié', total: 16 },
 ];
 
 function formatRanges(ranges?: LectureRangeRef[]): string {
@@ -270,7 +291,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     <strong>{ready} épisode{ready > 1 ? 's' : ''} prêt{ready > 1 ? 's' : ''}</strong> sur {c.total}
                   </span>
                   <span className="muted">
-                    {c.weeks}, examen le {c.exam}
+                    {c.code === 'DEA-C01' ? 'Mis de côté (D-27), hors planning' : `${c.weeks}, examen le ${c.exam}`}
                   </span>
                 </div>
                 <div className="progress-track" aria-hidden="true">
@@ -289,7 +310,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                 onChange={(e) => setPodcastWeekFilter(e.target.value === 'ALL' ? 'ALL' : Number(e.target.value))}
               >
                 <option value="ALL">Toutes</option>
-                {Array.from({ length: 22 }, (_, i) => i + 1).map((w) => (
+                {Array.from({ length: TOTAL_WEEKS }, (_, i) => i + 1).map((w) => (
                   <option key={w} value={w}>
                     S{w}
                   </option>
@@ -505,7 +526,8 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
             </div>
             <p className="text-secondary small" style={{ marginTop: 0 }}>
               Active-les l'un après l'autre : l'essai standard 30 jours dès la semaine 1 pour les premiers Quickstarts,
-              l'essai 120 jours de Fred le 5 décembre (fin de semaine 3), l'essai Cortex Code 30 jours en semaine 14, puis un 2e essai standard 30 jours le 3 avril pour la semaine 21.
+              l'essai 120 jours de Fred le samedi 2 janvier (fin de semaine 4), l'essai Cortex Code 30 jours le 1er mai (semaine 21),
+              puis un 2e essai standard 30 jours le 29 mai pour la semaine 26.
             </p>
             <div className="grid-2" style={{ gap: '0.75rem' }}>
               {hubData.free_trials.map((trial) => (
@@ -534,7 +556,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               <div>
                 <h2 className="card-title">Parcours officiel dbt Analytics Engineering</h2>
                 <p className="muted small" style={{ margin: '0.2rem 0 0' }}>
-                  Semaines 5 à 11, examen le 29 janvier 2027 : modules learn.getdbt.com, guide d'étude, retours Devoteam et examens blancs.
+                  Semaines 7 à 12, examen le 26 février 2027 : modules learn.getdbt.com, guide d'étude, retours Devoteam et examens blancs.
                 </p>
               </div>
               <span className="badge badge-warning">Urgence n°1</span>
@@ -591,7 +613,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               <div>
                 <h2 className="card-title">Les 15 Quickstarts officiels Snowflake ML</h2>
                 <p className="muted small" style={{ margin: '0.2rem 0 0' }}>
-                  Plus 2 labs Data Engineering et Agents IA, répartis de la semaine 3 à la semaine 21. Source :{' '}
+                  Plus 3 labs Data Engineering et Agents IA, répartis de la semaine 3 à la semaine 25. Source :{' '}
                   <a href="https://docs.snowflake.com/en/developer-guide/snowflake-ml/quickstart" target="_blank" rel="noopener noreferrer">
                     docs.snowflake.com
                   </a>
@@ -698,6 +720,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
       <div className="chips scroll" role="group" aria-label="Choisir un cours Udemy">
         {COURSE_KEYS.map((key) => {
           const st = state.progress.courses[key];
+          if (!st) return null;
           return (
             <button
               key={key}
@@ -709,8 +732,12 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               style={{ ['--cert-color' as string]: certColor(COURSE_CERT[key]) } as React.CSSProperties}
             >
               <span className="cert-dot" aria-hidden="true" />
-              <span style={{ textTransform: 'capitalize' }}>{key}</span>
-              <span className="mono muted">{st?.weightedPercent ?? 0} %</span>
+              <span>{COURSE_LABEL[key]}</span>
+              {PARKED_COURSES.includes(key) ? (
+                <span className="muted small">de côté</span>
+              ) : (
+                <span className="mono muted">{st?.weightedPercent ?? 0} %</span>
+              )}
             </button>
           );
         })}
@@ -721,6 +748,11 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
           <div className="row-between" style={{ alignItems: 'flex-start', gap: '1rem' }}>
             <div style={{ minWidth: 0, flex: '1 1 260px' }}>
               <h2 style={{ margin: 0, fontSize: '1.15rem' }}>{courseStats.title}</h2>
+              {courseDetail?.key === selectedCourseKey && courseDetail.url && (
+                <a className="small" href={courseDetail.url} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.25rem' }}>
+                  <ExternalLink size={14} aria-hidden /> Ouvrir le cours sur Udemy
+                </a>
+              )}
               <div className="muted small" style={{ marginTop: '0.25rem' }}>
                 {courseStats.instructor}, {courseStats.role}, facteur temps <span className="mono">x{courseStats.timeFactor}</span>
                 {courseStats.playbackSpeed !== 1 && (

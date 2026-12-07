@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "updated_at": "2026-11-03",
+    "updated_at": "2026-12-07",
     "owner": "Auren Moyo (Devoteam)",
     "purpose": "Hub centralisé et guidé : Comptes Free Trial Snowflake (Fred), Communautés internes Devoteam, Parcours officiel gratuit dbt Analytics Engineering (learn.getdbt.com + retours d'examen Devoteam) et les 15 Quickstarts officiels Snowflake ML & Data Engineering.",
     "excluded_filter_note": "Conformément à ton objectif prioritaire (1. AWS CLF-C02 fin nov. -> 2. Certification dbt Analytics Engineering en urgence début janv. -> 3. Pratique Snowflake DE/ML & AWS DEA-C01), les ressources hors-cible du fichier brut (SnowPro Advanced Architect/Admin/Security/Data Scientist, accréditations Sales/Pre-Sales, Fivetran HVR, SnowConvert) ont été écartées pour éviter toute dispersion."
@@ -14,7 +14,7 @@
       "credits_usd": "Crédits d'essai standard Snowflake (sans carte bancaire)",
       "url": "https://signup.snowflake.com/",
       "recommended_week": 1,
-      "activation_advice": "À créer dès la semaine 1 (tâche W01-C6) pour démarrer les Quickstarts tout de suite. Il sert pendant les semaines 1 à 3, puis l'essai 120 jours de Fred prend le relais le 5 décembre.",
+      "activation_advice": "À créer dès la semaine 1 (tâche W01-C5) pour démarrer les Quickstarts tout de suite. Il sert pendant les semaines 1 à 4, puis l'essai 120 jours de Fred prend le relais le samedi 2 janvier.",
       "priority": "core"
     },
     {
@@ -24,8 +24,8 @@
       "duration_days": 120,
       "credits_usd": "$400 de compute (Cloud : AWS, Région : us-west-2)",
       "url": "https://signup.snowflake.com/?trial=student&cloud=aws&region=us-west-2&utm_source=coursera&utm_campaign=devdaybootcamp2025",
-      "recommended_week": 3,
-      "activation_advice": "À activer le week-end des 5 et 6 décembre 2026 (fin de la semaine 3), comme prévu dans la tâche W03-C7. Avec 120 jours de validité et 400$ de crédits, ce compte prend le relais de l'essai standard 30 jours et couvre tes labs dbt Cloud + Snowflake et les Quickstarts Snowflake ML jusqu'à début avril 2027.",
+      "recommended_week": 4,
+      "activation_advice": "À activer le samedi 2 janvier 2027 (fin de la semaine 4), comme prévu dans la tâche W04-C4. Avec 120 jours de validité et 400$ de crédits, ce compte prend le relais de l'essai standard 30 jours et couvre tes labs dbt Cloud + Snowflake et les Quickstarts Snowflake ML jusqu'au 1er mai 2027 environ.",
       "priority": "core"
     },
     {
@@ -35,8 +35,8 @@
       "duration_days": 30,
       "credits_usd": "40$ Cortex Code (CoCo) + 360$ de compute",
       "url": "https://signup.snowflake.com/cortex-code",
-      "recommended_week": 14,
-      "activation_advice": "Attention : ce compte ne dure que 30 jours ! Ne l'active surtout pas en novembre. Garde-le précieusement pour la Semaine 14 (février 2027, tâche W14-C2) lorsque tu feras les Quickstarts GenAI / Cortex Search / Cortex Analyst / RAG.",
+      "recommended_week": 21,
+      "activation_advice": "Attention : ce compte ne dure que 30 jours ! Ne l'active pas avant la fin de l'essai 120 jours de Fred. Active-le le samedi 1er mai 2027 (semaine 21, tâche W21-C11) pour les Quickstarts Snowpark, dbt + ML, GenAI et agents des semaines 22 à 25.",
       "priority": "core"
     },
     {
@@ -46,8 +46,8 @@
       "duration_days": 30,
       "credits_usd": "Crédits d'essai standard Snowflake (sans carte bancaire)",
       "url": "https://signup.snowflake.com/",
-      "recommended_week": 20,
-      "activation_advice": "À créer le samedi 3 avril 2027 (tâche W20-C5), juste avant l'expiration de l'essai 120 jours de Fred. Il sert aux Quickstarts de la semaine 21, après l'examen DEA-C01 du 2 avril. Si Snowflake refuse ta première adresse, utilise une autre adresse e-mail. Choisis AWS US West (Oregon) pour avoir accès à Cortex.",
+      "recommended_week": 25,
+      "activation_advice": "À créer le samedi 29 mai 2027 (tâche W25-C2), juste avant l'expiration de l'essai Cortex Code. Il sert au Quickstart de la semaine 26. Si Snowflake refuse ta première adresse, utilise une autre adresse e-mail. Choisis AWS US West (Oregon) pour avoir accès à Cortex.",
       "priority": "core"
     }
   ],
@@ -58,7 +58,7 @@
       "title": "Devoteam Snowflake & dbt Community Spaces (Doc d'accueil central)",
       "url": "https://docs.google.com/document/d/1sdCOIhuhYlyuGC0NndiUXp06qh2wLIWyuFqW5-1pZNo/edit?tab=t.0",
       "est_min": 15,
-      "recommended_week": 1,
+      "recommended_week": 8,
       "usage": "Document interne Devoteam regroupant les canaux, référents et bonnes pratiques dbt et Snowflake."
     },
     {
@@ -85,7 +85,7 @@
       "title": "Feedback Interne Devoteam : Retours d'examen dbt Certification (Google Doc)",
       "url": "https://docs.google.com/document/d/1oTsDtAelULVvpgawsVLMKnrXb-qTo14m03rHEx4c7F8/edit?tab=t.0",
       "est_min": 30,
-      "recommended_week": 4,
+      "recommended_week": 10,
       "usage": "INDISPENSABLE : retours d'expérience des consultants Devoteam ayant passé la certification dbt Analytics Engineering (pièges fréquents, sujets clés)."
     },
     {
@@ -94,7 +94,7 @@
       "title": "Create a Snowflake SPN Account (Snowflake Partner Network)",
       "url": "https://spn.snowflake.com/s/login/?ec=302&startURL=%2Fs%2F",
       "est_min": 10,
-      "recommended_week": 4,
+      "recommended_week": 8,
       "usage": "Compte partenaire Snowflake avec ton adresse @devoteam.com pour accéder aux formations partenaires."
     },
     {
@@ -112,7 +112,7 @@
       "title": "[EMEA] - Snowflake Community (Google Drive Devoteam)",
       "url": "https://drive.google.com/drive/folders/1jbR1q8JFs6TjdonQJqbsKgA7gPLaFMAK",
       "est_min": 15,
-      "recommended_week": 4,
+      "recommended_week": 8,
       "usage": "Dossier partagé EMEA avec supports techniques, REX clients et ressources Snowflake."
     },
     {
@@ -130,7 +130,7 @@
       "title": "Devoteam AI Upskilling Program : Parcours Data Engineer (AI Level 1 & 2)",
       "url": "https://sites.google.com/devoteam.com/group-intranet/infinite-possibilities/learning/ai-upskilling-program/ai-level-2/data-engineer",
       "est_min": 60,
-      "recommended_week": 15,
+      "recommended_week": 16,
       "usage": "Parcours interne Devoteam AI spécifique au profil Data Engineer."
     }
   ],
@@ -141,7 +141,7 @@
       "title": "dbt Certified Developer Learning Path (Portail officiel)",
       "url": "https://learn.getdbt.com/learning-paths/dbt-certified-developer?wvideo=0938htdhby",
       "est_min": 15,
-      "recommended_week": 4,
+      "recommended_week": 7,
       "priority": "core",
       "description": "Point d'entrée officiel du parcours gratuit dbt Labs pour l'examen dbt Analytics Engineering."
     },
@@ -151,7 +151,7 @@
       "title": "dbt Fundamentals (dbt Studio / VS Code) - Quiz & Labs officiels",
       "url": "https://learn.getdbt.com/courses/dbt-fundamentals",
       "est_min": 90,
-      "recommended_week": 4,
+      "recommended_week": 7,
       "priority": "core",
       "description": "Valide les quiz et exercices officiels dbt Fundamentals sur ton compte Snowflake Free Trial 120j en parallèle des leçons 1 à 49 de Zoltan Toth."
     },
@@ -161,7 +161,7 @@
       "title": "Jinja, Macros, and Packages",
       "url": "https://learn.getdbt.com/courses/jinja-macros-and-packages",
       "est_min": 75,
-      "recommended_week": 5,
+      "recommended_week": 7,
       "priority": "core",
       "description": "Maîtrise de Jinja, écriture de macros personnalisées, target, env_var, run_query et gestion de packages.yml."
     },
@@ -171,7 +171,7 @@
       "title": "Refactoring SQL for Modularity",
       "url": "https://learn.getdbt.com/courses/refactoring-sql-for-modularity",
       "est_min": 75,
-      "recommended_week": 8,
+      "recommended_week": 9,
       "priority": "core",
       "description": "Transformation de requêtes SQL monolithiques héritées en architecture modulaire staging / intermediate / marts (sujet majeur à l'examen)."
     },
@@ -181,7 +181,7 @@
       "title": "Incremental Models",
       "url": "https://learn.getdbt.com/courses/incremental-models",
       "est_min": 60,
-      "recommended_week": 6,
+      "recommended_week": 8,
       "priority": "core",
       "description": "Macro is_incremental(), unique_key, incremental_strategy (merge, delete+insert, append, microbatch), on_schema_change et --full-refresh."
     },
@@ -191,7 +191,7 @@
       "title": "Snapshots (SCD Type 2) + Analyses and Seeds",
       "url": "https://learn.getdbt.com/courses/snapshots",
       "est_min": 60,
-      "recommended_week": 6,
+      "recommended_week": 8,
       "priority": "core",
       "description": "Historisation SCD Type 2 avec dbt snapshot (stratégies timestamp vs check, invalidate_hard_deletes) et usage de dbt seed / analyses."
     },
@@ -211,7 +211,7 @@
       "title": "Exposures & Documentation du DAG",
       "url": "https://learn.getdbt.com/courses/exposures",
       "est_min": 45,
-      "recommended_week": 7,
+      "recommended_week": 8,
       "priority": "core",
       "description": "Déclaration des dashboards et usages aval avec exposures, blocs docs et sélecteurs +exposure:nom."
     },
@@ -271,7 +271,7 @@
       "title": "The Complete Snowflake & dbt Hands-On Course (Udemy Devoteam)",
       "url": "https://devoteamlearning.udemy.com/course/snowflake-dbt-a-hands-on-guide/learn/lecture/52022141?learning_path_id=11058579#overview",
       "est_min": 60,
-      "recommended_week": 8,
+      "recommended_week": 9,
       "priority": "bonus",
       "description": "Cours Udemy Business Devoteam centré sur l'intégration pratique Snowflake + dbt (en complément de Zoltan Toth et Daniel Weigel)."
     }
@@ -284,7 +284,7 @@
       "title": "Quickstart for dbt Cloud and Snowflake (Guide officiel dbt)",
       "url": "https://docs.getdbt.com/guides/snowflake?step=1",
       "est_min": 60,
-      "recommended_week": 8,
+      "recommended_week": 10,
       "priority": "core",
       "description": "Premier lab pratique obligatoire : connecte dbt à ton compte Snowflake Free Trial 120j, crée tes premiers modèles staging/marts, tests et documentation."
     },
@@ -295,7 +295,7 @@
       "title": "Accelerating Data Teams with Snowflake and dbt Cloud Hands-On Lab",
       "url": "https://quickstarts.snowflake.com/guide/accelerating_data_teams_with_snowflake_and_dbt_cloud_hands_on_lab/index.html?index=..%2F..index#0",
       "est_min": 60,
-      "recommended_week": 6,
+      "recommended_week": 8,
       "priority": "core",
       "description": "Lab officiel Snowflake + dbt : gestion des environnements dev/prod, warehousings dédiés Snowflake, macros, tests de qualité et déploiement."
     },
@@ -306,7 +306,7 @@
       "title": "Data Engineering with Snowpark Python and dbt",
       "url": "https://quickstarts.snowflake.com/guide/data_engineering_with_snowpark_python_and_dbt/index.html#0",
       "est_min": 60,
-      "recommended_week": 7,
+      "recommended_week": 9,
       "priority": "core",
       "description": "Combinaison de modèles SQL et de modèles Python Snowpark (.py) dans un même DAG dbt exécuté nativement dans Snowflake."
     },
@@ -317,8 +317,8 @@
       "title": "Build Data Products and a Data Mesh with dbt Cloud & Snowflake",
       "url": "https://quickstarts.snowflake.com/guide/data-products-data-mesh-dbt-cloud/index.html?index=..%2F..index#0",
       "est_min": 60,
-      "recommended_week": 6,
-      "priority": "bonus",
+      "recommended_week": 26,
+      "priority": "core",
       "description": "Pratique directe de dbt Mesh pour l'examen : contrats de modèles, groupes, niveaux d'accès (public/protected/private) et gouvernance sur Snowflake."
     },
     {
@@ -328,7 +328,7 @@
       "title": "Quickstart for the dbt Cloud Semantic Layer and Snowflake",
       "url": "https://docs.getdbt.com/guides/sl-snowflake-qs",
       "est_min": 60,
-      "recommended_week": 9,
+      "recommended_week": 11,
       "priority": "core",
       "description": "Configuration de MetricFlow et du Semantic Layer dbt sur Snowflake (semantic_models, entities, dimensions, measures, metrics)."
     },
@@ -339,7 +339,7 @@
       "title": "Leverage dbt Cloud to Generate ML-ready Pipelines using Snowpark Python",
       "url": "https://quickstarts.snowflake.com/guide/leverage_dbt_cloud_to_generate_ml_ready_pipelines_using_snowpark_python/index.html?index=..%2F..index#0",
       "est_min": 60,
-      "recommended_week": 21,
+      "recommended_week": 23,
       "priority": "core",
       "description": "Transition idéale après l'examen dbt : préparation de features ML avec dbt et entraînement Snowpark Python."
     }
@@ -385,7 +385,7 @@
       "title": "Train an XGBoost Model with GPUs using Snowflake Notebooks",
       "url": "https://www.snowflake.com/en/developers/solutions-center/harness-gpus-in-snowflake-notebooks-to-train-an-xgboost-model/",
       "est_min": 40,
-      "recommended_week": 10,
+      "recommended_week": 6,
       "priority": "core",
       "description": "Entraînement accéléré sur GPU d'un modèle XGBoost dans Snowflake Notebooks (compute pools GPU)."
     },
@@ -396,7 +396,7 @@
       "title": "Introduction to Snowflake Feature Store with Snowflake Notebooks",
       "url": "https://quickstarts.snowflake.com/guide/intro-to-feature-store/",
       "est_min": 45,
-      "recommended_week": 11,
+      "recommended_week": 7,
       "priority": "core",
       "description": "Fondamentaux du Snowflake Feature Store : création d'Entities, Feature Views (Dynamic Tables), enregistrement et génération de datasets d'entraînement."
     },
@@ -418,7 +418,7 @@
       "title": "Introduction to Online Feature Store in Snowflake",
       "url": "https://www.snowflake.com/en/developers/guides/intro-to-online-feature-store-in-snowflake/",
       "est_min": 45,
-      "recommended_week": 12,
+      "recommended_week": 13,
       "priority": "core",
       "description": "Serving de features en temps réel (basse latence) avec le Online Feature Store de Snowflake pour l'inférence en ligne."
     },
@@ -429,7 +429,7 @@
       "title": "Develop and Manage ML Models with Feature Store and Model Registry",
       "url": "https://www.snowflake.com/en/developers/solutions-center/develop-and-manage-ml-models-with-feature-store-and-model-registry/",
       "est_min": 60,
-      "recommended_week": 13,
+      "recommended_week": 14,
       "priority": "core",
       "description": "Cycle complet d'expérimentation ML : création de features, génération de training set point-in-time correct, versioning dans le Model Registry et inférence."
     },
@@ -440,7 +440,7 @@
       "title": "Orchestrate ML Pipelines with ML Jobs and Task Graphs",
       "url": "https://www.snowflake.com/en/developers/guides/e2e-task-graph/?index=..%2F..index#1",
       "est_min": 60,
-      "recommended_week": 14,
+      "recommended_week": 15,
       "priority": "core",
       "description": "Création d'un pipeline ML complet avec préparation des données, entraînement distribué, évaluation, promotion conditionnelle et nettoyage orchestrés via Task Graphs (DAGs Snowflake)."
     },
@@ -451,7 +451,7 @@
       "title": "Getting Started with ML Observability in Snowflake",
       "url": "https://www.snowflake.com/en/developers/solutions-center/monitoring-customer-churn-with-ml-observability-in-snowflake/",
       "est_min": 45,
-      "recommended_week": 15,
+      "recommended_week": 16,
       "priority": "core",
       "description": "Monitoring en production d'un modèle de prédiction de churn : détection du data drift, prediction drift et dégradation des métriques de performance."
     },
@@ -462,7 +462,7 @@
       "title": "Scale Embeddings with Snowflake Notebooks on Container Runtime",
       "url": "https://www.snowflake.com/en/developers/solutions-center/scale-embeddings-gpus-snowflake-notebooks-container-runtime/",
       "est_min": 45,
-      "recommended_week": 16,
+      "recommended_week": 17,
       "priority": "core",
       "description": "Génération d'embeddings vectoriels à grande échelle (batch inference sur GPU) avec un modèle open-source sur Container Runtime (essentiel pour les architectures RAG)."
     },
@@ -473,7 +473,7 @@
       "title": "Building ML Models to Crack the Code of Customer Conversions",
       "url": "https://quickstarts.snowflake.com/guide/build-ml-models-for-customer-conversions/",
       "est_min": 60,
-      "recommended_week": 16,
+      "recommended_week": 18,
       "priority": "core",
       "description": "Pipeline hybride GenAI + ML classique : classification de texte, analyse de sentiment avec Snowflake Cortex GenAI et prédiction d'achat avec XGBoost."
     },
@@ -484,7 +484,7 @@
       "title": "Getting Started with Distributed PyTorch with Snowflake Notebooks",
       "url": "https://www.snowflake.com/en/developers/solutions-center/running-distributed-pytorch-models-on-snowflake-an-end-to-end-ml-solution/",
       "est_min": 60,
-      "recommended_week": 17,
+      "recommended_week": 19,
       "priority": "core",
       "description": "Construction, entraînement distribué multi-GPU et déploiement d'un modèle de recommandation Deep Learning avec PyTorch sur Snowflake."
     },
@@ -495,7 +495,7 @@
       "title": "Defect Detection Using Distributed PyTorch with Snowflake Notebooks",
       "url": "https://www.snowflake.com/en/developers/solutions-center/computer-vision-defect-detection-distributed-pytorch-snowflake-notebooks/",
       "est_min": 60,
-      "recommended_week": 18,
+      "recommended_week": 20,
       "priority": "core",
       "description": "Entraînement distribué d'un modèle Computer Vision PyTorch sur GPUs dans Snowflake Notebooks pour la détection d'anomalies industrielles."
     },
@@ -506,7 +506,7 @@
       "title": "Distributed Multi-Node and Multi-GPU Audio Transcription with Snowflake ML",
       "url": "https://quickstarts.snowflake.com/guide/getting_started_with_distributed_multi_node_multi_gpu_audio_transcription_with_snowflake_ml_container_runtime/index.html?index=..%2F..index#5",
       "est_min": 60,
-      "recommended_week": 19,
+      "recommended_week": 21,
       "priority": "core",
       "description": "Transcription audio distribuée multi-nœuds et multi-GPU sur Container Runtime avec le modèle Whisper large-v3 d'OpenAI depuis Hugging Face."
     },
@@ -517,7 +517,7 @@
       "title": "Getting Started : Data Engineering with Snowflake & Snowpark Python",
       "url": "https://quickstarts.snowflake.com/guide/data_engineering_with_snowpark_python_intro/index.html?index=..%2F..index#0",
       "est_min": 60,
-      "recommended_week": 20,
+      "recommended_week": 22,
       "priority": "core",
       "description": "Pipeline Data Engineering de bout en bout sur Snowflake avec Snowpark Python, Streams, Tasks et Dynamic Tables."
     },
@@ -528,9 +528,21 @@
       "title": "From Zero to Agents : Building End-to-End Data Pipelines for an AI Agent (Cortex)",
       "url": "https://www.snowflake.com/en/developers/guides/from-zero-to-agents/",
       "est_min": 60,
-      "recommended_week": 21,
+      "recommended_week": 24,
       "priority": "core",
       "description": "Construction d'un agent IA complet sur Snowflake Cortex (Cortex Search + Cortex Analyst + orchestration de données) avec ton compte Free Trial Cortex Code 30j."
+    },
+    {
+      "id": "QS-AI-18",
+      "category": "Data Engineering & GenAI (Devoteam)",
+      "level": "Intermediate",
+      "title": "Getting Started with Cortex Agents",
+      "url": "https://www.snowflake.com/en/developers/guides/getting-started-with-cortex-agents/",
+      "est_min": 60,
+      "recommended_week": 25,
+      "priority": "core",
+      "description": "Assistant commercial intelligent avec Cortex Search (conversations) et Cortex Analyst (métriques), créé et testé avec Cortex Code CLI.",
+      "deliverable": "Agent Cortex créé et testé"
     }
   ]
 }

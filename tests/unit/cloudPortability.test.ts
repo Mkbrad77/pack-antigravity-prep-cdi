@@ -34,11 +34,12 @@ function cloudLikeRuntime(audioKeys: string[]): ApiRuntime {
 }
 
 describe('Date de reference (calendrier reel)', () => {
-  it('avant le depart, affiche le lundi 9 novembre 2026', () => {
-    expect(getEffectiveTodayIso({ simulated_today: '' }, new Date('2026-11-06T12:00:00Z'))).toBe(PROGRAM_START_ISO);
+  it('avant le depart, affiche le lundi 7 decembre 2026', () => {
+    expect(PROGRAM_START_ISO).toBe('2026-12-07');
+    expect(getEffectiveTodayIso({ simulated_today: '' }, new Date('2026-12-01T12:00:00Z'))).toBe(PROGRAM_START_ISO);
   });
   it('apres le depart, suit la vraie date (fuseau Paris)', () => {
-    expect(getEffectiveTodayIso({ simulated_today: '' }, new Date('2026-12-01T23:30:00Z'))).toBe('2026-12-02');
+    expect(getEffectiveTodayIso({ simulated_today: '' }, new Date('2026-12-09T23:30:00Z'))).toBe('2026-12-10');
   });
   it('une date simulee reste prioritaire', () => {
     expect(getEffectiveTodayIso({ simulated_today: '2027-01-08' }, new Date('2026-12-01T10:00:00Z'))).toBe('2027-01-08');
@@ -86,7 +87,7 @@ describe('API en mode cloud (meme code metier, contenu embarque)', () => {
   const call = (method: string, url: string, body: Record<string, unknown> = {}) =>
     handleApiRequest(store, rt, method, url, async () => body);
 
-  it('GET /api/state : seules les taches de la semaine 1 sont faites (D-26), seuls les audios presents dans R2 sont disponibles', async () => {
+  it('GET /api/state : aucune tache faite (remise a zero D-27), seuls les audios presents dans R2 sont disponibles', async () => {
     const res = await call('GET', '/api/state');
     expect(res.status).toBe(200);
     const state = res.payload as {
@@ -97,9 +98,7 @@ describe('API en mode cloud (meme code metier, contenu embarque)', () => {
     };
     expect(state.runtimeMode).toBe('cloud');
     expect(state.podcasts.filter((p) => p.file_exists).map((p) => p.id).sort()).toEqual(['CLF-AUDIO-01', 'DBT-AUDIO-03']);
-    const done = state.tasks.filter((t) => t.status === 'done').map((t) => (t as unknown as { id: string }).id);
-    expect(done.length).toBeGreaterThan(0);
-    expect(done.every((id) => id.startsWith('W01-'))).toBe(true);
+    expect(state.tasks.filter((t) => t.status === 'done')).toEqual([]);
     expect(state.settings.simulated_today).toBe('');
     expect(state.settings.active_week_override).toBeNull();
   });

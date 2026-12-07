@@ -293,3 +293,18 @@
 - **Progression :** toutes les tâches de la semaine 1 (cours et entretiens) sont marquées faites, Merico leçons 1 à 45 cochées.
 - **Données :** migration v10 (dates d'examen par défaut remplacées si elles n'avaient pas été modifiées, états des tâches W06 à W08 hors entretiens remis à zéro, semaine 1 marquée faite).
 
+## 27. Décision D-27 : Remise à zéro, nouveaux cours, DEA-C01 mise de côté
+
+- **Date :** 7 décembre 2026, demandé et arbitré par Auren.
+- **Remise à zéro :** aucune tâche ni leçon cochée, sur aucun cours (y compris le Data Science Bootcamp, repris en entier). La semaine 1 commence le lundi 7 décembre 2026 ; le planning compte 26 semaines, jusqu'au 6 juin 2027, avec tout fini le vendredi 4 juin au plus tard.
+- **Examens :** CLF-C02 le vendredi 22/01/2027 (S7), dbt le vendredi 26/02/2027 (S12), Docker Certified Associate le vendredi 16/04/2027 (S19, examen Mirantis à 199 $, 55 questions en 90 min). La DEA-C01 est mise de côté : cours Maarek et Nikolai, revues Skill Builder, podcasts et contenus de certification conservés mais hors planning.
+- **Nouveaux cours :** AI Engineer Core Track (Ed Donner, suivi jour par jour), Docker Certified Associate (Zeal Vora, bloc Docker Enterprise gardé car au programme), Complete N8N and AI Automation Masterclass, Apprendre à rédiger un cahier des charges (durée de la section 11 estimée à 45 min, absente de la capture), The Data Science Course. Ordre retenu après dbt : LLM, puis Docker, puis n8n, cahier des charges et Data Science.
+- **École Liora :** sprints 10 à 14 (88 h, durées de la plateforme) ajoutés au catalogue et à une section Cours > École Liora. Semaines école (4 au 15 janvier, 1er au 12 février) : 35 h, moitié Liora, moitié certifications et Udemy ; reste des sprints en S11 et S13 à S15.
+- **Charges :** 11 h par semaine jusqu'au 2 avril, 6 h à Noël (S3, S4), 35 h en semaine école, 20 h après le contrat (S18 à S26, 25 h au maximum). Avec ces plafonds tout rentre à 20 h : les cours finissent en S22, S23 à S26 servent de réserve.
+- **Contrat :** le planning fait le maximum de leçons Udemy avant le 2 avril (LLM Engineering fini en S14, Docker presque fini) ; il reste environ 3 h de Docker, puis n8n, cahier des charges et Data Science sur un compte Udemy personnel.
+- **Snowflake :** Quickstart obligatoire chaque semaine de S1 à S26. Comptes : essai standard en S1, essai 120 jours de Fred le 2 janvier, essai Cortex Code le 1er mai, 2e essai standard le 29 mai. Ajout du Quickstart « Getting Started with Cortex Agents » (S25) et du Quickstart dbt Mesh (S26, passé en obligatoire). Le parcours AI Upskilling Devoteam est placé en S16, avant la fin du contrat.
+- **Entretiens :** les 22 semaines du programme d'entretiens sont gardées dans l'ordre, sans séance à Noël (S3, S4) ni les semaines d'examen CLF (S7) et dbt (S12) ; identifiants renumérotés selon la nouvelle semaine.
+- **Données :** migration v11 (suppression de la progression, des états de tâches, de l'historique, des séances, des examens blancs, du journal d'erreurs, des cartes, des écoutes et des simulations d'entretien ; dates d'examen remises aux valeurs par défaut).
+- **Moteur :** plafond propre à chaque semaine (`max_minutes` pour les semaines école et après le contrat), scénarios d'examen CLF et dbt sans effet domino DEA, 26 semaines.
+- **Contrôle :** `tests/unit/planD27.test.ts` (dates, couverture de chaque leçon une seule fois, ordre jour par jour du cours LLM, plafonds, Liora, entretiens, podcasts DEA mis de côté).
+

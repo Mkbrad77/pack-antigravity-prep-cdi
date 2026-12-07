@@ -7,7 +7,7 @@ import {
   TaskStateRow,
   UnifiedTask,
 } from './types';
-import { addDaysIso, CERT_PHASES, certForWeek, formatLongFrDate, RESERVE_PHASE } from './phases';
+import { addDaysIso, CERT_PHASES, formatLongFrDate, TOTAL_WEEKS } from './phases';
 
 const CERT_NAMES: Record<CertCode, string> = { 'CLF-C02': 'CLF-C02', DBT: 'dbt Analytics Engineering', 'DEA-C01': 'DEA-C01' };
 
@@ -83,12 +83,30 @@ export interface RescheduleResult {
   explanationFr: string[];
 }
 
+/** Cours rattachés à une certification ; les autres formations (LLM, Docker, n8n, cahier des charges, Data Science, Liora) n'en ont pas. */
+const COURSE_CERT: Partial<Record<CourseKey, CertCode>> = {
+  merico: 'CLF-C02',
+  toth: 'DBT',
+  weigel: 'DBT',
+  maarek: 'DEA-C01',
+  nikolai: 'DEA-C01',
+};
+
+/** Dernière semaine du planning (26 depuis D-27). */
+export function getLastPlanningWeek(planningHebdo?: PlanningHebdoData): number {
+  const weeks = planningHebdo?.weeks ?? [];
+  return weeks.length > 0 ? Math.max(...weeks.map((w) => w.week)) : TOTAL_WEEKS;
+}
+
 export function inferCertCodeFromWeekAndTask(
   week: number,
   taskId: string,
-  resource: string | null | undefined
-): CertCode {
+  resource: string | null | undefined,
+  courseKey?: CourseKey
+): CertCode | undefined {
+  if (courseKey) return COURSE_CERT[courseKey];
   const resUpper = (resource ?? '').toUpperCase();
+  if (resUpper.includes('LIORA') || resUpper.includes('DOCKER') || resUpper.includes('MIRANTIS')) return undefined;
   if (resUpper.includes('CLF') || resUpper.includes('MERICO')) return 'CLF-C02';
   if (
     resUpper.includes('DBT') ||
@@ -100,11 +118,11 @@ export function inferCertCodeFromWeekAndTask(
     return 'DBT';
   }
   if (resUpper.includes('DEA') || resUpper.includes('MAAREK') || resUpper.includes('NIKOLAI')) return 'DEA-C01';
-  return certForWeek(week);
+  return undefined;
 }
 
 /**
- * Construit la liste unifiee des taches (Certifications + Entretiens) sur les 22 semaines,
+ * Construit la liste unifiee des taches (Certifications, formations + Entretiens) sur les 26 semaines,
  * en appliquant les etats utilisateur persistés dans SQLite.
  */
 export function buildUnifiedTasks(
@@ -147,7 +165,10 @@ export function buildUnifiedTasks(
       const taskDeliverable =
         t.deliverable ?? (t.note && t.note.trim().length > 0 ? t.note : w.checkpoint || 'Tâche validée');
 
-      const certCode = inferCertCodeFromWeekAndTask(w.week, taskId, `${safeResource} ${taskTitle}`);
+      const certCode =
+        t.cert_code !== undefined
+          ? t.cert_code ?? undefined
+          : inferCertCodeFromWeekAndTask(w.week, taskId, `${safeResource} ${taskTitle}`, t.course as CourseKey | undefined);
       const effectiveEst =
         state?.custom_duration_min !== null && state?.custom_duration_min !== undefined
           ? state.custom_duration_min
@@ -218,7 +239,8 @@ export function buildUnifiedTasks(
 }
 
 /**
- * Calcule le plafond hebdomadaire d'une semaine (600 a 660 min par defaut, 360 min en semaine de fetes).
+ * Calcule le plafond hebdomadaire d'une semaine : 660 min par defaut, 360 min en semaine de fetes,
+ * et le plafond propre a la semaine quand le planning en donne un (semaines ecole Liora, apres le contrat).
  */
 export function getWeekMaxMinutes(
   weekNumber: number,
@@ -227,8 +249,12 @@ export function getWeekMaxMinutes(
 ): { maxMinutes: number; lightWeek: boolean } {
   const weekMeta = planningHebdo.weeks.find((w) => w.week === weekNumber);
   const lightWeek = Boolean(weekMeta?.light_week);
+  const ownMax =
+    typeof weekMeta?.max_minutes === 'number' && !lightWeek && weekMeta.week_kind !== undefined && weekMeta.week_kind !== 'normal'
+      ? weekMeta.max_minutes
+      : null;
   return {
-    maxMinutes: lightWeek ? settings.holiday_weekly_minutes : settings.max_weekly_minutes,
+    maxMinutes: lightWeek ? settings.holiday_weekly_minutes : ownMax ?? settings.max_weekly_minutes,
     lightWeek,
   };
 }
@@ -290,31 +316,34 @@ export function computeProportionalCompressedDuration(
 
 /**
  * Ordre de priorite stricte pour l'application du Principe 2 (Priorite a l'examen le plus proche).
- * Ordre officiel (D-25, voir src/domain/phases.ts) :
- * 1. S1-S5 : AWS CLF-C02 (examen 18 déc. 2026), démarrage dbt le week-end de S5
- * 2. S5-S11 : dbt Analytics Engineering (examen 29 janv. 2027)
- * 3. S11-S20 : AWS DEA-C01 + Quickstarts Snowflake ML (examen 2 avril 2027)
+ * Ordre officiel (D-27, voir src/domain/phases.ts) :
+ * 1. S1-S7 : AWS CLF-C02 (examen 22 janv. 2027), démarrage dbt le week-end de S7
+ * 2. S7-S12 : dbt Analytics Engineering (examen 26 févr. 2027)
+ * 3. Ensuite : examens (Docker DCA), sprints Liora, entretiens, puis formations Udemy
  */
 export function getTaskExamPriorityRank(task: UnifiedTask, currentWeek: number): number {
   if (task.priority === 'bonus') return 100;
+  const isLiora = task.type === 'liora' || task.course_key === 'liora';
 
   if (currentWeek <= CERT_PHASES['CLF-C02'].examWeek) {
     if (task.category === 'certification' && task.cert_code === 'CLF-C02') return 1;
     if (task.category === 'certification' && task.cert_code === 'DBT') return 2;
-    if (task.category === 'interview') return 3;
-    return 4;
+    if (isLiora) return 3;
+    if (task.category === 'interview') return 4;
+    return 5;
   }
 
   if (currentWeek <= CERT_PHASES.DBT.examWeek) {
     if (task.category === 'certification' && task.cert_code === 'DBT') return 1;
-    if (task.category === 'interview') return 2;
-    if (task.category === 'certification' && task.cert_code === 'DEA-C01') return 3;
+    if (isLiora) return 2;
+    if (task.category === 'interview') return 3;
     return 4;
   }
 
-  if (task.category === 'certification' && task.cert_code === 'DEA-C01') return 1;
-  if (task.category === 'interview') return 2;
-  return 3;
+  if (task.type === 'certification') return 1;
+  if (isLiora) return 2;
+  if (task.category === 'interview') return 3;
+  return 4;
 }
 
 /**
@@ -330,6 +359,7 @@ export function reschedulePlanning(
   const changes: RescheduleChange[] = [];
   const explanationFr: string[] = [];
   const updatedExamDates: Record<CertCode, string> = { ...settings.exam_dates };
+  const lastWeek = getLastPlanningWeek(planningHebdo);
 
   const skipBonusTasksInWeek = (weekNum: number, reasonText: string): number => {
     let freed = 0;
@@ -396,11 +426,11 @@ export function reschedulePlanning(
         `La tâche « ${task.title} » (${oldDur} min) étant de priorité BONUS, elle est marquée comme ignorée au lieu d'alourdir les semaines suivantes.`
       );
     } else {
-      const startCandidate = trigger.preferredTargetWeek ?? Math.min(22, fromWeek + 1);
+      const startCandidate = trigger.preferredTargetWeek ?? Math.min(lastWeek, fromWeek + 1);
       let placed = false;
 
       // Essai 1 : Trouver une semaine candidate (a partir de startCandidate) ayant de la marge directe sans toucher aux bonus
-      for (let w = startCandidate; w <= 22; w++) {
+      for (let w = startCandidate; w <= lastWeek; w++) {
         const load = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
         if (load.totalActiveMinutes + task.effective_est_min <= load.maxMinutes) {
           task.target_week = w;
@@ -429,7 +459,7 @@ export function reschedulePlanning(
 
       // Essai 2 : Si aucune semaine n'avait de marge brute, sacrifier les bonus de la semaine cible
       if (!placed) {
-        for (let w = startCandidate; w <= 22; w++) {
+        for (let w = startCandidate; w <= lastWeek; w++) {
           const load = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
           const corePlusInterview = load.coreCertMinutes + load.interviewMinutes;
           if (corePlusInterview + task.effective_est_min <= load.maxMinutes) {
@@ -463,7 +493,7 @@ export function reschedulePlanning(
       // Essai 3 : Compression proportionnelle si c'est une tache d'entretien
       if (!placed && task.category === 'interview') {
         const compressedMin = computeProportionalCompressedDuration(task.initial_est_min, settings);
-        for (let w = startCandidate; w <= 22; w++) {
+        for (let w = startCandidate; w <= lastWeek; w++) {
           skipBonusTasksInWeek(w, `Purge des bonus en Semaine ${w} avant compression d'entretien.`);
           const load = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
           if (load.totalActiveMinutes + compressedMin <= load.maxMinutes) {
@@ -515,7 +545,7 @@ export function reschedulePlanning(
 
     // Purger les bonus des 3 semaines suivantes pour degager la capacite d'absorption maximale
     let freedInNextWeeks = 0;
-    for (let w = missedWeek + 1; w <= Math.min(22, missedWeek + 3); w++) {
+    for (let w = missedWeek + 1; w <= Math.min(lastWeek, missedWeek + 3); w++) {
       freedInNextWeeks += skipBonusTasksInWeek(
         w,
         `Libération préventive de capacité en Semaine ${w} pour absorber le retard de la Semaine ${missedWeek}.`
@@ -523,7 +553,7 @@ export function reschedulePlanning(
     }
     if (freedInNextWeeks > 0) {
       explanationFr.push(
-        `Étape 2 (Libération de capacité) : ${freedInNextWeeks} min de bonus supprimées sur les Semaines ${missedWeek + 1} à ${Math.min(22, missedWeek + 3)}.`
+        `Étape 2 (Libération de capacité) : ${freedInNextWeeks} min de bonus supprimées sur les Semaines ${missedWeek + 1} à ${Math.min(lastWeek, missedWeek + 3)}.`
       );
     }
 
@@ -532,7 +562,7 @@ export function reschedulePlanning(
     const interviewCoreTasks = missedCoreTasks.filter((t) => t.category === 'interview');
 
     for (const certTask of certCoreTasks) {
-      for (let w = missedWeek + 1; w <= 22; w++) {
+      for (let w = missedWeek + 1; w <= lastWeek; w++) {
         const load = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
         if (load.totalActiveMinutes + certTask.effective_est_min <= load.maxMinutes) {
           certTask.target_week = w;
@@ -561,7 +591,7 @@ export function reschedulePlanning(
       const compressedMin = computeProportionalCompressedDuration(intTask.initial_est_min, settings);
       const oldDur = intTask.effective_est_min;
 
-      for (let w = missedWeek + 1; w <= 22; w++) {
+      for (let w = missedWeek + 1; w <= lastWeek; w++) {
         const load = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
         if (load.totalActiveMinutes + compressedMin <= load.maxMinutes) {
           intTask.target_week = w;
@@ -621,7 +651,7 @@ export function reschedulePlanning(
     );
   } else if (trigger.type === 'low_mock_score') {
     const { certCode, scorePct, week } = trigger;
-    if (certCode === 'DBT' || certCode === 'DEA-C01') {
+    if (certCode === 'CLF-C02' || certCode === 'DBT') {
       const examTask = findExamTask(tasks, certCode);
       const examWeek = examTask?.target_week ?? CERT_PHASES[certCode].examWeek;
       const newDate = addDaysIso(settings.exam_dates[certCode], 7);
@@ -671,108 +701,28 @@ export function reschedulePlanning(
 
       explanationFr.push(
         `Alerte de préparation en Semaine ${week} : score blanc ${CERT_NAMES[certCode]} à ${scorePct} % (inférieur au seuil de sécurité de 80 %).`,
-        `L'examen ${CERT_NAMES[certCode]} est décalé d'une semaine au vendredi ${formatLongFrDate(newDate)} (Semaine ${examWeek + 1}).`
+        `L'examen ${CERT_NAMES[certCode]} est décalé d'une semaine au vendredi ${formatLongFrDate(newDate)} (Semaine ${examWeek + 1}).`,
+        certCode === 'CLF-C02'
+          ? `La préparation dbt continue en parallèle : l'examen dbt du ${formatLongFrDate(settings.exam_dates.DBT)} est conservé.`
+          : 'Les formations Udemy qui suivent (LLM, Docker) absorbent la semaine de décalage, sans toucher à la fin du parcours.'
       );
-
-      if (certCode === 'DBT') {
-        // Effet domino : le bloc DEA-C01 recule d'une semaine grâce à la réserve.
-        const deaDate = addDaysIso(settings.exam_dates['DEA-C01'], 7);
-        updatedExamDates['DEA-C01'] = deaDate;
-        const deaStartTask = tasks
-          .filter((t) => t.category === 'certification' && t.cert_code === 'DEA-C01' && t.priority === 'core' && t.type === 'udemy')
-          .sort((x, y) => x.target_week - y.target_week)[0];
-        if (deaStartTask) {
-          const oldDeaWeek = deaStartTask.target_week;
-          deaStartTask.target_week = RESERVE_PHASE.fromWeek;
-          deaStartTask.status = 'postponed';
-          changes.push({
-            taskId: deaStartTask.id,
-            taskTitle: deaStartTask.title,
-            action: 'postpone',
-            fromWeek: oldDeaWeek,
-            toWeek: RESERVE_PHASE.fromWeek,
-            oldDurationMin: deaStartTask.effective_est_min,
-            newDurationMin: deaStartTask.effective_est_min,
-            reason: `Utilisation de la Semaine ${RESERVE_PHASE.fromWeek} de réserve pour absorber le décalage d'une semaine du bloc DEA-C01.`,
-          });
-        }
-        explanationFr.push(
-          `La Semaine ${RESERVE_PHASE.fromWeek} de réserve absorbe le décalage : examen DEA-C01 reporté au vendredi ${formatLongFrDate(deaDate)}.`
-        );
-      }
+    } else {
+      explanationFr.push(`La certification ${certCode} est mise de côté (D-27) : aucun examen n'est planifié.`);
     }
   } else if (trigger.type === 'exam_failure') {
     const { certCode, rawScore, failedDateIso } = trigger;
     const retakeDate = addDaysIso(failedDateIso, 14);
 
-    if (certCode === 'DBT' || certCode === 'DEA-C01') {
+    if (certCode === 'CLF-C02' || certCode === 'DBT') {
       updatedExamDates[certCode] = retakeDate;
       const examTask = findExamTask(tasks, certCode);
       const examWeek = examTask?.target_week ?? CERT_PHASES[certCode].examWeek;
       const retakeWeek = examWeek + 2;
-
-      if (certCode === 'DBT') {
-        const deaDate = addDaysIso(settings.exam_dates['DEA-C01'], 7);
-        updatedExamDates['DEA-C01'] = deaDate;
-        const nextWeek = examWeek + 1;
-        const nextWeekDeaTasks = tasks.filter(
-          (t) => t.target_week === nextWeek && t.category === 'certification' && t.cert_code === 'DEA-C01'
-        );
-        for (const t of nextWeekDeaTasks) {
-          if (t.priority === 'bonus') {
-            t.status = 'skipped';
-            changes.push({
-              taskId: t.id,
-              taskTitle: t.title,
-              action: 'skip',
-              fromWeek: nextWeek,
-              toWeek: nextWeek,
-              oldDurationMin: t.effective_est_min,
-              newDurationMin: 0,
-              reason: `Sacrifice du bonus S${nextWeek} pour libérer le plan de remédiation dbt.`,
-            });
-          } else {
-            t.target_week = RESERVE_PHASE.fromWeek;
-            t.status = 'postponed';
-            changes.push({
-              taskId: t.id,
-              taskTitle: t.title,
-              action: 'postpone',
-              fromWeek: nextWeek,
-              toWeek: RESERVE_PHASE.fromWeek,
-              oldDurationMin: t.effective_est_min,
-              newDurationMin: t.effective_est_min,
-              reason: `Plan de repassage dbt (délai 14 jours) : bascule vers la Semaine ${RESERVE_PHASE.fromWeek} de réserve.`,
-            });
-          }
-        }
-        const deaExamTask = findExamTask(tasks, 'DEA-C01');
-        if (deaExamTask) {
-          const oldDeaWeek = deaExamTask.target_week;
-          deaExamTask.target_week = oldDeaWeek + 1;
-          deaExamTask.status = 'postponed';
-          changes.push({
-            taskId: deaExamTask.id,
-            taskTitle: deaExamTask.title,
-            action: 'postpone',
-            fromWeek: oldDeaWeek,
-            toWeek: oldDeaWeek + 1,
-            oldDurationMin: deaExamTask.effective_est_min,
-            newDurationMin: deaExamTask.effective_est_min,
-            reason: `Report de l'examen DEA-C01 au ${formatLongFrDate(deaDate)} (Semaine ${oldDeaWeek + 1}), fin du contrat le 2 avril 2027.`,
-          });
-        }
-        explanationFr.push(
-          `Échec dbt enregistré le ${failedDateIso} (score ${rawScore}%). Nouvelle date de passage fixée au ${retakeDate} (Semaine ${retakeWeek}).`,
-          `La Semaine ${nextWeek} est réallouée à la remédiation ciblée dbt (Jinja, YAML, tests et architectures Snowflake).`,
-          `Le bloc DEA-C01 utilise la Semaine ${RESERVE_PHASE.fromWeek} de réserve (examen DEA-C01 décalé au ${formatLongFrDate(deaDate)}).`
-        );
-      } else {
-        explanationFr.push(
-          `Échec DEA-C01 enregistré le ${failedDateIso} (${rawScore}/1000 < 720). Application du délai AWS de 14 jours : nouvelle date de passage fixée au ${retakeDate} (Semaine ${retakeWeek}).`,
-          `Les semaines de réserve sont consacrées à la remédiation ciblée DEA-C01 (attention : fin du contrat le 2 avril 2027).`
-        );
-      }
+      const threshold = certCode === 'CLF-C02' ? '700/1000' : '65 %';
+      explanationFr.push(
+        `Échec ${CERT_NAMES[certCode]} enregistré le ${failedDateIso} (score ${rawScore}, seuil ${threshold}). Délai de 14 jours appliqué : nouvelle date de passage fixée au ${formatLongFrDate(retakeDate)} (Semaine ${retakeWeek}).`,
+        `La Semaine ${examWeek + 1} commence par une remédiation ciblée ${CERT_NAMES[certCode]} (relecture des erreurs, flashcards, examen blanc), les formations Udemy suivent.`
+      );
 
       if (examTask) {
         const oldWeek = examTask.target_week;
@@ -789,11 +739,13 @@ export function reschedulePlanning(
           reason: `Repassage ${CERT_NAMES[certCode]} planifié au ${retakeDate} (Semaine ${retakeWeek}).`,
         });
       }
+    } else {
+      explanationFr.push(`La certification ${certCode} est mise de côté (D-27) : aucun examen n'est planifié.`);
     }
   }
 
   const weekSummaries: Record<number, WeekLoadSummary> = {};
-  for (let w = 1; w <= 22; w++) {
+  for (let w = 1; w <= lastWeek; w++) {
     weekSummaries[w] = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
   }
 

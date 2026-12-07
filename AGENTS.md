@@ -1,32 +1,40 @@
 # Instructions Permanentes pour Antigravity et les Agents
 
 **Projet :** Pack Préparation Intensive CDI Data & AI (Auren Moyo)  
-**Date de révision :** 6 novembre 2026 (Départ programmé le Lundi 9 novembre 2026)
+**Date de révision :** 7 décembre 2026 (planning D-27, départ le lundi 7 décembre 2026)
 
 ---
 
 ## 1. RÈGLE CRITIQUE ET NON NÉGOCIABLE : DÉPART À 0 % SUR TOUS LES COURS UDEMY ET CERTIFICATIONS
 
 **Consigne absolue :**
-Auren repart strictement de **0 %** sur l'ensemble des 5 cours Udemy, des 3 certifications et des 44 Podcasts NotebookLM :
+Auren repart strictement de **0 %** (remise à zéro du 7 décembre 2026, D-27) sur l'ensemble des cours, des certifications et des Podcasts NotebookLM :
 1. Cours Merico (AWS Cloud Practitioner CLF-C02) : départ à la **leçon 1**, 0 % initial.
 2. Cours Zoltan C. Toth (dbt Complete Bootcamp) : départ à la **leçon 1**, 0 % initial.
 3. Cours Daniel Weigel (dbt Certification Course) : départ à la **leçon 1**, 0 % initial.
-4. Cours Maarek et Kane (AWS Data Engineer Associate DEA-C01) : départ à la **leçon 1**, 0 % initial.
-5. Cours Nikolai Schuler (AWS DEA-C01 complément) : départ à la **leçon 1**, 0 % initial.
+4. Cours Ed Donner (AI Engineer Core Track : LLM Engineering, RAG, QLoRA, Agents) : départ au **jour 1 de la semaine 1**, 0 % initial.
+5. Cours Zeal Vora (Docker Certified Associate 2026) : départ à la **leçon 1**, 0 % initial.
+6. Cours Catalin Stefan (Complete N8N and AI Automation Masterclass) : départ à la **leçon 1**, 0 % initial.
+7. Cours Yohan Pagnoux (Apprendre à rédiger un cahier des charges) : départ à la **leçon 1**, 0 % initial.
+8. Cours 365 Careers (The Data Science Course : Complete Data Science Bootcamp 2026) : départ à la **leçon 1**, 0 % initial (même si des leçons sont cochées sur Udemy).
+9. École Liora (DataScientest), sprints 10 à 14 : départ au **premier exercice du sprint 10**, 0 % initial.
+10. Cours Maarek et Kane, Nikolai Schuler (DEA-C01) : **mis de côté**, hors planning.
 
 **Interdictions formelles :**
 - Ne jamais présumer ou affirmer qu'un cours est « déjà commencé », « déjà avancé » ou « déjà fait ».
 - Ne jamais pré-cocher de leçons ou de tâches dans le catalogue ou la base de données SQLite.
 - Ne jamais exclure les premières leçons du planning hebdomadaire.
 
-**Ordre de priorité des certifications et organisation réelle du planning (D-25, recalé le 11 novembre 2026 sur les vraies durées Udemy) :**
-Source de vérité : `data/planning_hebdo.json` et `src/domain/phases.ts`. Les durées viennent de `data/catalogue_formations.json` (vidéo x coefficient / vitesse de lecture, plus quiz et exercices). Progression réelle déclarée par Auren au 11/11/2026 : Merico leçons 1 à 35 terminées, tous les autres cours à 0 % (seule exception autorisée aux interdictions ci-dessus).
-1. **Semaines 1 à 5 (`2026-11-16` au `2026-12-20`) : AWS Cloud Practitioner (`CLF-C02`)**, examen le **vendredi 18 décembre 2026**. Merico leçons 46 à 203 (vidéos en 1,25x), revues Skill Builder, 12 Podcasts CLF, examens pratiques en S5.
-2. **Semaines 5 à 11 (`2026-12-19` au `2027-01-31`) : dbt Analytics Engineering (`DBT`)**, examen le **vendredi 29 janvier 2027**. Toth (blocs obligatoires, 1,25x) puis Weigel « The Complete dbt Certification Course » (leçons 66 à 130, 1,25x), modules learn.getdbt.com, 16 Podcasts dbt, Qanalabs. Semaines 6 et 7 (fêtes) limitées à 360 min.
-3. **Semaines 11 à 20 (`2027-01-30` au `2027-04-04`) : AWS Certified Data Engineer Associate (`DEA-C01`)**, examen le **vendredi 2 avril 2027** (dernier jour du contrat). Maarek & Kane (blocs obligatoires), revues Skill Builder, tests d'entraînement séparés (S18, S19), 16 Podcasts DEA alignés sur les blocs Maarek.
-4. **Semaines 21 et 22 :** Quickstarts finaux, Agents IA et sprint final CDI (contrat jusqu'au 2 avril 2027).
-Blocs en bonus (planifiés seulement là où la semaine reste sous son plafond) : Toth (dbt-expectations, Fusion, Dagster, capstone, Power User), Weigel (installation, sources, macros de base, modèles Python), Maarek (conteneurs, OpenSearch/QuickSight, réseau, SageMaker, Bedrock, outils développeur, divers) et tout le cours Nikolai. Quickstart Snowflake ou dbt obligatoire chaque semaine de S1 à S21.
+**Organisation réelle du planning (D-27, refait le 7 décembre 2026 : remise à zéro complète) :**
+Source de vérité : `data/planning_hebdo.json` et `src/domain/phases.ts`. Les durées viennent de `data/catalogue_formations.json` (vidéo x coefficient / vitesse de lecture, plus quiz et exercices ; durées de la plateforme pour Liora). Aucune leçon ni tâche n'est cochée au départ, sur aucun cours.
+Calendrier : 26 semaines du lundi 7 décembre 2026 au dimanche 6 juin 2027 (tout doit être fini le vendredi 4 juin 2027 au plus tard).
+1. **Semaines 1 à 7 : AWS Cloud Practitioner (`CLF-C02`)**, examen le **vendredi 22 janvier 2027**. Merico leçons 1 à 203 (1,25x), revues Skill Builder, 12 Podcasts CLF, examens pratiques en S6 et S7.
+2. **Semaines 7 à 12 : dbt Analytics Engineering (`DBT`)**, examen le **vendredi 26 février 2027**. Toth (blocs obligatoires) puis Weigel, modules learn.getdbt.com, 16 Podcasts dbt, Qanalabs (S11).
+3. **École Liora (sprints 10 à 14, 88 h)** : la moitié de chaque semaine école (S5, S6 = 4 au 15 janvier ; S9, S10 = 1er au 12 février), le reste en S11 et S13 à S15.
+4. **Formations Udemy dans l'ordre** : LLM Engineering d'Ed Donner (dans l'ordre du cours, jour par jour), Docker Certified Associate (examen DCA le vendredi 16 avril 2027, S19), n8n, cahier des charges, Data Science Bootcamp (repris de zéro). Le planning fait le maximum de leçons avant le **2 avril 2027** (fin du contrat, Udemy Devoteam gratuit) ; la suite se fait sur un compte Udemy personnel.
+5. **Snowflake** : un Quickstart obligatoire chaque semaine de S1 à S26 (essai standard S1, essai 120 jours de Fred le 2 janvier, essai Cortex Code le 1er mai, 2e essai standard le 29 mai).
+6. **Semaines 23 à 26** : réserve (rattrapage, révisions, entretiens).
+7. **AWS DEA-C01 : mise de côté.** Cours Maarek et Nikolai, revues Skill Builder DEA, 16 podcasts DEA et contenus de certification restent dans l'application mais hors planning, pour être replanifiés plus tard.
 
 **Auto-renommage des fichiers Audio NotebookLM :**
 L'application scanne automatiquement `public/audios/clf-c02`, `public/audios/dbt` et `public/audios/dea-c01` à chaque chargement (`/api/state` et `/api/podcasts/auto-rename`) et renomme les fichiers bruts exportés de NotebookLM selon `data/podcasts_catalog.json` (`CLF-AUDIO-01..12`, `DBT-AUDIO-01..16`, `DEA-AUDIO-01..16`).
@@ -35,8 +43,10 @@ L'application scanne automatiquement `public/audios/clf-c02`, `public/audios/dbt
 
 ## 2. Contraintes de Temps et de Charge
 
-- **Budget hebdomadaire :** 8 à 11 heures par semaine au maximum (soit 480 à 660 minutes par semaine) pour TOUT (certifications, Quickstarts Snowflake, podcasts ET préparation aux entretiens).
-- **Période de fêtes :** Semaines 7 (Noël : 21-27 déc.) et 8 (Nouvel An : 28 déc. - 3 janv.) **strictement allégées à 6 heures par semaine maximum (360 minutes, 290 min Core)**. Ne jamais augmenter la charge de travail sur ces deux semaines.
+- **Budget hebdomadaire jusqu'au 2 avril 2027 :** 11 heures par semaine au maximum (660 minutes) pour TOUT (certifications, formations, Quickstarts Snowflake, podcasts ET préparation aux entretiens).
+- **Période de fêtes :** Semaines 3 (Noël : 21-27 déc.) et 4 (Nouvel An : 28 déc. - 3 janv.) **strictement allégées à 6 heures par semaine maximum (360 minutes)**. Ne jamais augmenter la charge de travail sur ces deux semaines.
+- **Semaines école Liora (S5, S6, S9, S10) :** 35 heures (2100 minutes), dont environ la moitié pour les sprints Liora.
+- **Après le contrat (S18 à S26) :** 20 heures par semaine (1200 minutes) du lundi au vendredi, 25 heures au maximum si une semaine déborde.
 - **Principe de replanification :** Ne jamais créer de dette de travail impossible à rattraper. En cas de retard, sacrifier d'abord les tâches `bonus`, puis compresser les révisions d'entretiens.
 
 ---

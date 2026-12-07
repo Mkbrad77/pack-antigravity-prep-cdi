@@ -3,7 +3,7 @@ import planningHebdo from '../../data/planning_hebdo.json';
 import planningEntretiens from '../../data/planning_entretiens.json';
 import resources from '../../data/snowflake_dbt_resources.json';
 import { PlanningEntretiensData, PlanningHebdoData, SnowflakeDbtResourcesData } from '../../src/domain/types';
-import { buildUnifiedTasks } from '../../src/domain/rescheduler';
+import { buildUnifiedTasks, getWeekMaxMinutes } from '../../src/domain/rescheduler';
 import { getTaskActionGuide } from '../../src/domain/taskNavigation';
 
 const plan = planningHebdo as unknown as PlanningHebdoData;
@@ -15,9 +15,9 @@ const weekLoad = (week: number, coreOnly = false) =>
     .filter((t) => t.original_week === week && (!coreOnly || t.priority === 'core'))
     .reduce((sum, t) => sum + t.effective_est_min, 0);
 
-describe('Quickstarts Snowflake et dbt en continu (D-23)', () => {
-  it('prévoit au moins un Quickstart obligatoire chaque semaine de S1 à S21', () => {
-    for (let week = 1; week <= 21; week += 1) {
+describe('Quickstarts Snowflake et dbt en continu (D-23, D-27)', () => {
+  it('prévoit au moins un Quickstart obligatoire chaque semaine de S1 à S26 pour garder la main sur Snowflake', () => {
+    for (let week = 1; week <= 26; week += 1) {
       const qs = tasks.filter((t) => t.original_week === week && t.priority === 'core' && /quickstart/i.test(t.type));
       expect(qs.length, `S${week}`).toBeGreaterThan(0);
     }
@@ -29,12 +29,15 @@ describe('Quickstarts Snowflake et dbt en continu (D-23)', () => {
       'https://quickstarts.snowflake.com/guide/getting_started_with_snowflake_notebooks/index.html',
       'https://quickstarts.snowflake.com/guide/getting_started_with_user_defined_sql_functions/index.html',
     ]);
-    expect(tasks.find((t) => t.id === 'W04-B1')!.title).toMatch(/Devoteam/);
+    // Onboarding Devoteam (bonus) avant la fin du contrat.
+    const onboarding = tasks.find((t) => t.priority === 'bonus' && /Onboarding Devoteam/.test(t.title))!;
+    expect(onboarding.original_week).toBeLessThanOrEqual(17);
   });
 
-  it('respecte le plafond de 660 min et les semaines allégées à 360 min', () => {
+  it('respecte le plafond de chaque semaine (11 h, 6 h aux fêtes, 35 h en semaine école, 20 h après le contrat)', () => {
+    const settings = { max_weekly_minutes: 660, holiday_weekly_minutes: 360 };
     for (const w of plan.weeks) {
-      const cap = w.light_week ? 360 : 660;
+      const cap = getWeekMaxMinutes(w.week, plan, settings).maxMinutes;
       expect(weekLoad(w.week), `S${w.week}`).toBeLessThanOrEqual(cap);
     }
   });
@@ -49,8 +52,9 @@ describe('Quickstarts Snowflake et dbt en continu (D-23)', () => {
     const step = (week: number) => getTaskActionGuide(qs(week)).steps[1];
     expect(step(1)).toContain('essai Snowflake standard 30 jours');
     expect(step(6)).toContain('120 jours');
-    expect(step(15)).toContain('Cortex Code');
-    expect(step(21)).toContain('2e essai Snowflake standard');
+    expect(step(21)).toContain('120 jours');
+    expect(step(23)).toContain('Cortex Code');
+    expect(step(26)).toContain('2e essai Snowflake standard');
   });
 
   it('aligne les semaines de la page Snowflake sur le planning', () => {
@@ -65,6 +69,6 @@ describe('Quickstarts Snowflake et dbt en continu (D-23)', () => {
       expect(trial.recommended_week).toBeGreaterThan(0);
       expect(trial.activation_advice.length).toBeGreaterThan(0);
     }
-    expect(hub.free_trials.map((t) => t.recommended_week)).toEqual([1, 3, 14, 20]);
+    expect(hub.free_trials.map((t) => t.recommended_week)).toEqual([1, 4, 21, 25]);
   });
 });

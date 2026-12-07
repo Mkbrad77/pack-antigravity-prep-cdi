@@ -228,7 +228,7 @@ export const CertificationsView: React.FC<CertificationsViewProps> = ({
   const [domainScoresDraft, setDomainScoresDraft] = useState<Record<string, string>>({});
 
   // Formulaire d'ajout manuel d'erreur
-  const [errCert, setErrCert] = useState<CertCode>('DEA-C01');
+  const [errCert, setErrCert] = useState<CertCode>('CLF-C02');
   const [errDomain, setErrDomain] = useState<string>('D1');
   const [errTopic, setErrTopic] = useState<string>('glue');
   const [errSummary, setErrSummary] = useState<string>('');
@@ -520,6 +520,13 @@ export const CertificationsView: React.FC<CertificationsViewProps> = ({
       {toast && (
         <div className="alert alert-success" role="status" style={{ position: 'sticky', top: 'calc(var(--topbar-height) + 0.5rem)', zIndex: 30, marginBottom: '0.75rem' }}>
           {toast}
+        </div>
+      )}
+
+      {selectedCert === 'DEA-C01' && (
+        <div className="callout callout-warning small" role="note" style={{ marginBottom: '0.75rem' }}>
+          Certification mise de côté (D-27) : elle n'est plus dans le planning. Chapitres, fiches, banque de questions et
+          podcasts restent disponibles pour la replanifier plus tard.
         </div>
       )}
 

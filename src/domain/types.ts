@@ -1,5 +1,16 @@
 export type CertCode = 'CLF-C02' | 'DEA-C01' | 'DBT';
-export type CourseKey = 'merico' | 'maarek' | 'nikolai' | 'toth' | 'weigel';
+export type CourseKey =
+  | 'merico'
+  | 'maarek'
+  | 'nikolai'
+  | 'toth'
+  | 'weigel'
+  | 'llm'
+  | 'docker'
+  | 'n8n'
+  | 'cahier'
+  | 'datascience'
+  | 'liora';
 export type TaskPriority = 'core' | 'bonus';
 export type TaskStatus = 'todo' | 'in_progress' | 'done' | 'postponed' | 'skipped' | 'compressed';
 export type TaskCategory = 'certification' | 'interview';
@@ -48,6 +59,9 @@ export interface CourseItem {
   done: boolean;
   block: string;
   hands_on: boolean;
+  /** Cours LLM Engineering : semaine et jour du cours (logique « Day 1, Day 2 » d'Ed Donner). */
+  course_week?: number;
+  course_day?: number;
 }
 
 export interface UdemyCourse {
@@ -66,6 +80,13 @@ export interface UdemyCourse {
   };
   blocks: CourseBlock[];
   items: CourseItem[];
+  /** Lien du cours (Udemy Devoteam). */
+  url?: string;
+  /** Cours mis de côté (D-27) : conservé dans le catalogue mais hors planning. */
+  parked?: boolean;
+  /** École Liora : semaines école et découpage en modules. */
+  school_weeks?: Array<{ start: string; end: string }>;
+  modules?: Array<{ sprint: number; name: string; first: number; last: number; minutes: number }>;
 }
 
 export interface SkillBuilderResource {
@@ -112,6 +133,8 @@ export interface RawPlanningTask {
   url?: string;
   /** Jour conseillé explicite (sinon déduit de l'identifiant de la tâche). */
   recommended_day?: string;
+  /** Certification explicite ; null = tâche hors certification (sinon déduite du cours ou du texte). */
+  cert_code?: CertCode | null;
   /** Formations AWS Skill Builder à retrouver sur skillbuilder.aws (titre exact et filtres). */
   skillbuilder?: SkillBuilderTaskRef;
 }
@@ -135,6 +158,12 @@ export interface RawPlanningWeek {
   cert_budget_min: number;
   interview_budget_min: number;
   light_week: boolean;
+  /** Type de semaine (D-27) : normale, fêtes, école Liora ou après le contrat. */
+  week_kind?: 'normal' | 'holiday' | 'school' | 'post_contract';
+  /** Plafond propre à la semaine (semaines école et après le contrat). Absent = réglages. */
+  max_minutes?: number;
+  /** Minutes de sprints Liora prévues dans la semaine. */
+  liora_min?: number;
   exam: string | null;
   tasks: RawPlanningTask[];
   checkpoint: string;
@@ -542,6 +571,8 @@ export interface PodcastEpisode {
   duration_est_min: number;
   primary_week: number;
   review_weeks: number[];
+  /** Épisode mis de côté (D-27, DEA-C01) : aucune écoute planifiée. */
+  parked?: boolean;
   schedule_days: string;
   course_lectures: string;
   keywords: string[];

@@ -51,6 +51,7 @@
   --cert-dea: #2dd4bf;
   --cert-snow: #4cc3f5;
   --cert-udemy: #c4a5ff;
+  --cert-liora: #4ade80;
   --cert-interview: #9aa3ff;
 
   /* Badges et alertes */
@@ -119,6 +120,7 @@
   --cert-dea: #0f766e;
   --cert-snow: #0369a1;
   --cert-udemy: #6d35d6;
+  --cert-liora: #15803d;
   --cert-interview: #3a46c8;
 
   --info-fg: #3341b8;

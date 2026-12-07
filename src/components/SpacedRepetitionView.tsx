@@ -12,7 +12,7 @@ export const SpacedRepetitionView: React.FC<SpacedRepetitionViewProps> = ({
   state,
   onRefreshState,
 }) => {
-  const [certCode, setCertCode] = useState<CertCode | 'INTERVIEW'>('DEA-C01');
+  const [certCode, setCertCode] = useState<CertCode | 'INTERVIEW'>('CLF-C02');
   const [topicId, setTopicId] = useState<string>('s3');
   const [front, setFront] = useState<string>('');
   const [back, setBack] = useState<string>('');

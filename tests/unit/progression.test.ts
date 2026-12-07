@@ -23,8 +23,8 @@ const planningEntretiens: PlanningEntretiensData = JSON.parse(
   fs.readFileSync(path.join(rootDir, 'data', 'planning_entretiens.json'), 'utf-8')
 );
 
-describe('Calcul de progression pondérée par les minutes (Données réelles, Merico 1 à 45 faites)', () => {
-  it('part des leçons Merico 1 à 45 déjà faites (semaine 1 terminée)', () => {
+describe('Calcul de progression pondérée par les minutes (remise à zéro D-27)', () => {
+  it('part de zéro sur Merico (aucune leçon cochée)', () => {
     const merico = catalogue.udemy_courses.find((c) => c.key === 'merico')!;
     expect(merico).toBeDefined();
 
@@ -37,22 +37,21 @@ describe('Calcul de progression pondérée par les minutes (Données réelles, M
     );
 
     expect(stats.totalItems).toBe(237);
-    expect(stats.doneItems).toBe(48);
+    expect(stats.doneItems).toBe(0);
     expect(stats.videoMinutesTotal).toBe(1512);
-    expect(stats.videoMinutesRemaining).toBe(1512 - 360);
-
-    const b1 = stats.blocks.find((b) => b.blockId === 'M01')!;
-    const b4 = stats.blocks.find((b) => b.blockId === 'M04')!;
-    expect(b1.weightedPercent).toBe(100);
-    expect(b4.weightedPercent).toBe(0);
+    expect(stats.videoMinutesRemaining).toBe(1512);
+    for (const b of stats.blocks) expect(b.weightedPercent, b.blockId).toBe(0);
   });
 
-  it('démarre à 0 % sur dbt et DEA-C01, CLF-C02 déjà entamée', () => {
+  it('démarre à 0 % partout : certifications, nouveaux cours et sprints Liora', () => {
     const tasks = buildUnifiedTasks(planningHebdo, planningEntretiens, {});
     const all = computeAllCertificationsProgress(catalogue, {}, tasks);
 
-    expect(all.certifications['CLF-C02'].courseWeightedPercent).toBeGreaterThan(10);
-    expect(all.certifications['CLF-C02'].courseWeightedPercent).toBeLessThan(25);
+    expect(all.certifications['CLF-C02'].courseWeightedPercent).toBe(0);
+    for (const c of catalogue.udemy_courses) {
+      expect(c.items.filter((i) => i.done), c.key).toEqual([]);
+      expect(all.courses[c.key].weightedPercent, c.key).toBe(0);
+    }
     expect(all.certifications['DEA-C01'].courseWeightedPercent).toBe(0);
     expect(all.certifications['DEA-C01'].combinedWeightedPercent).toBe(0);
     expect(all.certifications['DBT'].courseWeightedPercent).toBe(0);

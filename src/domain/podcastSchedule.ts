@@ -10,7 +10,7 @@ export const LISTEN_GOAL = 3;
 export const DAY_NAMES = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 export const DAY_SHORT = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 
-/** Jour de la veille de l'examen (examens le vendredi : CLF S5, dbt S11, DEA S20). */
+/** Jour de la veille de l'examen (examens le vendredi : CLF S7, dbt S12). */
 const EXAM_EVE_DAY = 3; // jeudi
 
 export interface ScheduledListen {
@@ -27,7 +27,11 @@ export interface ScheduledListen {
 
 const DAY_RE = /\b(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\b/i;
 
-export function parseScheduleDays(episode: Pick<PodcastEpisode, 'id' | 'schedule_days' | 'primary_week'>): ScheduledListen[] {
+export function parseScheduleDays(
+  episode: Pick<PodcastEpisode, 'id' | 'schedule_days' | 'primary_week'> & { parked?: boolean }
+): ScheduledListen[] {
+  // Épisodes mis de côté (D-27, DEA-C01) : aucune écoute planifiée.
+  if (episode.parked || !episode.primary_week) return [];
   const text = episode.schedule_days || '';
   const segments = text.split(/\s*(?:,|\+|&)\s*/).filter((s) => s.trim().length > 0);
   const out: ScheduledListen[] = [];

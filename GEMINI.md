@@ -8,21 +8,29 @@
 ## RÈGLE CRITIQUE : DÉPART À 0 % SUR TOUS LES COURS UDEMY ET CERTIFICATIONS
 
 **Consigne absolue :**
-Auren repart strictement de **0 %** sur l'ensemble des 5 cours Udemy, des 3 certifications et des 44 Podcasts NotebookLM :
+Auren repart strictement de **0 %** (remise à zéro du 7 décembre 2026, D-27) sur l'ensemble des cours, des certifications et des Podcasts NotebookLM :
 1. Cours Merico (AWS Cloud Practitioner CLF-C02) : départ à la **leçon 1**, 0 % initial.
 2. Cours Zoltan C. Toth (dbt Complete Bootcamp) : départ à la **leçon 1**, 0 % initial.
 3. Cours Daniel Weigel (dbt Certification Course) : départ à la **leçon 1**, 0 % initial.
-4. Cours Maarek et Kane (AWS Data Engineer Associate DEA-C01) : départ à la **leçon 1**, 0 % initial.
-5. Cours Nikolai Schuler (AWS DEA-C01 complément) : départ à la **leçon 1**, 0 % initial.
+4. Cours Ed Donner (AI Engineer Core Track : LLM Engineering, RAG, QLoRA, Agents) : départ au **jour 1 de la semaine 1**, 0 % initial.
+5. Cours Zeal Vora (Docker Certified Associate 2026) : départ à la **leçon 1**, 0 % initial.
+6. Cours Catalin Stefan (Complete N8N and AI Automation Masterclass) : départ à la **leçon 1**, 0 % initial.
+7. Cours Yohan Pagnoux (Apprendre à rédiger un cahier des charges) : départ à la **leçon 1**, 0 % initial.
+8. Cours 365 Careers (The Data Science Course : Complete Data Science Bootcamp 2026) : départ à la **leçon 1**, 0 % initial (même si des leçons sont cochées sur Udemy).
+9. École Liora (DataScientest), sprints 10 à 14 : départ au **premier exercice du sprint 10**, 0 % initial.
+10. Cours Maarek et Kane, Nikolai Schuler (DEA-C01) : **mis de côté**, hors planning.
 
 **Interdictions formelles :**
 - Ne jamais présumer ou affirmer qu'un cours est « déjà commencé », « déjà avancé » ou « déjà fait ».
 - Ne jamais pré-cocher de leçons ou de tâches dans le catalogue (`data/catalogue_formations.json`) ou la base SQLite locale (`storage/user_data.sqlite`).
 - Ne jamais exclure les premières leçons du planning hebdomadaire.
 
-**Ordre des certifications et planning hebdomadaire réel (Départ Lundi 9 novembre 2026) :**
-- **Planning D-26 (décalé d'une semaine le 23/11/2026, début au 16/11, voir `src/domain/phases.ts`) :** `CLF-C02` en S1 à S5 (examen vendredi 18/12/2026, semaine 1 et Merico 1 à 45 faites), `DBT` en S5 à S11 (examen vendredi 29/01/2027, Toth puis Weigel « The Complete dbt Certification Course »), `DEA-C01` en S11 à S20 (examen vendredi 02/04/2027, Maarek & Kane, Nikolai en bonus), S21 et S22 en réserve.
-- **Semaines 20 à 22 :** Réserve, Quickstart Agents IA Cortex & Sprint final CDI (9 avril 2027).
+**Ordre des certifications et planning hebdomadaire réel (D-27, départ lundi 7 décembre 2026, voir `src/domain/phases.ts`) :**
+- `CLF-C02` en S1 à S7 (examen vendredi 22/01/2027), `DBT` en S7 à S12 (examen vendredi 26/02/2027, Toth puis Weigel).
+- Sprints Liora 10 à 14 : moitié des semaines école (S5, S6, S9, S10), le reste en S11 et S13 à S15.
+- Formations Udemy dans l'ordre : LLM Engineering (jour par jour), Docker DCA (examen vendredi 16/04/2027, S19), n8n, cahier des charges, Data Science Bootcamp. Maximum de leçons avant le 02/04/2027 (fin du contrat), 20 h par semaine ensuite.
+- Un Quickstart Snowflake chaque semaine de S1 à S26 ; S23 à S26 en réserve ; tout fini le 04/06/2027 au plus tard.
+- `DEA-C01` mise de côté : contenus conservés, hors planning.
 
 **Synchronisation automatique & Auto-renommage Audio :**
 - La validation d'une tâche hebdomadaire Udemy coche automatiquement la plage de leçons correspondante dans `lesson_progress`.

@@ -90,7 +90,16 @@ export const TaskCard: React.FC<TaskCardProps> = ({
   const isSkipped = task.status === 'skipped';
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<number>(task.effective_est_min);
-  const accent = task.category === 'interview' ? certColor('INTERVIEW') : certColor(task.cert_code);
+  const accent =
+    task.category === 'interview'
+      ? certColor('INTERVIEW')
+      : task.cert_code
+        ? certColor(task.cert_code)
+        : task.course_key === 'liora' || task.type === 'liora'
+          ? certColor('LIORA')
+          : task.type === 'quickstart'
+            ? certColor('SNOWFLAKE')
+            : certColor('UDEMY');
   const showExternal = task.url && !guide.primaryButton.externalUrl && !guide.secondaryButton?.externalUrl;
   const [copied, setCopied] = useState<string | null>(null);
   const copyTitle = async (name: string) => {
@@ -113,7 +122,20 @@ export const TaskCard: React.FC<TaskCardProps> = ({
     >
       <div className="cluster" style={{ gap: '0.35rem' }}>
         <span className="badge badge-cert" style={{ ['--cert-color' as string]: accent } as React.CSSProperties}>
-          {task.category === 'interview' ? 'Entretien' : task.cert_code === 'DBT' ? 'dbt' : task.cert_code || 'Certification'}
+          {task.category === 'interview'
+            ? 'Entretien'
+            : task.cert_code === 'DBT'
+              ? 'dbt'
+              : task.cert_code ||
+                (task.type === 'liora' || task.course_key === 'liora'
+                  ? 'École Liora'
+                  : task.type === 'quickstart'
+                    ? 'Snowflake'
+                    : task.course_key === 'docker' || /Docker|DCA/.test(task.title)
+                      ? 'Docker DCA'
+                      : task.course_key
+                        ? 'Udemy'
+                        : 'Formation')}
         </span>
         <span className={`badge ${task.priority === 'core' ? 'badge-core' : 'badge-bonus'}`}>
           {task.priority === 'core' ? 'Obligatoire' : 'Bonus'}
@@ -260,7 +282,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({
           <strong>Ressource : </strong>
           {task.resource}
           {task.lectures ? ` (${task.lectures})` : ''}
-          {task.video_min > 0 ? `, vidéo ${task.video_min} min` : ''}
+          {task.video_min > 0 && task.course_key !== 'liora' ? `, vidéo ${task.video_min} min` : ''}
         </p>
         <ol>
           {guide.steps.map((step, idx) => (

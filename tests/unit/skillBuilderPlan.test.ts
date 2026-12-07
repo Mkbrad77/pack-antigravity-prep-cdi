@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import planningHebdo from '../../data/planning_hebdo.json';
 import planningEntretiens from '../../data/planning_entretiens.json';
 import { PlanningEntretiensData, PlanningHebdoData } from '../../src/domain/types';
-import { buildUnifiedTasks } from '../../src/domain/rescheduler';
+import { buildUnifiedTasks, getWeekMaxMinutes } from '../../src/domain/rescheduler';
 import { getTaskActionGuide } from '../../src/domain/taskNavigation';
 
 const tasks = buildUnifiedTasks(
@@ -11,14 +11,15 @@ const tasks = buildUnifiedTasks(
 );
 
 describe('formations AWS Skill Builder du planning', () => {
-  it('place les revues officielles CLF-C02 (français) et DEA-C01 (anglais) aux semaines validées', () => {
+  it('place les revues officielles CLF-C02 (français) aux semaines validées, aucune revue DEA-C01 (mise de côté)', () => {
     const sb = tasks.filter((t) => t.skillbuilder && t.priority === 'core');
     const where = (name: string) => sb.filter((t) => t.skillbuilder!.items.some((i) => i.name.startsWith(name))).map((t) => `${t.cert_code}:S${t.original_week}`);
-    // D-25 : chaque revue suit les leçons du cours qui couvrent le domaine.
-    expect(where('Domain 1 Review')).toEqual(['CLF-C02:S1', 'DEA-C01:S15']);
-    expect(where('Domain 2 Review')).toEqual(['CLF-C02:S4', 'DEA-C01:S14']);
-    expect(where('Domain 3 Review')).toEqual(['CLF-C02:S3', 'DEA-C01:S17']);
-    expect(where('Domain 4 Review')).toEqual(['CLF-C02:S4', 'DEA-C01:S16']);
+    // D-27 : chaque revue suit toujours les leçons du cours Merico qui couvrent le domaine.
+    expect(where('Domain 1 Review')).toEqual(['CLF-C02:S1']);
+    expect(where('Domain 2 Review')).toEqual(['CLF-C02:S5']);
+    expect(where('Domain 3 Review')).toEqual(['CLF-C02:S3']);
+    expect(where('Domain 4 Review')).toEqual(['CLF-C02:S5']);
+    expect(tasks.filter((t) => t.cert_code === 'DEA-C01')).toEqual([]);
     for (const t of sb.filter((x) => x.type === 'skill_builder')) {
       expect(t.url).toBe('https://skillbuilder.aws/');
       expect(t.skillbuilder!.language).toBe(t.cert_code === 'CLF-C02' ? 'Français' : 'English');
@@ -36,20 +37,21 @@ describe('formations AWS Skill Builder du planning', () => {
     ]);
   });
 
-  it('les revues CLF-C02 sont toutes faites avant la semaine de l\'examen (S5)', () => {
+  it('les revues CLF-C02 sont toutes faites avant la semaine de l\'examen (S7)', () => {
     const clf = tasks.filter((t) => t.type === 'skill_builder' && t.cert_code === 'CLF-C02');
     expect(clf.length).toBe(4);
-    for (const t of clf) expect(t.original_week, t.id).toBeLessThan(5);
+    for (const t of clf) expect(t.original_week, t.id).toBeLessThan(7);
   });
 
-  it('aucune semaine ne dépasse le plafond de 11 h (660 min)', () => {
+  it('aucune semaine ne dépasse son plafond (11 h, 6 h aux fêtes, 35 h en semaine école, 20 h après le contrat)', () => {
     const interview = new Map<number, number>();
     for (const w of (planningEntretiens as unknown as PlanningEntretiensData).weeks) {
       interview.set(w.week, w.tasks.reduce((a, t) => a + (t.est_min || 0), 0));
     }
     for (const w of (planningHebdo as unknown as PlanningHebdoData).weeks) {
       const cert = w.tasks.reduce((a, t) => a + t.est_min, 0);
-      expect(cert + (interview.get(w.week) || 0), `S${w.week}`).toBeLessThanOrEqual(660);
+      const cap = getWeekMaxMinutes(w.week, planningHebdo as unknown as PlanningHebdoData, { max_weekly_minutes: 660, holiday_weekly_minutes: 360 }).maxMinutes;
+      expect(cert + (interview.get(w.week) || 0), `S${w.week}`).toBeLessThanOrEqual(cap);
     }
   });
 });

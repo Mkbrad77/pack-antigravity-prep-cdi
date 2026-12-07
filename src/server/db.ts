@@ -681,6 +681,54 @@ export class LocalSqliteStore {
         throw err;
       }
     }
+
+    const v11Applied = this.db
+      .prepare('SELECT version FROM schema_migrations WHERE version = 11')
+      .get() as { version: number } | undefined;
+
+    if (!v11Applied) {
+      this.db.exec('BEGIN IMMEDIATE;');
+      try {
+        // D-27 : remise à zéro complète le 07/12/2026 (demande d'Auren), nouveau planning de 26 semaines,
+        // DEA-C01 mise de côté, nouveaux cours (LLM, Docker, n8n, cahier des charges, Data Science, Liora).
+        const now = new Date().toISOString();
+        this.db.exec(`
+          DELETE FROM lesson_progress;
+          DELETE FROM task_states;
+          DELETE FROM task_history;
+          DELETE FROM study_sessions;
+          DELETE FROM mock_exams;
+          DELETE FROM error_journal;
+          DELETE FROM flashcards;
+          DELETE FROM podcast_progress;
+          DELETE FROM interview_simulations;
+          DELETE FROM competency_records;
+        `);
+        const settingsRow = this.db
+          .prepare('SELECT value_json FROM settings WHERE key = ?')
+          .get('app_settings') as { value_json: string } | undefined;
+        if (settingsRow) {
+          try {
+            const parsed = JSON.parse(settingsRow.value_json) as AppSettings;
+            parsed.exam_dates = { ...DEFAULT_EXAM_DATES };
+            parsed.time_factors = { ...this.staticData.catalogue.meta.time_factors, ...(parsed.time_factors || {}) };
+            parsed.active_week_override = null;
+            this.db
+              .prepare('UPDATE settings SET value_json = ?, updated_at = ? WHERE key = ?')
+              .run(JSON.stringify(parsed), now, 'app_settings');
+          } catch {
+            // ignore parse error
+          }
+        }
+        this.db
+          .prepare('INSERT INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)')
+          .run(11, 'v11_full_reset_new_plan', now);
+        this.db.exec('COMMIT;');
+      } catch (err) {
+        this.db.exec('ROLLBACK;');
+        throw err;
+      }
+    }
   }
 
   /**
@@ -739,7 +787,13 @@ export class LocalSqliteStore {
     const defaults = getDefaultSettings(this.staticData.catalogue);
     if (!row) return defaults;
     try {
-      return { ...defaults, ...JSON.parse(row.value_json) };
+      const parsed = JSON.parse(row.value_json) as Partial<AppSettings>;
+      return {
+        ...defaults,
+        ...parsed,
+        time_factors: { ...defaults.time_factors, ...(parsed.time_factors || {}) },
+        exam_dates: { ...defaults.exam_dates, ...(parsed.exam_dates || {}) },
+      };
     } catch {
       return defaults;
     }

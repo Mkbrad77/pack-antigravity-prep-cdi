@@ -28,7 +28,7 @@ export const DESTINATION_LABELS: Record<Destination, string> = {
   reglages: 'Réglages',
 };
 
-export type CoursSection = CertCode | 'SNOWFLAKE' | 'UDEMY';
+export type CoursSection = CertCode | 'SNOWFLAKE' | 'UDEMY' | 'LIORA';
 export type PratiqueSection = Exclude<InterviewSubTabId, 'competencies'>;
 
 export interface ResolvedTarget {
@@ -55,6 +55,7 @@ export function resolveTarget(target: TaskNavigationTarget): ResolvedTarget {
       return { dest: 'cours', coursSection: target.certCode || 'CLF-C02' };
     case 'courses':
       if (target.coursesSubTab === 'podcasts') return { dest: 'podcasts' };
+      if (target.coursesSubTab === 'liora' || target.courseKey === 'liora') return { dest: 'cours', coursSection: 'LIORA' };
       if (target.courseKey || target.coursesSubTab === 'udemy') {
         return { dest: 'cours', coursSection: 'UDEMY' };
       }
@@ -73,6 +74,7 @@ export const CERT_COLOR_VAR: Record<string, string> = {
   'DEA-C01': 'var(--cert-dea)',
   SNOWFLAKE: 'var(--cert-snow)',
   UDEMY: 'var(--cert-udemy)',
+  LIORA: 'var(--cert-liora)',
   INTERVIEW: 'var(--cert-interview)',
 };
 

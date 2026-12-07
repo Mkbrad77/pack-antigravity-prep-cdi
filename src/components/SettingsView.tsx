@@ -13,6 +13,20 @@ interface SettingsViewProps {
   onUpdateSimulatedDate?: (dateIso: string) => Promise<void>;
 }
 
+const TIME_FACTOR_LABELS: Record<CourseKey, string> = {
+  merico: 'Merico',
+  toth: 'Toth',
+  weigel: 'Weigel',
+  llm: 'LLM Engineering',
+  docker: 'Docker DCA',
+  n8n: 'n8n',
+  cahier: 'Cahier des charges',
+  datascience: 'Data Science',
+  liora: 'École Liora',
+  maarek: 'Maarek (de côté)',
+  nikolai: 'Nikolai (de côté)',
+};
+
 export const SettingsView: React.FC<SettingsViewProps> = ({
   state,
   onRefreshState,
@@ -290,14 +304,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <input type="date" value={dbtDate} onChange={(e) => setDbtDate(e.target.value)} />
               </label>
               <label className="field">
-                AWS DEA-C01
+                AWS DEA-C01 (mise de côté, hors planning)
                 <input type="date" value={deaDate} onChange={(e) => setDeaDate(e.target.value)} />
               </label>
             </div>
           </fieldset>
 
           <fieldset style={{ border: 'none', padding: 0, margin: 0 }}>
-            <legend className="eyebrow" style={{ marginBottom: '0.5rem' }}>Règle « prêt » pour DEA-C01</legend>
+            <legend className="eyebrow" style={{ marginBottom: '0.5rem' }}>Règle « prêt » pour DEA-C01 (mise de côté)</legend>
             <div className="grid-3" style={{ gap: '0.75rem' }}>
               <label className="field">
                 Score minimum aux blancs (%)
@@ -311,17 +325,17 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </fieldset>
 
           <fieldset style={{ border: 'none', padding: 0, margin: 0 }}>
-            <legend className="eyebrow" style={{ marginBottom: '0.5rem' }}>Facteur de temps par cours Udemy</legend>
+            <legend className="eyebrow" style={{ marginBottom: '0.5rem' }}>Facteur de temps par cours</legend>
             <div className="grid-4" style={{ gap: '0.75rem' }}>
-              {(['merico', 'toth', 'weigel', 'maarek', 'nikolai'] as CourseKey[]).map((key) => (
-                <label key={key} className="field" style={{ textTransform: 'capitalize' }}>
-                  {key}
+              {(['merico', 'toth', 'weigel', 'llm', 'docker', 'n8n', 'cahier', 'datascience', 'liora', 'maarek', 'nikolai'] as CourseKey[]).map((key) => (
+                <label key={key} className="field">
+                  {TIME_FACTOR_LABELS[key]}
                   <input
                     type="number"
                     step={0.05}
                     min={1.0}
                     max={2.5}
-                    value={timeFactors[key]}
+                    value={timeFactors[key] ?? 1}
                     onChange={(e) => setTimeFactors({ ...timeFactors, [key]: Number(e.target.value) })}
                   />
                 </label>

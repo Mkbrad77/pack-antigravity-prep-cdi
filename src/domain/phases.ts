@@ -1,41 +1,61 @@
 import { CertCode } from './types';
 
 /**
- * Découpage du parcours en phases (D-25, décalé d'une semaine par D-26 : la semaine 1 commence le 16/11/2026).
- * Examens : CLF-C02 le vendredi 18/12/2026 (S5), dbt le vendredi 29/01/2027 (S11),
- * DEA-C01 le vendredi 02/04/2027 (S20, dernier jour du contrat). Chaque nouvelle préparation démarre le week-end
- * qui suit l'examen précédent, d'où les semaines partagées S5 et S11.
+ * Découpage du parcours en phases (D-27 : remise à zéro le lundi 7 décembre 2026, 26 semaines jusqu'au 6 juin 2027).
+ * Examens : CLF-C02 le vendredi 22/01/2027 (S7), dbt le vendredi 26/02/2027 (S12), Docker DCA ensuite
+ * (date dans data/planning_hebdo.json). La certification DEA-C01 est mise de côté : ses contenus restent
+ * dans l'application mais elle n'a plus de phase ni de date d'examen.
+ * Chaque nouvelle préparation démarre le week-end qui suit l'examen précédent, d'où les semaines partagées S7 et S12.
  */
 export interface CertPhase {
   code: CertCode;
   fromWeek: number;
   toWeek: number;
   examWeek: number;
-  /** Libellé court affiché dans l'interface, par exemple « S1 à S5 ». */
+  /** Libellé court affiché dans l'interface, par exemple « S1 à S7 ». */
   label: string;
 }
 
-export const CERT_PHASES: Record<CertCode, CertPhase> = {
-  'CLF-C02': { code: 'CLF-C02', fromWeek: 1, toWeek: 5, examWeek: 5, label: 'S1 à S5' },
-  DBT: { code: 'DBT', fromWeek: 5, toWeek: 11, examWeek: 11, label: 'S5 à S11' },
-  'DEA-C01': { code: 'DEA-C01', fromWeek: 11, toWeek: 20, examWeek: 20, label: 'S11 à S20' },
+/** Certifications planifiées (la DEA-C01 est mise de côté). */
+export type ActiveCertCode = 'CLF-C02' | 'DBT';
+export const ACTIVE_CERTS: ActiveCertCode[] = ['CLF-C02', 'DBT'];
+export const PARKED_CERTS: CertCode[] = ['DEA-C01'];
+
+export function isParkedCert(code: CertCode | string | undefined | null): boolean {
+  return code === 'DEA-C01';
+}
+
+export const CERT_PHASES: Record<ActiveCertCode, CertPhase> = {
+  'CLF-C02': { code: 'CLF-C02', fromWeek: 1, toWeek: 7, examWeek: 7, label: 'S1 à S7' },
+  DBT: { code: 'DBT', fromWeek: 7, toWeek: 12, examWeek: 12, label: 'S7 à S12' },
 };
 
-/** Semaines de réserve après le dernier examen. */
-export const RESERVE_PHASE = { fromWeek: 21, toWeek: 22, label: 'S21 à S22' };
+/** Nombre de semaines du parcours (S1 = 7 décembre 2026, S26 = 31 mai au 6 juin 2027). */
+export const TOTAL_WEEKS = 26;
+/** Dernière semaine du contrat Devoteam (fin le vendredi 2 avril 2027) : Udemy gratuit jusque-là. */
+export const CONTRACT_END_WEEK = 17;
+export const CONTRACT_END_ISO = '2027-04-02';
+/** Semaines école Liora (4 au 15 janvier, 1er au 12 février 2027). */
+export const SCHOOL_WEEKS = [5, 6, 9, 10];
 
-/** Dates d'examen par défaut (réglages), alignées sur le planning. */
+/** Phase « formations » : Udemy (LLM, Docker, n8n, cahier des charges, Data Science) après l'examen dbt. */
+export const FORMATIONS_PHASE = { fromWeek: 12, toWeek: TOTAL_WEEKS, label: 'S12 à S26' };
+
+/** Semaines de réserve en fin de parcours (rattrapage). */
+export const RESERVE_PHASE = { fromWeek: 23, toWeek: TOTAL_WEEKS, label: 'S23 à S26' };
+
+/** Dates d'examen par défaut (réglages), alignées sur le planning. DEA-C01 : mise de côté, sans date. */
 export const DEFAULT_EXAM_DATES: Record<CertCode, string> = {
-  'CLF-C02': '2026-12-18',
-  DBT: '2027-01-29',
-  'DEA-C01': '2027-04-02',
+  'CLF-C02': '2027-01-22',
+  DBT: '2027-02-26',
+  'DEA-C01': '',
 };
 
 /** Certification dont la préparation occupe la semaine (la semaine d'examen reste à l'examen en cours). */
-export function certForWeek(week: number): CertCode {
+export function certForWeek(week: number): ActiveCertCode | null {
   if (week <= CERT_PHASES['CLF-C02'].examWeek) return 'CLF-C02';
   if (week <= CERT_PHASES.DBT.examWeek) return 'DBT';
-  return 'DEA-C01';
+  return null;
 }
 
 /** Ajoute des jours à une date ISO (AAAA-MM-JJ) sans dépendre du fuseau horaire. */
