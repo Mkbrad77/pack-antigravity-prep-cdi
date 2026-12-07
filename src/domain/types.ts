@@ -330,12 +330,14 @@ export interface TaskStateRow {
   completed_at: string | null;
   notes: string;
   updated_at: string;
+  /** Priorité forcée lorsqu'une tâche bonus est promue en tâche principale (D-30). */
+  priority_override?: TaskPriority | null;
 }
 
 export interface TaskHistoryEntry {
   id: number;
   task_id: string;
-  action: 'complete' | 'reopen' | 'postpone' | 'compress' | 'skip' | 'edit_duration' | 'restore';
+  action: 'complete' | 'reopen' | 'postpone' | 'compress' | 'skip' | 'edit_duration' | 'restore' | 'promote';
   from_week: number;
   to_week: number;
   old_duration_min: number;

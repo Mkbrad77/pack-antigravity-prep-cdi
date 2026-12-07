@@ -77,6 +77,15 @@ class SqlJsDb implements SqlDb {
     return {
       get: (...params: unknown[]) => collect(params, 1)[0],
       all: (...params: unknown[]) => collect(params),
+      iterate: function* (...params: unknown[]) {
+        const stmt = db.prepare(query);
+        try {
+          if (params.length) stmt.bind(toBindable(params));
+          while (stmt.step()) yield stmt.getAsObject();
+        } finally {
+          stmt.free();
+        }
+      },
       run: (...params: unknown[]) => {
         db.run(query, toBindable(params));
         const id = db.exec('SELECT last_insert_rowid()')[0]?.values[0]?.[0];

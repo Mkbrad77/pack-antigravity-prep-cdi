@@ -198,12 +198,14 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
   });
 
   const allPodcasts = state.podcasts || [];
+  const activePodcasts = allPodcasts.filter((p) => !p.parked);
   const readyCount = (code: CertCode) => allPodcasts.filter((p) => p.cert_code === code && p.file_exists).length;
-  const totalReadyCount = allPodcasts.filter((p) => p.file_exists).length;
+  const totalReadyCount = activePodcasts.filter((p) => p.file_exists).length;
 
   const filteredPodcasts = useMemo(
     () =>
       allPodcasts.filter((ep) => {
+        if (podcastCertFilter === 'ALL' && ep.parked) return false;
         if (podcastCertFilter !== 'ALL' && ep.cert_code !== podcastCertFilter) return false;
         if (podcastOnlyReady && !ep.file_exists) return false;
         if (
@@ -261,7 +263,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
         <div data-testid="podcasts-studio-section" className="stack">
           <div className="segmented" role="group" aria-label="Filtrer par certification">
             <button type="button" className="segment" aria-pressed={podcastCertFilter === 'ALL'} onClick={() => setPodcastCertFilter('ALL')}>
-              Tous <span className="segment-count">{totalReadyCount}/{allPodcasts.length}</span>
+              Tous <span className="segment-count">{totalReadyCount}/{activePodcasts.length}</span>
             </button>
             {PODCAST_CERTS.map((c) => (
               <button

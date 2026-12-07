@@ -8,10 +8,38 @@ export interface PythonSandboxParams {
   timeoutMs?: number;
 }
 
-function pickEnv(keys: string[]): Record<string, string> {
+export const PYTHON_ENV_WHITELIST: readonly string[] = [
+  'PATH',
+  'Path',
+  'PATHEXT',
+  'SYSTEMROOT',
+  'SystemRoot',
+  'WINDIR',
+  'COMSPEC',
+  'ProgramFiles',
+  'ProgramData',
+  'TEMP',
+  'TMP',
+  'TMPDIR',
+  'HOME',
+  'USERPROFILE',
+  'HOMEDRIVE',
+  'HOMEPATH',
+  'LOCALAPPDATA',
+  'APPDATA',
+  'LANG',
+  'LC_ALL',
+  'PYTHONHOME',
+  'PYTHONPATH',
+];
+
+export function pickEnv(
+  keys: readonly string[] = PYTHON_ENV_WHITELIST,
+  source: NodeJS.ProcessEnv = process.env
+): Record<string, string> {
   const out: Record<string, string> = {};
   for (const k of keys) {
-    const v = process.env[k];
+    const v = source[k];
     if (typeof v === 'string') out[k] = v;
   }
   return out;
@@ -38,9 +66,9 @@ export async function executePythonCode(params: PythonSandboxParams): Promise<Py
     let child;
     try {
       child = spawn(binary, ['-c', testHarness], {
-        // Environnement minimal (D-29) : aucun secret ni jeton de la session n'est transmis à Python.
+        // Environnement minimal (D-29, D-30) : aucun secret ni jeton de la session n'est transmis à Python.
         env: {
-          ...pickEnv(['PATH', 'Path', 'SYSTEMROOT', 'SystemRoot', 'WINDIR', 'TEMP', 'TMP', 'TMPDIR', 'HOME', 'USERPROFILE', 'LANG', 'LC_ALL', 'PYTHONHOME', 'PYTHONPATH']),
+          ...pickEnv(PYTHON_ENV_WHITELIST),
           PYTHONUNBUFFERED: '1',
           PYTHONDONTWRITEBYTECODE: '1',
           PYTHON_COLORS: '0',

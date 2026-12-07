@@ -85,7 +85,6 @@
       "exam": null,
       "cert_budget_min": 596,
       "interview_budget_min": 120,
-      "total_planned_min": 656,
       "liora_min": 0,
       "checkpoint": "Merico leçons 1 à 45 cochées",
       "tasks": [
@@ -207,7 +206,6 @@
       "exam": null,
       "cert_budget_min": 596,
       "interview_budget_min": 118,
-      "total_planned_min": 656,
       "liora_min": 0,
       "checkpoint": "Merico leçons 46 à 93 cochées",
       "tasks": [
@@ -295,7 +293,6 @@
       "exam": null,
       "cert_budget_min": 282,
       "interview_budget_min": 0,
-      "total_planned_min": 282,
       "liora_min": 0,
       "checkpoint": "Merico leçons 94 à 119 cochées",
       "tasks": [
@@ -381,7 +378,6 @@
       "exam": null,
       "cert_budget_min": 357,
       "interview_budget_min": 0,
-      "total_planned_min": 357,
       "liora_min": 0,
       "checkpoint": "Merico leçons 120 à 157 cochées",
       "tasks": [
@@ -455,7 +451,6 @@
       "exam": null,
       "cert_budget_min": 2019,
       "interview_budget_min": 120,
-      "total_planned_min": 2079,
       "liora_min": 1050,
       "checkpoint": "Merico leçons 158 à 198 cochées ; LLM Engineering leçons 1 à 43 cochées ; Liora exercices 1 à 20 cochées",
       "tasks": [
@@ -737,7 +732,6 @@
       "exam": null,
       "cert_budget_min": 1980,
       "interview_budget_min": 120,
-      "total_planned_min": 2080,
       "liora_min": 1080,
       "checkpoint": "LLM Engineering leçons 44 à 116 cochées ; Liora exercices 21 à 37 cochées",
       "tasks": [
@@ -966,7 +960,6 @@
       "exam": "AWS Certified Cloud Practitioner (CLF-C02 - Vendredi 22 janvier 2027)",
       "cert_budget_min": 625,
       "interview_budget_min": 0,
-      "total_planned_min": 625,
       "liora_min": 0,
       "checkpoint": "Merico leçons 199 à 203 cochées ; Toth leçons 1 à 43 cochées ; Certification AWS CLF-C02 obtenue (score >= 700/1000)",
       "tasks": [
@@ -1094,7 +1087,6 @@
       "exam": null,
       "cert_budget_min": 511,
       "interview_budget_min": 116,
-      "total_planned_min": 611,
       "liora_min": 0,
       "checkpoint": "Toth leçons 44 à 67 cochées",
       "tasks": [
@@ -1207,7 +1199,6 @@
       "exam": null,
       "cert_budget_min": 1931,
       "interview_budget_min": 117,
-      "total_planned_min": 2031,
       "liora_min": 1050,
       "checkpoint": "Toth leçons 68 à 180 cochées ; Liora exercices 38 à 43 cochées",
       "tasks": [
@@ -1457,7 +1448,6 @@
       "exam": null,
       "cert_budget_min": 1979,
       "interview_budget_min": 120,
-      "total_planned_min": 2059,
       "liora_min": 1095,
       "checkpoint": "Toth leçons 73 à 81 cochées ; Weigel leçons 66 à 129 cochées ; LLM Engineering leçons 117 à 148 cochées ; Liora exercices 44 à 60 cochées",
       "tasks": [
@@ -1702,7 +1692,6 @@
       "exam": null,
       "cert_budget_min": 560,
       "interview_budget_min": 110,
-      "total_planned_min": 640,
       "liora_min": 270,
       "checkpoint": "Liora exercices 61 à 62 cochées",
       "tasks": [
@@ -1789,7 +1778,6 @@
       "exam": "dbt Analytics Engineering Certification (Vendredi 26 février 2027)",
       "cert_budget_min": 651,
       "interview_budget_min": 0,
-      "total_planned_min": 651,
       "liora_min": 0,
       "checkpoint": "Weigel leçon 130 cochée ; LLM Engineering leçons 149 à 179 cochées ; Certification dbt Analytics Engineering obtenue le 26 février 2027",
       "tasks": [
@@ -1897,7 +1885,6 @@
       "exam": null,
       "cert_budget_min": 555,
       "interview_budget_min": 120,
-      "total_planned_min": 635,
       "liora_min": 300,
       "checkpoint": "LLM Engineering leçons 180 à 199 cochées ; Liora exercices 63 à 64 cochées",
       "tasks": [
@@ -1990,7 +1977,6 @@
       "exam": null,
       "cert_budget_min": 522,
       "interview_budget_min": 120,
-      "total_planned_min": 642,
       "liora_min": 255,
       "checkpoint": "LLM Engineering leçons 200 à 210 cochées ; Docker leçons 1 à 16 cochées ; Liora exercices 65 à 67 cochées",
       "tasks": [
@@ -2083,7 +2069,6 @@
       "exam": null,
       "cert_budget_min": 534,
       "interview_budget_min": 120,
-      "total_planned_min": 654,
       "liora_min": 180,
       "checkpoint": "Docker leçons 17 à 64 cochées ; Liora exercice 68 cochée",
       "tasks": [
@@ -2161,7 +2146,6 @@
       "exam": null,
       "cert_budget_min": 514,
       "interview_budget_min": 108,
-      "total_planned_min": 634,
       "liora_min": 0,
       "checkpoint": "Docker leçons 65 à 125 cochées",
       "tasks": [
@@ -2282,7 +2266,6 @@
       "exam": null,
       "cert_budget_min": 531,
       "interview_budget_min": 115,
-      "total_planned_min": 651,
       "liora_min": 0,
       "checkpoint": "Docker leçons 126 à 205 cochées",
       "tasks": [
@@ -2377,7 +2360,6 @@
       "exam": null,
       "cert_budget_min": 1013,
       "interview_budget_min": 111,
-      "total_planned_min": 1113,
       "liora_min": 0,
       "checkpoint": "Docker leçons 206 à 212 cochées ; n8n leçons 1 à 64 cochées ; Cahier des charges leçons 1 à 8 cochées",
       "tasks": [
@@ -2536,7 +2518,6 @@
       "exam": "Docker Certified Associate (DCA - Vendredi 16 avril 2027)",
       "cert_budget_min": 1022,
       "interview_budget_min": 120,
-      "total_planned_min": 1142,
       "liora_min": 0,
       "checkpoint": "Cahier des charges leçons 9 à 11 cochées ; Data Science leçons 1 à 73 cochées ; Certification Docker Certified Associate obtenue",
       "tasks": [
@@ -2704,7 +2685,6 @@
       "exam": null,
       "cert_budget_min": 1028,
       "interview_budget_min": 113,
-      "total_planned_min": 1148,
       "liora_min": 0,
       "checkpoint": "Data Science leçons 74 à 179 cochées",
       "tasks": [
@@ -2863,7 +2843,6 @@
       "exam": null,
       "cert_budget_min": 1080,
       "interview_budget_min": 110,
-      "total_planned_min": 1200,
       "liora_min": 0,
       "checkpoint": "Data Science leçons 180 à 408 cochées",
       "tasks": [
@@ -3051,7 +3030,6 @@
       "exam": null,
       "cert_budget_min": 726,
       "interview_budget_min": 120,
-      "total_planned_min": 826,
       "liora_min": 0,
       "checkpoint": "Data Science leçons 409 à 524 cochées",
       "tasks": [
@@ -3178,7 +3156,6 @@
       "exam": null,
       "cert_budget_min": 60,
       "interview_budget_min": 139,
-      "total_planned_min": 140,
       "liora_min": 0,
       "checkpoint": "Tâches de la semaine terminées",
       "tasks": [
@@ -3209,7 +3186,6 @@
       "exam": null,
       "cert_budget_min": 60,
       "interview_budget_min": 151,
-      "total_planned_min": 210,
       "liora_min": 0,
       "checkpoint": "Tâches de la semaine terminées",
       "tasks": [
@@ -3240,7 +3216,6 @@
       "exam": null,
       "cert_budget_min": 75,
       "interview_budget_min": 155,
-      "total_planned_min": 255,
       "liora_min": 0,
       "checkpoint": "Tâches de la semaine terminées",
       "tasks": [
@@ -3284,7 +3259,6 @@
       "exam": null,
       "cert_budget_min": 105,
       "interview_budget_min": 155,
-      "total_planned_min": 285,
       "liora_min": 0,
       "checkpoint": "Tâches de la semaine terminées",
       "tasks": [

@@ -379,7 +379,7 @@ export const CompetencyMatrixView: React.FC = () => {
 
                 {status?.lastRecordedAt && (
                   <div className="muted" style={{ fontSize: '0.75rem' }}>
-                    Derniere pratique : {new Date(status.lastRecordedAt).toLocaleDateString()}
+                    Dernière pratique : {new Date(status.lastRecordedAt).toLocaleDateString()}
                   </div>
                 )}
               </div>

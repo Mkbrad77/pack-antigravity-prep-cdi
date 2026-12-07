@@ -75,6 +75,23 @@ export function validateBackupPayload(input: unknown): BackupValidationResult {
     errors.push('L\'objet "data.settings" est manquant ou invalide.');
   }
 
+  if (Array.isArray(data.task_states)) {
+    for (let i = 0; i < data.task_states.length; i++) {
+      const ts = data.task_states[i] as Record<string, unknown>;
+      if (
+        ts &&
+        ts.priority_override !== undefined &&
+        ts.priority_override !== null &&
+        ts.priority_override !== 'core' &&
+        ts.priority_override !== 'bonus'
+      ) {
+        errors.push(
+          `État de tâche à l'index ${i} : priority_override invalide ("${String(ts.priority_override)}").`
+        );
+      }
+    }
+  }
+
   if (Array.isArray(data.flashcards)) {
     for (let i = 0; i < data.flashcards.length; i++) {
       const card = data.flashcards[i] as Record<string, unknown>;

@@ -15,6 +15,7 @@ export interface SqlRunResult {
 export interface SqlStatement {
   get(...params: any[]): unknown;
   all(...params: any[]): unknown[];
+  iterate?(...params: any[]): Iterable<unknown>;
   run(...params: any[]): SqlRunResult;
 }
 

@@ -187,7 +187,7 @@ export function buildUnifiedTasks(
         course_key: t.course as CourseKey | undefined,
         first_lecture: t.first,
         last_lecture: t.last,
-        priority: t.priority,
+        priority: state?.priority_override ?? t.priority,
         type: taskType,
         resource: safeResource,
         lectures: formattedLectures,
@@ -221,7 +221,7 @@ export function buildUnifiedTasks(
         original_week: iw.week,
         target_week: state?.target_week ?? iw.week,
         category: 'interview',
-        priority: it.priority,
+        priority: state?.priority_override ?? it.priority,
         type: 'interview',
         resource: it.resource,
         lectures: it.lectures,
@@ -356,6 +356,32 @@ export function getTaskExamPriorityRank(task: UnifiedTask, currentWeek: number):
 }
 
 /**
+ * Retourne les semaines candidates après fromWeek pour accueillir une tâche reportée (D-29, D-30) :
+ * - bornées par la semaine d'examen pour les tâches de certification ;
+ * - semaines de fêtes (light_week) placées en dernier recours.
+ */
+export function orderedCandidateWeeks(
+  task: UnifiedTask,
+  fromWeek: number,
+  startWeek: number,
+  lastWeek: number,
+  tasks: UnifiedTask[],
+  planningHebdo: PlanningHebdoData,
+  settings: Pick<AppSettings, 'max_weekly_minutes' | 'holiday_weekly_minutes'>
+): number[] {
+  const examTask =
+    task.category === 'certification' && task.cert_code && task.type !== 'certification'
+      ? findExamTask(tasks, task.cert_code)
+      : undefined;
+  const maxWeek = examTask && examTask.target_week >= fromWeek ? Math.min(lastWeek, examTask.target_week) : lastWeek;
+  const first = Math.max(fromWeek + 1, startWeek);
+  const range: number[] = [];
+  for (let w = first; w <= maxWeek; w++) range.push(w);
+  const isLight = (w: number) => getWeekMaxMinutes(w, planningHebdo, settings).lightWeek;
+  return [...range.filter((w) => !isLight(w)), ...range.filter((w) => isLight(w))];
+}
+
+/**
  * Execute le moteur de replanification dynamique selon l'evenement declencheur.
  */
 export function reschedulePlanning(
@@ -390,6 +416,104 @@ export function reschedulePlanning(
       }
     }
     return freed;
+  };
+
+  const relieveOverloadedArrivalWeek = (arrivalWeek: number, movedExamCertCode: CertCode): void => {
+    let summary = computeWeekLoadSummary(arrivalWeek, tasks, planningHebdo, settings);
+    if (summary.totalActiveMinutes <= summary.maxMinutes) return;
+
+    const freedBonus = skipBonusTasksInWeek(
+      arrivalWeek,
+      `Décalage de l'examen ${CERT_NAMES[movedExamCertCode]} en Semaine ${arrivalWeek} : suppression des tâches bonus pour respecter le plafond.`
+    );
+    if (freedBonus > 0) {
+      explanationFr.push(
+        `Semaine ${arrivalWeek} : ${freedBonus} min de tâches bonus supprimées pour accueillir l'examen ${CERT_NAMES[movedExamCertCode]}.`
+      );
+      summary = computeWeekLoadSummary(arrivalWeek, tasks, planningHebdo, settings);
+    }
+    if (summary.totalActiveMinutes <= summary.maxMinutes) return;
+
+    const moveOrder = (t: UnifiedTask): number => {
+      const isLiora = t.type === 'liora' || t.course_key === 'liora';
+      if (t.category === 'certification' && !t.cert_code && t.course_key && !isLiora) return 0;
+      if (t.category === 'certification' && !t.cert_code) return 1;
+      if (t.category === 'interview') return 2;
+      return 3;
+    };
+
+    const movable = tasks
+      .filter(
+        (t) =>
+          t.target_week === arrivalWeek &&
+          t.priority === 'core' &&
+          t.status !== 'done' &&
+          t.status !== 'skipped' &&
+          t.type !== 'certification' &&
+          t.cert_code !== movedExamCertCode
+      )
+      .sort((a, b) => moveOrder(a) - moveOrder(b) || b.id.localeCompare(a.id));
+
+    for (const mTask of movable) {
+      summary = computeWeekLoadSummary(arrivalWeek, tasks, planningHebdo, settings);
+      if (summary.totalActiveMinutes <= summary.maxMinutes) break;
+
+      const candidates = orderedCandidateWeeks(
+        mTask,
+        arrivalWeek,
+        arrivalWeek + 1,
+        lastWeek,
+        tasks,
+        planningHebdo,
+        settings
+      );
+
+      let placedWeek: number | null = null;
+      for (const w of candidates) {
+        const wLoad = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
+        if (wLoad.totalActiveMinutes + mTask.effective_est_min <= wLoad.maxMinutes) {
+          placedWeek = w;
+          break;
+        }
+      }
+
+      if (placedWeek === null) {
+        for (const w of candidates) {
+          const wLoad = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
+          if (wLoad.coreCertMinutes + wLoad.interviewMinutes + mTask.effective_est_min <= wLoad.maxMinutes) {
+            const freed = skipBonusTasksInWeek(
+              w,
+              `Libération de capacité en Semaine ${w} pour accueillir la tâche reportée ${mTask.id}.`
+            );
+            if (freed > 0) {
+              explanationFr.push(`Semaine ${w} : ${freed} min de tâches bonus supprimées pour faire de la place.`);
+            }
+            placedWeek = w;
+            break;
+          }
+        }
+      }
+
+      if (placedWeek !== null) {
+        mTask.target_week = placedWeek;
+        mTask.status = 'postponed';
+        const afterTarget = computeWeekLoadSummary(placedWeek, tasks, planningHebdo, settings);
+        const afterArrival = computeWeekLoadSummary(arrivalWeek, tasks, planningHebdo, settings);
+        changes.push({
+          taskId: mTask.id,
+          taskTitle: mTask.title,
+          action: 'postpone',
+          fromWeek: arrivalWeek,
+          toWeek: placedWeek,
+          oldDurationMin: mTask.effective_est_min,
+          newDurationMin: mTask.effective_est_min,
+          reason: `Libération de place en Semaine ${arrivalWeek} après report de l'examen ${CERT_NAMES[movedExamCertCode]} : report en Semaine ${placedWeek} (${afterTarget.totalActiveMinutes}/${afterTarget.maxMinutes} min).`,
+        });
+        explanationFr.push(
+          `Semaine ${arrivalWeek} ramenée à ${afterArrival.totalActiveMinutes}/${afterArrival.maxMinutes} min : tâche [${mTask.id}] « ${mTask.title} » (${mTask.effective_est_min} min) reportée en Semaine ${placedWeek} (${afterTarget.totalActiveMinutes}/${afterTarget.maxMinutes} min).`
+        );
+      }
+    }
   };
 
   if (trigger.type === 'enforce_light_week') {
@@ -435,59 +559,35 @@ export function reschedulePlanning(
         `La tâche « ${task.title} » (${oldDur} min) étant de priorité BONUS, elle est marquée comme ignorée au lieu d'alourdir les semaines suivantes.`
       );
     } else {
-      const startCandidate = trigger.preferredTargetWeek ?? Math.min(lastWeek, fromWeek + 1);
-      let placed = false;
-
-      // D-29 : une tâche de certification ne part jamais après son examen, et les semaines de fêtes
-      // (allégées) ne sont utilisées qu'en dernier recours.
+      const startCandidate = trigger.preferredTargetWeek ?? fromWeek + 1;
       const examTask =
         task.category === 'certification' && task.cert_code && task.type !== 'certification'
           ? findExamTask(tasks, task.cert_code)
           : undefined;
       const maxWeek = examTask && examTask.target_week >= fromWeek ? Math.min(lastWeek, examTask.target_week) : lastWeek;
-      const range: number[] = [];
-      for (let w = startCandidate; w <= maxWeek; w++) range.push(w);
-      const isLight = (w: number) => getWeekMaxMinutes(w, planningHebdo, settings).lightWeek;
-      const candidates = [...range.filter((w) => !isLight(w)), ...range.filter((w) => isLight(w))];
+      const candidates = orderedCandidateWeeks(
+        task,
+        fromWeek,
+        startCandidate,
+        lastWeek,
+        tasks,
+        planningHebdo,
+        settings
+      );
 
-      // Essai 1 : Trouver une semaine candidate (a partir de startCandidate) ayant de la marge directe sans toucher aux bonus
-      for (const w of candidates) {
-        const load = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
-        if (load.totalActiveMinutes + task.effective_est_min <= load.maxMinutes) {
-          task.target_week = w;
-          task.status = 'postponed';
-          const newLoad = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
-          changes.push({
-            taskId: task.id,
-            taskTitle: task.title,
-            action: 'postpone',
-            fromWeek,
-            toWeek: w,
-            oldDurationMin: task.effective_est_min,
-            newDurationMin: task.effective_est_min,
-            reason:
-              trigger.reason ||
-              `Report absorbé dans la marge disponible de la Semaine ${w} (${newLoad.totalActiveMinutes}/${newLoad.maxMinutes} min).`,
-          });
-          explanationFr.push(
-            `Tâche Core « ${task.title} » (${task.effective_est_min} min) reportée de la Semaine ${fromWeek} vers la Semaine ${w}.`,
-            `Charge de la Semaine ${w} après absorption : ${newLoad.totalActiveMinutes} min sur un plafond de ${newLoad.maxMinutes} min (aucun décalage en cascade sur les autres semaines).`
-          );
-          placed = true;
-          break;
-        }
-      }
+      if (candidates.length === 0) {
+        explanationFr.push(
+          fromWeek >= lastWeek
+            ? `S${lastWeek} est la dernière semaine du parcours : la tâche « ${task.title} » ne peut pas être reportée. Allège-la ou marque-la faite.`
+            : `La tâche « ${task.title} » est déjà dans la semaine de son examen (Semaine ${fromWeek}) : elle ne peut pas être reportée après l'épreuve. Allège-la ou décale l'examen.`
+        );
+      } else {
+        let placed = false;
 
-      // Essai 2 : Si aucune semaine n'avait de marge brute, sacrifier les bonus de la semaine cible
-      if (!placed) {
+        // Essai 1 : Trouver une semaine candidate (a partir de startCandidate) ayant de la marge directe sans toucher aux bonus
         for (const w of candidates) {
           const load = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
-          const corePlusInterview = load.coreCertMinutes + load.interviewMinutes;
-          if (corePlusInterview + task.effective_est_min <= load.maxMinutes) {
-            const freed = skipBonusTasksInWeek(
-              w,
-              `Libération de capacité en Semaine ${w} pour absorber la tâche Core ${task.id}.`
-            );
+          if (load.totalActiveMinutes + task.effective_est_min <= load.maxMinutes) {
             task.target_week = w;
             task.status = 'postponed';
             const newLoad = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
@@ -499,57 +599,92 @@ export function reschedulePlanning(
               toWeek: w,
               oldDurationMin: task.effective_est_min,
               newDurationMin: task.effective_est_min,
-              reason: `Report en Semaine ${w} après suppression de ${freed} min de bonus.`,
+              reason:
+                trigger.reason ||
+                `Report absorbé dans la marge disponible de la Semaine ${w} (${newLoad.totalActiveMinutes}/${newLoad.maxMinutes} min).`,
             });
             explanationFr.push(
-              `Suppression de ${freed} min de tâches bonus en Semaine ${w} (Principe 3).`,
-              `Tâche Core « ${task.title} » (${task.effective_est_min} min) placée en Semaine ${w} (nouvelle charge : ${newLoad.totalActiveMinutes}/${newLoad.maxMinutes} min).`
+              `Tâche Core « ${task.title} » (${task.effective_est_min} min) reportée de la Semaine ${fromWeek} vers la Semaine ${w}.`,
+              `Charge de la Semaine ${w} après absorption : ${newLoad.totalActiveMinutes} min sur un plafond de ${newLoad.maxMinutes} min (aucun décalage en cascade sur les autres semaines).`
             );
             placed = true;
             break;
           }
         }
-      }
 
-      // Essai 3 : Compression proportionnelle si c'est une tache d'entretien
-      if (!placed && task.category === 'interview') {
-        const compressedMin = computeProportionalCompressedDuration(task.initial_est_min, settings);
-        for (const w of candidates) {
-          // D-29 : vérifier d'abord que la séance compressée tient sans les bonus, avant de les supprimer.
-          const before = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
-          if (before.coreCertMinutes + before.interviewMinutes + compressedMin > before.maxMinutes) continue;
-          skipBonusTasksInWeek(w, `Purge des bonus en Semaine ${w} avant compression d'entretien.`);
-          const load = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
-          if (load.totalActiveMinutes + compressedMin <= load.maxMinutes) {
-            const oldDur = task.effective_est_min;
-            task.target_week = w;
-            task.effective_est_min = compressedMin;
-            task.status = 'compressed';
-            changes.push({
-              taskId: task.id,
-              taskTitle: task.title,
-              action: 'compress',
-              fromWeek,
-              toWeek: w,
-              oldDurationMin: oldDur,
-              newDurationMin: compressedMin,
-              reason: `Chapitre d'entretien compressé proportionnellement (${oldDur} -> ${compressedMin} min, fiche mémo) en Semaine ${w}.`,
-            });
-            explanationFr.push(
-              `Chapitre d'entretien « ${task.title} » compressé en format fiche mémo (${oldDur} min -> ${compressedMin} min) et affecté en Semaine ${w}.`
-            );
-            placed = true;
-            break;
+        // Essai 2 : Si aucune semaine n'avait de marge brute, sacrifier les bonus de la semaine cible
+        if (!placed) {
+          for (const w of candidates) {
+            const load = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
+            const corePlusInterview = load.coreCertMinutes + load.interviewMinutes;
+            if (corePlusInterview + task.effective_est_min <= load.maxMinutes) {
+              const freed = skipBonusTasksInWeek(
+                w,
+                `Libération de capacité en Semaine ${w} pour absorber la tâche Core ${task.id}.`
+              );
+              task.target_week = w;
+              task.status = 'postponed';
+              const newLoad = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
+              changes.push({
+                taskId: task.id,
+                taskTitle: task.title,
+                action: 'postpone',
+                fromWeek,
+                toWeek: w,
+                oldDurationMin: task.effective_est_min,
+                newDurationMin: task.effective_est_min,
+                reason: `Report en Semaine ${w} après suppression de ${freed} min de bonus.`,
+              });
+              explanationFr.push(
+                `Suppression de ${freed} min de tâches bonus en Semaine ${w} (Principe 3).`,
+                `Tâche Core « ${task.title} » (${task.effective_est_min} min) placée en Semaine ${w} (nouvelle charge : ${newLoad.totalActiveMinutes}/${newLoad.maxMinutes} min).`
+              );
+              placed = true;
+              break;
+            }
           }
         }
-      }
 
-      if (!placed) {
-        explanationFr.push(
-          examTask
-            ? `Aucune semaine entre la Semaine ${startCandidate} et l'examen (Semaine ${maxWeek}) n'a la place pour « ${task.title} » : la tâche reste en Semaine ${fromWeek}. Allège une autre tâche ou décale l'examen.`
-            : `Aucune semaine n'a la place pour « ${task.title} » : la tâche reste en Semaine ${fromWeek}.`
-        );
+        // Essai 3 : Compression proportionnelle si c'est une tache d'entretien
+        if (!placed && task.category === 'interview') {
+          const compressedMin = computeProportionalCompressedDuration(task.initial_est_min, settings);
+          for (const w of candidates) {
+            // D-29 : vérifier d'abord que la séance compressée tient sans les bonus, avant de les supprimer.
+            const before = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
+            if (before.coreCertMinutes + before.interviewMinutes + compressedMin > before.maxMinutes) continue;
+            skipBonusTasksInWeek(w, `Purge des bonus en Semaine ${w} avant compression d'entretien.`);
+            const load = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
+            if (load.totalActiveMinutes + compressedMin <= load.maxMinutes) {
+              const oldDur = task.effective_est_min;
+              task.target_week = w;
+              task.effective_est_min = compressedMin;
+              task.status = 'compressed';
+              changes.push({
+                taskId: task.id,
+                taskTitle: task.title,
+                action: 'compress',
+                fromWeek,
+                toWeek: w,
+                oldDurationMin: oldDur,
+                newDurationMin: compressedMin,
+                reason: `Chapitre d'entretien compressé proportionnellement (${oldDur} -> ${compressedMin} min, fiche mémo) en Semaine ${w}.`,
+              });
+              explanationFr.push(
+                `Chapitre d'entretien « ${task.title} » compressé en format fiche mémo (${oldDur} min -> ${compressedMin} min) et affecté en Semaine ${w}.`
+              );
+              placed = true;
+              break;
+            }
+          }
+        }
+
+        if (!placed) {
+          explanationFr.push(
+            examTask
+              ? `Aucune semaine entre la Semaine ${Math.max(fromWeek + 1, startCandidate)} et l'examen (Semaine ${maxWeek}) n'a la place pour « ${task.title} » : la tâche reste en Semaine ${fromWeek}. Allège une autre tâche ou décale l'examen.`
+              : `Aucune semaine n'a la place pour « ${task.title} » : la tâche reste en Semaine ${fromWeek}.`
+          );
+        }
       }
     }
   } else if (trigger.type === 'missed_week') {
@@ -594,7 +729,17 @@ export function reschedulePlanning(
     const interviewCoreTasks = missedCoreTasks.filter((t) => t.category === 'interview');
 
     for (const certTask of certCoreTasks) {
-      for (let w = missedWeek + 1; w <= lastWeek; w++) {
+      const candidates = orderedCandidateWeeks(
+        certTask,
+        missedWeek,
+        missedWeek + 1,
+        lastWeek,
+        tasks,
+        planningHebdo,
+        settings
+      );
+      let placed = false;
+      for (const w of candidates) {
         const load = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
         if (load.totalActiveMinutes + certTask.effective_est_min <= load.maxMinutes) {
           certTask.target_week = w;
@@ -615,8 +760,14 @@ export function reschedulePlanning(
           explanationFr.push(
             `${certTask.cert_code ? 'Certification' : 'Tâche'} Core [${certTask.id}] « ${certTask.title} » (${certTask.effective_est_min} min) reportée intégralement en Semaine ${w} (nouvelle charge S${w} : ${updatedLoad.totalActiveMinutes}/${updatedLoad.maxMinutes} min).`
           );
+          placed = true;
           break;
         }
+      }
+      if (!placed && certTask.cert_code) {
+        explanationFr.push(
+          `Certification Core [${certTask.id}] « ${certTask.title} » (${certTask.effective_est_min} min) conservée en Semaine ${missedWeek} : aucune place avant l'examen ${certTask.cert_code} (allège une autre tâche ou décale l'examen).`
+        );
       }
     }
 
@@ -624,8 +775,17 @@ export function reschedulePlanning(
     for (const intTask of interviewCoreTasks) {
       const compressedMin = computeProportionalCompressedDuration(intTask.initial_est_min, settings);
       const oldDur = intTask.effective_est_min;
+      const candidates = orderedCandidateWeeks(
+        intTask,
+        missedWeek,
+        missedWeek + 1,
+        lastWeek,
+        tasks,
+        planningHebdo,
+        settings
+      );
 
-      for (let w = missedWeek + 1; w <= lastWeek; w++) {
+      for (const w of candidates) {
         const load = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
         if (load.totalActiveMinutes + compressedMin <= load.maxMinutes) {
           intTask.target_week = w;
@@ -748,6 +908,10 @@ export function reschedulePlanning(
           ? `La préparation dbt continue en parallèle : l'examen dbt du ${formatLongFrDate(settings.exam_dates.DBT)} est conservé.`
           : 'Les formations Udemy qui suivent (LLM, Docker) absorbent la semaine de décalage, sans toucher à la fin du parcours.'
       );
+
+      if (examTask) {
+        relieveOverloadedArrivalWeek(examTask.target_week, certCode);
+      }
     } else {
       explanationFr.push(`La certification ${certCode} est mise de côté (D-27) : aucun examen n'est planifié.`);
     }
@@ -780,6 +944,7 @@ export function reschedulePlanning(
           newDurationMin: examTask.effective_est_min,
           reason: `Repassage ${CERT_NAMES[certCode]} planifié au ${retakeDate} (Semaine ${retakeWeek}).`,
         });
+        relieveOverloadedArrivalWeek(retakeWeek, certCode);
       }
     } else {
       explanationFr.push(`La certification ${certCode} est mise de côté (D-27) : aucun examen n'est planifié.`);

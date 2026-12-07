@@ -758,6 +758,25 @@ export class LocalSqliteStore {
         throw err;
       }
     }
+
+    const v13Applied = this.db
+      .prepare('SELECT version FROM schema_migrations WHERE version = 13')
+      .get() as { version: number } | undefined;
+
+    if (!v13Applied) {
+      this.db.exec('BEGIN IMMEDIATE;');
+      try {
+        // D-30 : conserve la promotion d'une tâche bonus en tâche principale (core) après rechargement.
+        this.db.exec('ALTER TABLE task_states ADD COLUMN priority_override TEXT;');
+        this.db
+          .prepare('INSERT INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)')
+          .run(13, 'v13_task_priority_override', new Date().toISOString());
+        this.db.exec('COMMIT;');
+      } catch (err) {
+        this.db.exec('ROLLBACK;');
+        throw err;
+      }
+    }
   }
 
   /** Prépa IA (D-28) : progression par élément (fiche, carte, QCM, oral, cas, projet). */
@@ -911,6 +930,7 @@ export class LocalSqliteStore {
     custom_duration_min?: number | null;
     completed_at?: string | null;
     notes?: string;
+    priority_override?: TaskStateRow['priority_override'];
     history?: {
       action: TaskHistoryEntry['action'];
       from_week: number;
@@ -937,13 +957,18 @@ export class LocalSqliteStore {
 
     const notes = params.notes !== undefined ? params.notes : existing?.notes ?? '';
 
+    const priorityOverride =
+      params.priority_override !== undefined
+        ? params.priority_override
+        : existing?.priority_override ?? null;
+
     this.db.exec('BEGIN IMMEDIATE;');
     try {
       this.db
         .prepare(`
           INSERT OR REPLACE INTO task_states
-          (task_id, status, target_week, custom_duration_min, completed_at, notes, updated_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?)
+          (task_id, status, target_week, custom_duration_min, completed_at, notes, updated_at, priority_override)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         `)
         .run(
           params.task_id,
@@ -952,7 +977,8 @@ export class LocalSqliteStore {
           customDur,
           completedAt,
           notes,
-          now
+          now,
+          priorityOverride
         );
 
       if (params.history) {
@@ -1237,8 +1263,8 @@ export class LocalSqliteStore {
 
       const taskStmt = this.db.prepare(`
         INSERT INTO task_states
-        (task_id, status, target_week, custom_duration_min, completed_at, notes, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
+        (task_id, status, target_week, custom_duration_min, completed_at, notes, updated_at, priority_override)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
       `);
       for (const t of payload.data.task_states) {
         taskStmt.run(
@@ -1248,7 +1274,8 @@ export class LocalSqliteStore {
           t.custom_duration_min ?? null,
           t.completed_at ?? null,
           t.notes || '',
-          t.updated_at || payload.exported_at
+          t.updated_at || payload.exported_at,
+          t.priority_override ?? null
         );
       }
 

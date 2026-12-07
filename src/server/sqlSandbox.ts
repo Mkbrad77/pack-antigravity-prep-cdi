@@ -1,6 +1,6 @@
 import { getDatasetById, SqlDatasetDefinition } from '../domain/sqlDatasets';
 import { compareSqlResults } from '../domain/sqlComparison';
-import { SqlDb, openNodeSqlite } from './sqlDb';
+import { SqlDb, SqlStatement, openNodeSqlite } from './sqlDb';
 
 /** Fabrique d'une base SQLite vide en mémoire (node:sqlite en local, sql.js en mode cloud). */
 export type InMemorySqlDbFactory = () => SqlDb;
@@ -39,18 +39,90 @@ export interface SqlSandboxResult {
 
 function sanitizeSql(sql: string): string {
   const trimmed = sql.trim();
-  // Suppression des commentaires et points-virgules finaux superflus
+  // Suppression des points-virgules finaux superflus
   return trimmed.replace(/;+\s*$/, '');
 }
 
 /**
- * Instructions interdites dans le bac à sable (D-29) : elles permettraient d'ouvrir un autre
- * fichier de base (dont la vraie base de l'appli) ou de charger du code natif.
+ * Retire les commentaires SQL (bloc et fin de ligne) en préservant les chaînes littérales,
+ * afin qu'un commentaire inséré entre deux mots-clés ne contourne pas le filtre (D-30).
  */
-const FORBIDDEN_SQL = /\b(ATTACH|DETACH|VACUUM\s+INTO|LOAD_EXTENSION)\b/i;
+export function stripSqlComments(sql: string): string {
+  let out = '';
+  let i = 0;
+  let quote: string | null = null;
+  while (i < sql.length) {
+    const c = sql[i];
+    const next = sql[i + 1];
+    if (quote) {
+      if (c === quote) {
+        if (next === quote) {
+          i += 2;
+          continue;
+        }
+        out += c;
+        quote = null;
+      } else if (quote !== "'") {
+        out += c;
+      }
+      i++;
+      continue;
+    }
+    if (c === "'" || c === '"' || c === '`') {
+      quote = c;
+      out += c;
+      i++;
+      continue;
+    }
+    if (c === '-' && next === '-') {
+      while (i < sql.length && sql[i] !== '\n') i++;
+      out += ' ';
+      continue;
+    }
+    if (c === '/' && next === '*') {
+      const end = sql.indexOf('*/', i + 2);
+      i = end < 0 ? sql.length : end + 2;
+      out += ' ';
+      continue;
+    }
+    out += c;
+    i++;
+  }
+  return out;
+}
+
+/**
+ * Instructions interdites dans le bac à sable (D-29, D-30) : elles permettraient d'ouvrir un autre
+ * fichier de base (dont la vraie base de l'appli), d'écrire via VACUUM ou de charger du code natif.
+ */
+const FORBIDDEN_SQL = /\b(ATTACH|DETACH|VACUUM|LOAD_EXTENSION)\b/i;
 
 export function isForbiddenSandboxSql(sql: string): boolean {
-  return FORBIDDEN_SQL.test(sql);
+  return FORBIDDEN_SQL.test(stripSqlComments(sql));
+}
+
+export const MAX_SANDBOX_SCAN_ROWS = 100_000;
+const ROW_LIMIT_MESSAGE = 'Requête interrompue : plus de 100 000 lignes (récursion sans fin ?)';
+
+class SandboxRowLimitError extends Error {
+  constructor() {
+    super(ROW_LIMIT_MESSAGE);
+    this.name = 'SandboxRowLimitError';
+  }
+}
+
+function collectRowsBounded(stmt: SqlStatement): Array<Record<string, unknown>> {
+  if (typeof stmt.iterate === 'function') {
+    const rows: Array<Record<string, unknown>> = [];
+    for (const row of stmt.iterate()) {
+      rows.push(row as Record<string, unknown>);
+      if (rows.length > MAX_SANDBOX_SCAN_ROWS) {
+        throw new SandboxRowLimitError();
+      }
+    }
+    return rows;
+  }
+  return stmt.all() as unknown as Array<Record<string, unknown>>;
 }
 
 function initInMemoryDb(openDb: InMemorySqlDbFactory, dataset?: SqlDatasetDefinition): SqlDb {
@@ -73,7 +145,7 @@ export function executeSqlSandbox(
   if (isForbiddenSandboxSql(cleanUserQuery) || (params.expectedQuery && isForbiddenSandboxSql(params.expectedQuery))) {
     return {
       success: false,
-      error: 'Instruction interdite dans le bac à sable SQL (ATTACH, DETACH, VACUUM INTO, load_extension).',
+      error: 'Instruction interdite dans le bac à sable SQL (ATTACH, DETACH, VACUUM, load_extension).',
       columns: [],
       rows: [],
       totalRowCount: 0,
@@ -126,7 +198,7 @@ export function executeSqlSandbox(
 
     // Execution de la requete utilisateur
     const stmt = userDb.prepare(cleanUserQuery);
-    const allRows = stmt.all() as unknown as Array<Record<string, unknown>>;
+    const allRows = collectRowsBounded(stmt);
     const endTime = performance.now();
     const executionTimeMs = Math.round((endTime - startTime) * 100) / 100;
 
@@ -189,7 +261,7 @@ export function executeSqlSandbox(
     const msg = err instanceof Error ? err.message : String(err);
     return {
       success: false,
-      error: `Erreur SQL : ${msg}`,
+      error: err instanceof SandboxRowLimitError ? msg : `Erreur SQL : ${msg}`,
       columns: [],
       rows: [],
       totalRowCount: 0,

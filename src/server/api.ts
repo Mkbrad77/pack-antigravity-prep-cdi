@@ -30,6 +30,13 @@ import { ALL_SQL_DATASETS } from '../domain/sqlDatasets';
 /** Taille maximale d'un corps de requête (D-29) : 8 Mo, assez pour une sauvegarde complète. */
 export const MAX_BODY_BYTES = 8 * 1024 * 1024;
 
+export class PayloadTooLargeError extends Error {
+  constructor() {
+    super('Corps de requête trop volumineux.');
+    this.name = 'PayloadTooLargeError';
+  }
+}
+
 async function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
   return new Promise((resolve, reject) => {
     let body = '';
@@ -37,7 +44,7 @@ async function readJsonBody(req: IncomingMessage): Promise<Record<string, unknow
     req.on('data', (chunk) => {
       size += chunk.length;
       if (size > MAX_BODY_BYTES) {
-        reject(new Error('Corps de requête trop volumineux.'));
+        reject(new PayloadTooLargeError());
         req.destroy();
         return;
       }
@@ -65,7 +72,6 @@ function sendJson(res: ServerResponse, statusCode: number, payload: unknown): vo
 }
 
 export function buildFullAppStatePayload(store: LocalSqliteStore, rt: ApiRuntime = getDefaultNodeRuntime()) {
-  store.runMigrations();
   const staticData = loadStaticDatasets(store.content);
 
   // Auto-renommage transparent des nouveaux fichiers audio deposes dans public/audios/ (mode local uniquement)
@@ -364,13 +370,16 @@ export async function handleApiRequest(
               status: updated.status,
               target_week: updated.target_week,
               custom_duration_min: updated.effective_est_min,
+              priority_override: change.action === 'promote' ? 'core' : undefined,
               history: {
                 action:
                   change.action === 'skip'
                     ? 'skip'
                     : change.action === 'compress'
-                    ? 'compress'
-                    : 'postpone',
+                      ? 'compress'
+                      : change.action === 'promote'
+                        ? 'promote'
+                        : 'postpone',
                 from_week: change.fromWeek,
                 to_week: change.toWeek,
                 old_duration_min: change.oldDurationMin,
@@ -1001,6 +1010,9 @@ export async function handleApiRequest(
 
       return reply(404, { error: `Route API inconnue : ${method} ${pathname}` });
     } catch (err) {
+      if (err instanceof PayloadTooLargeError) {
+        return reply(413, { error: err.message });
+      }
       const msg = err instanceof Error ? err.message : String(err);
       return reply(500, { error: msg });
     }

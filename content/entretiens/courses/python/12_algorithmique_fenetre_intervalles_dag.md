@@ -19,7 +19,7 @@ Contrairement aux entretiens Software Généralistes qui posent parfois de la pr
 
 ---
 
-## 2. Explication détaillée des 3 patterns de la séance `W10-I2`
+## 2. Explication détaillée des 3 patterns de la séance `W14-I2`
 
 ### Pattern 1 : Fenêtre glissante à deux pointeurs `[left, right]` (Exercice `py-020`)
 Au lieu de tester toutes les sous-chaînes possibles en $O(n^2)$, le pointeur `right` étend la fenêtre d'un caractère à chaque étape, et le pointeur `left` avance uniquement lorsqu'une contrainte d'unicité est violée :

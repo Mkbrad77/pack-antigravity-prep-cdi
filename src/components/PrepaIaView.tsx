@@ -104,6 +104,9 @@ export const PrepaIaView: React.FC<PrepaIaViewProps> = ({
   const [saveError, setSaveError] = useState<string | null>(null);
   const [day, setDay] = useState<number>(initialDay && initialDay > 0 ? initialDay : 1);
   const [mode, setMode] = useState<PrepaIaMode>(initialMode || 'fiches');
+  const [mockScope, setMockScope] = useState<'complet' | 'court'>(
+    initialMode === 'blanc' && initialDay === 5 ? 'court' : 'complet'
+  );
   const [focusIds, setFocusIds] = useState<string[]>(initialItemIds || []);
   const [showBanner, setShowBanner] = useState(true);
   const [completing, setCompleting] = useState(false);
@@ -120,6 +123,7 @@ export const PrepaIaView: React.FC<PrepaIaViewProps> = ({
   useEffect(() => {
     if (initialDay && initialDay > 0) setDay(initialDay);
     if (initialMode) setMode(initialMode);
+    setMockScope(initialMode === 'blanc' && initialDay === 5 ? 'court' : 'complet');
     setFocusIds(initialItemIds || []);
     setShowBanner(true);
   }, [initialDay, initialMode, initialItemIds, navigationNonce]);
@@ -158,6 +162,7 @@ export const PrepaIaView: React.FC<PrepaIaViewProps> = ({
   const showDays = DAY_MODES.includes(mode) || mode === 'revision';
   const goTo = (m: PrepaIaMode, d?: number, ids: string[] = []) => {
     if (d) setDay(d);
+    if (m === 'blanc') setMockScope(d === 5 ? 'court' : 'complet');
     setMode(m);
     setFocusIds(ids);
     window.scrollTo({ top: 0 });
@@ -213,6 +218,7 @@ export const PrepaIaView: React.FC<PrepaIaViewProps> = ({
             aria-pressed={mode === m.id || (m.id === 'qcm' && mode === 'revision')}
             data-testid={`prepa-mode-${m.id}`}
             onClick={() => {
+              if (m.id === 'blanc') setMockScope('complet');
               setMode(m.id);
               setFocusIds([]);
             }}
@@ -312,11 +318,13 @@ export const PrepaIaView: React.FC<PrepaIaViewProps> = ({
       {mode === 'discours' && <SpeechMode content={content} />}
       {mode === 'blanc' && (
         <MockMode
-          key={`blanc-${day === 5 ? 'court' : 'complet'}-${navigationNonce ?? 0}`}
+          key={`blanc-${mockScope}-${navigationNonce ?? 0}`}
           content={content}
           progress={progress}
           update={update}
-          days={day === 5 ? [1, 2, 3, 4] : undefined}
+          scope={mockScope}
+          onChangeScope={setMockScope}
+          days={mockScope === 'court' ? [1, 2, 3, 4] : undefined}
           onOpen={goTo}
         />
       )}
@@ -721,7 +729,15 @@ const CardsMode: React.FC<{
           </button>
         </div>
         {browse && (
-          <select className="select" value={browseDay} onChange={(e) => { setBrowseDay(Number(e.target.value)); setBrowseIdx(0); }}>
+          <select
+            className="select"
+            aria-label="Choisir le jour des flashcards"
+            value={browseDay}
+            onChange={(e) => {
+              setBrowseDay(Number(e.target.value));
+              setBrowseIdx(0);
+            }}
+          >
             {content.days
               .filter((d) => content.cards.some((c) => c.day === d.n))
               .map((d) => (
@@ -961,7 +977,7 @@ const OralCard: React.FC<{
         <span className="cluster">
           <span
             className="mono"
-            style={{ color: timer.seconds > limitSec + 30 ? 'var(--accent-red)' : timer.seconds >= limitSec ? 'var(--accent-amber)' : undefined }}
+            style={{ color: timer.seconds >= limitSec + 30 ? 'var(--accent-red)' : timer.seconds >= limitSec ? 'var(--accent-amber)' : undefined }}
           >
             {timer.text}
           </span>
@@ -1271,10 +1287,12 @@ const MockMode: React.FC<{
   content: PrepaIaContent;
   progress: PrepaProgressMap;
   update: (id: string, patch: Partial<ItemProgress> | null) => void;
+  scope: 'complet' | 'court';
+  onChangeScope: (s: 'complet' | 'court') => void;
   /** Version courte : jours couverts (D-29, mini entretien blanc des jours 1 à 4). */
   days?: number[];
   onOpen: (m: PrepaIaMode, d?: number, ids?: string[]) => void;
-}> = ({ content, progress, update, days, onOpen }) => {
+}> = ({ content, progress, update, scope, onChangeScope, days, onOpen }) => {
   const short = Boolean(days && days.length);
   // Séquence figée au démarrage : noter une réponse ne doit pas la modifier en cours de route.
   const [seq, setSeq] = useState(() => buildMockSequence(content, progress, days));
@@ -1286,7 +1304,31 @@ const MockMode: React.FC<{
   if (step < 0) {
     return (
       <div className="card stack">
-        <h3 style={{ margin: 0 }}>{short ? 'Mini entretien blanc (jours 1 à 4)' : 'Entretien blanc chronométré'}</h3>
+        <div className="row-between" style={{ flexWrap: 'wrap', gap: '0.5rem' }}>
+          <h3 style={{ margin: 0 }}>{short ? 'Mini entretien blanc (jours 1 à 4)' : 'Entretien blanc chronométré'}</h3>
+          <div className="segmented" role="tablist" aria-label="Format de l'entretien blanc">
+            <button
+              type="button"
+              role="tab"
+              className="segment"
+              aria-selected={scope === 'complet'}
+              onClick={() => onChangeScope('complet')}
+              data-testid="prepa-mock-scope-complet"
+            >
+              Entretien complet
+            </button>
+            <button
+              type="button"
+              role="tab"
+              className="segment"
+              aria-selected={scope === 'court'}
+              onClick={() => onChangeScope('court')}
+              data-testid="prepa-mock-scope-court"
+            >
+              Mini (jours 1 à 4)
+            </button>
+          </div>
+        </div>
         <p style={{ margin: 0 }}>
           {short
             ? `${seq.length} questions à l'oral : ta présentation en 2 minutes, puis une question par jour, en commençant par tes oraux les plus faibles. Compte environ 25 minutes.`

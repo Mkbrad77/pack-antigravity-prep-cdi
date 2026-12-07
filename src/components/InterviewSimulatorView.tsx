@@ -584,7 +584,7 @@ export const InterviewSimulatorView: React.FC = () => {
 
           <div className="code-terminal-box" style={{ lineHeight: 1.55 }}>
             <div style={{ color: 'var(--accent-green)', fontWeight: 700, marginBottom: '0.4rem' }}>
-              # SUJET DE L ETUDE DE CAS :
+              # SUJET DE L'ÉTUDE DE CAS :
             </div>
             <p style={{ margin: 0 }}>
               {config.role === 'DE'
