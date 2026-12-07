@@ -1,295 +1,104 @@
-# Architecture Technique de l'Application (Phase 2)
+# Architecture technique (état au 8 décembre 2026, décisions D-27 à D-33)
 
-**Date de conception :** 31 octobre 2026  
-**Auteur :** Antigravity (Architecte logiciel senior & Développeur Full-Stack)  
-**Cible :** Poste de travail Windows local, hors connexion, zéro budget
+Ce document décrit l'appli telle qu'elle est aujourd'hui. La version d'origine (Phase 2, octobre 2026 : schéma v1, 22 semaines, serveur autonome, moteur SQL dans le navigateur prévu) est archivée dans `docs/archive/ARCHITECTURE_PHASE2_2026-10.md`. L'historique des choix est dans `docs/DECISIONS.md`.
 
 ---
 
-## 1. Vue d'Ensemble et Choix de la Stack
+## 1. Vue d'ensemble
 
-L'application est conçue selon une architecture **Full-Stack TypeScript locale unifiée**, combinant la réactivité d'une interface moderne (React 19 + Vite + TypeScript) et la fiabilité d'une persistance transactionnelle sur disque dans un **fichier SQLite local** (`storage/user_data.sqlite`) propulsé par le module natif `node:sqlite` (`DatabaseSync` de Node.js v24).
+| Élément | Mode local (PC) | Mode cloud (téléphone) |
+| :--- | :--- | :--- |
+| Interface | React 19 + TypeScript, servie par Vite sur `http://127.0.0.1:5173` (accessible depuis ce PC uniquement, D-29) | Fichiers statiques de `dist/`, servis par le Worker Cloudflare `prep-cdi` |
+| API `/api/*` | `src/server/api.ts`, branchée comme middleware dans `vite.config.ts` | Même code, exécuté dans le Durable Object `UserDataObject` (`worker/userDataObject.ts`) |
+| Données utilisateur | SQLite `node:sqlite`, fichier `storage/user_data.sqlite` (jamais suivi par Git) | SQLite du Durable Object (`worker/durableSqlDb.ts`), mêmes migrations |
+| Contenu statique | Lu sur le disque (`createNodeContentSource`) | Paquet `worker/generated/content.json` produit par `npm run cloud:build` (`createBundleContentSource`) |
+| Bac à sable SQL | `node:sqlite` en mémoire | `sql.js` (`worker/sqljsDb.ts`) |
+| Bac à sable Python | `python` du PC, lancé par `src/server/pythonSandbox.ts` (environnement réduit, 1 à 10 s) | Pyodide dans le navigateur (`src/sandbox/pythonInBrowser.ts`) |
+| Podcasts | `public/audios/...` | Bucket R2 privé `prep-cdi-audios` (requêtes Range) |
+| Accès | Machine locale uniquement | Cloudflare Access, jeton vérifié à chaque requête (`worker/access.ts`) |
 
-### Pourquoi cette stack ?
-1. **Zéro compilation native fragile sur Windows :** Node.js v24 intègre nativement `node:sqlite` (`DatabaseSync`). Contrairement à `better-sqlite3` ou `sqlite3` qui nécessitent `node-gyp` et les outils C++ Visual Studio, `node:sqlite` fonctionne immédiatement hors boîte sur Windows sans dépendance binaire externe.
-2. **Persistance réelle hors navigateur :** Conformément aux exigences de la Phase 2, les données utilisateur ne sont pas confinées au stockage éphémère du navigateur (`localStorage` ou `IndexedDB` seul) : elles sont écrites de façon atomique (mode WAL) dans le fichier physique `storage/user_data.sqlite` sur le disque local, complétées par un système d'export/import JSON daté avec validation de schéma.
-3. **Démarrage en une seule commande (`demarrer.bat` ou `npm run start`) :** Le serveur API SQLite est intégré à la fois comme middleware Vite (`vite.config.ts`) et comme serveur HTTP autonome (`server/standalone.ts`). Un seul processus écoute sur `http://localhost:5173`, servant l'interface et l'API REST locale `/api/*` sans aucun conflit de port ni configuration réseau.
-4. **Prête pour les Phases 3 et 4 (Web Workers) :** L'architecture frontale inclut dès maintenant les gestionnaires et contrats de communication asynchrone par Web Workers (`src/workers/`) destinés à héberger **DuckDB-WASM** (exécution SQL analytique en local) et **Pyodide** (exécution Python 3 en WebAssembly) sans jamais bloquer le fil d'exécution principal (UI thread).
-
-```mermaid
-flowchart LR
-    subgraph Client["Navigateur Local (React + TypeScript)"]
-        UI["Interface Utilisateur (Mode Sombre, Accessible)"]
-        Domain["Moteurs Métier Pur TS\n(Progression, Replanification, SM-2)"]
-        WW["Pont Web Workers (Phases 3-4)\nDuckDB-WASM (SQL) & Pyodide (Python)"]
-        UI --> Domain
-        UI -.-> WW
-    end
-
-    subgraph Server["Serveur Local Node.js v24 (Vite + API Middleware)"]
-        API["API REST Locale (/api/*)"]
-        Migrator["Gestionnaire de Migrations SQLite"]
-        Validator["Validateur d'Import/Export JSON"]
-        API --> Migrator
-        API --> Validator
-    end
-
-    subgraph Disk["Système de Fichiers Windows"]
-        Static["Données Statiques (Lecture Seule)\ndata/catalogue_formations.json\ndata/planning_hebdo.json\ndata/planning_entretiens.json\ndata/carte_des_sujets.json\ndata/skillbuilder_aws.json"]
-        SQLite[("Base Utilisateur SQLite\nstorage/user_data.sqlite")]
-        Backups["Exports JSON Datés\nsauvegarde-prep-cdi-YYYY-MM-DD.json"]
-    end
-
-    UI <-->|"HTTP JSON local"| API
-    API -->|"Lecture seule"| Static
-    API <-->|"Transactions ACID (node:sqlite)"| SQLite
-    UI -->|"Téléchargement / Import"| Backups
-```
+Un seul code métier sert les deux modes : seules la source de contenu, la base SQLite et le moteur des bacs à sable changent (`src/server/apiRuntime.ts`, `src/server/nodeRuntime.ts`). Détails du déploiement : `docs/DEPLOIEMENT_CLOUD.md`.
 
 ---
 
-## 2. Séparation Stricte : Données Statiques vs Données Utilisateur
+## 2. Données statiques et données utilisateur
 
-Une règle d'or de l'architecture est l'isolation totale entre le **référentiel pédagogique statique** et l'**état d'avancement de l'utilisateur** :
+**Statiques (versionnées dans Git, jamais modifiées par l'appli) :**
+- `data/planning_hebdo.json` : 26 semaines (S1 = 7 décembre 2026, S26 = 31 mai au 6 juin 2027), type de semaine, plafonds (`max_minutes`, `cap_bonus_min`), tâches de cours, Liora, Quickstarts, podcasts, examens.
+- `data/planning_entretiens.json` : séances d'entretien par semaine (`plan_ref` vers un plan d'exercices, `prepa_ia` vers une partie de la Prépa IA).
+- `data/catalogue_formations.json` : 11 formations (9 actives, Maarek et Nikolai mises de côté avec DEA-C01), leçons et durées.
+- `data/podcasts_catalog.json`, `data/snowflake_dbt_resources.json`, `data/skillbuilder_aws.json`.
+- `content/` : chapitres et banques des certifications, cours d'entretien (`content/entretiens/courses`, 56 chapitres), 49 exercices Python, 105 exercices SQL, 309 questions d'entretien, Prépa IA (`content/entretiens/prepa_ia.json`).
 
-| Catégorie | Emplacement | Accès | Comportement lors d'une mise à jour |
-| :--- | :--- | :--- | :--- |
-| **Données Statiques** | `data/catalogue_formations.json`<br>`data/planning_hebdo.json`<br>`data/planning_entretiens.json`<br>`data/carte_des_sujets.json`<br>`data/skillbuilder_aws.json`<br>`docs/01_verification_examens.md` | **Lecture seule** | Peuvent être enrichies ou corrigées à tout moment (ex. ajout de chapitres en Phase 3) sans jamais altérer la base SQLite utilisateur. |
-| **Données Utilisateur** | `storage/user_data.sqlite` | **Lecture / Écriture ACID** | Référence les entités statiques par clés stables (`course_key` + `item_index`, `task_id`, `topic_id`, `cert_code`). |
-
-Aucune leçon n'est pré-cochée : le catalogue ne contient plus aucun `done: true` et la migration `v2` vide la table `lesson_progress` (décision D-13). Les 5 cours, les 3 certifications et les 44 podcasts démarrent à 0 % (leçon 1) le lundi 9 novembre 2026. Seule la table SQLite fait foi pour l'avancement utilisateur.
-
----
-
-## 3. Schéma de Données SQLite Versionné et Migrations
-
-La base SQLite `storage/user_data.sqlite` est gérée par un moteur de migrations séquentielles (`src/server/db.ts`). Chaque migration est enregistrée dans la table `schema_migrations`. La version courante du schéma en Phase 2 est **`v1`** (`schema_version = 1`).
-
-### Diagramme Entité-Relation (Schéma v1)
-
-```mermaid
-erDiagram
-    SCHEMA_MIGRATIONS {
-        int version PK
-        string name
-        string applied_at
-    }
-    LESSON_PROGRESS {
-        string course_key PK
-        int item_index PK
-        int done "0 ou 1"
-        string updated_at
-    }
-    TASK_STATES {
-        string task_id PK "ex: W01-C1, W04-I3"
-        string status "todo | in_progress | done | postponed | skipped | compressed"
-        int target_week "Semaine d'affectation (1 a 22)"
-        int custom_duration_min "Duree recalibree ou compressee"
-        string completed_at
-        string notes
-        string updated_at
-    }
-    TASK_HISTORY {
-        int id PK
-        string task_id FK
-        string action "complete | postpone | compress | skip | edit_duration | restore"
-        int from_week
-        int to_week
-        int old_duration_min
-        int new_duration_min
-        string reason
-        string created_at
-    }
-    STUDY_SESSIONS {
-        int id PK
-        string task_id "Optionnel: tache rattachee"
-        int week_number "Semaine (1 a 22)"
-        string category "certification | interview"
-        string date "YYYY-MM-DD"
-        int duration_min
-        string mode "timer | manual"
-        string notes
-        int is_demo "0 (reel) ou 1 (DEMO)"
-        string created_at
-    }
-    MOCK_EXAMS {
-        int id PK
-        string cert_code "CLF-C02 | DEA-C01 | DBT"
-        string source "Nom de l'examen blanc"
-        string date "YYYY-MM-DD"
-        real score_pct "Score en pourcentage (0-100)"
-        int raw_score "Ex: 780 sur 1000"
-        string domain_scores_json "JSON des scores par domaine"
-        string notes
-        int is_demo "0 (reel) ou 1 (DEMO)"
-        string created_at
-    }
-    ERROR_JOURNAL {
-        int id PK
-        string cert_code "CLF-C02 | DEA-C01 | DBT"
-        string domain_id "Domaine officiel"
-        string topic_id "Lien vers carte_des_sujets.json"
-        string question_summary "Resume reformule de l'erreur"
-        string root_cause "Lacune conceptuelle, piege d'enonce, inattention..."
-        string action_to_review "Lecons ou doc a revoir"
-        int resolved "0 (a revoir) ou 1 (maitrise)"
-        int is_demo "0 (reel) ou 1 (DEMO)"
-        string created_at
-    }
-    FLASHCARDS {
-        string id PK
-        string topic_id "Sujet technique rattache"
-        string cert_code "CLF-C02 | DEA-C01 | DBT | INTERVIEW"
-        string front "Question ou concept"
-        string back "Reponse synthese"
-        string provenance "officielle | communaute (URL) | generee par IA et verifiee dans la documentation (date) | generee par IA non verifiee"
-        string source_url "URL et date si applicable"
-        int repetitions "Compteur de reussites consecutives SM-2"
-        int interval_days "Intervalle courant en jours"
-        real ease_factor "Facteur de facilite SM-2 (defaut 2.5)"
-        string due_date "YYYY-MM-DD"
-        string last_reviewed_at
-        int is_demo "0 (reel) ou 1 (DEMO)"
-        string created_at
-    }
-    SETTINGS {
-        string key PK
-        string value_json
-        string updated_at
-    }
-```
-
-### Règles de Migration et Intégrité
-- Au démarrage du serveur, `runMigrations(db)` vérifie les versions présentes dans `schema_migrations` et exécute dans une transaction SQLite atomique toute migration non encore appliquée.
-- En Phase 3 et Phase 4, l'ajout des tables `code_submissions` (exercices SQL/Python) et `interview_simulations` se fera via la migration `v2` sans toucher aux tables `v1`.
+**Utilisateur (SQLite) :** états des tâches et historique, leçons cochées, séances, examens blancs, journal d'erreurs, flashcards, réglages, progression Prépa IA, écoutes de podcasts, simulations d'entretien, tentatives de compétences.
 
 ---
 
-## 4. Moteurs Métier et Algorithmes Clés
+## 3. Migrations SQLite (`src/server/db.ts`)
 
-### 4.1 Calcul de Progression Pondérée (`src/domain/progression.ts`)
-- Chaque cours Udemy possède dans `catalogue_formations.json` des éléments de type `lec` (vidéo avec durée en minutes), `quiz` (durée estimée dans `meta.quiz_minutes` : 10 à 15 min) et `ex` (durée estimée dans `meta.exercise_minutes` : 20 à 30 min), ainsi qu'un facteur multiplicateur de temps d'étude actif (`meta.time_factors` : `1.15` pour Merico, `1.4` pour Maarek et Toth, `1.3` pour Nikolai, `1.2` pour Weigel).
-- La progression d'un cours, d'un bloc ou d'une certification est **pondérée par les minutes réelles estimées**, et non par un simple comptage naïf du nombre de leçons :
-  $$\text{Progression (\%)} = \frac{\sum_{i \in \text{terminés}} \text{minutes\_estimées}(i)}{\sum_{i \in \text{périmètre}} \text{minutes\_estimées}(i)} \times 100$$
-- Pour les certifications globales (CLF-C02, DEA-C01, dbt), l'indicateur combine :
-  1. La progression pondérée en minutes sur le cours principal (et les blocs indispensables).
-  2. La progression pondérée des tâches hebdomadaires du planning (`task_states`).
+Chaque migration est appliquée une seule fois, dans une transaction, et inscrite dans `schema_migrations`. Elles s'exécutent à la création du `LocalSqliteStore` (au démarrage en local, à la première requête du Durable Object en ligne), et non plus à chaque requête depuis D-30.
 
-### 4.2 Moteur de Replanification Sans Dette (`src/domain/rescheduler.ts`)
-Implémente la spécification corrigée de `docs/05_planning_entretiens_et_replanification.md` :
-1. **Plafond strict (Principe 1) :** `max_weekly_minutes = 660` (11 h) en semaine normale, `360` (6 h) en semaine allégée (`light_week = true`, semaines 7 de Noël et 8 du Nouvel An).
-2. **Priorité à l'examen le plus proche (Principe 2 corrigé) :** Les tâches à replanifier sont triées selon la phase en cours (`getTaskExamPriorityRank`) : semaines 1 à 7, `CLF-C02` (22 janv. 2027) > `dbt` > Liora > Entretiens ; semaines 8 à 12, `dbt` (26 févr. 2027) > Liora > Entretiens ; ensuite examens (Docker DCA) > Liora > Entretiens > formations Udemy. La `DEA-C01` est mise de côté. Les bornes viennent de `src/domain/phases.ts` (D-27).
-3. **Sacrifice des Bonus en premier (Principe 3) :** En cas de dépassement du plafond ou de retard, toutes les tâches `bonus` de la semaine courante et des semaines d'absorption passent automatiquement au statut `skipped` avant toute compression du socle `core`.
-4. **Compression proportionnelle des chapitres d'entretien (Principe 4 corrigé) :** Au lieu d'une durée fixe arbitraire de 15 minutes, lorsqu'une tâche d'entretien doit être compressée en « mode fiche mémo » pour tenir dans le plafond après purge des bonus, sa durée est multipliée par un facteur de compression configurable (par défaut `0.5`, soit 50 % de la durée initiale, avec un plancher minimal de `15` minutes et un plafond de `30` minutes par fiche condensée).
-5. **Explicabilité totale :** Chaque exécution retourne un journal structuré (`changes[]` et `explanation_fr`) expliquant à l'utilisateur quelles tâches bonus ont été sacrifiées, quelles tâches Core ont été déplacées et dans quelle semaine, et quel est le nouveau total d'heures de chaque semaine impactée.
+| Version | Nom | Rôle |
+| :--- | :--- | :--- |
+| 1 | `v1_initial_schema` | Tables de base |
+| 2, 3 | `v2_reset_zero_initial_progress`, `v3_force_zero_and_clean_test_artifacts` | Départ à 0 % |
+| 4, 5 | `v4_interview_prep_tables`, `v5_purge_star_and_refresh_interview_tasks` | Tables d'entretien, retrait STAR |
+| 6 à 10 | `v6` à `v10` | Recalages successifs du planning (dbt, Snowflake, dates réelles, durées Udemy, semaine perdue) |
+| 11 | `v11_full_reset_new_plan` | Remise à zéro D-27 |
+| 12 | `v12_prepa_ia_and_interview_plan` | Table `prepa_ia_progress`, nouveau planning entretiens (D-28) |
+| 13 | `v13_task_priority_override` | Colonne `priority_override` (bonus promu en tâche principale, D-30) |
+| 14 | `v14_docker_dca_exam_date` | Date d'examen Docker DCA dans les réglages existants (D-32) |
 
-### 4.3 Moteur de Répétition Espacée SM-2 (`src/domain/spacedRepetition.ts`)
-- Implémente l'algorithme **SM-2 (SuperMemo 2)** avec 4 niveaux de réponse :
-  - `0 (À revoir / Oublié)` : réinitialise `repetitions = 0` et `interval_days = 1`.
-  - `3 (Difficile)` : incrémente `repetitions`, réduit légèrement `ease_factor` (plancher `1.3`), calcule le prochain intervalle.
-  - `4 (Correct)` : progression standard ($1\text{ j} \rightarrow 6\text{ j} \rightarrow \text{round}(I \times EF)$).
-  - `5 (Facile)` : augmente `ease_factor` et espace davantage la prochaine révision.
-- **Règle d'intégrité :** Une carte ou une notion n'est considérée comme « Maîtrisée » que lorsque `repetitions >= 3` et `interval_days >= 14` (jamais parce qu'un cours vidéo a été coché).
-- **Traçabilité obligatoire :** Toute carte créée exige l'une des 4 étiquettes de provenance : `officielle`, `communauté (URL)`, `générée par IA et vérifiée dans la documentation (date)` ou `générée par IA non vérifiée`.
+La sauvegarde JSON (`exportBackup` / `importBackup`, validée par `src/domain/backupValidator.ts`) couvre toutes les tables utilisateur. Les champs ajoutés après coup sont facultatifs : une ancienne sauvegarde reste valide.
 
 ---
 
-## 5. Sauvegarde, Restauration et Gestion des Données DÉMO
+## 4. Moteurs métier (`src/domain`)
 
-1. **Export JSON daté :** Génère un fichier `sauvegarde-prep-cdi-YYYY-MM-DD.json` contenant une enveloppe typée :
-   - `schema_version` (`1`), `exported_at` (ISO 8601), `app` (`pack-antigravity-prep-cdi`), et l'intégralité des tables utilisateur (`lesson_progress`, `task_states`, `task_history`, `study_sessions`, `mock_exams`, `error_journal`, `flashcards`, `settings`).
-2. **Import avec validation stricte :** Avant toute écriture en base, `validateBackupPayload()` vérifie la structure, la version du schéma, les types de chaque tableau et les contraintes d'énumération (statuts, étiquettes de provenance). Si le fichier est valide, la restauration s'exécute dans une transaction atomique SQLite (`BEGIN IMMEDIATE ... COMMIT`).
-3. **Rappel hebdomadaire de sauvegarde :** Le tableau de bord compare la date courante à `settings.last_backup_at` et affiche une bannière d'alerte dès que plus de 7 jours se sont écoulés sans sauvegarde exportée.
-4. **Isolation des données DÉMO :** Par défaut, l'application démarre avec **zéro résultat fictif** (aucun examen blanc pré-rempli, aucune séance d'étude fictive). Si l'utilisateur souhaite tester visuellement les graphiques ou la répétition espacée, un bouton explicite en Réglages permet d'injecter un jeu d'essai dont chaque enregistrement porte `is_demo = 1` et un badge visuel `[DÉMO]`, supprimable en un seul clic (`DELETE FROM ... WHERE is_demo = 1`) sans toucher aux vraies données.
-
----
-
-## 6. Préparation de l'Architecture pour les Phases 3 et 4 (Web Workers)
-
-Le dossier `src/workers/` définit dès la Phase 2 l'architecture d'exécution isolée pour les futurs moteurs d'exercices interactifs :
-- `src/workers/types.ts` : Contrats de messages typés (`WorkerRequest`, `WorkerResponse`, `SqlExecutionResult`, `PythonExecutionResult`).
-- `src/workers/sandboxBridge.ts` : Client asynchrone côté React gérant le cycle de vie des Web Workers, les timeouts d'exécution (protection contre les boucles infinies en live coding) et l'état de chargement de **DuckDB-WASM** (SQL) et **Pyodide** (Python).
+- **Phases et examens** (`phases.ts`) : CLF-C02 (S1 à S7, examen le 22 janvier 2027), dbt (S7 à S12, 26 février), Docker DCA (S13 à S19, 16 avril). DEA-C01 mise de côté. Fin du contrat : S17 (2 avril).
+- **Tâches unifiées et replanification** (`rescheduler.ts`) : `buildUnifiedTasks` fusionne le planning et les états enregistrés ; `getWeekMaxMinutes` donne le plafond réel de chaque semaine ; `reschedulePlanning` applique les scénarios (report, semaine ratée, fatigue en semaine d'examen, score blanc faible, échec). Règles : jamais de dépassement de plafond, bonus sacrifiés en premier, aucune tâche de certification après son examen, semaines de fêtes en dernier recours (`orderedCandidateWeeks`), compression des séances d'entretien à 50 %, explication en français de chaque décision.
+- **Progression pondérée** (`progression.ts`) : par minutes estimées, par cours et par certification (dbt : Toth et Weigel ; DCA : cours Docker).
+- **Préparation aux examens** (`readiness.ts`) : indicateur « Prêt pour l'examen » à partir des examens blancs.
+- **Navigation des tâches** (`taskNavigation.ts`) : guide « Comment faire » et boutons qui ouvrent le bon écran, avec les plans d'exercices des séances d'entretien (`EXACT_INTERVIEW_PLANS`).
+- **Prépa IA** (`prepaIa.ts`) : cartes dues et nouvelles (8 par jour), SM-2, points faibles, entretien blanc.
+- **Répétition espacée** (`spacedRepetition.ts`) : SM-2, carte maîtrisée si `repetitions >= 3` et `interval_days >= 14`.
+- **Simulateur et compétences** (`interviewSimulator.ts`, `competencies.ts`, D-33) : sélection des questions par rôle et par niveau, 20 compétences avec leur lieu d'entraînement.
+- **Podcasts** (`podcastSchedule.ts`), **SQL** (`sqlDatasets.ts`, `sqlComparison.ts`), **dates** (`dates.ts`, date effective et date simulée).
 
 ---
 
-## 7. Arborescence du Projet
+## 5. Interface (`src/App.tsx`, `src/ui`, `src/components`)
+
+- **Coque** : 9 destinations (`src/ui/navigation.ts`). Cinq principales dans la barre du bas sur téléphone ou le rail latéral sur PC (Aujourd'hui, Planning, Cours, Pratique, Podcasts), quatre dans le menu profil (Révision, Journal, Compétences, Réglages). Les cibles des tâches (`TaskNavigationTarget`) sont traduites par `resolveTarget()`.
+- **Écrans** : `DashboardView` (Aujourd'hui), `PlanningView`, `CoursHubView` (certifications CLF-C02 et dbt, Udemy, Snowflake, école Liora), `InterviewsHubView` (Pratique : Prépa IA, cours d'entretien, SQL, Python, simulateur), `CoursesView` (podcasts), `CompetencyMatrixView`, `SpacedRepetitionView`, `SessionsView`, `SettingsView`.
+- **Composants partagés** : `TaskCard`, `DocBrowser`, `MarkdownViewer`, `PodcastPlayerBar`.
+- **Thème** : `src/ui/theme.ts` et variables CSS des deux thèmes dans `src/index.css`.
+
+---
+
+## 6. Tests et contrôles
+
+- `npm test` : tests unitaires Vitest (`tests/unit`), dont un fichier par décision récente (`planD27.test.ts` à `planD33.test.ts`), l'exécution des 49 solutions Python et les tests du Worker (`worker/access.ts`).
+- `npx playwright test` : parcours de bout en bout (`tests/e2e`), sur une base e2e recréée à chaque lancement.
+- `npm run typecheck:all` : génère le paquet de contenu, puis vérifie les types de l'appli et du Worker.
+- `npm run cloud:build` puis `npx wrangler deploy --dry-run` : vérification du paquet en ligne avant déploiement.
+
+---
+
+## 7. Arborescence utile
 
 ```text
-pack-antigravity-prep-cdi/
-├── data/                                 # Données statiques de référence (lecture seule)
-│   ├── catalogue_formations.json         # 5 cours Udemy (~1 300 leçons) + AWS Skill Builder
-│   ├── planning_hebdo.json               # Planning certifications et formations (26 semaines, D-27)
-│   ├── planning_entretiens.json          # Planning entretiens (26 semaines, 2 350 min)
-│   ├── carte_des_sujets.json             # Correspondance sujets techniques <-> leçons
-│   ├── skillbuilder_aws.json             # Ressources officielles AWS Skill Builder
-│   ├── planning_hebdo_lisible.md         # Version lisible du planning
-│   └── programme_cible_chapitres.md      # Liste cible initiale des chapitres
-├── docs/                                 # Documentation d'ingénierie et rapports
-│   ├── 01_verification_examens.md        # Programmes officiels vérifiés (CLF, DEA v1.1, dbt)
-│   ├── 02_analyse_marche.md              # Analyse du marché CDI Data/AI
-│   ├── 03_sources_entretiens.md          # Sources d'autorité entretiens
-│   ├── 04_programme_pedagogique.md       # Programme pédagogique calibré
-│   ├── 05_planning_entretiens_et_replanification.md # Spécification replanification
-│   ├── 06_bibliotheque_ressources.json   # Bibliothèque de sources JSON
-│   ├── ARCHITECTURE.md                   # Présent document d'architecture
-│   ├── DECISIONS.md                      # Registre des décisions techniques et pédagogiques
-│   ├── GUIDE_UTILISATEUR.md              # Guide d'installation et d'utilisation quotidienne
-│   ├── HYPOTHESES.md                     # Registre des hypothèses
-│   ├── RAPPORT_PHASE_1.md                # Rapport de la Phase 1
-│   └── RAPPORT_PHASE_2.md                # Rapport final de la Phase 2
-├── storage/                              # Stockage persistant local (créé automatiquement)
-│   └── user_data.sqlite                  # Base de données SQLite locale de l'utilisateur
-├── src/
-│   ├── domain/                           # Logique métier pure (testée unitairement)
-│   │   ├── types.ts                      # Modèles de données partagés Client/Serveur
-│   │   ├── progression.ts                # Calculs de progression pondérée par les minutes
-│   │   ├── rescheduler.ts                # Moteur de replanification dynamique (6 scénarios)
-│   │   ├── spacedRepetition.ts           # Algorithme SM-2 et règles de maîtrise
-│   │   ├── readiness.ts                  # Évaluation de préparation aux 3 examens
-│   │   └── backupValidator.ts            # Validation de schéma d'import/export JSON
-│   ├── server/                           # Backend local Node.js + SQLite
-│   │   ├── db.ts                         # Connexion node:sqlite, schéma v1 et migrations
-│   │   ├── api.ts                        # Routeur REST (/api/*) et logique de persistance
-│   │   └── standalone.ts                 # Point d'entrée serveur autonome
-│   ├── workers/                          # Préparation Phases 3 & 4 (SQL & Python)
-│   │   ├── types.ts                      # Interfaces des Web Workers DuckDB-WASM & Pyodide
-│   │   └── sandboxBridge.ts              # Gestionnaire de workers avec timeout d'exécution
-│   ├── components/                       # Composants d'interface React (Mode sombre, FR)
-│   │   ├── DashboardView.tsx             # 1. Tableau de bord hebdomadaire et comptes à rebours
-│   │   ├── PlanningView.tsx              # 2 & 3. Planning Semaine/Mois + Replanification
-│   │   ├── CoursesView.tsx               # 4. Suivi des 5 cours Udemy (blocs, plages, leçons)
-│   │   ├── CertificationsView.tsx        # 5. Espaces CLF-C02, DEA-C01 et dbt + Blancs + Erreurs
-│   │   ├── SessionsView.tsx              # 6. Journal des séances (minuteur + saisie + bilan)
-│   │   ├── SpacedRepetitionView.tsx      # 7. Répétition espacée SM-2 et création de cartes
-│   │   └── SettingsView.tsx              # 8. Réglages, Sauvegarde/Restauration, Démo
-│   ├── App.tsx                           # Navigation principale (clavier + responsive)
-│   ├── apiClient.ts                      # Client HTTP typé pour l'API locale
-│   ├── index.css                         # Design system sobre et moderne en mode sombre
-│   └── main.tsx                          # Point d'entrée React
-├── tests/
-│   ├── unit/                             # Tests unitaires Vitest
-│   │   ├── progression.test.ts           # Tests du calcul pondéré par les minutes
-│   │   ├── rescheduler.test.ts           # Tests des 6 scénarios chiffrés recalculés
-│   │   ├── spacedRepetition.test.ts      # Tests SM-2 et règle de non-maîtrise automatique
-│   │   └── backupValidator.test.ts       # Tests d'export, validation et restauration
-│   └── e2e/                              # Tests de bout en bout Playwright
-│       └── app.spec.ts                   # Parcours complet dans un vrai navigateur Chromium
-├── demarrer.bat                          # Script de lancement en un clic sous Windows
-├── package.json                          # Dépendances et scripts (npm run start, test, test:e2e)
-├── playwright.config.ts                  # Configuration Playwright
-├── tsconfig.json                         # Configuration TypeScript stricte
-└── vite.config.ts                        # Configuration Vite + plugin API SQLite local
+data/                  planning, catalogue, ressources (statique)
+content/               certifications, cours et exercices d'entretien, Prépa IA (statique)
+docs/                  décisions, guide, audits, déploiement ; docs/archive/ pour l'historique
+public/audios/         podcasts en local (non suivis par Git)
+scripts/               génération du paquet cloud, envoi des audios, validation du contenu
+scripts/archive/       scripts ponctuels de génération de contenu (historique)
+src/domain/            logique métier pure (testée)
+src/server/            API, base SQLite, bacs à sable, sources de contenu
+src/sandbox/           Python dans le navigateur (Pyodide)
+src/components/, src/ui/  interface
+storage/               base locale (ignorée par Git, dossier gardé par .gitkeep)
+tests/unit/, tests/e2e/   tests
+worker/                Worker Cloudflare, Durable Object, accès, sql.js
 ```
-
----
-
-## Mode Cloud (Cloudflare, novembre 2026)
-
-Le même code métier tourne aussi en ligne pour l'usage mobile : Worker Cloudflare `prep-cdi` (interface + API), base SQLite hébergée dans un Durable Object (mêmes migrations), podcasts dans le bucket R2 privé `prep-cdi-audios`, accès protégé par Cloudflare Access. Détails, procédure et invariants : `docs/DEPLOIEMENT_CLOUD.md` et section 5 de `AGENTS.md`.
-
-## Interface (refonte de novembre 2026, décision D-20)
-
-- **Coque** : `src/App.tsx` gère 9 destinations (`src/ui/navigation.ts`). Les 5 principales sont dans la barre du bas (téléphone, moins de 768 px) ou le rail latéral (tablette et PC) ; les 4 secondaires dans le menu profil. Les cibles de tâches (`TaskNavigationTarget`, format historique) sont traduites par `resolveTarget()`.
-- **Écrans** : `DashboardView` (Aujourd'hui), `PlanningView`, `CoursHubView` (qui regroupe `CertificationsView` pour CLF-C02, dbt et DEA-C01 mise de côté, `CoursesView` en mode `snowflake` ou `udemy` et `LioraView` pour les sprints de l'école), `InterviewsHubView` (Pratique), `CoursesView` en mode `podcasts`.
-- **Composants partagés** : `TaskCard` (carte de tâche commune à Aujourd'hui et au Planning), `DocBrowser` (liste plus lecture, repliable sur téléphone), `MarkdownViewer` (rendu Markdown commun : listes, tableaux défilants, encadrés, code), `PodcastPlayerBar` (mini-lecteur persistant et lecteur plein écran).
-- **Thème** : `src/ui/theme.ts` et le script en tête de `index.html` (appliqué avant le premier rendu). Les variables des deux thèmes sont dans `src/index.css` ; ajouter une couleur, c'est ajouter une variable dans les deux blocs `[data-theme]`.

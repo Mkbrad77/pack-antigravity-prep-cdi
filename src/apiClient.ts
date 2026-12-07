@@ -31,7 +31,6 @@ import { CertWeightedProgress, CourseProgressStats } from './domain/progression'
 import { CertReadinessEvaluation } from './domain/readiness';
 import { RescheduleChange, RescheduleTrigger, WeekLoadSummary } from './domain/rescheduler';
 import { ReviewGrade } from './domain/spacedRepetition';
-import { EngineStatusSummary, SandboxEngineType } from './workers/types';
 import type { PrepaIaContent, PrepaProgressMap } from './domain/prepaIa';
 import { ClientExecutionRequest, runPythonInBrowser } from './sandbox/pythonInBrowser';
 
@@ -71,7 +70,6 @@ export interface AppStateResponse {
   /** 'cloud' quand l'appli tourne sur Cloudflare (mobile), 'local' sur le PC. */
   runtimeMode?: 'local' | 'cloud';
   hasDemoData: boolean;
-  workersStatus: Record<SandboxEngineType, EngineStatusSummary>;
   dbPath: string;
 }
 

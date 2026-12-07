@@ -1,165 +1,17 @@
 import { BarChart3 } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
-import { fetchCompetenciesStatus } from '../apiClient';
+import { fetchCompetenciesStatus, fetchPythonExercises } from '../apiClient';
 import { CompetencyStatus } from '../domain/types';
+import { ALL_COMPETENCIES, competencyPracticeTarget } from '../domain/competencies';
+import { TaskNavigationTarget } from '../domain/taskNavigation';
 
-interface CompetencyDef {
-  id: string;
-  domain: 'DE' | 'AIE' | 'COMMON';
-  name: string;
-  description: string;
-  recommendedCategory: string;
+interface CompetencyMatrixViewProps {
+  /** Ouvre l'endroit où s'entraîner (D-33). Absent : pas de bouton. */
+  onNavigate?: (target: TaskNavigationTarget) => void;
 }
 
-const ALL_COMPETENCIES: CompetencyDef[] = [
-  // Data Engineering
-  {
-    id: 'sql_analytics',
-    domain: 'DE',
-    name: 'SQL analytique et fonctions de fenêtrage',
-    description: 'Maîtrise de ROW_NUMBER, RANK, LAG/LEAD, agrégation glissante et anti-joins.',
-    recommendedCategory: 'sql',
-  },
-  {
-    id: 'sql_modeling',
-    domain: 'DE',
-    name: 'Modélisation dimensionnelle et Kimball',
-    description: 'Tables de faits, dimensions à variation lente (SCD Type 1/2), schémas en étoile.',
-    recommendedCategory: 'sql',
-  },
-  {
-    id: 'python_pandas_polars',
-    domain: 'DE',
-    name: 'Manipulation de données Python (Pandas & Polars)',
-    description: 'Transformations vectorisées, groupby, gestion des types et de la mémoire.',
-    recommendedCategory: 'python_pandas_polars',
-  },
-  {
-    id: 'python_distributed',
-    domain: 'DE',
-    name: 'Calcul distribué et Spark',
-    description: 'Partitionnement, avoidance des shuffles, optimisation des joins broadcastés.',
-    recommendedCategory: 'python_distributed',
-  },
-  {
-    id: 'de_lakehouse',
-    domain: 'DE',
-    name: 'Architecture Lakehouse & Formats ouverts',
-    description: 'Apache Iceberg, Delta Lake, Parquet, ACID transactions sur S3.',
-    recommendedCategory: 'cours_de',
-  },
-  {
-    id: 'de_dbt',
-    domain: 'DE',
-    name: 'Transformations dbt & Tests de données',
-    description: 'Modèles ref(), sources, tests génériques, tests singuliers et snapshots.',
-    recommendedCategory: 'cours_de',
-  },
-  {
-    id: 'de_streaming',
-    domain: 'DE',
-    name: 'Ingestion en continu & Streaming (Kafka, Kinesis)',
-    description: 'Sémantiques de livraison (at-least-once, exactly-once), fenêtrage temporel.',
-    recommendedCategory: 'cours_de',
-  },
-  {
-    id: 'de_data_quality',
-    domain: 'DE',
-    name: 'Data Quality & Circuit Breakers',
-    description: 'Détection d\'anomalies en amont, circuit breakers, fraîcheur des données.',
-    recommendedCategory: 'cours_de',
-  },
-  {
-    id: 'de_cloud_aws',
-    domain: 'DE',
-    name: 'Services Cloud AWS Data (S3, Glue, Athena, Redshift)',
-    description: 'Architecture serveur, IAM, KMS, optimisation des requêtes Athena/Redshift.',
-    recommendedCategory: 'cours_de',
-  },
-
-  // AI Engineering & LLM
-  {
-    id: 'aie_rag',
-    domain: 'AIE',
-    name: 'Architecture RAG & Vector Search',
-    description: 'Chunking adapté, recherche hybride (BM25 + Dense), reranking et récupération.',
-    recommendedCategory: 'python_rag_embeddings',
-  },
-  {
-    id: 'aie_embeddings',
-    domain: 'AIE',
-    name: 'Modèles d\'embeddings et similarité sémantique',
-    description: 'Cosine similarity, dimensionnalité, index HNSW et compromis précision/latence.',
-    recommendedCategory: 'python_rag_embeddings',
-  },
-  {
-    id: 'aie_finetuning',
-    domain: 'AIE',
-    name: 'Fine-tuning & Adaptation de modèles (LoRA, QLoRA)',
-    description: 'PEFT, adaptation par bas rang, quantification 4-bit, instruction tuning.',
-    recommendedCategory: 'cours_aie',
-  },
-  {
-    id: 'aie_serving',
-    domain: 'AIE',
-    name: 'Servabilité et inférence LLM (vLLM, PagedAttention)',
-    description: 'KV Cache, continuous batching, quantisation FP8/AWQ, latence TTFT vs TPS.',
-    recommendedCategory: 'cours_aie',
-  },
-  {
-    id: 'aie_evaluation',
-    domain: 'AIE',
-    name: 'Évaluation des LLM (RAGAS, hallucinations)',
-    description: 'Fidélité, pertinence de la réponse, métriques sémantiques sans vérité terrain.',
-    recommendedCategory: 'cours_aie',
-  },
-  {
-    id: 'aie_guardrails',
-    domain: 'AIE',
-    name: 'Sécurité des LLM et guardrails',
-    description: 'Protection contre l\'injection de prompt, filtrage PII et contrôle des sorties.',
-    recommendedCategory: 'cours_aie',
-  },
-  {
-    id: 'aie_agents',
-    domain: 'AIE',
-    name: 'Agents autonomes & Function Calling (ReAct)',
-    description: 'Boucle raisonnement-action, appel d\'outils JSON et gestion d\'état.',
-    recommendedCategory: 'cours_aie',
-  },
-
-  // Fondamentaux & Software Engineering
-  {
-    id: 'python_algo_data',
-    domain: 'COMMON',
-    name: 'Algorithmique & Structures de données Python',
-    description: 'Complexité O(N), hash maps, tas (heap), deux pointeurs, parcours de graphes.',
-    recommendedCategory: 'python_algo_data',
-  },
-  {
-    id: 'python_concurrency',
-    domain: 'COMMON',
-    name: 'Concurrence & Asynchronisme (asyncio, threads)',
-    description: 'Event loop, coroutines, thread pool pour I/O bound vs multi-process pour CPU.',
-    recommendedCategory: 'python_concurrency',
-  },
-  {
-    id: 'software_engineering',
-    domain: 'COMMON',
-    name: 'Pratiques Software Engineering (Tests, CI/CD, Git)',
-    description: 'Tests unitaires, fixtures, typage strict, Clean Architecture et observabilité.',
-    recommendedCategory: 'cours_software',
-  },
-  {
-    id: 'system_design_architecture',
-    domain: 'COMMON',
-    name: 'System Design et conception d\'architecture Data/AI',
-    description: 'Dimensionnement, arbitrages batch vs streaming, haute disponibilité, SLA, coûts et gouvernance.',
-    recommendedCategory: 'simulateur',
-  },
-];
-
-export const CompetencyMatrixView: React.FC = () => {
+export const CompetencyMatrixView: React.FC<CompetencyMatrixViewProps> = ({ onNavigate }) => {
+  const [pythonExercises, setPythonExercises] = useState<Array<{ id: string; category: string }>>([]);
   const [competenciesStatus, setCompetenciesStatus] = useState<Record<string, CompetencyStatus>>({});
   const [loading, setLoading] = useState<boolean>(true);
   const [filterDomain, setFilterDomain] = useState<'ALL' | 'DE' | 'AIE' | 'COMMON'>('ALL');
@@ -176,6 +28,15 @@ export const CompetencyMatrixView: React.FC = () => {
         setLoading(false);
       });
   }, []);
+
+  useEffect(() => {
+    if (!onNavigate) return;
+    fetchPythonExercises()
+      .then((list) => setPythonExercises(list.map((e) => ({ id: e.id, category: e.category }))))
+      .catch(() => setPythonExercises([]));
+  }, [onNavigate]);
+
+  const outOfPlanCount = ALL_COMPETENCIES.filter((c) => c.outOfPlan).length;
 
   const filtered = ALL_COMPETENCIES.filter((c) => {
     if (filterDomain === 'ALL') return true;
@@ -210,7 +71,7 @@ export const CompetencyMatrixView: React.FC = () => {
               <span>Matrice de validation des compétences clés</span>
             </h2>
             <div className="muted" style={{ fontSize: '0.85rem', marginTop: '0.2rem' }}>
-              Suivi objectif de maîtrise des 20 compétences requises pour décrocher un CDI Data Engineer ou AI Engineer.
+              Suivi objectif de maîtrise des {ALL_COMPETENCIES.length} compétences clés pour un CDI Data Engineer ou AI Engineer ({ALL_COMPETENCIES.length - outOfPlanCount} au planning, {outOfPlanCount} hors planning).
             </div>
           </div>
 
@@ -345,6 +206,11 @@ export const CompetencyMatrixView: React.FC = () => {
                 </div>
 
                 <h3 style={{ margin: '0 0 0.35rem 0', fontSize: '0.95rem', color: 'var(--text-primary)' }}>{comp.name}</h3>
+                {comp.outOfPlan && (
+                  <span className="badge badge-neutral" style={{ fontSize: '0.75rem', marginBottom: '0.35rem', display: 'inline-block' }}>
+                    Hors planning (D-28)
+                  </span>
+                )}
                 <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{comp.description}</p>
               </div>
 
@@ -379,8 +245,18 @@ export const CompetencyMatrixView: React.FC = () => {
 
                 {status?.lastRecordedAt && (
                   <div className="muted" style={{ fontSize: '0.75rem' }}>
-                    Dernière pratique : {new Date(status.lastRecordedAt).toLocaleDateString()}
+                    Dernière pratique : {new Date(status.lastRecordedAt).toLocaleDateString('fr-FR')}
                   </div>
+                )}
+                {onNavigate && (
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-secondary"
+                    style={{ alignSelf: 'flex-start', marginTop: '0.35rem' }}
+                    onClick={() => onNavigate(competencyPracticeTarget(comp, pythonExercises))}
+                  >
+                    S'entraîner
+                  </button>
                 )}
               </div>
             </div>

@@ -8,11 +8,11 @@ Un seul Worker Cloudflare (`prep-cdi`) sert l'interface, exécute l'API avec **l
 
 | Élément | Mode local (PC) | Mode cloud (mobile) |
 | :--- | :--- | :--- |
-| Interface | Vite, `http://localhost:5173` | Worker Cloudflare, `https://prep-cdi.<ton-sous-domaine>.workers.dev` |
+| Interface | Vite, `http://127.0.0.1:5173` (ce PC uniquement) | Worker Cloudflare, `https://prep-cdi.<ton-sous-domaine>.workers.dev` |
 | Données | `storage/user_data.sqlite` | SQLite d'un Durable Object (même schéma, mêmes migrations) |
 | Podcasts | `public/audios/...` | Bucket R2 `prep-cdi-audios` (mêmes dossiers, mêmes noms) |
 | SQL (entretiens) | `node:sqlite` | sql.js (même moteur SQLite, 105/105 solutions validées) |
-| Python (entretiens) | `python` du PC | Pyodide dans le navigateur (5 exercices à threads : PC uniquement) |
+| Python (entretiens) | `python` du PC | Pyodide dans le navigateur (1 exercice à threads, py-050 : PC uniquement) |
 
 Le mode local continue de fonctionner exactement comme avant.
 
@@ -51,9 +51,10 @@ Pré-requis : Node.js 22.3 ou plus récent, le projet à jour sur la branche `fe
 ## Vérifications avant chaque déploiement
 
 ```bash
-npm test                                   # tests unitaires (54)
-npx tsc --noEmit -p worker/tsconfig.json   # typage du Worker
-npx wrangler deploy --dry-run              # bundle sans import Node, taille < 3 Mo compressé
+npm test                        # tests unitaires (dont les 49 solutions Python et le Worker)
+npx playwright test             # parcours de bout en bout
+npm run typecheck:all           # paquet de contenu, puis types de l'appli et du Worker
+npx wrangler deploy --dry-run   # paquet sans import Node, environ 1,1 Mo compressé
 ```
 
 ## Limites connues

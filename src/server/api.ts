@@ -19,7 +19,6 @@ import {
   ReviewGrade,
 } from '../domain/spacedRepetition';
 import { validateBackupPayload } from '../domain/backupValidator';
-import { sandboxBridge } from '../workers/sandboxBridge';
 import { CertCode, CourseKey, PodcastEpisode } from '../domain/types';
 import { executeSqlSandbox } from './sqlSandbox';
 import { buildPythonHarness } from './pythonHarness';
@@ -178,7 +177,6 @@ export function buildFullAppStatePayload(store: LocalSqliteStore, rt: ApiRuntime
     networkUrls: rt.networkUrls(),
     runtimeMode: rt.mode,
     hasDemoData,
-    workersStatus: sandboxBridge.getEnginesStatus(),
     dbPath: store.dbPath,
   };
 }

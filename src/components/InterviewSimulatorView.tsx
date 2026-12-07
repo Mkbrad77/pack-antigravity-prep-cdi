@@ -8,6 +8,7 @@ import {
   apiClient,
 } from '../apiClient';
 import { InterviewQuestionItem, InterviewSimulationRecord } from '../domain/types';
+import { selectSimulatorQuestions, SIMULATOR_CASE_STUDY, SIMULATOR_ROLE_SUMMARY } from '../domain/interviewSimulator';
 
 interface SimulatorConfig {
   role: 'DE' | 'AIE' | 'COMMON';
@@ -80,21 +81,15 @@ export const InterviewSimulatorView: React.FC = () => {
   }, [timerActive]);
 
   const startSimulation = () => {
-    // Filtrer les questions selon le role et le niveau
+    // Filtrer les questions selon le rôle et le niveau choisi (D-33)
     const count = config.mode === 'full' ? 10 : 5;
-    const pool = allQuestions.filter((q) => {
-      // D-29 : les questions MLE (ML Engineer) et DS (Data Science) rejoignent le parcours AI Engineer.
-      if (config.role === 'DE') {
-        return q.role === 'DE' || q.role === 'COMMON';
-      } else if (config.role === 'AIE') {
-        return q.role === 'AIE' || q.role === 'MLE' || q.role === 'DS' || q.role === 'COMMON';
-      }
-      return true;
-    });
-
-    // Melanger et selectionner
-    const shuffled = [...pool].sort(() => 0.5 - Math.random());
-    setTechnicalQuestions(shuffled.slice(0, count));
+    const selection = selectSimulatorQuestions(allQuestions, config.role as 'DE' | 'AIE', config.seniority, count);
+    setTechnicalQuestions(selection.questions);
+    setNotice(
+      selection.completedWith.length
+        ? `Pas assez de questions de niveau ${config.seniority} : la série est complétée avec le niveau ${selection.completedWith.join(' puis ')}.`
+        : ''
+    );
 
     setElapsedSeconds(0);
     setTimerActive(true);
@@ -299,7 +294,7 @@ export const InterviewSimulatorView: React.FC = () => {
                     Data Engineer
                   </div>
                   <div className="muted" style={{ fontSize: '0.75rem', marginTop: '0.35rem', lineHeight: 1.4 }}>
-                    Pipelines ETL/ELT, SQL avancé, Spark, Lakehouse, dbt, modélisation Kimball et observabilité.
+                    {SIMULATOR_ROLE_SUMMARY.DE}
                   </div>
                 </button>
 
@@ -587,9 +582,7 @@ export const InterviewSimulatorView: React.FC = () => {
               # SUJET DE L'ÉTUDE DE CAS :
             </div>
             <p style={{ margin: 0 }}>
-              {config.role === 'DE'
-                ? "Concevoir un pipeline d'ingestion et de transformation de logs IoT (50M événements/jour) vers Snowflake et un Lakehouse Iceberg. Définir le partitionnement, la stratégie anti-doublon et les alertes de fraîcheur."
-                : "Concevoir une architecture RAG multi-documents pour 100 000 contrats PDF d'entreprise. Définir la stratégie de chunking, le modèle d'embeddings, le reranking et le pipeline d'évaluation des hallucinations."}
+              {SIMULATOR_CASE_STUDY[config.role === 'DE' ? 'DE' : 'AIE']}
             </p>
           </div>
 

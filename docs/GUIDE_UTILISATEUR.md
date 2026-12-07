@@ -1,6 +1,6 @@
 # Guide d'utilisation quotidien : Cockpit Préparation CDI (Data & AI Engineer)
 
-Ce guide explique comment démarrer et utiliser chaque jour votre application locale sur votre PC Windows, du 2 novembre 2026 au 2 avril 2027.
+Ce guide explique comment démarrer et utiliser chaque jour votre application, sur votre PC Windows ou sur votre téléphone (version en ligne), du lundi 7 décembre 2026 au samedi 6 juin 2027 (26 semaines, D-27 à D-33).
 
 ---
 
@@ -19,11 +19,11 @@ Vous disposez de deux façons équivalentes pour lancer l'application :
    npm run start
    ```
 
-L'application démarre sur `http://127.0.0.1:5173`. Toutes vos données personnelles sont enregistrées automatiquement dans le fichier local `storage/user_data.sqlite` (mode WAL transactionnel).
+L'application démarre sur `http://127.0.0.1:5173` et n'est accessible que depuis ce PC (D-29). Toutes vos données personnelles sont enregistrées automatiquement dans le fichier local `storage/user_data.sqlite`, qui n'est jamais envoyé sur GitHub. Sur téléphone, utilisez la version en ligne (voir `docs/DEPLOIEMENT_CLOUD.md`).
 
 ---
 
-## 2. Routine quotidienne recommandée (8h à 10h par semaine)
+## 2. Routine quotidienne recommandée (11 h par semaine jusqu'au 2 avril, 20 h ensuite)
 
 ### A. Début de séance : écran « Aujourd'hui »
 1. Vérifiez la **Semaine active** (Semaine 1 à partir du lundi 7 décembre 2026, calculée selon la date) ainsi que les **comptes à rebours** jusqu'à vos trois examens (D-27) :
@@ -32,30 +32,31 @@ L'application démarre sur `http://127.0.0.1:5173`. Toutes vos données personne
    - **Docker Certified Associate (DCA)** : vendredi 16 avril 2027 (la certification AWS DEA-C01 est mise de côté)
 2. Consultez vos tâches de la semaine, séparées en deux colonnes (**Certifications** et **Entretiens Techniques**) et hiérarchisées par priorité :
    - **CORE (obligatoire)** : à traiter en priorité absolue.
-   - **BONUS (sacrifiable)** : à faire uniquement si le bloc `core` est terminé et que la jauge hebdomadaire reste sous le plafond de 10h (600 min, ou 360 min en semaine de fêtes).
-3. Chaque tâche indique le **nom exact du cours** et les **numéros de leçons** à suivre sur Udemy ou AWS Skill Builder (exemple : `Maarek & Kane (leçons 167 à 183)`).
+   - **BONUS (sacrifiable)** : à faire uniquement si le bloc `core` est terminé et que la jauge hebdomadaire reste sous le plafond de la semaine : 11 h (660 min) jusqu'au 2 avril, 12 h en S1 et S2, 11 h 30 en S11 et S13, 6 h (360 min) aux fêtes (S3, S4), 35 h en semaine école Liora (36 h en S5), 20 h après la fin du contrat (S18 à S26). Le plafond réel de chaque semaine est affiché dans le Planning.
+3. Chaque tâche indique le **nom exact du cours** et les **numéros de leçons** à suivre sur Udemy ou AWS Skill Builder (exemple : `Merico CLF-C02 (leçons 36 à 45)`).
 
 ### B. Pendant l'étude : « Cours > Udemy » et « Journal des séances » (menu profil)
 1. Dans **5. Journal des séances**, lancez le **Chronomètre** en début de travail (ou saisissez manuellement votre durée en fin de séance, par exemple `45 min`).
 2. Dans **3. Cours Udemy & Sujets** :
    - Cochez vos leçons au fil de l'eau, ou utilisez la **validation par plage de leçons** (« Cocher les leçons 128 à 176 d'un coup ») pour mettre à jour instantanément votre progression pondérée par les minutes.
-   - Utilisez la **barre de recherche par sujet technique** (ex. `Glue`, `Kinesis`, `Athena`, `snapshots`) pour retrouver immédiatement les leçons correspondantes dans vos cours Udemy et AWS Skill Builder.
+   - Utilisez la **barre de recherche par sujet technique** (ex. `IAM`, `EC2`, `snapshots`, `Dockerfile`) pour retrouver immédiatement les leçons correspondantes dans vos cours Udemy et AWS Skill Builder.
 3. Si vous retenez un concept clé ou un piège technique pendant un cours, ouvrez **6. Répétition espacée (SM-2)** et créez une carte mémoire en sélectionnant son étiquette de provenance obligatoire.
 
 ### C. Fin de séance : validation ou replanification
 1. Retournez sur **Aujourd'hui** et cliquez sur **Terminer** en face de la tâche achevée.
-2. Si vous manquez de temps pour finir une tâche cette semaine, cliquez sur **Reporter** : le **moteur de replanification dynamique** déplace la tâche sans décaler vos 26 semaines, sacrifie d'abord les tâches `bonus` si le plafond de 600 min est atteint, ou comprime proportionnellement à 50 % un chapitre d'entretien en protégeant l'examen le plus proche.
-3. Si vous avez eu un imprévu majeur (semaine entière manquée, report d'examen CLF-C02 ou dbt, ou nouvelle tentative à J+14) ou au contraire de l'avance, ouvrez **2. Planning & Replanification** et cliquez sur le bouton du scénario correspondant : un encadré vous explique en détail chaque décision prise par l'algorithme.
+2. Si vous manquez de temps pour finir une tâche cette semaine, cliquez sur **Reporter** : le **moteur de replanification dynamique** déplace la tâche sans décaler vos 26 semaines, sacrifie d'abord les tâches `bonus` si le plafond de la semaine est atteint, ou comprime proportionnellement à 50 % un chapitre d'entretien en protégeant l'examen le plus proche. Une tâche de certification n'est jamais reportée après son examen (CLF-C02, dbt et Docker DCA), et les semaines de fêtes ne servent qu'en dernier recours (D-29 à D-32).
+3. Si vous avez eu un imprévu majeur (semaine entière manquée, report d'examen CLF-C02, dbt ou Docker DCA, ou nouvelle tentative à J+14) ou au contraire de l'avance, ouvrez **2. Planning & Replanification** et cliquez sur le bouton du scénario correspondant : un encadré vous explique en détail chaque décision prise par l'algorithme.
 
 ---
 
 ## 3. Examens blancs et indicateur « Prêt pour l'examen »
 
-Dans **Cours**, choisissez la certification (CLF-C02, dbt ou DEA-C01) :
+Dans **Cours**, choisissez la certification (CLF-C02 ou dbt ; la DEA-C01 est mise de côté et la préparation Docker DCA se fait dans le cours Udemy Docker) :
 1. Après chaque examen blanc (AWS Skill Builder, Nikolai Schuler, 6 Practice Exams Udemy, etc.), saisissez la date, la source, le score global en `%` et, si disponible, vos scores par domaine (`D1` à `D4`).
 2. L'application met à jour automatiquement l'indicateur **« Prêt pour l'examen »** :
    - **CLF-C02** : prêt dès `>= 80 %` au dernier examen blanc (seuil officiel AWS : `700/1000`).
-   - **DEA-C01** : prêt dès `>= 80 %` sur **2 examens blancs consécutifs** (seuil officiel AWS : `720/1000`).
+   - **Docker DCA** : prêt dès `>= 80 %` au dernier examen blanc (seuil de réussite : celui annoncé par Mirantis).
+   - **DEA-C01** (mise de côté) : prêt dès `>= 80 %` sur **2 examens blancs consécutifs** (seuil officiel AWS : `720/1000`).
    - **dbt** : prêt dès `>= 75 %` au dernier examen blanc (seuil officiel dbt Labs : `65 %`).
 3. Tout domaine sous le seuil est signalé en rouge. Notez chaque question ratée dans le **Journal de mes erreurs** en bas de page pour planifier la relecture des leçons correspondantes.
 
@@ -66,7 +67,7 @@ Dans **Cours**, choisissez la certification (CLF-C02, dbt ou DEA-C01) :
 Une fois par semaine (par exemple le dimanche soir) :
 1. Ouvrez **7. Réglages & Sauvegarde** et cliquez sur **Exporter mes données (JSON daté)**.
 2. Un fichier `sauvegarde-prep-cdi-YYYY-MM-DD.json` est téléchargé et affiché. Conservez-le sur une clé USB ou un dossier externe.
-3. En cas de besoin, vous pouvez importer ce fichier JSON à tout moment : l'application valide son schéma (`schema_version: 1`) avant de restaurer l'intégralité de votre progression.
+3. En cas de besoin, vous pouvez importer ce fichier JSON à tout moment : l'application valide son schéma avant de restaurer l'intégralité de votre progression (tâches, leçons, examens blancs, flashcards, Prépa IA, écoutes de podcasts, simulations et compétences).
 4. Si vous chargez des données d'exemple via le bouton **Charger des données [DÉMO]**, un bouton **Supprimer les données [DÉMO] en un clic** apparaît dans l'en-tête pour les effacer instantanément sans toucher à votre vraie progression.
 
 ---
@@ -74,11 +75,11 @@ Une fois par semaine (par exemple le dimanche soir) :
 ## 5. Règle Fondamentale : Départ à 0 % et Synchronisation Tâches - Leçons
 
 1. **Départ strict à 0 %** :
-   - L'application, le catalogue et la base SQLite locale démarrent strictement à **0 %** sur les 5 cours Udemy (Merico, Maarek/Kane, Nikolai, Toth, Weigel) et les 3 certifications.
-   - Toutes les premières leçons sont planifiées : leçons 1 à 120 de Merico en Semaine 1, leçons 121 à 199 en Semaine 2, et leçons 1 à 49 de Toth en Semaine 15.
+   - Depuis la remise à zéro du 7 décembre 2026 (D-27), l'application démarre strictement à **0 %** sur les 9 formations actives (Merico, Toth, Weigel, LLM Engineering, Docker, n8n, cahier des charges, Data Science, sprints Liora) ; Maarek et Nikolai (DEA-C01) sont mis de côté.
+   - Chaque leçon est planifiée une seule fois, dans l'ordre : Merico commence en Semaine 1, les cours dbt après l'examen CLF-C02, LLM Engineering et Docker après l'examen dbt.
    - Aucune leçon n'est considérée comme pré-acquise ou pré-cochée.
 2. **Synchronisation automatique** :
-   - Lorsque vous validez une tâche hebdomadaire de cours Udemy sur l'écran Aujourd'hui ou dans le Planning (par exemple `W01-C3` couvrant les leçons 1 à 60 de Merico), l'application coche automatiquement toutes les leçons correspondantes dans le catalogue (`lesson_progress`) et actualise immédiatement votre taux d'avancement pondéré.
+   - Lorsque vous validez une tâche hebdomadaire de cours Udemy sur l'écran Aujourd'hui ou dans le Planning (par exemple `W01-C2` couvrant les leçons 36 à 45 de Merico), l'application coche automatiquement toutes les leçons correspondantes dans le catalogue (`lesson_progress`) et actualise immédiatement votre taux d'avancement pondéré.
 
 ---
 
@@ -98,10 +99,9 @@ L'écran **Pratique** regroupe vos outils d'entraînement intensif pour réussir
 
 ### A. Simulateur d'Entretien Complet
 1. Configurez votre simulation : rôle visé (Data Engineer ou AI Engineer), niveau d'exigence (Junior, Intermédiaire, Senior) et durée (Express 15 min ou Complet 45 min).
-2. Entraînez-vous à l'oral sur le **Pitch STAR** ("Parlez-moi de vous") avec le chronomètre intégré et validez votre auto-évaluation en 5 points.
-3. Répondez au **QCM technique interactif** extrait de la banque de 309 questions officielles avec réfutations immédiates des pièges.
-4. Traitez le **cas pratique d'architecture** pour défendre vos choix de conception.
-5. Obtenez votre débriefing chiffré et injectez en un clic les questions ratées dans votre deck de répétition espacée (SRS).
+2. Répondez au **QCM technique interactif**, tiré de la banque de 309 questions au niveau choisi (complété par le niveau voisin s'il n'y a pas assez de questions, D-33), avec réfutations immédiates des pièges. Le rôle AI Engineer inclut aussi les questions ML Engineer et Data Science.
+3. Traitez le **cas pratique d'architecture** (Data Engineer : pipeline ELT Snowflake + dbt ; AI Engineer : RAG) pour défendre vos choix de conception. La présentation (« Parlez-moi de vous ») se travaille dans Pratique > Prépa IA > Discours.
+4. Obtenez votre débriefing chiffré et injectez en un clic les questions ratées dans votre deck de répétition espacée (SRS).
 
 ### B. Éditeur SQL en conditions réelles
 1. Pratiquez sur 4 jeux de données métiers réels (`ecommerce`, `streaming_events`, `hr_payroll`, `banking_fraud`) contenant des valeurs manquantes et des cas limites.
@@ -110,22 +110,19 @@ L'écran **Pratique** regroupe vos outils d'entraînement intensif pour réussir
 4. Les solutions restent masquées jusqu'à votre première tentative réelle.
 
 ### C. Exercices de Programmation Python
-1. Résolvez les 49 exercices couvrant 11 catégories (algorithmes, structures de données, décorateurs, générateurs, programmation orientée objet, concurrence, requêtes API, manipulations Pandas, transformations Spark PySpark et pipelines RAG).
-2. Exécutez votre code dans la sandbox sécurisée locale (timeout strict de 4 secondes anti-boucle).
+1. Résolvez les 49 exercices couvrant 12 catégories (algorithmes, collections, compréhensions et chaînes, générateurs, décorateurs, exceptions, typage et logging, traitement de données, qualité des données, expressions régulières, métriques ML, programmation orientée objet et un exercice de concurrence). Les solutions officielles des 49 exercices sont vérifiées par les tests (D-31).
+2. Exécutez votre code dans la sandbox sécurisée locale (4 secondes par défaut, 10 secondes au plus).
 3. Les cas limites sont validés par la suite d'assertions unitaires (`check_assert`).
 4. Débloquez les indices progressifs si vous êtes bloqué sans compromettre l'effort de recherche.
 
 ### D. Cours Condensés & Fiches de Révision
-1. Consultez les 29 fiches de cours synthétiques réparties en 4 catégories : 10 Data Engineering, 9 AI Engineering & LLM, 5 Fiches Machine Learning et 5 Fiches Génie Logiciel.
+1. Consultez les 56 chapitres d'entretien répartis en 6 modules : 10 Python, 14 SQL, 12 Data Engineering, 10 AI Engineering, 5 fiches Machine Learning et 5 fiches Génie logiciel. Chaque chapitre indique la séance du planning qui le travaille.
 2. Utilisez la barre de recherche et les tags pour retrouver instantanément un concept clé avant un entretien.
 
 ### E. Matrice de Compétences
-1. Suivez votre niveau de maîtrise sur les 20 compétences clés requises pour un poste de Data/AI Engineer.
-2. Respectez la **règle des 3 réussites sur au moins 2 sessions distinctes** pour valider durablement l'ancrage mémoriel d'une compétence.
+1. Suivez votre niveau de maîtrise sur les 20 compétences clés d'un poste de Data/AI Engineer (17 au planning, 3 marquées « Hors planning » depuis D-28 : Spark, streaming Kafka et concurrence Python).
+2. Le bouton **S'entraîner** de chaque compétence ouvre directement les bons exercices, le bon module de cours, la Prépa IA ou le simulateur (D-33).
+3. Respectez la **règle des 3 réussites sur au moins 2 sessions distinctes** pour valider durablement l'ancrage mémoriel d'une compétence.
 
-### F. Espace Projets STAR
-1. Rédigez vos 3 fiches de projets personnels ou d'alternance selon la méthode STAR (Situation, Tâche, Action, Résultat).
-2. Listez les technologies de votre stack, les points d'architecture clés à défendre et anticipez les questions pièges des recruteurs avec vos réponses préparées.
-3. Les 3 fiches sont livrées vierges de toute donnée fictive pour refléter fidèlement vos réalisations réelles.
-
-
+### F. Projets et discours
+Vos 3 projets (AURIX, Blue EnerFreeze, Zama) et votre discours de présentation sont dans **Pratique > Prépa IA > Projets** et **Discours**. L'ancien espace « Projets STAR » a été retiré (D-28).

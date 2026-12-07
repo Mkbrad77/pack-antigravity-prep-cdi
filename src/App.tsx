@@ -43,17 +43,6 @@ import {
 } from './ui/navigation';
 import { applyTheme, readStoredTheme, storeTheme, ThemeName } from './ui/theme';
 
-// Conservé pour compatibilité avec les anciens imports
-export type NavTab =
-  | 'dashboard'
-  | 'planning'
-  | 'courses'
-  | 'certifications'
-  | 'sessions'
-  | 'srs'
-  | 'settings'
-  | 'interviews';
-
 const NAV_ICONS: Record<Destination, React.ComponentType<{ size?: number; 'aria-hidden'?: boolean }>> = {
   today: Sunrise,
   planning: CalendarDays,
@@ -541,7 +530,7 @@ export const App: React.FC = () => {
             />
           )}
 
-          {dest === 'competences' && <CompetencyMatrixView />}
+          {dest === 'competences' && <CompetencyMatrixView onNavigate={handleNavigateToTarget} />}
 
           {dest === 'seances' && (
             <SessionsView state={state} activeWeek={activeWeek} onRefreshState={setState} />

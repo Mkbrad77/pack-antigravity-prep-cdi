@@ -4,9 +4,7 @@ node_modules/
 # Build output
 dist/
 
-# Local SQLite runtime lock files
-storage/*.sqlite-wal
-storage/*.sqlite-shm
+# Sauvegardes locales
 storage/backups/
 
 # Large local NotebookLM audio binaries (served locally via Wi-Fi, excluded from GitHub to avoid 100MB/repo limits)
@@ -26,6 +24,7 @@ Thumbs.db
 worker/generated/
 .r2-uploads.json
 
+# Bases SQLite locales et fichiers de verrou (jamais suivies par Git)
 storage/*.sqlite
 storage/*.sqlite-journal
 storage/*.sqlite-wal
