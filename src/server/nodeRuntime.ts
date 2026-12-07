@@ -36,6 +36,7 @@ export function autoRenameNewAudioFiles(
   const certFolders: Record<CertCode, string> = {
     'CLF-C02': 'clf-c02',
     DBT: 'dbt',
+    DCA: 'dca',
     'DEA-C01': 'dea-c01',
   };
 

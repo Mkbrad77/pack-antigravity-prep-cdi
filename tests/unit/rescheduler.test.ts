@@ -46,6 +46,7 @@ const defaultSettings: AppSettings = {
   exam_dates: {
     'CLF-C02': '2027-01-22',
     DBT: '2027-02-26',
+    DCA: '2027-04-16',
     'DEA-C01': '',
   },
   readiness_rules: DEFAULT_READINESS_RULES,

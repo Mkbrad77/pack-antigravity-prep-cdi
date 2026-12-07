@@ -85,6 +85,16 @@ const OFFICIAL_CERT_SPECS: Record<
       { id: 'S5', label: 'Section 5 : Performance, optimization, and project maintenance', weight: '15 %' },
     ],
   },
+  DCA: {
+    name: 'Docker Certified Associate (DCA)',
+    officialPassScore: 'Seuil annoncé par Mirantis',
+    passScoreNumber: 70,
+    durationQuestions: '90 min | 55 questions',
+    standardMinutes: 90,
+    hasEslOption: false,
+    verifiedSource: 'Préparation dans le cours Udemy Docker DCA (Zeal Vora)',
+    domains: [],
+  },
 };
 
 function sampleExamQuestions(bank: CertQuestion[], cert: CertCode): CertQuestion[] {

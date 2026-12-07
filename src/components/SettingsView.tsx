@@ -3,6 +3,7 @@ import { CalendarDays, Database, Download, Moon, Palette, SlidersHorizontal, Sun
 import { apiClient, AppStateResponse } from '../apiClient';
 import { BackupPayload, CourseKey } from '../domain/types';
 import { getEffectiveTodayIso } from '../domain/dates';
+import { DEFAULT_EXAM_DATES } from '../domain/phases';
 import { ThemeName } from '../ui/theme';
 
 interface SettingsViewProps {
@@ -41,6 +42,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const [clfDate, setClfDate] = useState<string>(state.settings.exam_dates['CLF-C02']);
   const [deaDate, setDeaDate] = useState<string>(state.settings.exam_dates['DEA-C01']);
   const [dbtDate, setDbtDate] = useState<string>(state.settings.exam_dates.DBT);
+  const [dcaDate, setDcaDate] = useState<string>(state.settings.exam_dates.DCA || DEFAULT_EXAM_DATES.DCA);
   const [timeFactors, setTimeFactors] = useState<Record<CourseKey, number>>(
     state.settings.time_factors
   );
@@ -65,6 +67,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         'CLF-C02': clfDate,
         'DEA-C01': deaDate,
         DBT: dbtDate,
+        DCA: dcaDate,
       },
       time_factors: timeFactors,
       readiness_rules: {
@@ -302,6 +305,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <label className="field">
                 dbt Analytics Engineering
                 <input type="date" value={dbtDate} onChange={(e) => setDbtDate(e.target.value)} />
+              </label>
+              <label className="field">
+                Docker DCA
+                <input type="date" data-testid="settings-dca-date" value={dcaDate} onChange={(e) => setDcaDate(e.target.value)} />
               </label>
               <label className="field">
                 AWS DEA-C01 (mise de côté, hors planning)

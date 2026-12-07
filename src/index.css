@@ -48,6 +48,7 @@
   /* Couleurs par certification */
   --cert-clf: #f5a524;
   --cert-dbt: #ff7a59;
+  --cert-dca: #38bdf8;
   --cert-dea: #2dd4bf;
   --cert-snow: #4cc3f5;
   --cert-udemy: #c4a5ff;
@@ -117,6 +118,7 @@
 
   --cert-clf: #b26a00;
   --cert-dbt: #c2410c;
+  --cert-dca: #0284c7;
   --cert-dea: #0f766e;
   --cert-snow: #0369a1;
   --cert-udemy: #6d35d6;

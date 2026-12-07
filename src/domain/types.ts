@@ -1,4 +1,4 @@
-export type CertCode = 'CLF-C02' | 'DEA-C01' | 'DBT';
+export type CertCode = 'CLF-C02' | 'DEA-C01' | 'DBT' | 'DCA';
 export type CourseKey =
   | 'merico'
   | 'maarek'
@@ -409,6 +409,8 @@ export interface ReadinessRuleConfig {
   dea_consecutive: number;
   dbt_min_pct: number;
   dbt_consecutive: number;
+  dca_min_pct?: number;
+  dca_consecutive?: number;
 }
 
 export interface AppSettings {

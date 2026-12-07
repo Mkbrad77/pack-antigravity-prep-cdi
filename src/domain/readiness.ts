@@ -20,6 +20,8 @@ export const DEFAULT_READINESS_RULES: ReadinessRuleConfig = {
   dea_consecutive: 2,
   dbt_min_pct: 75,
   dbt_consecutive: 1,
+  dca_min_pct: 80,
+  dca_consecutive: 1,
 };
 
 /**
@@ -53,6 +55,10 @@ export function evaluateCertificationReadiness(
     requiredMinPct = rules.dbt_min_pct;
     requiredConsecutive = rules.dbt_consecutive;
     officialPassInfo = 'Seuil officiel dbt Labs : 65 %';
+  } else if (certCode === 'DCA') {
+    requiredMinPct = rules.dca_min_pct ?? 80;
+    requiredConsecutive = rules.dca_consecutive ?? 1;
+    officialPassInfo = 'Seuil annoncé par Mirantis';
   }
 
   const ruleExplanation =

@@ -36,7 +36,7 @@ describe('Planning D-27 : remise à zéro, 26 semaines du 7 décembre 2026 au 6 
   });
 
   it('place les examens CLF-C02 (vendredi 22/01, S7), dbt (vendredi 26/02, S12) et Docker DCA, sans DEA-C01', () => {
-    expect(DEFAULT_EXAM_DATES).toEqual({ 'CLF-C02': '2027-01-22', DBT: '2027-02-26', 'DEA-C01': '' });
+    expect(DEFAULT_EXAM_DATES).toEqual({ 'CLF-C02': '2027-01-22', DBT: '2027-02-26', DCA: '2027-04-16', 'DEA-C01': '' });
     const exams = tasks.filter((t) => t.type === 'certification');
     expect(exams.map((t) => `${t.cert_code ?? 'DCA'}:S${t.original_week}`)).toEqual(['CLF-C02:S7', 'DBT:S12', 'DCA:S19']);
     expect(CERT_PHASES['CLF-C02'].examWeek).toBe(7);

@@ -9,7 +9,12 @@ import {
 } from './types';
 import { addDaysIso, CERT_PHASES, formatLongFrDate, TOTAL_WEEKS } from './phases';
 
-const CERT_NAMES: Record<CertCode, string> = { 'CLF-C02': 'CLF-C02', DBT: 'dbt Analytics Engineering', 'DEA-C01': 'DEA-C01' };
+const CERT_NAMES: Record<CertCode, string> = {
+  'CLF-C02': 'CLF-C02',
+  DBT: 'dbt Analytics Engineering',
+  DCA: 'Docker Certified Associate (DCA)',
+  'DEA-C01': 'DEA-C01',
+};
 
 function findExamTask(tasks: UnifiedTask[], certCode: CertCode): UnifiedTask | undefined {
   return tasks.find((t) => t.category === 'certification' && t.cert_code === certCode && t.type === 'certification');
@@ -83,11 +88,12 @@ export interface RescheduleResult {
   explanationFr: string[];
 }
 
-/** Cours rattachés à une certification ; les autres formations (LLM, Docker, n8n, cahier des charges, Data Science, Liora) n'en ont pas. */
+/** Cours rattachés à une certification (D-32 : Docker DCA inclus) ; les autres formations (LLM, n8n, cahier des charges, Data Science, Liora) n'en ont pas. */
 const COURSE_CERT: Partial<Record<CourseKey, CertCode>> = {
   merico: 'CLF-C02',
   toth: 'DBT',
   weigel: 'DBT',
+  docker: 'DCA',
   maarek: 'DEA-C01',
   nikolai: 'DEA-C01',
 };
@@ -106,7 +112,8 @@ export function inferCertCodeFromWeekAndTask(
 ): CertCode | undefined {
   if (courseKey) return COURSE_CERT[courseKey];
   const resUpper = (resource ?? '').toUpperCase();
-  if (resUpper.includes('LIORA') || resUpper.includes('DOCKER') || resUpper.includes('MIRANTIS')) return undefined;
+  if (resUpper.includes('LIORA')) return undefined;
+  if (resUpper.includes('DOCKER') || resUpper.includes('MIRANTIS') || /\bDCA\b/.test(resUpper)) return 'DCA';
   if (resUpper.includes('CLF') || resUpper.includes('MERICO')) return 'CLF-C02';
   if (
     resUpper.includes('DBT') ||
@@ -344,6 +351,14 @@ export function getTaskExamPriorityRank(task: UnifiedTask, currentWeek: number):
 
   if (currentWeek <= CERT_PHASES.DBT.examWeek) {
     if (task.category === 'certification' && task.cert_code === 'DBT') return 1;
+    if (isLiora) return 2;
+    if (task.category === 'interview') return 3;
+    return 4;
+  }
+
+  if (currentWeek <= CERT_PHASES.DCA.examWeek) {
+    if (task.category === 'certification' && task.cert_code === 'DCA') return 1;
+    if (task.type === 'certification') return 1;
     if (isLiora) return 2;
     if (task.category === 'interview') return 3;
     return 4;
@@ -853,7 +868,7 @@ export function reschedulePlanning(
     }
   } else if (trigger.type === 'low_mock_score') {
     const { certCode, scorePct, week } = trigger;
-    if (certCode === 'CLF-C02' || certCode === 'DBT') {
+    if (certCode === 'CLF-C02' || certCode === 'DBT' || certCode === 'DCA') {
       const examTask = findExamTask(tasks, certCode);
       const examWeek = examTask?.target_week ?? CERT_PHASES[certCode].examWeek;
       const newDate = addDaysIso(settings.exam_dates[certCode], 7);
@@ -906,7 +921,9 @@ export function reschedulePlanning(
         `L'examen ${CERT_NAMES[certCode]} est décalé d'une semaine au vendredi ${formatLongFrDate(newDate)} (Semaine ${examWeek + 1}).`,
         certCode === 'CLF-C02'
           ? `La préparation dbt continue en parallèle : l'examen dbt du ${formatLongFrDate(settings.exam_dates.DBT)} est conservé.`
-          : 'Les formations Udemy qui suivent (LLM, Docker) absorbent la semaine de décalage, sans toucher à la fin du parcours.'
+          : certCode === 'DBT'
+            ? 'Les formations Udemy qui suivent (LLM, Docker) absorbent la semaine de décalage, sans toucher à la fin du parcours.'
+            : 'Les formations Udemy qui suivent (n8n, cahier des charges, Data Science) absorbent la semaine de décalage, sans toucher à la fin du parcours.'
       );
 
       if (examTask) {
@@ -919,12 +936,13 @@ export function reschedulePlanning(
     const { certCode, rawScore, failedDateIso } = trigger;
     const retakeDate = addDaysIso(failedDateIso, 14);
 
-    if (certCode === 'CLF-C02' || certCode === 'DBT') {
+    if (certCode === 'CLF-C02' || certCode === 'DBT' || certCode === 'DCA') {
       updatedExamDates[certCode] = retakeDate;
       const examTask = findExamTask(tasks, certCode);
       const examWeek = examTask?.target_week ?? CERT_PHASES[certCode].examWeek;
       const retakeWeek = examWeek + 2;
-      const threshold = certCode === 'CLF-C02' ? '700/1000' : '65 %';
+      const threshold =
+        certCode === 'CLF-C02' ? '700/1000' : certCode === 'DBT' ? '65 %' : 'seuil annoncé par Mirantis';
       explanationFr.push(
         `Échec ${CERT_NAMES[certCode]} enregistré le ${failedDateIso} (score ${rawScore}, seuil ${threshold}). Délai de 14 jours appliqué : nouvelle date de passage fixée au ${formatLongFrDate(retakeDate)} (Semaine ${retakeWeek}).`,
         `La Semaine ${examWeek + 1} commence par une remédiation ciblée ${CERT_NAMES[certCode]} (relecture des erreurs, flashcards, examen blanc), les formations Udemy suivent.`

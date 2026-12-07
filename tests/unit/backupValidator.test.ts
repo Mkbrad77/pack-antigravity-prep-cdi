@@ -58,7 +58,7 @@ describe('Validation de sauvegarde et restauration JSON', () => {
         min_compressed_minutes: 15,
         max_compressed_minutes: 30,
         time_factors: { merico: 1.15, maarek: 1.4, nikolai: 1.3, toth: 1.4, weigel: 1.2 } as Record<CourseKey, number>, // sauvegarde antérieure à D-27
-        exam_dates: { 'CLF-C02': '2026-11-20', 'DEA-C01': '2027-02-05', DBT: '2027-03-19' },
+        exam_dates: { 'CLF-C02': '2026-11-20', 'DEA-C01': '2027-02-05', DBT: '2027-03-19' } as BackupPayload['data']['settings']['exam_dates'], // sauvegarde antérieure à D-32 (sans DCA)
         readiness_rules: DEFAULT_READINESS_RULES,
         last_backup_at: '2026-11-02T18:00:00.000Z',
         active_week_override: 1,

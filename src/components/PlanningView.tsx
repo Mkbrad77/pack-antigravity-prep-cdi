@@ -23,7 +23,7 @@ interface PlanningViewProps {
   onPlayQueue?: (episode: PodcastEpisode, queue: string[]) => void;
 }
 
-type PeriodFilter = 'ALL' | 'CLF' | 'DBT' | 'FORMATIONS' | 'RESERVE';
+type PeriodFilter = 'ALL' | 'CLF' | 'DBT' | 'DCA' | 'FORMATIONS' | 'RESERVE';
 type CategoryFilter = 'ALL' | 'certification' | 'interview';
 type PriorityFilter = 'ALL' | 'core' | 'bonus';
 
@@ -31,11 +31,13 @@ const PERIODS: Array<{ id: PeriodFilter; label: string; from: number; to: number
   { id: 'ALL', label: 'Toutes', from: 1, to: 99 },
   { id: 'CLF', label: `CLF-C02 (${CERT_PHASES['CLF-C02'].label})`, from: 1, to: CERT_PHASES['CLF-C02'].examWeek, color: 'CLF-C02' },
   { id: 'DBT', label: `dbt (${CERT_PHASES.DBT.label})`, from: CERT_PHASES.DBT.fromWeek, to: CERT_PHASES.DBT.examWeek, color: 'DBT' },
+  { id: 'DCA', label: `Docker DCA (${CERT_PHASES.DCA.label})`, from: CERT_PHASES.DCA.fromWeek, to: CERT_PHASES.DCA.examWeek, color: 'DCA' },
   { id: 'FORMATIONS', label: `Formations (${FORMATIONS_PHASE.label})`, from: FORMATIONS_PHASE.fromWeek, to: FORMATIONS_PHASE.toWeek, color: 'UDEMY' },
   { id: 'RESERVE', label: `Réserve (${RESERVE_PHASE.label})`, from: RESERVE_PHASE.fromWeek, to: 99 },
 ];
 
 const DBT_EXAM_WEEK = CERT_PHASES.DBT.examWeek;
+const DCA_EXAM_WEEK = CERT_PHASES.DCA.examWeek;
 
 function weekColor(week: number): string {
   const cert = certForWeek(week);
@@ -306,7 +308,7 @@ export const PlanningView: React.FC<PlanningViewProps> = ({
           <p className="text-secondary small" style={{ margin: 0 }}>
             Règles appliquées : plafond de 11 h par semaine (660 min) jusqu'au 2 avril (12 h en S1 et S2, 11 h 30 en S11 et S13), 6 h (360 min) en semaine allégée,
             35 h en semaine école Liora (36 h en S5) et 20 h après le contrat. Les tâches bonus sont sacrifiées en premier, l'examen le plus
-            proche est protégé (CLF-C02 en S{CERT_PHASES['CLF-C02'].examWeek}, dbt en S{CERT_PHASES.DBT.examWeek}) et les tâches
+            proche est protégé (CLF-C02 en S{CERT_PHASES['CLF-C02'].examWeek}, dbt en S{CERT_PHASES.DBT.examWeek}, Docker DCA en S{CERT_PHASES.DCA.examWeek}) et les tâches
             d'entretien peuvent être comprimées à 50 %. Les semaines S{RESERVE_PHASE.fromWeek} à S{RESERVE_PHASE.toWeek} servent de réserve.
           </p>
           <div className="grid-2">
@@ -337,7 +339,7 @@ export const PlanningView: React.FC<PlanningViewProps> = ({
               </div>
             </div>
             <div className="card card-sm">
-              <h3 style={{ margin: '0 0 0.5rem', fontSize: '0.98rem' }}>Scénarios d'examen dbt (S{DBT_EXAM_WEEK}) et fatigue</h3>
+              <h3 style={{ margin: '0 0 0.5rem', fontSize: '0.98rem' }}>Scénarios d'examen (dbt S{DBT_EXAM_WEEK}, Docker DCA S{DCA_EXAM_WEEK}) et fatigue</h3>
               <div className="cluster">
                 <button
                   type="button"
@@ -362,6 +364,30 @@ export const PlanningView: React.FC<PlanningViewProps> = ({
                   }
                 >
                   Échec dbt : nouvelle tentative à J+14
+                </button>
+                <button
+                  type="button"
+                  data-testid="btn-postpone-dca-exam"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => onTriggerReschedule({ type: 'low_mock_score', week: DCA_EXAM_WEEK - 1, certCode: 'DCA', scorePct: 72 })}
+                >
+                  Blanc Docker DCA sous 80 % : examen décalé d'une semaine
+                </button>
+                <button
+                  type="button"
+                  data-testid="btn-dca-retry-14d"
+                  className="btn btn-danger btn-sm"
+                  onClick={() =>
+                    onTriggerReschedule({
+                      type: 'exam_failure',
+                      week: DCA_EXAM_WEEK,
+                      certCode: 'DCA',
+                      rawScore: 60,
+                      failedDateIso: state.settings.exam_dates.DCA,
+                    })
+                  }
+                >
+                  Échec Docker DCA : nouvelle tentative à J+14
                 </button>
                 <button
                   type="button"

@@ -347,6 +347,7 @@ export function computeAllCertificationsProgress(
       'CLF-C02': buildCertStats('CLF-C02', ['merico']),
       'DEA-C01': buildCertStats('DEA-C01', ['maarek']),
       DBT: buildCertStats('DBT', ['toth', 'weigel']),
+      DCA: buildCertStats('DCA', ['docker']),
     },
   };
 }

@@ -52,6 +52,7 @@ export function resolveTarget(target: TaskNavigationTarget): ResolvedTarget {
     case 'settings':
       return { dest: 'reglages' };
     case 'certifications':
+      if (target.certCode === 'DCA') return { dest: 'cours', coursSection: 'UDEMY' };
       return { dest: 'cours', coursSection: target.certCode || 'CLF-C02' };
     case 'courses':
       if (target.coursesSubTab === 'podcasts') return { dest: 'podcasts' };
@@ -71,6 +72,7 @@ export function resolveTarget(target: TaskNavigationTarget): ResolvedTarget {
 export const CERT_COLOR_VAR: Record<string, string> = {
   'CLF-C02': 'var(--cert-clf)',
   DBT: 'var(--cert-dbt)',
+  DCA: 'var(--cert-dca)',
   'DEA-C01': 'var(--cert-dea)',
   SNOWFLAKE: 'var(--cert-snow)',
   UDEMY: 'var(--cert-udemy)',
@@ -81,6 +83,7 @@ export const CERT_COLOR_VAR: Record<string, string> = {
 export const CERT_SHORT_LABEL: Record<CertCode, string> = {
   'CLF-C02': 'AWS CLF-C02',
   DBT: 'dbt',
+  DCA: 'Docker DCA',
   'DEA-C01': 'AWS DEA-C01',
 };
 

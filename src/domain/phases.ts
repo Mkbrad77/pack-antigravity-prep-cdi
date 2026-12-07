@@ -17,8 +17,8 @@ export interface CertPhase {
 }
 
 /** Certifications planifiées (la DEA-C01 est mise de côté). */
-export type ActiveCertCode = 'CLF-C02' | 'DBT';
-export const ACTIVE_CERTS: ActiveCertCode[] = ['CLF-C02', 'DBT'];
+export type ActiveCertCode = 'CLF-C02' | 'DBT' | 'DCA';
+export const ACTIVE_CERTS: ActiveCertCode[] = ['CLF-C02', 'DBT', 'DCA'];
 export const PARKED_CERTS: CertCode[] = ['DEA-C01'];
 
 export function isParkedCert(code: CertCode | string | undefined | null): boolean {
@@ -28,6 +28,7 @@ export function isParkedCert(code: CertCode | string | undefined | null): boolea
 export const CERT_PHASES: Record<ActiveCertCode, CertPhase> = {
   'CLF-C02': { code: 'CLF-C02', fromWeek: 1, toWeek: 7, examWeek: 7, label: 'S1 à S7' },
   DBT: { code: 'DBT', fromWeek: 7, toWeek: 12, examWeek: 12, label: 'S7 à S12' },
+  DCA: { code: 'DCA', fromWeek: 13, toWeek: 19, examWeek: 19, label: 'S13 à S19' },
 };
 
 /** Nombre de semaines du parcours (S1 = 7 décembre 2026, S26 = 31 mai au 6 juin 2027). */
@@ -48,6 +49,7 @@ export const RESERVE_PHASE = { fromWeek: 23, toWeek: TOTAL_WEEKS, label: 'S23 à
 export const DEFAULT_EXAM_DATES: Record<CertCode, string> = {
   'CLF-C02': '2027-01-22',
   DBT: '2027-02-26',
+  DCA: '2027-04-16',
   'DEA-C01': '',
 };
 
@@ -55,6 +57,7 @@ export const DEFAULT_EXAM_DATES: Record<CertCode, string> = {
 export function certForWeek(week: number): ActiveCertCode | null {
   if (week <= CERT_PHASES['CLF-C02'].examWeek) return 'CLF-C02';
   if (week <= CERT_PHASES.DBT.examWeek) return 'DBT';
+  if (week <= CERT_PHASES.DCA.examWeek) return 'DCA';
   return null;
 }
 

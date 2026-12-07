@@ -98,6 +98,7 @@ export function buildFullAppStatePayload(store: LocalSqliteStore, rt: ApiRuntime
     'CLF-C02': evaluateCertificationReadiness('CLF-C02', mockExams, settings.readiness_rules),
     'DEA-C01': evaluateCertificationReadiness('DEA-C01', mockExams, settings.readiness_rules),
     DBT: evaluateCertificationReadiness('DBT', mockExams, settings.readiness_rules),
+    DCA: evaluateCertificationReadiness('DCA', mockExams, settings.readiness_rules),
   };
 
   const flashcards = store.getFlashcards();
@@ -116,6 +117,7 @@ export function buildFullAppStatePayload(store: LocalSqliteStore, rt: ApiRuntime
   const certFolderMap: Record<CertCode, string> = {
     'CLF-C02': 'clf-c02',
     DBT: 'dbt',
+    DCA: 'dca',
     'DEA-C01': 'dea-c01',
   };
 

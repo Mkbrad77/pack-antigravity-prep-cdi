@@ -434,6 +434,7 @@ export class LocalSqliteStore {
             parsed.max_weekly_minutes = 660;
             parsed.weekly_cert_budget_default_min = 480;
             parsed.exam_dates = {
+              ...DEFAULT_EXAM_DATES,
               'CLF-C02': '2026-11-20',
               DBT: '2027-01-08',
               'DEA-C01': '2027-03-19',
@@ -488,6 +489,7 @@ export class LocalSqliteStore {
             parsed.active_week_override = 1;
             parsed.simulated_today = '2026-11-09';
             parsed.exam_dates = {
+              ...DEFAULT_EXAM_DATES,
               'CLF-C02': '2026-11-27',
               DBT: '2027-01-08',
               'DEA-C01': '2027-03-19',
@@ -777,6 +779,45 @@ export class LocalSqliteStore {
         throw err;
       }
     }
+
+    const v14Applied = this.db
+      .prepare('SELECT version FROM schema_migrations WHERE version = 14')
+      .get() as { version: number } | undefined;
+
+    if (!v14Applied) {
+      this.db.exec('BEGIN IMMEDIATE;');
+      try {
+        // D-32 : ajoute la date par défaut de l'examen Docker DCA si elle manque, sans toucher aux autres dates.
+        const settingsRow = this.db
+          .prepare('SELECT value_json FROM settings WHERE key = ?')
+          .get('app_settings') as { value_json: string } | undefined;
+        if (settingsRow) {
+          try {
+            const parsed = JSON.parse(settingsRow.value_json) as AppSettings;
+            const currentDates = (parsed.exam_dates || {}) as Partial<Record<string, string>>;
+            if (!currentDates.DCA) {
+              parsed.exam_dates = {
+                ...DEFAULT_EXAM_DATES,
+                ...currentDates,
+                DCA: DEFAULT_EXAM_DATES.DCA,
+              };
+              this.db
+                .prepare('UPDATE settings SET value_json = ?, updated_at = ? WHERE key = ?')
+                .run(JSON.stringify(parsed), new Date().toISOString(), 'app_settings');
+            }
+          } catch {
+            // ignore parse error
+          }
+        }
+        this.db
+          .prepare('INSERT INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)')
+          .run(14, 'v14_docker_dca_exam_date', new Date().toISOString());
+        this.db.exec('COMMIT;');
+      } catch (err) {
+        this.db.exec('ROLLBACK;');
+        throw err;
+      }
+    }
   }
 
   /** Prépa IA (D-28) : progression par élément (fiche, carte, QCM, oral, cas, projet). */
@@ -867,6 +908,7 @@ export class LocalSqliteStore {
         ...parsed,
         time_factors: { ...defaults.time_factors, ...(parsed.time_factors || {}) },
         exam_dates: { ...defaults.exam_dates, ...(parsed.exam_dates || {}) },
+        readiness_rules: { ...defaults.readiness_rules, ...(parsed.readiness_rules || {}) },
       };
     } catch {
       return defaults;

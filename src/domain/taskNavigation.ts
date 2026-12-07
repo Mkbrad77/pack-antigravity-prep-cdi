@@ -593,9 +593,9 @@ export function getTaskActionGuide(task: UnifiedTask): TaskActionGuide {
   // =========================================================================
   // 2. TÂCHES CERTIFICATIONS, PODCASTS NOTEBOOKLM, QUICKSTARTS SNOWFLAKE & DBT
   // =========================================================================
-  // Cas 1.5 : formations sans certification (D-27) : sprints Liora, LLM Engineering, Docker, n8n,
-  // cahier des charges, Data Science Bootcamp, examen Docker DCA et tâches de fin de parcours.
-  if (!task.cert_code && task.type !== 'quickstart') {
+  // Cas 1.5 : formations sans contenu de certification dédié (D-27, D-32) : sprints Liora, LLM Engineering,
+  // Docker DCA (préparation dans le cours Udemy Docker), n8n, cahier des charges, Data Science Bootcamp et bilan final.
+  if ((!task.cert_code || task.cert_code === 'DCA') && task.type !== 'quickstart') {
     return getFormationGuide(task, recommendedDay);
   }
 
