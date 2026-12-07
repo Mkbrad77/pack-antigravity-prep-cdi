@@ -25,3 +25,8 @@ Thumbs.db
 .dev.vars
 worker/generated/
 .r2-uploads.json
+
+storage/*.sqlite
+storage/*.sqlite-journal
+storage/*.sqlite-wal
+storage/*.sqlite-shm
