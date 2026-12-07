@@ -161,7 +161,7 @@
     "difficulty": "debutant",
     "description": "Étant donnée une liste de codes de retour HTTP entiers, renvoie les 3 codes d'erreur les plus fréquents (codes >= 400) avec leur nombre d'occurrences.",
     "starterCode": "def top_http_errors(status_codes: list[int]) -> list[tuple[int, int]]:\n    # Ton code ici\n    pass\n",
-    "testCode": "codes = [200, 200, 404, 500, 404, 403, 404, 500, 200, 503]\nres = top_http_errors(codes)\ncheck_assert(res == [(404, 3), (500, 2), (403, 1)] or res == [(404, 3), (500, 2), (503, 1)], 'Top erreurs identifiees')\n",
+    "testCode": "codes = [200, 200, 404, 500, 404, 403, 404, 500, 200, 503]\nres = top_http_errors(codes)\ncheck_assert(res == [(404, 3), (500, 2), (403, 1)] or res == [(404, 3), (500, 2), (503, 1)], 'Top erreurs identifiees')\ncheck_assert(top_http_errors([200, 201, 302]) == [], 'Aucune erreur si codes < 400')\ncheck_assert(top_http_errors([]) == [], 'Liste vide geree')\ncheck_assert(top_http_errors([500, 404, 500]) == [(500, 2), (404, 1)], 'Moins de 3 codes distincts')",
     "hints": [
       "Filtre les codes >= 400 et utilise collections.Counter.most_common(3)."
     ],
@@ -218,7 +218,7 @@
     "difficulty": "debutant",
     "description": "Étant donnée une matrice 2D d'entiers, écris une compréhension de liste qui aplatit la matrice en ne conservant que les nombres pairs positifs.",
     "starterCode": "def flatten_positive_even(matrix: list[list[int]]) -> list[int]:\n    # Ton code ici\n    pass\n",
-    "testCode": "m = [[-2, 1, 4], [0, 8, -5], [10, 3, 2]]\ncheck_assert(flatten_positive_even(m) == [4, 8, 10, 2], 'Filtre pair positif strict')\n",
+    "testCode": "m = [[-2, 1, 4], [0, 8, -5], [10, 3, 2]]\ncheck_assert(flatten_positive_even(m) == [4, 8, 10, 2], 'Filtre pair positif strict')\ncheck_assert(flatten_positive_even([]) == [], 'Matrice vide')\ncheck_assert(flatten_positive_even([[0, -4, 3], [-2, 1]]) == [], 'Aucun entier pair strictement positif')\ncheck_assert(flatten_positive_even([[2]]) == [2], 'Matrice 1x1 valide')",
     "hints": [
       "Utilise la syntaxe [val for row in matrix for val in row if ...]"
     ],
@@ -256,7 +256,7 @@
     "difficulty": "debutant",
     "description": "Nettoie une chaîne brute : supprime la ponctuation superflue, remplace les espaces multiples par un seul espace, convertit en minuscules et renvoie la liste des tokens.",
     "starterCode": "def clean_tokenize(text: str) -> list[str]:\n    # Ton code ici\n    pass\n",
-    "testCode": "t = \"  Hello,   World! Welcome to Data & AI Engineering...  \"\nres = clean_tokenize(t)\ncheck_assert(res == ['hello', 'world', 'welcome', 'to', 'data', 'ai', 'engineering'], 'Tokens normalises')\n",
+    "testCode": "t = \"  Hello,   World! Welcome to Data & AI Engineering...  \"\nres = clean_tokenize(t)\ncheck_assert(res == ['hello', 'world', 'welcome', 'to', 'data', 'ai', 'engineering'], 'Tokens normalises')\ncheck_assert(clean_tokenize(\"   !!!...---  \") == [], 'Chaine sans mot alphanumerique')\ncheck_assert(clean_tokenize(\"GPT4 + SQL2026!\") == ['gpt4', 'sql2026'], 'Chiffres conserves et minuscules')",
     "hints": [
       "Utilise re.findall(r'\\b\\w+\\b', text.lower()) ou re.sub."
     ],
@@ -354,7 +354,7 @@
     "difficulty": "intermediaire",
     "description": "Compose un pipeline de générateurs : stream_raw(numbers) -> filter_odd() -> square() -> limit(k). Écris la fonction composant ces étapes.",
     "starterCode": "def stream_pipeline(numbers: list[int], limit_count: int) -> list[int]:\n    # Compose le pipeline avec des expressions de generateurs\n    pass\n",
-    "testCode": "res = stream_pipeline(list(range(20)), 4)\n# Nombres impairs : 1, 3, 5, 7, 9... Carres : 1, 9, 25, 49...\ncheck_assert(res == [1, 9, 25, 49], '4 premiers carres impairs')\n",
+    "testCode": "res = stream_pipeline(list(range(20)), 4)\ncheck_assert(res == [1, 9, 25, 49], '4 premiers carres impairs')\ncheck_assert(stream_pipeline([1, 3, 5], 0) == [], 'Limite 0 retourne liste vide')\ncheck_assert(stream_pipeline([2, 4, 6, 8], 3) == [], 'Aucun nombre impair')\ncheck_assert(stream_pipeline([1, 2, 3], 10) == [1, 9], 'Limite superieure au nombre d impairs')",
     "hints": [
       "Chaque étape du pipeline consomme le générateur de l'étape précédente sans instancier de liste intermédiaire."
     ],
@@ -393,7 +393,7 @@
     "difficulty": "intermediaire",
     "description": "Étant donnée une fonction de requête simulée fetch_page(cursor) renvoyant {\"items\": [...], \"next_cursor\": str | None}, écris un générateur qui produit tous les éléments de manière fluide un par un.",
     "starterCode": "from typing import Iterator, Callable\n\ndef paginate_all_items(fetch_page: Callable[[str | None], dict]) -> Iterator[dict]:\n    # Ton code ici\n    pass\n",
-    "testCode": "pages = {\n    None: {'items': [{'id': 1}, {'id': 2}], 'next_cursor': 'cur_1'},\n    'cur_1': {'items': [{'id': 3}], 'next_cursor': 'cur_2'},\n    'cur_2': {'items': [{'id': 4}, {'id': 5}], 'next_cursor': None}\n}\ndef mock_fetch(cur):\n    return pages.get(cur, {'items': [], 'next_cursor': None})\n\nitems = list(paginate_all_items(mock_fetch))\ncheck_assert([x['id'] for x in items] == [1, 2, 3, 4, 5], 'Extraction complete paginee')\n",
+    "testCode": "calls = []\npages = {\n    None: {'items': [{'id': 1}, {'id': 2}], 'next_cursor': 'cur_1'},\n    'cur_1': {'items': [{'id': 3}], 'next_cursor': 'cur_2'},\n    'cur_2': {'items': [{'id': 4}, {'id': 5}], 'next_cursor': None}\n}\ndef mock_fetch(cur):\n    calls.append(cur)\n    return pages.get(cur, {'items': [], 'next_cursor': None})\n\ngen = paginate_all_items(mock_fetch)\nfirst_item = next(gen)\ncheck_assert(first_item == {'id': 1} and len(calls) == 1, 'Pagination paresseuse : une seule page chargee au debut')\nrest = list(gen)\ncheck_assert([first_item['id']] + [x['id'] for x in rest] == [1, 2, 3, 4, 5], 'Extraction complete paginee')\ncheck_assert(list(paginate_all_items(lambda c: {'items': [], 'next_cursor': None})) == [], 'Page unique vide')",
     "hints": [
       "Boucle tant que cursor est disponible ou première page, puis itère sur items avec yield."
     ],
@@ -432,7 +432,7 @@
     "difficulty": "intermediaire",
     "description": "Implémente une classe TimerContext qui mesure le temps d'exécution d'un bloc \"with TimerContext() as t:\" et stocke le temps écoulé dans l'attribut elapsed_sec.",
     "starterCode": "class TimerContext:\n    def __enter__(self):\n        pass\n\n    def __exit__(self, exc_type, exc_val, exc_tb):\n        pass\n",
-    "testCode": "import time\nwith TimerContext() as t:\n    time.sleep(0.05)\ncheck_assert(t.elapsed_sec >= 0.04, 'Mesure du bloc reussie')\n",
+    "testCode": "import time\nwith TimerContext() as t:\n    time.sleep(0.05)\ncheck_assert(t.elapsed_sec >= 0.04, 'Mesure du bloc reussie')\n\npropagated = False\ntry:\n    with TimerContext() as t_err:\n        time.sleep(0.01)\n        raise ValueError('erreur test')\nexcept ValueError:\n    propagated = True\ncheck_assert(propagated, 'Exception propagee hors du context manager')\ncheck_assert(t_err.elapsed_sec > 0.0, 'Duree enregistree meme en cas d exception')",
     "hints": [
       "Initialise self.start dans __enter__ et calcule self.elapsed_sec = time.perf_counter() - self.start dans __exit__."
     ],
@@ -470,7 +470,7 @@
     "difficulty": "debutant",
     "description": "Crée un décorateur @timed qui mesure le temps d'exécution d'une fonction et enregistre le résultat dans un dictionnaire global EXECUTION_TIMES = {func_name: duration_sec}. Utilise functools.wraps.",
     "starterCode": "import functools\nimport time\n\nEXECUTION_TIMES = {}\n\ndef timed(func):\n    # Ton code ici\n    pass\n",
-    "testCode": "@timed\ndef compute_sum(n):\n    return sum(range(n))\n\ncompute_sum(100000)\ncheck_assert('compute_sum' in EXECUTION_TIMES, 'Fonction enregistree')\ncheck_assert(EXECUTION_TIMES['compute_sum'] >= 0.0, 'Duree valide')\n",
+    "testCode": "@timed\ndef compute_sum(n, offset=0):\n    return sum(range(n)) + offset\n\nval = compute_sum(100000, offset=7)\ncheck_assert(val == sum(range(100000)) + 7, 'Valeur de retour preservee avec args et kwargs')\ncheck_assert('compute_sum' in EXECUTION_TIMES, 'Fonction enregistree')\ncheck_assert(EXECUTION_TIMES['compute_sum'] >= 0.0, 'Duree valide')\ncheck_assert(compute_sum.__name__ == 'compute_sum', 'Metadonnees de fonction preservees (wraps)')",
     "hints": [
       "Utilise functools.wraps pour préserver le nom __name__ et la docstring de la fonction d'origine."
     ],
@@ -590,7 +590,7 @@
     "difficulty": "intermediaire",
     "description": "Étant données deux listes ordonnées d'événements chronologiques stream_a et stream_b, fusionne-les en une seule liste ordonnée en O(N + M) sans charger de tri complet.",
     "starterCode": "def merge_chronological_streams(stream_a: list[dict], stream_b: list[dict]) -> list[dict]:\n    # Chaque event contient la cle 'ts' (timestamp int)\n    pass\n",
-    "testCode": "s_a = [{'ts': 1, 'v': 'a1'}, {'ts': 4, 'v': 'a2'}]\ns_b = [{'ts': 2, 'v': 'b1'}, {'ts': 3, 'v': 'b2'}, {'ts': 5, 'v': 'b3'}]\nres = merge_chronological_streams(s_a, s_b)\ncheck_assert([x['ts'] for x in res] == [1, 2, 3, 4, 5], 'Ordre chrono parfait')\n",
+    "testCode": "s_a = [{'ts': 1, 'v': 'a1'}, {'ts': 4, 'v': 'a2'}]\ns_b = [{'ts': 2, 'v': 'b1'}, {'ts': 3, 'v': 'b2'}, {'ts': 5, 'v': 'b3'}]\nres = merge_chronological_streams(s_a, s_b)\ncheck_assert([x['ts'] for x in res] == [1, 2, 3, 4, 5], 'Ordre chrono parfait')\ncheck_assert(merge_chronological_streams([], s_b) == s_b, 'Premier flux vide')\ncheck_assert(merge_chronological_streams(s_a, []) == s_a, 'Second flux vide')\nsame_ts = merge_chronological_streams([{'ts': 2, 'v': 'a'}], [{'ts': 2, 'v': 'b'}])\ncheck_assert([x['v'] for x in same_ts] == ['a', 'b'], 'Egalite de timestamp stable')",
     "hints": [
       "Utilise deux pointeurs ou heapq.merge."
     ],
@@ -609,7 +609,7 @@
     "difficulty": "debutant",
     "description": "Calcule la moyenne et l'écart type d'une série de valeurs flottantes. Renvoie les indices des valeurs dont le Z-Score absolu |(x - mu) / sigma| dépasse un seuil threshold donné.",
     "starterCode": "import math\n\ndef detect_outliers_zscore(values: list[float], threshold: float = 2.5) -> list[int]:\n    # Ton code ici\n    pass\n",
-    "testCode": "vals = [10.0, 10.2, 9.8, 10.1, 10.0, 9.9, 100.0, 10.1]\noutliers = detect_outliers_zscore(vals, threshold=2.0)\ncheck_assert(outliers == [6], 'Anomalie detectee a l indice 6 (valeur 100.0)')\n",
+    "testCode": "vals = [10.0, 10.2, 9.8, 10.1, 10.0, 9.9, 100.0, 10.1]\noutliers = detect_outliers_zscore(vals, threshold=2.0)\ncheck_assert(outliers == [6], 'Anomalie detectee a l indice 6 (valeur 100.0)')\ncheck_assert(detect_outliers_zscore([5.0, 5.0, 5.0], threshold=2.0) == [], 'Ecart type nul sans erreur')\ncheck_assert(detect_outliers_zscore([], threshold=2.0) == [], 'Liste vide')\ncheck_assert(detect_outliers_zscore([42.0], threshold=2.0) == [], 'Un seul element')\ncheck_assert(detect_outliers_zscore([10.0, 10.1, 9.9, 10.0], threshold=2.5) == [], 'Aucune anomalie')",
     "hints": [
       "Calcule mu = sum(values)/N et sigma = sqrt(sum((x - mu)**2)/N). Attention si sigma == 0."
     ],
@@ -687,7 +687,7 @@
     "difficulty": "intermediaire",
     "description": "Écris une fonction parallel_fetch(urls: list[str], max_workers: int) qui exécute en parallèle une fonction simulant un téléchargement et renvoie les résultats ordonnés.",
     "starterCode": "from concurrent.futures import ThreadPoolExecutor\n\ndef mock_download(url: str) -> dict:\n    return {'url': url, 'bytes': len(url) * 100}\n\ndef parallel_fetch(urls: list[str], max_workers: int = 4) -> list[dict]:\n    # Ton code ici\n    pass\n",
-    "testCode": "urls = ['http://site1.org', 'http://site2.org', 'http://site3.org']\nres = parallel_fetch(urls, max_workers=2)\ncheck_assert(len(res) == 3, '3 resultats recuperes')\ncheck_assert(res[0]['url'] == urls[0], 'Ordre preserve')\n",
+    "testCode": "urls = ['http://site1.org', 'http://site22.org', 'http://site333.org']\nres = parallel_fetch(urls, max_workers=2)\ncheck_assert(len(res) == 3, '3 resultats recuperes')\ncheck_assert([r['url'] for r in res] == urls, 'Toutes les URLs et leur ordre sont preserves')\ncheck_assert([r['bytes'] for r in res] == [len(u) * 100 for u in urls], 'Charge bytes calculee pour chaque URL')\nother = parallel_fetch(['https://a.io'], max_workers=1)\ncheck_assert(other == [{'url': 'https://a.io', 'bytes': 1200}], 'Fonctionne sur une autre entree')\ncheck_assert(parallel_fetch([], max_workers=2) == [], 'Liste vide geree')",
     "hints": [
       "Utilise executor.map(mock_download, urls) dans un contexte with ThreadPoolExecutor."
     ],
@@ -763,7 +763,7 @@
     "difficulty": "debutant",
     "description": "Écris une fonction de test assert_almost_equal(actual: float, expected: float, tolerance: float = 1e-4) qui lève AssertionError avec un message explicite si l'écart dépasse la tolérance.",
     "starterCode": "def assert_almost_equal(actual: float, expected: float, tolerance: float = 1e-4):\n    # Ton code ici\n    pass\n",
-    "testCode": "assert_almost_equal(1.00001, 1.0, tolerance=1e-3)\nfailed = False\ntry:\n    assert_almost_equal(1.05, 1.0, tolerance=1e-3)\nexcept AssertionError:\n    failed = True\ncheck_assert(failed, 'AssertionError declenchee')\n",
+    "testCode": "assert_almost_equal(1.00001, 1.0, tolerance=1e-3)\nassert_almost_equal(-2.0005, -2.0, tolerance=1e-3)\nfailed = False\ntry:\n    assert_almost_equal(1.05, 1.0, tolerance=1e-3)\nexcept AssertionError:\n    failed = True\ncheck_assert(failed, 'AssertionError declenchee pour ecart positif')\n\nfailed_neg = False\ntry:\n    assert_almost_equal(-2.05, -2.0, tolerance=1e-3)\nexcept AssertionError:\n    failed_neg = True\ncheck_assert(failed_neg, 'AssertionError declenchee pour ecart negatif')",
     "hints": [
       "Vérifie if abs(actual - expected) > tolerance: raise AssertionError(...)"
     ],
@@ -860,7 +860,7 @@
     "difficulty": "intermediaire",
     "description": "Étant donné un vecteur de requête query et un dictionnaire d'embeddings {item_id: vector}, renvoie la liste des k item_id les plus proches selon la distance euclidienne.",
     "starterCode": "import math\n\ndef find_top_k_neighbors(query: list[float], corpus: dict[str, list[float]], k: int) -> list[str]:\n    # Ton code ici\n    pass\n",
-    "testCode": "corp = {\n    'doc1': [1.0, 1.0],\n    'doc2': [10.0, 10.0],\n    'doc3': [1.2, 0.9],\n    'doc4': [5.0, 5.0]\n}\nq = [1.0, 1.0]\nres = find_top_k_neighbors(q, corp, 2)\ncheck_assert(res == ['doc1', 'doc3'], 'doc1 et doc3 sont les 2 plus proches')\n",
+    "testCode": "corp = {\n    'doc1': [1.0, 1.0],\n    'doc2': [10.0, 10.0],\n    'doc3': [1.2, 0.9],\n    'doc4': [5.0, 5.0]\n}\nq = [1.0, 1.0]\nres = find_top_k_neighbors(q, corp, 2)\ncheck_assert(res == ['doc1', 'doc3'], 'doc1 et doc3 sont les 2 plus proches')\ncheck_assert(find_top_k_neighbors(q, corp, 1) == ['doc1'], 'k=1 retourne le plus proche exact')\ncheck_assert(find_top_k_neighbors(q, corp, 0) == [], 'k=0 retourne liste vide')\ncheck_assert(find_top_k_neighbors([-5.0, -5.0], {'a': [-4.9, -5.1], 'b': [0.0, 0.0]}, 1) == ['a'], 'Coordonnees negatives gerees')",
     "hints": [
       "Calcule la distance euclidienne math.sqrt(sum((a-b)**2)) et trie avec heapq.nsmallest."
     ],

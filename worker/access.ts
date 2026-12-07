@@ -3,14 +3,19 @@
  * Cloudflare Access valide (methode recommandee par Cloudflare).
  */
 import { createRemoteJWKSet, jwtVerify } from 'jose';
-import type { Env } from './env';
+
+export interface AccessEnv {
+  POLICY_AUD?: string;
+  TEAM_DOMAIN?: string;
+  ALLOW_UNPROTECTED?: string;
+}
 
 let jwks: ReturnType<typeof createRemoteJWKSet> | null = null;
 let jwksDomain = '';
 
 export type AccessCheck = { ok: true } | { ok: false; response: Response };
 
-export async function checkAccess(request: Request, env: Env): Promise<AccessCheck> {
+export async function checkAccess(request: Request, env: AccessEnv): Promise<AccessCheck> {
   if (env.ALLOW_UNPROTECTED === 'true') return { ok: true };
 
   if (!env.POLICY_AUD || !env.TEAM_DOMAIN) {

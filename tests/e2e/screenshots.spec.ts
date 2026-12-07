@@ -1,9 +1,11 @@
-import { test } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 
-test.describe('Captures d ecran completes pour audit visuel', () => {
-  test('Capturer tous les onglets et sous-onglets', async ({ page }) => {
+test.describe('Captures d ecran completes sur l interface actuelle (D-31)', () => {
+  test('Capturer les 5 entrées principales, la Prépa IA et le menu profil', async ({ page, request }) => {
+    await request.post('/api/reset');
+
     const screenshotDir = path.resolve(process.cwd(), 'screenshots');
     if (!fs.existsSync(screenshotDir)) {
       fs.mkdirSync(screenshotDir, { recursive: true });
@@ -11,78 +13,70 @@ test.describe('Captures d ecran completes pour audit visuel', () => {
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    await page.waitForTimeout(1000);
+    await expect(page.getByTestId('dashboard-week-heading')).toBeVisible();
 
-    // 1. Dashboard
+    // 1. Aujourd'hui
     await page.screenshot({ path: path.join(screenshotDir, '01_dashboard.png'), fullPage: false });
 
     // 2. Planning
     await page.getByTestId('nav-tab-planning').click();
-    await page.waitForTimeout(600);
+    await expect(page.getByTestId('planning-view')).toBeVisible();
     await page.screenshot({ path: path.join(screenshotDir, '02_planning.png'), fullPage: false });
 
-    // 3. Cours & Sujets
+    // 3. Cours (CLF-C02, Udemy, École Liora)
     await page.getByTestId('nav-tab-cours').click();
+    await expect(page.getByTestId('certifications-view')).toBeVisible();
+    await page.screenshot({ path: path.join(screenshotDir, '03_certifications.png'), fullPage: false });
+
     await page.getByTestId('cours-section-UDEMY').click();
-    await page.getByText('Carte des sujets').click();
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: path.join(screenshotDir, '03_courses.png'), fullPage: false });
+    await expect(page.getByTestId('courses-view')).toBeVisible();
+    await page.screenshot({ path: path.join(screenshotDir, '04_udemy.png'), fullPage: false });
 
-    // 4. Certifications
-    await page.getByTestId('nav-tab-cours').click();
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: path.join(screenshotDir, '04_certifications.png'), fullPage: false });
+    // 4. Pratique (Prépa IA, Cours, SQL, Python, Simulateur)
+    await page.getByTestId('nav-tab-pratique').click();
+    await expect(page.getByTestId('prepa-ia-view')).toBeVisible();
+    await page.screenshot({ path: path.join(screenshotDir, '05_prepa_ia.png'), fullPage: false });
 
-    // 5. Journal des seances
+    await page.getByTestId('interview-subtab-courses').click();
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(screenshotDir, '06_interview_courses.png'), fullPage: false });
+
+    await page.getByTestId('interview-subtab-sql').click();
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(screenshotDir, '07_interview_sql.png'), fullPage: false });
+
+    await page.getByTestId('interview-subtab-python').click();
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(screenshotDir, '08_interview_python.png'), fullPage: false });
+
+    await page.getByTestId('interview-subtab-simulator').click();
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(screenshotDir, '09_interview_simulator.png'), fullPage: false });
+
+    // 5. Podcasts
+    await page.getByTestId('nav-tab-podcasts').click();
+    await expect(page.getByTestId('podcasts-studio-section')).toBeVisible();
+    await page.screenshot({ path: path.join(screenshotDir, '10_podcasts.png'), fullPage: false });
+
+    // 6. Écrans du menu profil (Compétences, Séances, Révision, Réglages)
+    await page.getByTestId('profile-menu-btn').click();
+    await page.getByTestId('nav-tab-competences').click();
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(screenshotDir, '11_competencies.png'), fullPage: false });
+
     await page.getByTestId('profile-menu-btn').click();
     await page.getByTestId('nav-tab-seances').click();
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: path.join(screenshotDir, '05_sessions.png'), fullPage: false });
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(screenshotDir, '12_sessions.png'), fullPage: false });
 
-    // 6. SRS
     await page.getByTestId('profile-menu-btn').click();
     await page.getByTestId('nav-tab-revision').click();
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: path.join(screenshotDir, '06_srs.png'), fullPage: false });
+    await expect(page.getByTestId('spaced-repetition-view')).toBeVisible();
+    await page.screenshot({ path: path.join(screenshotDir, '13_srs.png'), fullPage: false });
 
-    // 7. Settings
     await page.getByTestId('profile-menu-btn').click();
     await page.getByTestId('nav-tab-reglages').click();
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: path.join(screenshotDir, '07_settings.png'), fullPage: false });
-
-    // 8. Entretiens techniques
-    await page.getByTestId('nav-tab-pratique').click();
-    await page.waitForTimeout(600);
-
-    // 8.1 Cours
-    await page.getByTestId('interview-subtab-courses').click();
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: path.join(screenshotDir, '08_interview_courses.png'), fullPage: false });
-
-    // 8.2 SQL
-    await page.getByTestId('interview-subtab-sql').click();
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: path.join(screenshotDir, '09_interview_sql.png'), fullPage: false });
-
-    // 8.3 Python
-    await page.getByTestId('interview-subtab-python').click();
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: path.join(screenshotDir, '10_interview_python.png'), fullPage: false });
-
-    // 8.4 Simulateur
-    await page.getByTestId('interview-subtab-simulator').click();
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: path.join(screenshotDir, '11_interview_simulator.png'), fullPage: false });
-
-    // 8.5 Competences
-    await page.getByTestId('interview-subtab-competencies').click();
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: path.join(screenshotDir, '12_interview_competencies.png'), fullPage: false });
-
-    // 8.6 Projets
-    await page.getByTestId('interview-subtab-projects').click();
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: path.join(screenshotDir, '13_interview_projects.png'), fullPage: false });
+    await expect(page.getByTestId('settings-view')).toBeVisible();
+    await page.screenshot({ path: path.join(screenshotDir, '14_settings.png'), fullPage: false });
   });
 });

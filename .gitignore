@@ -30,3 +30,9 @@ storage/*.sqlite
 storage/*.sqlite-journal
 storage/*.sqlite-wal
 storage/*.sqlite-shm
+
+# Playwright & temporary test outputs
+screenshots/
+playwright-report/
+test-results/
+Python/
