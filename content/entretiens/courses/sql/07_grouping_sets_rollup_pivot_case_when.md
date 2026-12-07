@@ -1,7 +1,7 @@
 # Chapitre 2.8 : Agrégations avancées : GROUPING SETS, ROLLUP, CUBE & Pivotage conditionnel (CASE WHEN)
 
 **Module :** Module 2 : SQL Avancé  
-**Tâche associée :** `W04-I3` (Séance 3 de la Semaine 4 : 30 min, bonus)  
+**Tâche associée :** `W11-I2` (Semaine 11, 25 min)  
 **Exercices pratiques de la séance :** `sql-052` (Pivotage en colonnes par SUM CASE WHEN), `sql-014` (Clients récurrents WHERE + GROUP BY + HAVING), `sql-048` (Part en % du CA global avec SUM OVER)
 
 ---

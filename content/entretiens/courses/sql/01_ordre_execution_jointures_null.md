@@ -1,7 +1,7 @@
 # Chapitres 2.1 à 2.3 : Ordre d'exécution logique SQL, Jointures (INNER, LEFT, Anti-Join, Self-Join) & Pièges des NULL
 
 **Module :** Module 2 : SQL Avancé  
-**Tâche associée :** `W02-I1` (Séance 1 de la Semaine 2 : 20 min)  
+**Tâche associée :** `W05-I2` (Semaine 5, 30 min)  
 **Exercices pratiques de la séance :** `sql-004` (Clients avec email NULL ou vide), `sql-022` (Clients sans commande : Anti-Join), `sql-025` (Hiérarchie employés et managers : Self-Join)
 
 ---

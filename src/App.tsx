@@ -292,14 +292,16 @@ export const App: React.FC = () => {
   };
 
   const allPodcasts = state.podcasts || [];
-  const readyPodcastsCount = allPodcasts.filter((p) => p.file_exists).length;
+  // D-29 : les épisodes mis de côté (DEA-C01) ne comptent pas dans le compteur.
+  const activePodcasts = allPodcasts.filter((p) => !p.parked);
+  const readyPodcastsCount = activePodcasts.filter((p) => p.file_exists).length;
   const activePodcastEpisode: PodcastEpisode | null =
     allPodcasts.find((p) => p.id === activePodcastEpisodeId) || null;
   const dueCount = state.dueFlashcards.length;
 
   const primaryCounts: Partial<Record<Destination, string>> = {
     planning: `S${currentWeek}`,
-    podcasts: `${readyPodcastsCount}/${allPodcasts.length}`,
+    podcasts: `${readyPodcastsCount}/${activePodcasts.length}`,
   };
 
   const secondaryItems: Array<{ id: Destination; hint?: string }> = [
@@ -522,6 +524,8 @@ export const App: React.FC = () => {
               prepaDay={navTarget?.prepaDay}
               prepaMode={navTarget?.prepaMode}
               prepaItemIds={navTarget?.prepaItemIds}
+              prepaTask={state.tasks.find((t) => t.id === navTarget?.prepaTaskId)}
+              onCompleteTask={handleCompleteTask}
             />
           )}
 

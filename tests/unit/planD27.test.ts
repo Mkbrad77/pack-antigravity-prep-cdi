@@ -135,9 +135,9 @@ describe('Planning D-27 : remise à zéro, 26 semaines du 7 décembre 2026 au 6 
     expect(guide.primaryButton.coursesSubTab).toBe('liora');
   });
 
-  it("garde les entretiens (2478 min depuis D-28), sans séance à Noël ni les semaines d'examen CLF et dbt", () => {
+  it("garde les entretiens (2 698 min depuis D-29), sans séance à Noël ni les semaines d'examen CLF et dbt", () => {
     const total = interviews.weeks.reduce((a, w) => a + w.tasks.reduce((b, t) => b + t.est_min, 0), 0);
-    expect(total).toBe(2478);
+    expect(total).toBe(2698);
     for (const w of [3, 4, 7, 12]) expect(interviews.weeks.find((x) => x.week === w)!.tasks, `S${w}`).toEqual([]);
     for (const w of interviews.weeks) for (const t of w.tasks) expect(t.id.startsWith(`W${String(w.week).padStart(2, '0')}-I`), t.id).toBe(true);
   });

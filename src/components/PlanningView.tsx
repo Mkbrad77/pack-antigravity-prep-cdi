@@ -45,9 +45,16 @@ function weekColor(week: number): string {
 }
 
 const WEEK_KIND_BADGE: Record<string, { label: string; cls: string }> = {
-  school: { label: 'École Liora, 35 h', cls: 'badge-info' },
-  post_contract: { label: 'Après le contrat, 20 h', cls: 'badge-neutral' },
+  school: { label: 'École Liora', cls: 'badge-info' },
+  post_contract: { label: 'Après le contrat', cls: 'badge-neutral' },
 };
+
+/** 2160 -> « 36 h », 690 -> « 11 h 30 » (D-29 : plafond réel de la semaine). */
+function formatHours(min: number): string {
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return m ? `${h} h ${String(m).padStart(2, '0')}` : `${h} h`;
+}
 
 function formatShortDate(iso: string): string {
   try {
@@ -220,8 +227,14 @@ export const PlanningView: React.FC<PlanningViewProps> = ({
                     {isCurrent && <span className="badge badge-info">En cours</span>}
                     {week.exam && <span className="badge badge-danger">Examen</span>}
                     {week.light_week && <span className="badge badge-warning">Allégée, 6 h max</span>}
+                    {typeof week.cap_bonus_min === 'number' && week.cap_bonus_min > 0 && (
+                      <span className="badge badge-neutral">Plafond relevé de {week.cap_bonus_min} min</span>
+                    )}
                     {week.week_kind && WEEK_KIND_BADGE[week.week_kind] && (
-                      <span className={`badge ${WEEK_KIND_BADGE[week.week_kind].cls}`}>{WEEK_KIND_BADGE[week.week_kind].label}</span>
+                      <span className={`badge ${WEEK_KIND_BADGE[week.week_kind].cls}`}>
+                        {WEEK_KIND_BADGE[week.week_kind].label}
+                        {typeof week.max_minutes === 'number' ? `, ${formatHours(week.max_minutes)}` : ''}
+                      </span>
                     )}
                     {week.week === CONTRACT_END_WEEK && <span className="badge badge-warning">Fin du contrat</span>}
                   </span>
@@ -291,8 +304,8 @@ export const PlanningView: React.FC<PlanningViewProps> = ({
         </summary>
         <div className="disclosure-body stack">
           <p className="text-secondary small" style={{ margin: 0 }}>
-            Règles appliquées : plafond de 11 h par semaine (660 min) jusqu'au 2 avril, 6 h (360 min) en semaine allégée,
-            35 h en semaine école Liora et 20 h après le contrat. Les tâches bonus sont sacrifiées en premier, l'examen le plus
+            Règles appliquées : plafond de 11 h par semaine (660 min) jusqu'au 2 avril (12 h en S1 et S2, 11 h 30 en S11 et S13), 6 h (360 min) en semaine allégée,
+            35 h en semaine école Liora (36 h en S5) et 20 h après le contrat. Les tâches bonus sont sacrifiées en premier, l'examen le plus
             proche est protégé (CLF-C02 en S{CERT_PHASES['CLF-C02'].examWeek}, dbt en S{CERT_PHASES.DBT.examWeek}) et les tâches
             d'entretien peuvent être comprimées à 50 %. Les semaines S{RESERVE_PHASE.fromWeek} à S{RESERVE_PHASE.toWeek} servent de réserve.
           </p>

@@ -7,6 +7,7 @@ import { InterviewSimulatorView } from './InterviewSimulatorView';
 import { CompetencyMatrixView } from './CompetencyMatrixView';
 import { PrepaIaView } from './PrepaIaView';
 import { PrepaIaMode } from '../domain/taskNavigation';
+import { UnifiedTask } from '../domain/types';
 
 export type InterviewSubTab =
   | 'courses'
@@ -29,6 +30,8 @@ interface InterviewsHubViewProps {
   prepaDay?: number;
   prepaMode?: PrepaIaMode;
   prepaItemIds?: string[];
+  prepaTask?: UnifiedTask;
+  onCompleteTask?: (task: UnifiedTask) => Promise<void>;
 }
 
 const SUB_TABS: Array<{ id: InterviewSubTab; label: string; Icon: React.ComponentType<{ size?: number; 'aria-hidden'?: boolean }>; count: string }> = [
@@ -52,6 +55,8 @@ export const InterviewsHubView: React.FC<InterviewsHubViewProps> = ({
   prepaDay,
   prepaMode,
   prepaItemIds,
+  prepaTask,
+  onCompleteTask,
 }) => {
   const [activeSubTab, setActiveSubTab] = useState<InterviewSubTab>(initialSubTab);
 
@@ -96,6 +101,8 @@ export const InterviewsHubView: React.FC<InterviewsHubViewProps> = ({
         {activeSubTab === 'prepa' && (
           <PrepaIaView
             todayIso={todayIso}
+            activeTask={prepaMode ? prepaTask : undefined}
+            onCompleteTask={onCompleteTask}
             initialDay={prepaDay}
             initialMode={prepaMode}
             initialItemIds={prepaItemIds}

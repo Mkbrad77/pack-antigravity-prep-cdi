@@ -26,7 +26,7 @@ const CATEGORY_NAMES: Record<
   python: {
     label: 'Module 1 : Python Data & IA',
     shortModule: 'Module 1 : Python',
-    count: 13,
+    count: 10,
   },
   sql: {
     label: 'Module 2 : SQL Avancé & Optimisation',

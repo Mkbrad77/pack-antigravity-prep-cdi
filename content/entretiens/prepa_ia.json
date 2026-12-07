@@ -4719,10 +4719,10 @@
     "Recherche vectorielle : Vertex AI Vector Search, Azure AI Search, OpenSearch.",
     "Entrepôt : BigQuery, Fabric ou Synapse, Redshift (et Snowflake partout).",
     "Serverless : Cloud Run et Cloud Functions, Azure Functions, Lambda.",
-    "Messagerie : Pub/Sub, Event Grid et Service Bus, EventBridge et SQS.",
-    "Orchestration : Cloud Composer (Airflow), Data Factory, Step Functions."
+    "Messagerie et flux : Pub/Sub (GCP) ; Event Grid, Event Hubs et Service Bus (Azure) ; SNS, SQS, EventBridge et Kinesis pour les flux (AWS).",
+    "Orchestration : Cloud Composer, Airflow géré (GCP) ; Data Factory (Azure) ; MWAA, Airflow géré par AWS, Step Functions ou Glue Workflows (AWS)."
    ],
-   "ex": "Un RAG sur GCP : documents dans Cloud Storage, Vertex AI Search, Gemini, API sur Cloud Run. Le même sur Azure : Blob Storage, Azure AI Search, Azure OpenAI, Azure Functions.",
+   "ex": "Un RAG sur GCP : documents dans Cloud Storage, Vertex AI Search, Gemini, API sur Cloud Run. Le même sur Azure : Blob Storage, Azure AI Search, Azure OpenAI, Azure Functions. Sur AWS : S3, Bedrock Knowledge Bases ou OpenSearch, un modèle sur Bedrock, API sur Lambda.",
    "voc": [
     [
      "Managed service",
@@ -4750,12 +4750,20 @@
    "itw": [
     "Selon l'entreprise, le cloud sera GCP, Azure ou AWS ; toi : AWS et Snowflake."
    ],
-   "oral": "Je raisonne en briques : plateforme ML, LLM managés, recherche vectorielle, entrepôt, calcul serverless, messagerie et orchestration. Sur GCP ce sont Vertex AI, Gemini, Vector Search, BigQuery, Cloud Run, Pub/Sub et Composer ; sur Azure, Azure ML, Azure OpenAI, AI Search, Fabric, Functions, Event Grid et Data Factory. Je m'adapte au cloud du client.",
+   "oral": "Je raisonne en briques : plateforme ML, LLM managés, recherche vectorielle, entrepôt, calcul serverless, messagerie et orchestration. Sur GCP ce sont Vertex AI, Gemini, Vector Search, BigQuery, Cloud Run, Pub/Sub et Composer ; sur Azure, Azure ML, Azure OpenAI, AI Search, Fabric, Functions, Event Grid et Data Factory. Je m'adapte au cloud du client. Sur AWS, ce sont SageMaker, Bedrock, OpenSearch, Redshift, Lambda, SNS, SQS ou Kinesis, et MWAA ou Step Functions.",
    "lien": "",
    "src": [
     [
      "Google Cloud, Compare AWS and Azure services to Google Cloud",
      "https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison"
+    ],
+    [
+     "AWS, Amazon Managed Workflows for Apache Airflow (MWAA)",
+     "https://docs.aws.amazon.com/mwaa/latest/userguide/what-is-mwaa.html"
+    ],
+    [
+     "AWS Well-Architected, Machine Learning Lens",
+     "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lens.html"
     ]
    ],
    "ana": "Les trois clouds vendent les mêmes pièces détachées sous des marques différentes : connaître la fonction de la pièce compte plus que sa marque.",
@@ -5038,6 +5046,7 @@
    "how": [
     "RGPD : base légale, minimisation, durée de conservation, droits des personnes (accès, effacement), encadrement des transferts hors UE.",
     "AI Act : classement des usages par niveau de risque (inacceptable, haut risque, risque limité avec obligations de transparence, risque minimal) ; obligations renforcées pour le haut risque (gestion des risques, documentation, supervision humaine).",
+    "Calendrier de l'AI Act : entrée en vigueur le 1er août 2024, pratiques interdites depuis le 2 février 2025, règles des modèles d'usage général (GPAI) depuis le 2 août 2025. Le Digital Omnibus sur l'IA, adopté en 2026, a reporté les obligations du haut risque : 2 décembre 2027 pour les usages listés à l'annexe III (dont le scoring de crédit et le recrutement), 2 août 2028 pour l'IA intégrée à des produits réglementés (annexe I).",
     "Mesures : anonymiser ou pseudonymiser avant l'envoi à un modèle externe, région d'hébergement conforme, contrats sans réutilisation des données, journalisation, information des utilisateurs qu'ils échangent avec une IA."
    ],
    "ex": "Un modèle de scoring de crédit est un usage à haut risque : il faut documenter le modèle, assurer une supervision humaine et pouvoir expliquer les décisions.",
@@ -5075,7 +5084,8 @@
    ],
    "itw": [
     "Scoring de crédit et recrutement : haut risque.",
-    "Ne jamais envoyer de données clients brutes à une API grand public."
+    "Ne jamais envoyer de données clients brutes à une API grand public.",
+    "Dates à connaître : haut risque (annexe III) applicable le 2 décembre 2027 depuis le Digital Omnibus de 2026 ; anticiper dès maintenant la documentation et la supervision humaine."
    ],
    "oral": "Je conçois en respectant le RGPD, minimisation, base légale, durée de conservation, droits des personnes, et l'AI Act, qui classe les usages par niveau de risque, le scoring de crédit étant à haut risque. Concrètement : pseudonymisation avant envoi à un modèle externe, hébergement dans une région conforme, contrats sans réutilisation des données, journalisation et transparence envers les utilisateurs.",
    "lien": "",
@@ -5085,8 +5095,12 @@
      "https://www.cnil.fr/fr/reglement-europeen-protection-donnees"
     ],
     [
-     "EU AI Act, texte et résumé",
-     "https://artificialintelligenceact.eu/"
+     "EUR-Lex, Règlement (UE) 2024/1689 sur l'intelligence artificielle",
+     "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+    ],
+    [
+     "Commission européenne, cadre réglementaire de l'IA",
+     "https://digital-strategy.ec.europa.eu/fr/policies/regulatory-framework-ai"
     ]
    ],
    "ana": "Le RGPD, c'est le règlement intérieur des données personnelles ; l'AI Act classe les usages de l'IA comme on classe des produits selon leur dangerosité.",
@@ -5275,10 +5289,20 @@
    "plus": "Réponse structurée, interlocuteur rassuré.",
    "moins": "Prend du temps : annoncer le plan pour garder le fil.",
    "use": "Toutes les questions d'architecture en entretien.",
-   "cmp": [],
+   "cmp": [
+    [
+     "Question de conception contre question de code",
+     "En code, on attend une solution correcte ; en conception, une démarche argumentée et des compromis : il n'y a pas de réponse unique."
+    ],
+    [
+     "Système IA contre système classique",
+     "On garde les briques habituelles (API, stockage, cache) et on ajoute les données d'entraînement ou d'indexation, l'évaluation hors ligne et le suivi de la qualité des réponses."
+    ]
+   ],
    "itw": [
     "Ne jamais commencer par le modèle.",
-    "Parler à voix haute et dessiner."
+    "Parler à voix haute et dessiner.",
+    "Annoncer le plan en cinq étapes dès le début, puis s'y tenir."
    ],
    "oral": "Je commence toujours par clarifier : utilisateurs, volume, latence, données, métrique de succès et contraintes. Puis je dessine l'architecture de bout en bout, je justifie chaque choix avec une alternative, j'explique comment j'évalue avant et après la mise en production, et je termine par l'exploitation : sécurité, monitoring et coût.",
    "lien": "",
@@ -5286,6 +5310,10 @@
     [
      "Chip Huyen, Designing Machine Learning Systems",
      "https://huyenchip.com/books/"
+    ],
+    [
+     "AWS Well-Architected, Machine Learning Lens",
+     "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lens.html"
     ]
    ],
    "ana": "Un architecte ne dessine pas la maison avant de savoir combien de personnes y vivront, avec quel budget et sur quel terrain.",
@@ -5318,19 +5346,42 @@
     [
      "Constraints",
      "Contraintes."
+    ],
+    [
+     "Assumption",
+     "Hypothèse posée à voix haute quand l'information manque."
     ]
    ],
    "fx": [],
    "plus": "Évite de sur-concevoir ou de rater une contrainte bloquante.",
-   "moins": "",
+   "moins": "Trop de questions fait perdre du temps : en entretien, poser 3 à 5 questions clés, puis annoncer ses hypothèses et avancer.",
    "use": "Cadrage client et entretiens.",
-   "cmp": [],
+   "cmp": [
+    [
+     "Exigences fonctionnelles contre non fonctionnelles",
+     "Les premières disent ce que fait le système (répondre aux conseillers) ; les secondes disent comment (latence, disponibilité, coût, sécurité)."
+    ],
+    [
+     "Cadrage contre conception",
+     "Le cadrage fixe le problème et les contraintes ; la conception choisit les briques. Sauter le cadrage revient à résoudre le mauvais problème."
+    ]
+   ],
    "itw": [
-    "Supposer un budget illimité et du temps réel par défaut est une erreur classique."
+    "Supposer un budget illimité et du temps réel par défaut est une erreur classique.",
+    "Si l'interlocuteur ne répond pas, poser ses hypothèses à voix haute (par exemple 500 utilisateurs, réponse en 2 secondes) et les noter."
    ],
    "oral": "Avant de concevoir, je pose systématiquement les questions qui changent la solution : utilisateurs et volume, latence acceptable, données et étiquettes disponibles, métrique de succès métier, contraintes de sécurité et d'hébergement, budget, délai et existant technique.",
    "lien": "",
-   "src": [],
+   "src": [
+    [
+     "Google, Rules of Machine Learning (Martin Zinkevich)",
+     "https://developers.google.com/machine-learning/guides/rules-of-ml"
+    ],
+    [
+     "AWS Well-Architected, Machine Learning Lens",
+     "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lens.html"
+    ]
+   ],
    "ana": "Avant de proposer un itinéraire, un bon guide demande : combien de personnes, quel budget, combien de temps, quel niveau de forme ?",
    "cas": [
     "On vous demande « un chatbot pour les RH ». Quelles questions posez-vous avant toute proposition ?",
@@ -5378,13 +5429,32 @@
    "plus": "Décisions d'architecture rapides et justifiées.",
    "moins": "Ordres de grandeur seulement.",
    "use": "Entretiens, avant-vente, dimensionnement.",
-   "cmp": [],
+   "cmp": [
+    [
+     "Estimation à la louche contre dimensionnement précis",
+     "La première sert à choisir une famille de solutions en deux minutes ; le second se fait plus tard, avec des tests de charge et des mesures réelles."
+    ],
+    [
+     "Débit contre latence",
+     "Le débit compte les requêtes traitées par seconde ; la latence mesure la durée d'une requête. Un système peut avoir un bon débit et une mauvaise latence."
+    ]
+   ],
    "itw": [
-    "Ne jamais donner un chiffre faux avec assurance : dire « ordre de grandeur » et expliquer le calcul."
+    "Ne jamais donner un chiffre faux avec assurance : dire « ordre de grandeur » et expliquer le calcul.",
+    "Dimensionner sur le pic, pas sur la moyenne : un trafic concentré sur les heures de bureau multiplie facilement le débit moyen par 5 à 10."
    ],
    "oral": "Je fais des estimations de coin de table : un million de requêtes par mois, c'est environ 0,4 requête par seconde en moyenne ; dix millions d'embeddings de 768 dimensions, environ 30 Go ; puis volume fois jetons fois prix pour le coût. J'annonce toujours que c'est un ordre de grandeur et je montre le calcul.",
    "lien": "",
-   "src": [],
+   "src": [
+    [
+     "OpenAI, What are tokens and how to count them?",
+     "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them"
+    ],
+    [
+     "AWS Well-Architected, Performance Efficiency Pillar",
+     "https://docs.aws.amazon.com/wellarchitected/latest/performance-efficiency-pillar/welcome.html"
+    ]
+   ],
    "ana": "Une estimation à la louche, c'est mesurer une pièce avec ses pas : ce n'est pas exact au centimètre, mais ça suffit pour savoir si le canapé rentre.",
    "cas": [
     "Votre assistant traitera 300 000 questions par mois. Est-ce un gros volume en requêtes par seconde ?",
@@ -5416,15 +5486,30 @@
    ],
    "fx": [],
    "plus": "Montre la séniorité de raisonnement.",
-   "moins": "",
+   "moins": "Lister trop de compromis noie le message : en garder deux ou trois qui comptent vraiment pour le cas.",
    "use": "Toutes les questions ouvertes.",
-   "cmp": [],
+   "cmp": [
+    [
+     "Compromis contre hésitation",
+     "Un compromis est un choix assumé, avec ce qu'on accepte de perdre ; une hésitation laisse la décision à l'interlocuteur."
+    ],
+    [
+     "Décision réversible contre irréversible",
+     "Une décision facile à défaire (un prompt, un seuil) se prend vite ; une décision coûteuse à défaire (fournisseur cloud, format de stockage) mérite plus d'analyse."
+    ]
+   ],
    "itw": [
-    "Ne jamais présenter une solution comme parfaite."
+    "Ne jamais présenter une solution comme parfaite.",
+    "Relier chaque compromis à une contrainte du cadrage (budget, latence, conformité)."
    ],
    "oral": "Je nomme explicitement les compromis avec une formule simple : je pars sur X parce que…, en acceptant…, et si Y devient prioritaire, je passe à Z. Et si l'interlocuteur change une contrainte, je reviens à mes hypothèses pour ajuster l'architecture.",
    "lien": "",
-   "src": [],
+   "src": [
+    [
+     "AWS Well-Architected Framework (les compromis entre piliers)",
+     "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+    ]
+   ],
    "ana": "Choisir une architecture, c'est choisir une voiture : la plus rapide consomme plus, la plus économique va moins vite. Un bon conseiller dit ce qu'on gagne et ce qu'on perd.",
    "cas": [
     "L'interlocuteur vous demande pourquoi vous n'utilisez pas le meilleur LLM du marché pour tout. Que répondez-vous ?",
@@ -6195,7 +6280,7 @@
    "id": "c4_12",
    "day": 4,
    "f": "LSTM : à quoi servent ses trois portes ?",
-   "b": "1. Porte d'oubli (Forget) : Le coup de gomme 🧹 — Décide ce qu'on supprime de l'ancienne mémoire.\n\n2. Porte d'entrée (Input) : Le stylo ✍️ — Décide quelles nouvelles informations on ajoute au carnet.\n\n3. Porte de sortie (Output) : La vitrine 🔍 — Décide ce qu'on extrait et expose comme résultat actuel."
+   "b": "1. Porte d'oubli (Forget) : Le coup de gomme 🧹 : Décide ce qu'on supprime de l'ancienne mémoire.\n\n2. Porte d'entrée (Input) : Le stylo ✍️ : Décide quelles nouvelles informations on ajoute au carnet.\n\n3. Porte de sortie (Output) : La vitrine 🔍 : Décide ce qu'on extrait et expose comme résultat actuel."
   },
   {
    "id": "c4_13",
@@ -10434,7 +10519,7 @@
    "t": "Pourquoi cette entreprise",
    "d": "30 s",
    "pts": [
-    "Diversité des expertises et partenaires data et IA (Snowflake, Databricks, Google Cloud, Microsoft)",
+    "Diversité des expertises et partenaires data et IA (Snowflake, Databricks, AWS, Google Cloud, Microsoft)",
     "Projets mis en production, pas seulement des POC",
     "M'épanouir sans m'ennuyer"
    ]

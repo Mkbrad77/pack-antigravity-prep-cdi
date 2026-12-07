@@ -76,7 +76,7 @@ describe('Moteur de replanification dynamique (planning D-27 : CLF 22/01, dbt 26
     expect(capOf(26)).toBe(1200);
   });
 
-  it('Scénario 1 : séance d\'entretien ratée en S2 -> reportée sur la première semaine qui a la place, sans dépasser aucun plafond', () => {
+  it('Scénario 1 : séance d\'entretien ratée en S2 -> reportée sur la première semaine normale qui a la place (les fêtes en dernier recours), sans dépasser aucun plafond', () => {
     const result = reschedulePlanning(tasks(), planningHebdo, defaultSettings, {
       type: 'postpone_task',
       taskId: 'W02-I1',
@@ -84,8 +84,9 @@ describe('Moteur de replanification dynamique (planning D-27 : CLF 22/01, dbt 26
     });
     const moved = result.updatedTasks.find((t) => t.id === 'W02-I1')!;
     expect(moved.status).toBe('postponed');
-    // S3 (Noël) garde de la marge sous ses 6 h : la séance y est absorbée.
-    expect(moved.target_week).toBe(3);
+    // D-29 : S3 et S4 (fêtes) ne servent qu'en dernier recours.
+    expect([3, 4]).not.toContain(moved.target_week);
+    expect(moved.target_week).toBeGreaterThan(2);
     expect(result.changes).toHaveLength(1);
     for (let w = 1; w <= lastWeek; w++) {
       expect(result.weekSummaries[w].totalActiveMinutes, `S${w}`).toBeLessThanOrEqual(capOf(w));

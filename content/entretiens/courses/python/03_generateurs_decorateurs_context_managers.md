@@ -1,7 +1,7 @@
 # Chapitres 1.7 à 1.12 : Itérateurs, Générateurs (yield), Décorateurs & Context Managers
 
 **Module :** Module 1 : Python pour la Data et l'IA  
-**Tâche associée :** `W01-I3` (Séance 3 de la Semaine 1 : 15 min, bonus)  
+**Tâche associée :** `W02-I3` (Semaine 2, 20 min)  
 **Exercices pratiques de la séance :** `py-023` (Générateur de lecture par lots / Chunking), `py-035` (Décorateur de Retry avec Backoff), `py-029` (Context Manager de ressources)
 
 ---

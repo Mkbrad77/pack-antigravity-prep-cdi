@@ -1,7 +1,7 @@
 # Chapitres 2.18 à 2.20 : Stockage Orienté Colonnes (OLAP), Partitionnement, Clustering Snowflake & Lecture d'EXPLAIN
 
 **Module :** Module 2 : SQL Avancé  
-**Tâche associée :** `W03-I2` (Séance 2 de la Semaine 3 : 20 min)  
+**Tâche associée :** `W13-I2` (Semaine 13, 35 min), `W13-I3` (Semaine 13, 35 min)  
 **Exercices pratiques de la séance :** `sql-085` (Plan de jointure Nested Loop), `sql-086` (Allocation mémoire USE TEMP B-TREE sur GROUP BY), `sql-093` (Projection stricte en base orientée colonnes)
 
 ---

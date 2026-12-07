@@ -1,7 +1,7 @@
 # Chapitre 1.23 : Sérialisation binaire & formats orientés colonnes : JSON, Parquet, Avro & Arrow
 
 **Module :** Module 1 : Python pour la Data et l'IA  
-**Tâche associée :** `W10-I1` (Séance 1 de la Semaine 10 : 30 min)  
+**Tâche associée :** aucune séance planifiée (cours en accès libre)  
 **Exercices pratiques de la séance :** `py-046` (Aplatissement récursif de JSON imbriqué), `py-042` (Extraction structurée de logs par Regex), `py-027` (Compression Run-Length Encoding RLE)
 
 ---

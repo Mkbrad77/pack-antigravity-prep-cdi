@@ -1,7 +1,7 @@
 # Chapitre 2.11 : Manipulation de Dates, Fuseaux Horaires, Intervalles & Analyse de Cohortes / Rétention
 
 **Module :** Module 2 : SQL Avancé  
-**Tâche associée :** `W05-I2` (Séance 2 de la Semaine 5 : 30 min)  
+**Tâche associée :** `W10-I3` (Semaine 10, 25 min)  
 **Exercices pratiques de la séance :** `sql-060` (Durée de session en secondes et minutes), `sql-066` (Délai en jours entre deux promotions via LAG), `sql-076` (Détection de chevauchement d'intervalles temporels)
 
 ---

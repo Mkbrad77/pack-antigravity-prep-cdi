@@ -1,7 +1,7 @@
 # Chapitre 1.22 : Conception d'API RESTful de production avec FastAPI (Depends, Lifespan, Statuts)
 
 **Module :** Module 1 : Python pour la Data et l'IA  
-**Tâche associée :** `W09-I2` (Séance 2 de la Semaine 9 : 30 min)  
+**Tâche associée :** `W24-I1` (Semaine 24, 45 min)  
 **Exercices pratiques de la séance :** `py-066` (Endpoint de prédiction avec validation 422), `py-056` (Logger contextuel avec identifiant de corrélation, le principe du X-Request-ID), `py-036` (Relance avec backoff exponentiel)
 
 ---

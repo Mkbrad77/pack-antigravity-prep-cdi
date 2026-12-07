@@ -8,9 +8,19 @@ export interface PythonSandboxParams {
   timeoutMs?: number;
 }
 
+function pickEnv(keys: string[]): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const k of keys) {
+    const v = process.env[k];
+    if (typeof v === 'string') out[k] = v;
+  }
+  return out;
+}
+
 export async function executePythonCode(params: PythonSandboxParams): Promise<PythonExecutionResult> {
   const startTime = performance.now();
-  const timeoutMs = params.timeoutMs ?? 4000;
+  // Durée bornée (D-29) : entre 1 et 10 secondes.
+  const timeoutMs = Math.min(10000, Math.max(1000, Number(params.timeoutMs) || 4000));
 
   const testHarness = buildPythonHarness(params.code, params.testCode);
 
@@ -28,8 +38,9 @@ export async function executePythonCode(params: PythonSandboxParams): Promise<Py
     let child;
     try {
       child = spawn(binary, ['-c', testHarness], {
+        // Environnement minimal (D-29) : aucun secret ni jeton de la session n'est transmis à Python.
         env: {
-          ...process.env,
+          ...pickEnv(['PATH', 'Path', 'SYSTEMROOT', 'SystemRoot', 'WINDIR', 'TEMP', 'TMP', 'TMPDIR', 'HOME', 'USERPROFILE', 'LANG', 'LC_ALL', 'PYTHONHOME', 'PYTHONPATH']),
           PYTHONUNBUFFERED: '1',
           PYTHONDONTWRITEBYTECODE: '1',
           PYTHON_COLORS: '0',

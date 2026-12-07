@@ -27,10 +27,20 @@ import { ApiRuntime, getDefaultNodeRuntime } from './apiRuntime';
 import { getEffectiveTodayIso } from '../domain/dates';
 import { ALL_SQL_DATASETS } from '../domain/sqlDatasets';
 
+/** Taille maximale d'un corps de requête (D-29) : 8 Mo, assez pour une sauvegarde complète. */
+export const MAX_BODY_BYTES = 8 * 1024 * 1024;
+
 async function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
   return new Promise((resolve, reject) => {
     let body = '';
+    let size = 0;
     req.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > MAX_BODY_BYTES) {
+        reject(new Error('Corps de requête trop volumineux.'));
+        req.destroy();
+        return;
+      }
       body += chunk.toString();
     });
     req.on('end', () => {
@@ -399,7 +409,7 @@ export async function handleApiRequest(
           task_id: body.task_id ? String(body.task_id) : null,
           week_number: Number(body.week_number || 1),
           category: (body.category as 'certification' | 'interview') || 'certification',
-          date: String(body.date || '2026-11-02'),
+          date: String(body.date || getEffectiveTodayIso(store.getSettings())),
           duration_min: Math.max(1, Number(body.duration_min || 30)),
           mode: (body.mode as 'timer' | 'manual') || 'manual',
           notes: String(body.notes || ''),
@@ -420,7 +430,7 @@ export async function handleApiRequest(
         store.addMockExam({
           cert_code: (body.cert_code as CertCode) || 'CLF-C02',
           source: String(body.source || 'Examen blanc'),
-          date: String(body.date || '2026-11-02'),
+          date: String(body.date || getEffectiveTodayIso(store.getSettings())),
           score_pct: Number(body.score_pct || 0),
           raw_score: body.raw_score !== undefined && body.raw_score !== null ? Number(body.raw_score) : null,
           domain_scores: (body.domain_scores as Record<string, number>) || {},
@@ -880,11 +890,15 @@ export async function handleApiRequest(
 
       if (pathname === '/api/entretiens/prepa-ia/progress' && method === 'POST') {
         const body = await readBody();
-        const itemId = String(body.item_id || '').slice(0, 80);
-        if (!/^[a-z0-9_:-]+$/i.test(itemId)) {
+        const itemId = String(body.item_id || '');
+        if (itemId.length > 80 || !/^[a-z0-9_:-]+$/i.test(itemId)) {
           return reply(400, { error: 'item_id invalide.' });
         }
-        store.savePrepaIaProgress(itemId, body.data ?? null);
+        const data = body.data ?? null;
+        if (data !== null && (typeof data !== 'object' || Array.isArray(data) || JSON.stringify(data).length > 64 * 1024)) {
+          return reply(400, { error: 'Progression invalide (objet de 64 Ko au plus).' });
+        }
+        store.savePrepaIaProgress(itemId, data);
         return reply(200, { success: true });
       }
 
@@ -904,8 +918,19 @@ export async function handleApiRequest(
           details?: Record<string, unknown>;
           details_json?: string;
         };
-        const simId = body.id || `sim-${Date.now()}`;
-        const detailsJson = body.details_json || JSON.stringify(body.details || {});
+        if (
+          typeof body.role !== 'string' ||
+          typeof body.seniority !== 'string' ||
+          typeof body.total_score !== 'number' ||
+          typeof body.duration_seconds !== 'number'
+        ) {
+          return reply(400, { error: 'Simulation invalide (role, seniority, total_score et duration_seconds requis).' });
+        }
+        const simId = String(body.id || `sim-${Date.now()}`).slice(0, 80);
+        const detailsJson = String(body.details_json || JSON.stringify(body.details || {}));
+        if (detailsJson.length > 256 * 1024) {
+          return reply(400, { error: 'Détails de simulation trop volumineux.' });
+        }
         store.saveInterviewSimulation({
           id: simId,
           role: body.role,
@@ -930,6 +955,9 @@ export async function handleApiRequest(
           success: boolean;
           notes?: string;
         };
+        if (typeof body.competency_id !== 'string' || typeof body.session_id !== 'string' || typeof body.success !== 'boolean') {
+          return reply(400, { error: 'Tentative invalide (competency_id, session_id et success requis).' });
+        }
         store.recordCompetencyAttempt({
           competency_id: body.competency_id,
           session_id: body.session_id,

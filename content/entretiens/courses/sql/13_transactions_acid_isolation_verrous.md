@@ -1,7 +1,7 @@
 # Chapitre 2.23 : Transactions ACID, Niveaux d'Isolation (Read Committed, Serializable) & Verrouillage
 
 **Module :** Module 2 : SQL Avancé  
-**Tâche associée :** `W06-I3` (Séance 3 de la Semaine 6 : 20 min)  
+**Tâche associée :** aucune séance planifiée (cours en accès libre)  
 **Exercices pratiques de la séance :** `sql-069` (Détection de débits bancaires répétés), `sql-077` (Réconciliation comptable du solde initial), `sql-080` (Détection de virements suspects répétés)
 
 ---

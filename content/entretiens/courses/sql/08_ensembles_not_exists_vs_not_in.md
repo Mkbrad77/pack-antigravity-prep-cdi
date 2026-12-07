@@ -1,7 +1,7 @@
 # Chapitre 2.9 : Opérateurs ensemblistes (UNION ALL vs UNION, INTERSECT, EXCEPT) & Logique Ternaire des NULL
 
 **Module :** Module 2 : SQL Avancé  
-**Tâche associée :** `W05-I1` (Séance 1 de la Semaine 5 : 30 min)  
+**Tâche associée :** `W05-I3` (Semaine 5, 30 min), `W14-I1` (Semaine 14, 30 min)  
 **Exercices pratiques de la séance :** `sql-005` (Statuts NULL ou invalides), `sql-090` (Sécurité de NOT EXISTS vs piège de NOT IN avec NULL), `sql-091` (EXISTS Semi-Join vs DISTINCT)
 
 ---

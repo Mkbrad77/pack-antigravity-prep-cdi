@@ -1,7 +1,7 @@
 # Chapitre 2.14 : Patterns SQL d'Entretien : Dédoublonnage (QUALIFY / ROW_NUMBER), Top-N par Groupe & Gaps and Islands
 
 **Module :** Module 2 : SQL Avancé  
-**Tâche associée :** `W06-I1` (Séance 1 de la Semaine 6 : 25 min)  
+**Tâche associée :** `W10-I2` (Semaine 10, 25 min)  
 **Exercices pratiques de la séance :** `sql-067` (Dédoublonnage des clients par email), `sql-073` (Dédoublonnage avec règle de complétude / Survivorship), `sql-045` (Top 1 salaire par département)
 
 ---

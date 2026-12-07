@@ -1,28 +1,28 @@
 # Planning Hebdomadaire des Entretiens et Moteur de Replanification
 
-**Mise à jour :** 7 décembre 2026 (décision D-28)  
+**Mise à jour :** 7 décembre 2026 (décision D-29)  
 **Période couverte :** du 7 décembre 2026 au 6 juin 2027 (26 semaines)  
-**Budget entretiens :** 2 h par semaine sur 22 semaines, 2478 minutes au total. Aucune séance aux fêtes (S3, S4) ni les semaines d'examen CLF (S7) et dbt (S12). Fichier de référence : `data/planning_entretiens.json`.
+**Budget entretiens :** 2 h par semaine jusqu'en S22, environ 2 h 30 de S23 à S26 (séances Data Engineering, entretien blanc complet, points faibles), 2698 minutes au total. Aucune séance aux fêtes (S3, S4) ni les semaines d'examen CLF (S7) et dbt (S12). Les flashcards se font 5 minutes par jour sur le téléphone. Fichier de référence : `data/planning_entretiens.json`.
 
 ---
 
 ## 1. Planning Semaine par Semaine de l'Entraînement aux Entretiens
 
-La Prépa IA (13 jours de fiches, QCM, oraux et cas pratiques ML, LLM et MLOps) est mêlée aux séances SQL, Python et dbt / Snowflake. Chaque semaine se termine par 10 minutes de flashcards en répétition espacée. Les séances SQL, Python et dbt / Snowflake reprennent leur plan d'exercices d'origine (champ `plan_ref`).
+La Prépa IA (13 jours de fiches, QCM, oraux et cas pratiques ML, LLM et MLOps) est mêlée aux séances SQL, Python et dbt / Snowflake. Un mini entretien blanc (jours 1 à 4) a lieu en S13, l'entretien blanc complet en S25 et le travail des points faibles en S26. Les séances SQL, Python et Data Engineering reprennent un plan d'exercices (champ `plan_ref`).
 
 ### Semaine 1 : 07/12/2026 au 13/12/2026 (120 min)
 - `W01-I1` (50 min, Lundi) : Prépa IA J1 : Fondamentaux du ML (fiches 1 à 5)
 - `W01-I2` (20 min, Mercredi) : Structures de données Python (List, Dict, Set, Tuple), mutabilité, hashabilité et compréhensions
 - `W01-I3` (20 min, Samedi) : Manipulation de chaînes, tri personnalisé (sorted, key), recherche binaire (bisect) et complexité Big O
 - `W01-I4` (20 min, Dimanche) : Prépa IA J1 : Fondamentaux du ML (fiches 6 à 7)
-- `W01-I5` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W01-I5` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
 ### Semaine 2 : 14/12/2026 au 20/12/2026 (118 min)
 - `W02-I1` (35 min, Lundi) : Prépa IA J1 : Fondamentaux du ML (fiche 8, QCM de 19 questions, 1 oral)
 - `W02-I2` (33 min, Mercredi) : Prépa IA J1 : Fondamentaux du ML (3 oraux, 1 cas pratique)
 - `W02-I3` (20 min, Samedi) : Fonctions avancées (*args, **kwargs), Decorators et Context Managers (with)
 - `W02-I4` (20 min, Dimanche) : Prépa IA J2 : Modèles classiques (fiches 1 à 2)
-- `W02-I5` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W02-I5` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
 ### Semaine 3 : 21/12/2026 au 27/12/2026 (pas de séance : fêtes)
 
@@ -33,12 +33,12 @@ La Prépa IA (13 jours de fiches, QCM, oraux et cas pratiques ML, LLM et MLOps) 
 - `W05-I2` (30 min, Mercredi) : Agrégations (GROUP BY, HAVING) et pièges des jointures (INNER, LEFT, FULL JOIN, gestion des NULL)
 - `W05-I3` (30 min, Samedi) : Opérateurs ensemblistes (UNION vs UNION ALL, INTERSECT, EXCEPT) et sous-requêtes corrélées vs EXISTS
 - `W05-I4` (20 min, Dimanche) : Prépa IA J2 : Modèles classiques (fiches 6 à 7)
-- `W05-I5` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W05-I5` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
 ### Semaine 6 : 11/01/2027 au 17/01/2027 (120 min)
 - `W06-I1` (60 min, Mercredi) : Prépa IA J2 : Modèles classiques (QCM de 15 questions, 5 oraux, 1 cas pratique)
 - `W06-I2` (50 min, Samedi) : Prépa IA J3 : Évaluation et cas bancaires (fiches 1 à 5)
-- `W06-I3` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W06-I3` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
 ### Semaine 7 : 18/01/2027 au 24/01/2027 (pas de séance : examen CLF-C02)
 
@@ -46,111 +46,118 @@ La Prépa IA (13 jours de fiches, QCM, oraux et cas pratiques ML, LLM et MLOps) 
 - `W08-I1` (30 min, Mercredi) : Transactions ACID, niveaux d'isolation et fonctionnement des Index (B-Tree, index composites)
 - `W08-I2` (30 min, Samedi) : CTE simples et chaînées (lisibilité vs matérialisation)
 - `W08-I3` (46 min, Dimanche) : Prépa IA J3 : Évaluation et cas bancaires (fiches 6 à 7, QCM de 14 questions, 2 oraux)
-- `W08-I4` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W08-I4` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
 ### Semaine 9 : 01/02/2027 au 07/02/2027 (117 min)
 - `W09-I1` (27 min, Lundi) : Prépa IA J3 : Évaluation et cas bancaires (2 oraux, 1 cas pratique)
 - `W09-I2` (35 min, Mercredi) : Fonctions de fenêtrage : anatomie (OVER, PARTITION BY, ORDER BY, frame clauses)
 - `W09-I3` (35 min, Samedi) : ROW_NUMBER et le patron de déduplication (le classique absolu d'entretien)
 - `W09-I4` (10 min, Dimanche) : Prépa IA J4 : Deep learning et NLP (fiche 1)
-- `W09-I5` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W09-I5` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
 ### Semaine 10 : 08/02/2027 au 14/02/2027 (120 min)
 - `W10-I1` (40 min, Lundi) : Prépa IA J4 : Deep learning et NLP (fiches 2 à 5)
 - `W10-I2` (25 min, Mercredi) : RANK, DENSE_RANK, NTILE : top-N par groupe et centiles
 - `W10-I3` (25 min, Samedi) : LAG et LEAD : comparaison ligne à ligne, calcul de rétention et de churn
 - `W10-I4` (20 min, Dimanche) : Prépa IA J4 : Deep learning et NLP (fiches 6 à 7)
-- `W10-I5` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W10-I5` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
 ### Semaine 11 : 15/02/2027 au 21/02/2027 (110 min)
 - `W11-I1` (50 min, Mercredi) : Prépa IA J4 : Deep learning et NLP (QCM de 11 questions, 4 oraux, 1 cas pratique)
 - `W11-I2` (25 min, Samedi) : Agrégations conditionnelles (CASE WHEN dans SUM/COUNT, pivot manuel)
 - `W11-I3` (25 min, Dimanche) : Séries temporelles et dates : intervalles, jours ouvrés, détection de trous (gaps and islands)
-- `W11-I4` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W11-I4` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
 ### Semaine 12 : 22/02/2027 au 28/02/2027 (pas de séance : examen dbt)
 
-### Semaine 13 : 01/03/2027 au 07/03/2027 (110 min)
-- `W13-I1` (30 min, Mercredi) : Prépa IA J5 : Révision des jours 1 à 4 (quiz de rappel et cas à voix haute)
+### Semaine 13 : 01/03/2027 au 07/03/2027 (120 min)
+- `W13-I1` (40 min, Mercredi) : Prépa IA J5 : révision des jours 1 à 4 (quiz de rappel) et mini entretien blanc
 - `W13-I2` (35 min, Samedi) : Lecture d'un plan d'exécution (EXPLAIN, scan complet, hash join, broadcast join)
 - `W13-I3` (35 min, Dimanche) : Partitionnement, clustering, formats colonnaires (Parquet, Iceberg) : impact sur les requêtes
-- `W13-I4` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W13-I4` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
 ### Semaine 14 : 08/03/2027 au 14/03/2027 (120 min)
 - `W14-I1` (30 min, Mercredi) : Pièges d'entretien : NOT IN avec NULL, COUNT(*) vs COUNT(col), WHERE vs HAVING
 - `W14-I2` (30 min, Samedi) : Algorithmique utile en entretien data : deux pointeurs, fenêtre glissante, tri + fusion d'intervalles
 - `W14-I3` (50 min, Dimanche) : Prépa IA J6 : LLM et prompting (fiches 1 à 5)
-- `W14-I4` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W14-I4` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
 ### Semaine 15 : 15/03/2027 au 21/03/2027 (120 min)
 - `W15-I1` (37 min, Mercredi) : Prépa IA J6 : LLM et prompting (fiches 6 à 7, QCM de 17 questions)
 - `W15-I2` (33 min, Samedi) : Prépa IA J6 : LLM et prompting (3 oraux, 1 cas pratique)
 - `W15-I3` (40 min, Dimanche) : Typage (typing, dataclasses, Pydantic) et validation de schémas
-- `W15-I4` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W15-I4` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
 ### Semaine 16 : 22/03/2027 au 28/03/2027 (108 min)
 - `W16-I1` (50 min, Mercredi) : Prépa IA J7 : RAG (fiches 1 à 5)
 - `W16-I2` (48 min, Samedi) : Prépa IA J7 : RAG (fiches 6 à 7, QCM de 10 questions, 3 oraux)
-- `W16-I3` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W16-I3` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
 ### Semaine 17 : 29/03/2027 au 04/04/2027 (115 min)
 - `W17-I1` (15 min, Mercredi) : Prépa IA J7 : RAG (1 cas pratique)
 - `W17-I2` (30 min, Samedi) : Gestion d'erreurs, journalisation (logging), retries avec backoff
 - `W17-I3` (60 min, Dimanche) : Prépa IA J8 : Fine-tuning (fiches 1 à 6)
-- `W17-I4` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W17-I4` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
 ### Semaine 18 : 05/04/2027 au 11/04/2027 (111 min)
 - `W18-I1` (28 min, Mercredi) : Prépa IA J8 : Fine-tuning (fiche 7, QCM de 12 questions, 1 oral)
 - `W18-I2` (33 min, Samedi) : Prépa IA J8 : Fine-tuning (3 oraux, 1 cas pratique)
 - `W18-I3` (40 min, Dimanche) : Manipulation de données avec Pandas / Polars : opérations fréquentes en test technique
-- `W18-I4` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W18-I4` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
 ### Semaine 19 : 12/04/2027 au 18/04/2027 (120 min)
 - `W19-I1` (40 min, Mercredi) : Tests unitaires avec pytest (fixtures, parametrisation, mock d'appels externes)
 - `W19-I2` (30 min, Samedi) : Prépa IA J9 : Agents et multi-agents (fiches 1 à 3)
 - `W19-I3` (40 min, Dimanche) : Prépa IA J9 : Agents et multi-agents (fiches 4 à 7)
-- `W19-I4` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W19-I4` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
 ### Semaine 20 : 19/04/2027 au 25/04/2027 (113 min)
 - `W20-I1` (43 min, Mercredi) : Prépa IA J9 : Agents et multi-agents (QCM de 10 questions, 3 oraux, 1 cas pratique)
 - `W20-I2` (30 min, Samedi) : Modélisation dimensionnelle (Kimball) : faits, dimensions, grain, schéma étoile vs flocon
 - `W20-I3` (30 min, Dimanche) : Dimensions à évolution lente (SCD Types 1, 2, 3) et implémentation SQL / dbt snapshots
-- `W20-I4` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W20-I4` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
 ### Semaine 21 : 26/04/2027 au 02/05/2027 (110 min)
 - `W21-I1` (30 min, Mercredi) : Architecture médaillon (Bronze, Silver, Gold) : contrats, qualité, rejouabilité
 - `W21-I2` (30 min, Samedi) : Prépa IA J10 : MLOps et industrialisation (fiches 1 à 3)
 - `W21-I3` (40 min, Dimanche) : Prépa IA J10 : MLOps et industrialisation (fiches 4 à 7)
-- `W21-I4` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W21-I4` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
 ### Semaine 22 : 03/05/2027 au 09/05/2027 (120 min)
 - `W22-I1` (50 min, Mercredi) : Prépa IA J10 : MLOps et industrialisation (QCM de 17 questions, 3 oraux, 1 cas pratique)
 - `W22-I2` (30 min, Samedi) : Idempotence, backfill, gestion des données en retard (late-arriving data)
 - `W22-I3` (30 min, Dimanche) : Prépa IA J11 : Sécurité, coût, équité (fiches 1 à 3)
-- `W22-I4` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W22-I4` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
-### Semaine 23 : 10/05/2027 au 16/05/2027 (99 min)
+### Semaine 23 : 10/05/2027 au 16/05/2027 (139 min)
 - `W23-I1` (40 min, Mercredi) : Prépa IA J11 : Sécurité, coût, équité (fiches 4 à 7)
 - `W23-I2` (49 min, Samedi) : Prépa IA J11 : Sécurité, coût, équité (QCM de 16 questions, 3 oraux, 1 cas pratique)
-- `W23-I3` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+- `W23-I3` (40 min, Dimanche) : OLTP vs OLAP, stockage en colonnes et micro-partitions Snowflake, ETL vs ELT
+- `W23-I4` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
-### Semaine 24 : 17/05/2027 au 23/05/2027 (106 min)
-- `W24-I1` (30 min, Mercredi) : APIs REST Python (FastAPI, Pydantic, async) & Debugging de pipelines Data/IA en temps limité
-- `W24-I2` (30 min, Samedi) : Prépa IA J12 : Conception de systèmes (fiches 1 à 3)
-- `W24-I3` (36 min, Dimanche) : Prépa IA J12 : Conception de systèmes (fiche 4, QCM de 5 questions, 1 oral, 1 cas pratique)
-- `W24-I4` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+### Semaine 24 : 17/05/2027 au 23/05/2027 (151 min)
+- `W24-I1` (45 min, Lundi) : APIs REST Python (FastAPI, Pydantic, async) & Debugging de pipelines Data/IA en temps limité
+- `W24-I2` (30 min, Mercredi) : Prépa IA J12 : Conception de systèmes (fiches 1 à 3)
+- `W24-I3` (36 min, Samedi) : Prépa IA J12 : Conception de systèmes (fiche 4, QCM de 5 questions, 1 oral, 1 cas pratique)
+- `W24-I4` (30 min, Dimanche) : Prépa IA J12 : Conception de systèmes (2 cas pratiques)
+- `W24-I5` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
-### Semaine 25 : 24/05/2027 au 30/05/2027 (115 min)
-- `W25-I1` (30 min, Mercredi) : Prépa IA J12 : Conception de systèmes (2 cas pratiques)
-- `W25-I2` (45 min, Samedi) : Prépa IA : tes projets (AURIX, Blue EnerFreeze, Zama) et ton discours de présentation
-- `W25-I3` (30 min, Dimanche) : Live coding SQL chronométré : fenêtrage et dédoublonnage en conditions réelles
-- `W25-I4` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+### Semaine 25 : 24/05/2027 au 30/05/2027 (155 min)
+- `W25-I1` (45 min, Mercredi) : Prépa IA : tes projets (AURIX, Blue EnerFreeze, Zama) et ton discours de présentation
+- `W25-I2` (40 min, Samedi) : Formats Parquet et Avro, tables ouvertes Iceberg (et tables Iceberg dans Snowflake)
+- `W25-I3` (60 min, Dimanche) : Prépa IA J13 : entretien blanc complet chronométré (questions orales et cas de conception)
+- `W25-I4` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
-### Semaine 26 : 31/05/2027 au 06/06/2027 (70 min)
-- `W26-I1` (60 min, Samedi) : Prépa IA J13 : entretien blanc chronométré et points faibles
-- `W26-I2` (10 min, Au fil de la semaine) : Prépa IA : flashcards du jour en répétition espacée
+### Semaine 26 : 31/05/2027 au 06/06/2027 (155 min)
+- `W26-I1` (40 min, Lundi) : Orchestration : DAG, dépendances, retries, SLA et reprise sur panne (Airflow, MWAA, jobs dbt)
+- `W26-I2` (45 min, Mercredi) : Cas de conception : pipeline ELT batch Snowflake + dbt (ingestion, incrémental, tests, coûts)
+- `W26-I3` (30 min, Samedi) : Live coding SQL chronométré : fenêtrage et dédoublonnage en conditions réelles
+- `W26-I4` (30 min, Dimanche) : Prépa IA : retravailler les points faibles de l'entretien blanc
+- `W26-I5` (10 min, Chaque jour) : Prépa IA : flashcards, 5 min par jour sur ton téléphone
 
 ---
+
+> **Note (D-29) :** les sections 2 et 3 ci-dessous datent de la version d'octobre 2026 (22 semaines, DEA-C01, plafond de 600 min). Les principes du moteur restent valables, mais les numéros de semaine, les plafonds et les scénarios chiffrés ne correspondent plus au planning actuel. Les règles en vigueur sont dans `docs/DECISIONS.md` (D-27 à D-29) et vérifiées par `tests/unit/rescheduler.test.ts`, `planD27.test.ts`, `planD28.test.ts` et `planD29.test.ts`.
 
 ## 2. Spécification Formelle du Moteur de Replanification
 

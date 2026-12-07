@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { fetchPrepaIaContent, fetchPrepaIaProgress, savePrepaIaProgress } from '../apiClient';
 import {
+  buildMockSequence,
   cardText,
   collectWeakPoints,
   computeDayStats,
@@ -15,6 +16,7 @@ import {
   PrepaQcm,
   reviewPrepaCard,
 } from '../domain/prepaIa';
+import { UnifiedTask } from '../domain/types';
 import { ReviewGrade } from '../domain/spacedRepetition';
 import { PrepaIaMode } from '../domain/taskNavigation';
 
@@ -26,6 +28,9 @@ import { PrepaIaMode } from '../domain/taskNavigation';
 
 interface PrepaIaViewProps {
   todayIso: string;
+  /** Séance du planning qui a ouvert la Prépa IA (D-29) et action pour la terminer. */
+  activeTask?: UnifiedTask;
+  onCompleteTask?: (task: UnifiedTask) => Promise<void>;
   initialDay?: number;
   initialMode?: PrepaIaMode;
   initialItemIds?: string[];
@@ -34,6 +39,7 @@ interface PrepaIaViewProps {
 }
 
 const MODES: Array<{ id: PrepaIaMode; label: string }> = [
+  { id: 'apercu', label: "Vue d'ensemble" },
   { id: 'fiches', label: 'Cours' },
   { id: 'cartes', label: 'Flashcards' },
   { id: 'qcm', label: 'QCM' },
@@ -48,7 +54,7 @@ const DAY_MODES: PrepaIaMode[] = ['fiches', 'qcm', 'oral', 'cas'];
 
 const pre: React.CSSProperties = { whiteSpace: 'pre-wrap', lineHeight: 1.55 };
 const label: React.CSSProperties = {
-  fontSize: '0.72rem',
+  fontSize: '0.75rem',
   fontWeight: 700,
   textTransform: 'uppercase',
   letterSpacing: '0.04em',
@@ -84,6 +90,8 @@ const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title
 
 export const PrepaIaView: React.FC<PrepaIaViewProps> = ({
   todayIso,
+  activeTask,
+  onCompleteTask,
   initialDay,
   initialMode,
   initialItemIds,
@@ -97,6 +105,8 @@ export const PrepaIaView: React.FC<PrepaIaViewProps> = ({
   const [day, setDay] = useState<number>(initialDay && initialDay > 0 ? initialDay : 1);
   const [mode, setMode] = useState<PrepaIaMode>(initialMode || 'fiches');
   const [focusIds, setFocusIds] = useState<string[]>(initialItemIds || []);
+  const [showBanner, setShowBanner] = useState(true);
+  const [completing, setCompleting] = useState(false);
 
   useEffect(() => {
     Promise.all([fetchPrepaIaContent(), fetchPrepaIaProgress()])
@@ -111,6 +121,7 @@ export const PrepaIaView: React.FC<PrepaIaViewProps> = ({
     if (initialDay && initialDay > 0) setDay(initialDay);
     if (initialMode) setMode(initialMode);
     setFocusIds(initialItemIds || []);
+    setShowBanner(true);
   }, [initialDay, initialMode, initialItemIds, navigationNonce]);
 
   const progressRef = useRef<PrepaProgressMap>({});
@@ -145,12 +156,46 @@ export const PrepaIaView: React.FC<PrepaIaViewProps> = ({
 
   const dayMeta = content.days.find((d) => d.n === day);
   const showDays = DAY_MODES.includes(mode) || mode === 'revision';
+  const goTo = (m: PrepaIaMode, d?: number, ids: string[] = []) => {
+    if (d) setDay(d);
+    setMode(m);
+    setFocusIds(ids);
+    window.scrollTo({ top: 0 });
+  };
+  const sessionDone = activeTask?.prepa_ia ? isSessionDone(content, progress, activeTask, todayIso) : false;
+  const taskOpen = activeTask && activeTask.status !== 'done' && activeTask.status !== 'skipped';
 
   return (
     <div className="stack" data-testid="prepa-ia-view">
-      {activeTaskLabel && (
-        <div className="callout callout-info small">
-          Séance en cours : <strong>{activeTaskLabel}</strong>
+      {activeTaskLabel && showBanner && (
+        <div className="callout callout-info small row-between" style={{ flexWrap: 'wrap', gap: '0.5rem' }} data-testid="prepa-session-banner">
+          <span>
+            Séance en cours : <strong>{activeTaskLabel}</strong>
+            {sessionDone && taskOpen ? ' · Tout est fait pour cette séance.' : ''}
+            {activeTask && !taskOpen ? ' · Séance terminée.' : ''}
+          </span>
+          <span className="cluster">
+            {activeTask && taskOpen && onCompleteTask && (
+              <button
+                type="button"
+                className={`btn btn-sm ${sessionDone ? 'btn-success' : 'btn-secondary'}`}
+                disabled={completing}
+                onClick={async () => {
+                  setCompleting(true);
+                  try {
+                    await onCompleteTask(activeTask);
+                  } finally {
+                    setCompleting(false);
+                  }
+                }}
+              >
+                Marquer {activeTask.id} terminée
+              </button>
+            )}
+            <button type="button" className="btn btn-sm btn-ghost" aria-label="Fermer le bandeau de séance" onClick={() => setShowBanner(false)}>
+              ✕
+            </button>
+          </span>
         </div>
       )}
       {saveError && (
@@ -159,7 +204,7 @@ export const PrepaIaView: React.FC<PrepaIaViewProps> = ({
         </div>
       )}
 
-      <div className="chips" role="tablist" aria-label="Modes de la Prépa IA" style={{ flexWrap: 'wrap' }}>
+      <div className="chips scroll" role="group" aria-label="Modes de la Prépa IA">
         {MODES.map((m) => (
           <button
             key={m.id}
@@ -178,10 +223,24 @@ export const PrepaIaView: React.FC<PrepaIaViewProps> = ({
       </div>
 
       {showDays && (
-        <div className="chips" aria-label="Jours" style={{ flexWrap: 'wrap' }}>
+        <div className="chips scroll" role="group" aria-label="Jours de la Prépa IA">
           {content.days
-            .filter((d) => d.n !== 5 && d.n !== 13)
+            .filter((d) => d.n !== 13)
             .map((d) => {
+              if (d.n === 5) {
+                return (
+                  <button
+                    key={d.n}
+                    type="button"
+                    className="chip"
+                    aria-pressed={mode === 'revision'}
+                    title="Révision des jours 1 à 4"
+                    onClick={() => setMode('revision')}
+                  >
+                    J5 révision
+                  </button>
+                );
+              }
               const st = computeDayStats(content, progress, d.n);
               const done = st.fiches.total > 0 && st.fiches.done === st.fiches.total;
               return (
@@ -202,15 +261,6 @@ export const PrepaIaView: React.FC<PrepaIaViewProps> = ({
                 </button>
               );
             })}
-          <button
-            type="button"
-            className="chip"
-            aria-pressed={mode === 'revision'}
-            title="Révision des jours 1 à 4"
-            onClick={() => setMode('revision')}
-          >
-            J5 révision
-          </button>
         </div>
       )}
 
@@ -224,7 +274,10 @@ export const PrepaIaView: React.FC<PrepaIaViewProps> = ({
           onRead={(id, read) => update(id, { read })}
         />
       )}
-      {mode === 'cartes' && <CardsMode content={content} progress={progress} todayIso={todayIso} day={day} update={update} />}
+      {mode === 'apercu' && <OverviewMode content={content} progress={progress} todayIso={todayIso} onOpen={goTo} />}
+      {mode === 'cartes' && (
+        <CardsMode content={content} progress={progress} todayIso={todayIso} day={day} update={update} onStartDay={(d) => goTo('fiches', d)} />
+      )}
       {mode === 'qcm' && (
         <QcmMode key={`qcm-${day}`} questions={content.qcm.filter((q) => q.day === day)} progress={progress} update={update} title={`QCM du jour ${day}`} />
       )}
@@ -257,7 +310,16 @@ export const PrepaIaView: React.FC<PrepaIaViewProps> = ({
       )}
       {mode === 'projets' && <ProjectsMode content={content} progress={progress} update={update} />}
       {mode === 'discours' && <SpeechMode content={content} />}
-      {mode === 'blanc' && <MockMode content={content} progress={progress} update={update} />}
+      {mode === 'blanc' && (
+        <MockMode
+          key={`blanc-${day === 5 ? 'court' : 'complet'}-${navigationNonce ?? 0}`}
+          content={content}
+          progress={progress}
+          update={update}
+          days={day === 5 ? [1, 2, 3, 4] : undefined}
+          onOpen={goTo}
+        />
+      )}
     </div>
   );
 };
@@ -270,6 +332,90 @@ function revisionQuestions(content: PrepaIaContent, progress: PrepaProgressMap):
   const spread = [1, 2, 3, 4].flatMap((d) => rest.filter((q) => q.day === d).filter((_, i) => i % 3 === 0));
   return [...missed, ...spread].slice(0, 20);
 }
+
+function isSessionDone(content: PrepaIaContent, progress: PrepaProgressMap, task: UnifiedTask, todayIso: string): boolean {
+  const ref = task.prepa_ia!;
+  if (ref.mode === 'cartes') {
+    const { due, fresh } = getPrepaDueCards(content, progress, todayIso);
+    return due.length + fresh.length === 0;
+  }
+  if (ref.mode === 'points') return collectWeakPoints(content, progress).oral.length + collectWeakPoints(content, progress).qcm.length === 0;
+  if (ref.mode === 'projets' || ref.mode === 'blanc' || ref.mode === 'revision') return false;
+  const fichesOk = ref.fiches.every((id) => progress[id]?.read);
+  const qcmOk = !ref.qcm || content.qcm.filter((q) => q.day === ref.day).every((q) => progress[q.id]?.answer !== undefined);
+  const oralOk = ref.oral.every((id) => progress[id]?.score !== undefined);
+  const casesOk = ref.cases.every((id) => {
+    const k = content.cases.find((c) => c.id === id);
+    return k ? (progress[id]?.revealed ?? 0) >= k.steps.length : true;
+  });
+  return fichesOk && qcmOk && oralOk && casesOk;
+}
+
+const OverviewMode: React.FC<{
+  content: PrepaIaContent;
+  progress: PrepaProgressMap;
+  todayIso: string;
+  onOpen: (m: PrepaIaMode, d?: number, ids?: string[]) => void;
+}> = ({ content, progress, todayIso, onOpen }) => {
+  const { due, fresh } = getPrepaDueCards(content, progress, todayIso);
+  const weak = collectWeakPoints(content, progress);
+  const nWeak = weak.qcm.length + weak.cards.length + weak.oral.length;
+  return (
+    <div className="stack">
+      <div className="grid-3">
+        <button type="button" className="card card-sm" style={{ textAlign: 'left', cursor: 'pointer' }} onClick={() => onOpen('cartes')}>
+          <div className="muted small">Flashcards du jour</div>
+          <div style={{ fontWeight: 700, fontSize: '1.2rem' }}>{due.length + fresh.length}</div>
+          <div className="muted small">5 min par jour sur ton téléphone</div>
+        </button>
+        <button type="button" className="card card-sm" style={{ textAlign: 'left', cursor: 'pointer' }} onClick={() => onOpen('blanc')}>
+          <div className="muted small">Points faibles</div>
+          <div style={{ fontWeight: 700, fontSize: '1.2rem' }}>{nWeak}</div>
+          <div className="muted small">À retravailler avant l'entretien blanc</div>
+        </button>
+        <button type="button" className="card card-sm" style={{ textAlign: 'left', cursor: 'pointer' }} onClick={() => onOpen('projets')}>
+          <div className="muted small">Projets et discours</div>
+          <div style={{ fontWeight: 700, fontSize: '1.2rem' }}>{content.projects.length}</div>
+          <div className="muted small">AURIX, Blue EnerFreeze, Zama</div>
+        </button>
+      </div>
+      <div className="stack-sm" role="list" aria-label="Avancement des 13 jours">
+        {content.days.map((d) => {
+          const st = computeDayStats(content, progress, d.n);
+          const total = st.fiches.total + st.qcm.total + st.oral.total + st.cases.total;
+          const doneN = st.fiches.done + st.qcm.done + st.oral.done + st.cases.done;
+          const pct = total ? Math.round((doneN / total) * 100) : 0;
+          const mode: PrepaIaMode = d.n === 5 ? 'revision' : d.n === 13 ? 'blanc' : 'fiches';
+          return (
+            <button
+              key={d.n}
+              type="button"
+              role="listitem"
+              className="card card-sm"
+              style={{ textAlign: 'left', cursor: 'pointer' }}
+              onClick={() => onOpen(mode, d.n === 13 ? undefined : d.n)}
+            >
+              <div className="row-between" style={{ gap: '0.75rem' }}>
+                <span>
+                  <strong>J{d.n}</strong> {d.t}
+                </span>
+                <span className="muted small">{total ? `${pct} %` : d.n === 5 ? 'Révision' : 'Entretien blanc'}</span>
+              </div>
+              {total > 0 && (
+                <div className="progress-track" style={{ marginTop: '0.4rem' }} aria-hidden>
+                  <div className="progress-fill" style={{ width: `${pct}%` }} />
+                </div>
+              )}
+            </button>
+          );
+        })}
+      </div>
+      <div className="card">
+        <WeakPoints weak={weak} onOpen={onOpen} />
+      </div>
+    </div>
+  );
+};
 
 const DayHeader: React.FC<{ content: PrepaIaContent; progress: PrepaProgressMap; day: number }> = ({ content, progress, day }) => {
   const d = content.days.find((x) => x.n === day)!;
@@ -545,13 +691,15 @@ const CardsMode: React.FC<{
   todayIso: string;
   day: number;
   update: (id: string, patch: Partial<ItemProgress> | null) => void;
-}> = ({ content, progress, todayIso, day, update }) => {
+  onStartDay: (day: number) => void;
+}> = ({ content, progress, todayIso, day, update, onStartDay }) => {
   const [browse, setBrowse] = useState(false);
   const [browseDay, setBrowseDay] = useState(day);
   const [flipped, setFlipped] = useState(false);
   const [browseIdx, setBrowseIdx] = useState(0);
   const [editing, setEditing] = useState(false);
-  const { due, fresh } = useMemo(() => getPrepaDueCards(content, progress, todayIso), [content, progress, todayIso]);
+  const { due, fresh, introducedToday } = useMemo(() => getPrepaDueCards(content, progress, todayIso), [content, progress, todayIso]);
+  const nextDay = content.days.find((d) => d.n !== 5 && d.n !== 13 && computeDayStats(content, progress, d.n).fiches.done === 0)?.n ?? 1;
   const queue = [...due, ...fresh];
   const dayCards = content.cards.filter((c) => c.day === browseDay);
   const card: PrepaCard | undefined = browse ? dayCards[Math.min(browseIdx, dayCards.length - 1)] : queue[0];
@@ -586,13 +734,19 @@ const CardsMode: React.FC<{
       </div>
       {!browse && (
         <p className="muted small" style={{ margin: 0 }}>
-          {due.length} carte{due.length > 1 ? 's' : ''} due{due.length > 1 ? 's' : ''}, {fresh.length} nouvelle{fresh.length > 1 ? 's' : ''}. Les nouvelles cartes
-          viennent des jours déjà commencés (une fiche lue ou un exercice fait).
+          {due.length} carte{due.length > 1 ? 's' : ''} due{due.length > 1 ? 's' : ''}, {fresh.length} nouvelle{fresh.length > 1 ? 's' : ''} ({introducedToday} déjà
+          découverte{introducedToday > 1 ? 's' : ''} aujourd'hui, 8 au plus par jour). Idéal : 5 minutes par jour sur ton téléphone. Les nouvelles cartes viennent des jours
+          déjà commencés (une fiche lue ou un exercice fait).
         </p>
       )}
       {!card ? (
-        <div className="empty-state card">
-          {browse ? 'Aucune carte pour ce jour.' : "Rien à revoir aujourd'hui. Commence un nouveau jour dans Cours pour débloquer ses cartes."}
+        <div className="empty-state card stack-sm" style={{ alignItems: 'center' }}>
+          <span>{browse ? 'Aucune carte pour ce jour.' : "Rien à revoir aujourd'hui."}</span>
+          {!browse && (
+            <button type="button" className="btn btn-sm btn-primary" onClick={() => onStartDay(nextDay)}>
+              Lire les fiches du jour {nextDay} pour débloquer ses cartes
+            </button>
+          )}
         </div>
       ) : (
         <CardFace
@@ -675,9 +829,9 @@ const CardFace: React.FC<{
       {editing ? (
         <div className="stack-sm">
           <label className="form-label">Recto</label>
-          <textarea className="textarea" rows={3} value={f} onChange={(e) => setF(e.target.value)} />
+          <textarea className="textarea" rows={3} aria-label="Recto de la carte" value={f} onChange={(e) => setF(e.target.value)} />
           <label className="form-label">Verso</label>
-          <textarea className="textarea" rows={8} value={b} onChange={(e) => setB(e.target.value)} />
+          <textarea className="textarea" rows={8} aria-label="Verso de la carte" value={b} onChange={(e) => setB(e.target.value)} />
           <div className="cluster">
             <button type="button" className="btn btn-sm btn-primary" onClick={() => onSaveEdit(f, b)}>
               Enregistrer
@@ -716,7 +870,9 @@ const QcmMode: React.FC<{
   progress: PrepaProgressMap;
   update: (id: string, patch: Partial<ItemProgress> | null) => void;
   title: string;
-}> = ({ questions, progress, update, title }) => {
+}> = ({ questions: initialQuestions, progress, update, title }) => {
+  // Liste figée à l'ouverture (D-29) : noter une réponse ne doit pas réordonner le quiz en cours.
+  const [questions] = useState(initialQuestions);
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -803,7 +959,10 @@ const OralCard: React.FC<{
       <div className="row-between" style={{ flexWrap: 'wrap', gap: '0.5rem' }}>
         <strong style={pre}>{oral.q}</strong>
         <span className="cluster">
-          <span className="mono" style={{ color: timer.seconds > limitSec ? 'var(--accent-red)' : undefined }}>
+          <span
+            className="mono"
+            style={{ color: timer.seconds > limitSec + 30 ? 'var(--accent-red)' : timer.seconds >= limitSec ? 'var(--accent-amber)' : undefined }}
+          >
             {timer.text}
           </span>
           {timer.running ? (
@@ -824,6 +983,7 @@ const OralCard: React.FC<{
         Réponds à voix haute en {Math.round(limitSec / 60)} min environ (enregistre-toi si tu peux), note ici les mots-clés, puis compare.
       </p>
       <textarea
+        aria-label={`Ta réponse : ${oral.q}`}
         className="textarea"
         rows={3}
         value={draft}
@@ -889,17 +1049,27 @@ const OralMode: React.FC<{
   update: (id: string, patch: Partial<ItemProgress> | null) => void;
 }> = ({ orals, focusIds, progress, update }) => {
   const list = focusIds.length ? orals.filter((o) => focusIds.includes(o.id)) : orals;
+  const [idx, setIdx] = useState(0);
   if (!list.length) return <div className="empty-state card">Pas d'oral pour ce jour.</div>;
+  const k = Math.min(idx, list.length - 1);
+  const o = list[k];
   return (
     <div className="stack">
-      {focusIds.length > 0 && list.length < orals.length && (
-        <p className="muted small" style={{ margin: 0 }}>
-          {list.length} {list.length > 1 ? 'oraux' : 'oral'} au programme de cette séance sur {orals.length} pour le jour.
-        </p>
-      )}
-      {list.map((o) => (
-        <OralCard key={o.id} oral={o} progress={progress} update={update} />
-      ))}
+      <div className="row-between" style={{ flexWrap: 'wrap', gap: '0.5rem' }}>
+        <span className="muted small">
+          Oral {k + 1} sur {list.length}
+          {focusIds.length > 0 && list.length < orals.length ? ` (séance : ${list.length} sur les ${orals.length} oraux du jour)` : ''}
+        </span>
+        <span className="cluster">
+          <button type="button" className="btn btn-sm btn-secondary" disabled={k === 0} onClick={() => setIdx(k - 1)}>
+            ← Précédent
+          </button>
+          <button type="button" className="btn btn-sm btn-secondary" disabled={k >= list.length - 1} onClick={() => setIdx(k + 1)}>
+            Suivant →
+          </button>
+        </span>
+      </div>
+      <OralCard key={o.id} oral={o} progress={progress} update={update} />
     </div>
   );
 };
@@ -1027,7 +1197,7 @@ const ProjectField: React.FC<{ label: string; value: string; onSave: (v: string)
   return (
     <div>
       <label className="form-label">{lab}</label>
-      <textarea className="textarea" rows={Math.min(8, Math.max(2, Math.ceil(v.length / 110)))} value={v} onChange={(e) => setV(e.target.value)} onBlur={() => v !== value && onSave(v)} />
+      <textarea className="textarea" aria-label={lab} rows={Math.min(8, Math.max(2, Math.ceil(v.length / 110)))} value={v} onChange={(e) => setV(e.target.value)} onBlur={() => v !== value && onSave(v)} />
     </div>
   );
 };
@@ -1097,41 +1267,47 @@ const SpeechMode: React.FC<{ content: PrepaIaContent }> = ({ content }) => {
 
 // ---------------------------------------------------------------- Entretien blanc
 
-function buildMockSequence(content: PrepaIaContent): PrepaOral[] {
-  const byId = (id: string) => content.oral.find((o) => o.id === id);
-  const intro = byId('o1_3');
-  const projects = ['o4_3', 'o2_3'].map(byId);
-  // Une question technique par grand thème (jours 1, 3, 4, 6, 7, 9, 10, 11), hors pitchs.
-  const technical = [1, 3, 4, 6, 7, 9, 10, 11]
-    .map((d) => content.oral.find((o) => o.day === d && !content.pitch_ids.includes(o.id)))
-    .filter(Boolean) as PrepaOral[];
-  const closing = content.oral.filter((o) => o.day === 13);
-  return [intro, ...projects, ...technical, ...closing].filter(Boolean) as PrepaOral[];
-}
-
 const MockMode: React.FC<{
   content: PrepaIaContent;
   progress: PrepaProgressMap;
   update: (id: string, patch: Partial<ItemProgress> | null) => void;
-}> = ({ content, progress, update }) => {
-  const seq = useMemo(() => buildMockSequence(content), [content]);
+  /** Version courte : jours couverts (D-29, mini entretien blanc des jours 1 à 4). */
+  days?: number[];
+  onOpen: (m: PrepaIaMode, d?: number, ids?: string[]) => void;
+}> = ({ content, progress, update, days, onOpen }) => {
+  const short = Boolean(days && days.length);
+  // Séquence figée au démarrage : noter une réponse ne doit pas la modifier en cours de route.
+  const [seq, setSeq] = useState(() => buildMockSequence(content, progress, days));
   const [step, setStep] = useState(-1);
   const total = useTimer();
   const weak = collectWeakPoints(content, progress);
-  const kase = content.cases.find((k) => k.id === 'k12_0');
+  const kase = short ? undefined : content.cases.find((k) => k.id === 'k12_0');
 
   if (step < 0) {
     return (
       <div className="card stack">
-        <h3 style={{ margin: 0 }}>Entretien blanc chronométré</h3>
+        <h3 style={{ margin: 0 }}>{short ? 'Mini entretien blanc (jours 1 à 4)' : 'Entretien blanc chronométré'}</h3>
         <p style={{ margin: 0 }}>
-          {seq.length} questions à l'oral (présentation, projets, une question technique par grand thème, questions de fin), puis un cas de conception de systèmes. Compte
-          environ 60 minutes. Réponds sans regarder les fiches, puis auto-évalue chaque réponse.
+          {short
+            ? `${seq.length} questions à l'oral : ta présentation en 2 minutes, puis une question par jour, en commençant par tes oraux les plus faibles. Compte environ 25 minutes.`
+            : `${seq.length} questions à l'oral (présentation, projets, une question technique par jour de cours, question de fin et tes oraux les plus faibles), puis un cas de conception de systèmes. Compte environ 60 minutes.`}{' '}
+          Réponds sans regarder les fiches, puis auto-évalue chaque réponse.
         </p>
-        <button type="button" className="btn btn-primary" style={{ alignSelf: 'flex-start' }} onClick={() => { setStep(0); total.reset(); total.start(); }} data-testid="prepa-mock-start">
-          Démarrer l'entretien blanc
+        <button
+          type="button"
+          className="btn btn-primary"
+          style={{ alignSelf: 'flex-start' }}
+          onClick={() => {
+            setSeq(buildMockSequence(content, progress, days));
+            setStep(0);
+            total.reset();
+            total.start();
+          }}
+          data-testid="prepa-mock-start"
+        >
+          Démarrer
         </button>
-        <WeakPoints weak={weak} />
+        <WeakPoints weak={weak} onOpen={onOpen} />
       </div>
     );
   }
@@ -1145,7 +1321,7 @@ const MockMode: React.FC<{
           </span>
           <span className="mono">Temps total {total.text}</span>
         </div>
-        <OralCard key={o.id} oral={o} progress={progress} update={update} limitSec={o.id === 'o1_3' ? 300 : 120} />
+        <OralCard key={o.id} oral={o} progress={progress} update={update} limitSec={120} />
         <button type="button" className="btn btn-primary" style={{ alignSelf: 'flex-end' }} onClick={() => setStep((s) => s + 1)}>
           Question suivante
         </button>
@@ -1174,7 +1350,7 @@ const MockMode: React.FC<{
       <p style={{ margin: 0 }}>
         Durée : <strong>{total.text}</strong> · Note moyenne : <strong>{avg}/5</strong> sur {scores.length} réponses notées.
       </p>
-      <WeakPoints weak={collectWeakPoints(content, progress)} />
+      <WeakPoints weak={collectWeakPoints(content, progress)} onOpen={onOpen} />
       <button type="button" className="btn btn-secondary" style={{ alignSelf: 'flex-start' }} onClick={() => setStep(-1)}>
         Revenir au début
       </button>
@@ -1182,27 +1358,25 @@ const MockMode: React.FC<{
   );
 };
 
-const WeakPoints: React.FC<{ weak: ReturnType<typeof collectWeakPoints> }> = ({ weak }) => {
+const WeakPoints: React.FC<{
+  weak: ReturnType<typeof collectWeakPoints>;
+  onOpen: (m: PrepaIaMode, d?: number, ids?: string[]) => void;
+}> = ({ weak, onOpen }) => {
   const n = weak.qcm.length + weak.cards.length + weak.oral.length;
   if (!n) return <p className="muted small" style={{ margin: 0 }}>Aucun point faible enregistré pour l'instant.</p>;
+  const item = (key: string, text: string, onClick: () => void) => (
+    <li key={key}>
+      <button type="button" className="btn btn-ghost btn-sm" style={{ textAlign: 'left', whiteSpace: 'normal', padding: '0.2rem 0.3rem' }} onClick={onClick}>
+        {text}
+      </button>
+    </li>
+  );
   return (
-    <Section title={`Tes points faibles (${n})`}>
+    <Section title={`Tes points faibles (${n}), clique pour les retravailler`}>
       <ul style={{ paddingLeft: '1.2rem', margin: 0 }} className="small stack-sm">
-        {weak.oral.map((o) => (
-          <li key={o.id}>
-            Oral J{o.day} : {o.q}
-          </li>
-        ))}
-        {weak.qcm.map((q) => (
-          <li key={q.id}>
-            QCM J{q.day} : {q.q}
-          </li>
-        ))}
-        {weak.cards.map((c) => (
-          <li key={c.id}>
-            Carte J{c.day} : {c.f}
-          </li>
-        ))}
+        {weak.oral.map((o) => item(o.id, `Oral J${o.day} : ${o.q}`, () => onOpen('oral', o.day, [o.id])))}
+        {weak.qcm.map((q) => item(q.id, `QCM J${q.day} : ${q.q}`, () => onOpen('qcm', q.day)))}
+        {weak.cards.map((c) => item(c.id, `Carte J${c.day} : ${c.f}`, () => onOpen('cartes', c.day)))}
       </ul>
     </Section>
   );

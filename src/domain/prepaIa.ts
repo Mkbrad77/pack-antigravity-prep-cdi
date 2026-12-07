@@ -109,6 +109,8 @@ export interface CardProgress {
   due_date: string;
   last_reviewed_at: string | null;
   lapses?: number;
+  /** Jour de la première révision : sert à limiter les nouvelles cartes par jour (D-29). */
+  introduced_on?: string;
 }
 
 export interface ItemProgress {
@@ -160,22 +162,27 @@ export function cardText(card: PrepaCard, progress: PrepaProgressMap): { f: stri
   return { f: e?.f?.trim() ? e.f : card.f, b: e?.b?.trim() ? e.b : card.b };
 }
 
+/** Nouvelles cartes par jour (D-29 : 5 minutes de flashcards par jour sur le téléphone). */
+export const PREPA_NEW_CARDS_PER_DAY = 8;
+
 /**
- * Cartes à revoir aujourd'hui : cartes dues déjà suivies, puis nouvelles cartes des jours commencés
- * (au plus newLimit par séance, pour garder des séances de 10 minutes).
+ * Cartes à revoir aujourd'hui : cartes dues déjà suivies, puis nouvelles cartes des jours commencés.
+ * Les nouvelles cartes sont limitées à newLimit par jour : celles déjà introduites aujourd'hui sont décomptées.
  */
 export function getPrepaDueCards(
   content: PrepaIaContent,
   progress: PrepaProgressMap,
   todayIso: string,
-  newLimit = 15
-): { due: PrepaCard[]; fresh: PrepaCard[] } {
+  newLimit = PREPA_NEW_CARDS_PER_DAY
+): { due: PrepaCard[]; fresh: PrepaCard[]; introducedToday: number } {
   const startedDays = new Set(content.days.map((d) => d.n).filter((n) => isDayStarted(content, progress, n)));
   const due = content.cards
     .filter((c) => progress[c.id]?.srs && progress[c.id]!.srs!.due_date <= todayIso)
     .sort((a, b) => progress[a.id]!.srs!.due_date.localeCompare(progress[b.id]!.srs!.due_date) || a.day - b.day);
-  const fresh = content.cards.filter((c) => !progress[c.id]?.srs && startedDays.has(c.day)).slice(0, newLimit);
-  return { due, fresh };
+  const introducedToday = content.cards.filter((c) => progress[c.id]?.srs?.introduced_on === todayIso).length;
+  const remaining = Math.max(0, newLimit - introducedToday);
+  const fresh = content.cards.filter((c) => !progress[c.id]?.srs && startedDays.has(c.day)).slice(0, remaining);
+  return { due, fresh, introducedToday };
 }
 
 /** Révision SM-2 d'une carte de la Prépa IA (même algorithme que la révision espacée de l'appli). */
@@ -204,6 +211,7 @@ export function reviewPrepaCard(current: CardProgress | undefined, grade: Review
     due_date: next.due_date,
     last_reviewed_at: next.last_reviewed_at,
     lapses: (current?.lapses ?? 0) + (grade < 3 ? 1 : 0),
+    introduced_on: current?.introduced_on ?? (current ? current.last_reviewed_at ?? todayIso : todayIso),
   };
 }
 
@@ -239,12 +247,42 @@ export function computeDayStats(content: PrepaIaContent, progress: PrepaProgress
 }
 
 /**
- * Points faibles pour l'entretien blanc : QCM ratés, cartes oubliées plusieurs fois, oraux notés 3 ou moins.
+ * Points faibles : QCM dont la dernière réponse est fausse, cartes oubliées au moins deux fois et pas
+ * encore consolidées (intervalle de moins de 14 jours), oraux notés 3 ou moins. Un point sort de la
+ * liste dès qu'il est maîtrisé (D-29).
  */
 export function collectWeakPoints(content: PrepaIaContent, progress: PrepaProgressMap) {
   return {
-    qcm: content.qcm.filter((q) => (progress[q.id]?.misses ?? 0) > 0 || progress[q.id]?.correct === false),
-    cards: content.cards.filter((c) => (progress[c.id]?.srs?.lapses ?? 0) >= 2),
+    qcm: content.qcm.filter((q) => progress[q.id]?.correct === false),
+    cards: content.cards.filter((c) => {
+      const s = progress[c.id]?.srs;
+      return Boolean(s && (s.lapses ?? 0) >= 2 && s.interval_days < 14);
+    }),
     oral: content.oral.filter((o) => progress[o.id]?.score !== undefined && progress[o.id]!.score! <= 3),
   };
+}
+
+/**
+ * Questions de l'entretien blanc (D-29). Version complète : présentation de 2 minutes, deux projets,
+ * une question technique par jour de cours (jours 1 à 4 et 6 à 12), question de fin, puis jusqu'à
+ * deux oraux mal notés. Version courte (days) : présentation et une question par jour demandé,
+ * en commençant par les oraux mal notés.
+ */
+export function buildMockSequence(content: PrepaIaContent, progress: PrepaProgressMap, days?: number[]): PrepaOral[] {
+  const byId = (id: string) => content.oral.find((o) => o.id === id);
+  const weak = new Set(collectWeakPoints(content, progress).oral.map((o) => o.id));
+  const pickForDay = (d: number) => {
+    const pool = content.oral.filter((o) => o.day === d && !content.pitch_ids.includes(o.id));
+    return pool.find((o) => weak.has(o.id)) || pool.find((o) => progress[o.id]?.score === undefined) || pool[0];
+  };
+  const intro = byId('o13_0');
+  if (days && days.length) {
+    return [intro, ...days.map(pickForDay)].filter(Boolean) as PrepaOral[];
+  }
+  const projects = ['o4_3', 'o2_3'].map(byId);
+  const technical = [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12].map(pickForDay);
+  const closing = byId('o13_1');
+  const chosen = new Set([intro, ...projects, ...technical, closing].filter(Boolean).map((o) => o!.id));
+  const extraWeak = content.oral.filter((o) => weak.has(o.id) && !chosen.has(o.id)).slice(0, 2);
+  return [intro, ...projects, ...technical, closing, ...extraWeak].filter(Boolean) as PrepaOral[];
 }

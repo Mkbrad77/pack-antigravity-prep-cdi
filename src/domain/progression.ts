@@ -279,8 +279,24 @@ export function computeAllCertificationsProgress(
     );
   }
 
-  const buildCertStats = (certCode: CertCode, primaryCourseKey: CourseKey): CertWeightedProgress => {
-    const courseStats = coursesMap[primaryCourseKey];
+  const buildCertStats = (certCode: CertCode, courseKeys: CourseKey[]): CertWeightedProgress => {
+    // D-29 : une certification peut s'appuyer sur plusieurs cours (dbt : Toth et Weigel).
+    const parts = courseKeys.map((k) => coursesMap[k]).filter(Boolean);
+    const sum = (f: (c: CourseProgressStats) => number) => parts.reduce((a, c) => a + f(c), 0);
+    const totalMin = sum((c) => c.estimatedMinutesTotal);
+    const courseStats = parts.length
+      ? {
+          estimatedMinutesDone: sum((c) => c.estimatedMinutesDone),
+          estimatedMinutesTotal: totalMin,
+          estimatedMinutesRemaining: sum((c) => c.estimatedMinutesRemaining),
+          weightedPercent:
+            parts.length === 1
+              ? parts[0].weightedPercent
+              : totalMin > 0
+                ? Math.round((sum((c) => (c.weightedPercent * c.estimatedMinutesTotal) / 100) / totalMin) * 1000) / 10
+                : 0,
+        }
+      : undefined;
     const certTasks = tasks.filter(
       (t) => t.category === 'certification' && t.cert_code === certCode && t.status !== 'skipped'
     );
@@ -328,9 +344,9 @@ export function computeAllCertificationsProgress(
   return {
     courses: coursesMap,
     certifications: {
-      'CLF-C02': buildCertStats('CLF-C02', 'merico'),
-      'DEA-C01': buildCertStats('DEA-C01', 'maarek'),
-      DBT: buildCertStats('DBT', 'toth'),
+      'CLF-C02': buildCertStats('CLF-C02', ['merico']),
+      'DEA-C01': buildCertStats('DEA-C01', ['maarek']),
+      DBT: buildCertStats('DBT', ['toth', 'weigel']),
     },
   };
 }

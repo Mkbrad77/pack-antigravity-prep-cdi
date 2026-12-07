@@ -1,7 +1,7 @@
 # Chapitres 1.1 à 1.3 : Structures de données natives (list, dict, set, tuple) & Complexité Big O
 
 **Module :** Module 1 : Python pour la Data et l'IA  
-**Tâche associée :** `W01-I1` (Séance 1 de la Semaine 1 : 25 min)  
+**Tâche associée :** `W01-I2` (Semaine 1, 20 min)  
 **Exercices pratiques de la séance :** `py-001` (Two Sum en O(1)), `py-016` (Opérations ensemblistes sur Sets), `py-017` (Compréhension de liste et filtrage)
 
 ---

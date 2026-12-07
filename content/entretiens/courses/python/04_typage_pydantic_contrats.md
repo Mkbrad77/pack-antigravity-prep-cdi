@@ -1,7 +1,7 @@
 # Chapitre 1.15 : Typage statique (Type Hints, Protocol) & Validation Pydantic v2
 
 **Module :** Module 1 : Python pour la Data et l'IA  
-**Tâche associée :** `W07-I1` (Séance 1 de la Semaine 7 : 30 min)  
+**Tâche associée :** `W15-I3` (Semaine 15, 40 min)  
 **Exercices pratiques de la séance :** `py-057` (Validation de payload style Pydantic), `py-056` (Exceptions métier personnalisées), `py-070` (Détection de dérive de schéma / Schema Drift)
 
 ---

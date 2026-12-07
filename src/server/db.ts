@@ -20,6 +20,7 @@ import {
 } from '../domain/types';
 import { DEFAULT_EXAM_DATES } from '../domain/phases';
 import { DEFAULT_READINESS_RULES } from '../domain/readiness';
+import { getEffectiveTodayIso } from '../domain/dates';
 
 export interface StaticDatasetBundle {
   catalogue: CatalogueData;
@@ -1193,6 +1194,15 @@ export class LocalSqliteStore {
         flashcards: this.getFlashcards(),
         settings: updatedSettings,
         prepa_ia_progress: this.getPrepaIaProgress(),
+        podcast_progress: this.db
+          .prepare('SELECT episode_id, listen_count, last_position_sec, updated_at FROM podcast_progress')
+          .all() as unknown as PodcastProgressRow[],
+        interview_simulations: this.db
+          .prepare('SELECT id, role, seniority, total_score, duration_seconds, details_json, created_at FROM interview_simulations')
+          .all() as unknown as NonNullable<BackupPayload['data']['interview_simulations']>,
+        competency_records: this.db
+          .prepare('SELECT competency_id, session_id, success, notes, recorded_at FROM competency_records ORDER BY id ASC')
+          .all() as unknown as NonNullable<BackupPayload['data']['competency_records']>,
       },
     };
   }
@@ -1212,6 +1222,9 @@ export class LocalSqliteStore {
         DELETE FROM error_journal;
         DELETE FROM flashcards;
         DELETE FROM prepa_ia_progress;
+        DELETE FROM podcast_progress;
+        DELETE FROM interview_simulations;
+        DELETE FROM competency_records;
       `);
 
       const lessonStmt = this.db.prepare(`
@@ -1342,6 +1355,25 @@ export class LocalSqliteStore {
         this.savePrepaIaProgress(itemId, data);
       }
 
+      const podStmt = this.db.prepare(
+        'INSERT OR REPLACE INTO podcast_progress (episode_id, listen_count, last_position_sec, updated_at) VALUES (?, ?, ?, ?)'
+      );
+      for (const p of payload.data.podcast_progress || []) {
+        podStmt.run(p.episode_id, p.listen_count || 0, p.last_position_sec || 0, p.updated_at || payload.exported_at);
+      }
+      const simStmt = this.db.prepare(
+        'INSERT OR REPLACE INTO interview_simulations (id, role, seniority, total_score, duration_seconds, details_json, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+      );
+      for (const s of payload.data.interview_simulations || []) {
+        simStmt.run(s.id, s.role, s.seniority, s.total_score, s.duration_seconds, s.details_json || '{}', s.created_at || payload.exported_at);
+      }
+      const compStmt = this.db.prepare(
+        'INSERT INTO competency_records (competency_id, session_id, success, notes, recorded_at) VALUES (?, ?, ?, ?, ?)'
+      );
+      for (const c of payload.data.competency_records || []) {
+        compStmt.run(c.competency_id, c.session_id, c.success ? 1 : 0, c.notes || '', c.recorded_at || payload.exported_at);
+      }
+
       this.saveSettings(payload.data.settings);
       this.db
         .prepare('INSERT OR REPLACE INTO settings (key, value_json, updated_at) VALUES (?, ?, ?)')
@@ -1370,6 +1402,9 @@ export class LocalSqliteStore {
         DELETE FROM error_journal;
         DELETE FROM flashcards;
         DELETE FROM prepa_ia_progress;
+        DELETE FROM podcast_progress;
+        DELETE FROM interview_simulations;
+        DELETE FROM competency_records;
         DELETE FROM settings;
       `);
       this.db.exec('COMMIT;');
@@ -1387,12 +1422,14 @@ export class LocalSqliteStore {
   public loadDemoData(): void {
     this.clearDemoData();
     const now = new Date().toISOString();
+    // D-29 : les données de démonstration sont datées du jour (date effective de l'appli).
+    const today = getEffectiveTodayIso(this.getSettings());
 
     this.addStudySession({
       task_id: 'W01-C1',
       week_number: 1,
       category: 'certification',
-      date: '2026-11-02',
+      date: today,
       duration_min: 65,
       mode: 'timer',
       notes: '[DÉMO] Séance de démonstration sur Route 53 et CloudFront',
@@ -1402,7 +1439,7 @@ export class LocalSqliteStore {
     this.addMockExam({
       cert_code: 'CLF-C02',
       source: '[DÉMO] AWS Skill Builder Official Practice Question Set',
-      date: '2026-11-02',
+      date: today,
       score_pct: 82,
       raw_score: 820,
       domain_scores: {
@@ -1437,7 +1474,7 @@ export class LocalSqliteStore {
       repetitions: 0,
       interval_days: 0,
       ease_factor: 2.5,
-      due_date: '2026-11-02',
+      due_date: today,
       last_reviewed_at: null,
       is_demo: 1,
       created_at: now,

@@ -1,7 +1,7 @@
 # Chapitre 2.21 : Idempotence des Pipelines SQL : MERGE (Upsert), INSERT OVERWRITE & Chargement Incrémental
 
 **Module :** Module 2 : SQL Avancé  
-**Tâche associée :** `W06-I2` (Séance 2 de la Semaine 6 : 25 min)  
+**Tâche associée :** `W09-I3` (Semaine 9, 35 min)  
 **Exercices pratiques de la séance :** `sql-068` (Dédoublonnage de flux Kafka at-least-once), `sql-071` (Dernier état connu / Current Snapshot), `sql-075` (Construction de table SCD Type 2 avec LEAD)
 
 ---

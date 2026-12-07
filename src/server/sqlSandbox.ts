@@ -43,6 +43,16 @@ function sanitizeSql(sql: string): string {
   return trimmed.replace(/;+\s*$/, '');
 }
 
+/**
+ * Instructions interdites dans le bac à sable (D-29) : elles permettraient d'ouvrir un autre
+ * fichier de base (dont la vraie base de l'appli) ou de charger du code natif.
+ */
+const FORBIDDEN_SQL = /\b(ATTACH|DETACH|VACUUM\s+INTO|LOAD_EXTENSION)\b/i;
+
+export function isForbiddenSandboxSql(sql: string): boolean {
+  return FORBIDDEN_SQL.test(sql);
+}
+
 function initInMemoryDb(openDb: InMemorySqlDbFactory, dataset?: SqlDatasetDefinition): SqlDb {
   const db = openDb();
   if (dataset) {
@@ -59,6 +69,18 @@ export function executeSqlSandbox(
   const startTime = performance.now();
   const maxRows = params.maxRows ?? 200;
   const cleanUserQuery = sanitizeSql(params.userQuery);
+
+  if (isForbiddenSandboxSql(cleanUserQuery) || (params.expectedQuery && isForbiddenSandboxSql(params.expectedQuery))) {
+    return {
+      success: false,
+      error: 'Instruction interdite dans le bac à sable SQL (ATTACH, DETACH, VACUUM INTO, load_extension).',
+      columns: [],
+      rows: [],
+      totalRowCount: 0,
+      truncated: false,
+      executionTimeMs: 0,
+    };
+  }
 
   if (!cleanUserQuery) {
     return {

@@ -1,7 +1,7 @@
 # Chapitre 2.12 : Données Semi-Structurées en SQL : JSON, VARIANT (Snowflake), LATERAL FLATTEN & UNNEST
 
 **Module :** Module 2 : SQL Avancé  
-**Tâche associée :** `W05-I3` (Séance 3 de la Semaine 5 : 30 min, bonus)  
+**Tâche associée :** `W11-I3` (Semaine 11, 25 min)  
 **Exercices pratiques de la séance :** `sql-018` (Normalisation de taxonomie d'événements streaming), `sql-035` (Sessions à fort volume d'événements), `sql-047` (Détection de double-clics rapprochés via LAG)
 
 ---

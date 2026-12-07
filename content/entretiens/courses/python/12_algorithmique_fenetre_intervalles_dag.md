@@ -1,7 +1,7 @@
 # Chapitre 1.25 : Algorithmique d'entretien : Deux pointeurs, Fenêtre glissante, Recherche binaire & Graphes
 
 **Module :** Module 1 : Python pour la Data et l'IA  
-**Tâche associée :** `W10-I2` (Séance 2 de la Semaine 10 : 30 min)  
+**Tâche associée :** `W14-I2` (Semaine 14, 30 min)  
 **Exercices pratiques de la séance :** `py-002` (Fusion d'intervalles chevauchants), `py-009` (Détection de cycle dans un DAG), `py-010` (Tri topologique d'un DAG de tâches). Pour aller plus loin : `py-020` (Sous-chaîne sans répétition : Fenêtre glissante)
 
 ---
@@ -12,10 +12,10 @@ Contrairement aux entretiens Software Généralistes qui posent parfois de la pr
 
 | Pattern algorithmique | Complexité cible | Cas concret en ingénierie Data & IA | Exercice de référence |
 | :--- | :--- | :--- | :--- |
-| **1. Fenêtre glissante dynamique (Sliding Window)** | Temps $O(n)$, Espace $O(k)$ | Calcul de sessions actives, détection de rafales d'événements, tokenisation | `py-002` |
-| **2. Tri + Balayage d'intervalles (Merge Intervals)** | Temps $O(n \log n)$, Espace $O(n)$ | Compaction de plages temporelles SCD2, fusion de fenêtres de maintenance | `py-004` |
+| **1. Fenêtre glissante dynamique (Sliding Window)** | Temps $O(n)$, Espace $O(k)$ | Calcul de sessions actives, détection de rafales d'événements, tokenisation | `py-020` |
+| **2. Tri + Balayage d'intervalles (Merge Intervals)** | Temps $O(n \log n)$, Espace $O(n)$ | Compaction de plages temporelles SCD2, fusion de fenêtres de maintenance | `py-002` |
 | **3. Recherche dichotomique (Binary Search / `bisect`)** | Temps $O(\log n)$, Espace $O(1)$ | Recherche dans un index trié, partition pruning, seuils de décision ML | `py-003` |
-| **4. Graphes orientés acycliques (DAG / Tri topologique)** | Temps $O(V + E)$, Espace $O(V)$ | Résolution de l'ordre d'exécution d'un **DAG Airflow** ou du **lignage dbt** | `py-008` |
+| **4. Graphes orientés acycliques (DAG / Tri topologique)** | Temps $O(V + E)$, Espace $O(V)$ | Résolution de l'ordre d'exécution d'un **DAG Airflow** ou du **lignage dbt** | `py-009` et `py-010` |
 
 ---
 

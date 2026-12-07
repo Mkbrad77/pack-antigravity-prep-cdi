@@ -1,7 +1,7 @@
 # Chapitre 1.19 : Manipulation de données tabulaires : Pandas vs Polars (Lazy API & Vectorisation)
 
 **Module :** Module 1 : Python pour la Data et l'IA  
-**Tâche associée :** `W08-I1` (Séance 1 de la Semaine 8 : 30 min)  
+**Tâche associée :** `W18-I3` (Semaine 18, 40 min)  
 **Exercices pratiques de la séance :** `py-041` (Agrégation GroupBy multi-métriques), `py-044` (Hash Join en mémoire), `py-045` (Pivotage de table Long vers Wide)
 
 ---

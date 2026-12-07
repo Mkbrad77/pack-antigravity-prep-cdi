@@ -83,10 +83,11 @@ export const InterviewSimulatorView: React.FC = () => {
     // Filtrer les questions selon le role et le niveau
     const count = config.mode === 'full' ? 10 : 5;
     const pool = allQuestions.filter((q) => {
+      // D-29 : les questions MLE (ML Engineer) et DS (Data Science) rejoignent le parcours AI Engineer.
       if (config.role === 'DE') {
         return q.role === 'DE' || q.role === 'COMMON';
       } else if (config.role === 'AIE') {
-        return q.role === 'AIE' || q.role === 'COMMON';
+        return q.role === 'AIE' || q.role === 'MLE' || q.role === 'DS' || q.role === 'COMMON';
       }
       return true;
     });
@@ -490,7 +491,7 @@ export const InterviewSimulatorView: React.FC = () => {
                 <div className="card" style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.82rem' }}>
                   <div className="row-between" style={{ alignItems: 'center' }}>
                     <strong style={{ color: 'var(--accent-green)' }}>
-                      Reponse attendue : Option {technicalQuestions[currentQuestionIndex].expectedAnswer}
+                      Réponse attendue : option {technicalQuestions[currentQuestionIndex].expectedAnswer}
                     </strong>
                     <button
                       type="button"
@@ -656,14 +657,14 @@ export const InterviewSimulatorView: React.FC = () => {
         <div className="card" style={{ maxWidth: '800px', margin: '0 auto', width: '100%', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           <div style={{ textAlign: 'center', borderBottom: '1px solid var(--border-color)', paddingBottom: '1rem' }}>
             <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--accent-blue)', letterSpacing: '0.05em' }}>
-              Debriefing & Synthese de l Entretien
+              Débriefing et synthèse de l'entretien
             </span>
             <h3 style={{ margin: '0.35rem 0', fontSize: '1.75rem', color: 'var(--text-primary)' }}>
               Score Global : {finalScore} %
             </h3>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem', fontSize: '0.82rem' }} className="muted">
               <span>Durée : <strong style={{ color: 'var(--text-primary)' }}>{formatTime(elapsedSeconds)}</strong></span>
-              <span>Role : <strong style={{ color: 'var(--text-primary)' }}>{config.roleName}</strong></span>
+              <span>Rôle : <strong style={{ color: 'var(--text-primary)' }}>{config.roleName}</strong></span>
               <span>Niveau : <strong style={{ color: 'var(--text-primary)' }}>{config.seniority}</strong></span>
             </div>
           </div>

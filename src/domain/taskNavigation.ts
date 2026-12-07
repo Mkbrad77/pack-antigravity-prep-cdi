@@ -17,7 +17,7 @@ export type InterviewSubTabId =
   | 'competencies';
 
 /** Mode d'ouverture de la Prépa IA (D-28). */
-export type PrepaIaMode = 'fiches' | 'cartes' | 'qcm' | 'oral' | 'cas' | 'revision' | 'projets' | 'discours' | 'blanc';
+export type PrepaIaMode = 'apercu' | 'fiches' | 'cartes' | 'qcm' | 'oral' | 'cas' | 'revision' | 'projets' | 'discours' | 'blanc';
 
 export type AppNavTab =
   | 'dashboard'
@@ -39,7 +39,8 @@ export interface TaskNavigationTarget {
   interviewSearchQuery?: string;
   interviewExerciseIds?: string[];
   interviewTaskLabel?: string;
-  /** Prépa IA (D-28) : jour, mode et éléments à ouvrir. */
+  /** Prépa IA (D-28) : jour, mode et éléments à ouvrir, et séance d'origine (D-29). */
+  prepaTaskId?: string;
   prepaDay?: number;
   prepaMode?: PrepaIaMode;
   prepaItemIds?: string[];
@@ -57,6 +58,8 @@ export interface TaskActionGuide {
   exercisesBadgeList?: Array<{ id: string; title: string; type: 'python' | 'sql' }>;
   primaryButton: TaskNavigationTarget;
   secondaryButton?: TaskNavigationTarget;
+  /** Boutons supplémentaires, quand une séance a plus de deux activités (D-29). */
+  extraButtons?: TaskNavigationTarget[];
 }
 
 interface ExactInterviewTaskPlan {
@@ -383,6 +386,44 @@ const EXACT_INTERVIEW_PLANS: Record<string, ExactInterviewTaskPlan> = {
     courseChapterLabel: 'Module 3 Data Engineering (Chap. 3.11)',
     practiceType: 'simulator',
     simulatorFocus: 'Idempotence absolue, Backfill historique et gestion des Late-Arriving Data',
+  },
+
+  // === D-29 : SÉANCES DATA ENGINEERING DE FIN DE PARCOURS (S23 À S26, PROCHES DE SNOWFLAKE ET DBT) ===
+  'W14-I3': {
+    recommendedDay: 'Dimanche (matin, 40 min)',
+    courseCategory: 'de',
+    courseId: '3_1_etl_vs_elt',
+    courseChapterLabel: 'Module 3 Data Engineering (Chap. 3.1)',
+    practiceType: 'simulator',
+    simulatorFocus:
+      "explique à voix haute OLTP contre OLAP, le stockage en lignes contre en colonnes, puis comment Snowflake range les données en micro-partitions et élague celles qui ne servent pas à une requête (pruning). Termine par ETL contre ELT avec dbt.",
+  },
+  'W15-I4': {
+    recommendedDay: 'Samedi (matin, 40 min)',
+    courseCategory: 'de',
+    courseId: '3_6_lakehouse_formats_ouverts',
+    courseChapterLabel: 'Module 3 Data Engineering (Chap. 3.5)',
+    practiceType: 'simulator',
+    simulatorFocus:
+      "compare Parquet, Avro, Iceberg et Delta Lake (colonnes ou lignes, transactions, time travel, évolution de schéma, compaction), puis explique ce qu'apporte une table Iceberg gérée par Snowflake.",
+  },
+  'D29-ORCH': {
+    recommendedDay: 'Mercredi (soir, 40 min)',
+    courseCategory: 'de',
+    courseId: '3_18_orchestration_reprise_panne',
+    courseChapterLabel: 'Module 3 Data Engineering (Chap. 3.10)',
+    practiceType: 'simulator',
+    simulatorFocus:
+      "dessine un DAG ingestion > modèles dbt > tests > publication, avec dépendances, retries avec backoff, SLA, alertes et reprise idempotente après une panne. Situe Airflow, MWAA (Airflow géré par AWS), Step Functions et les jobs dbt.",
+  },
+  'D29-ELT': {
+    recommendedDay: 'Samedi (matin, 45 min)',
+    courseCategory: 'de',
+    courseId: '3_11_dbt_en_production',
+    courseChapterLabel: 'Module 3 Data Engineering (Chap. 3.3, dbt en production), puis cas de conception',
+    practiceType: 'simulator',
+    simulatorFocus:
+      "en 45 minutes chronométrées, conçois un pipeline ELT batch : sources, chargement dans Snowflake (COPY INTO ou Snowpipe), couches médaillon avec dbt, modèles incrémentaux, tests et contrats de données, orchestration, surveillance et maîtrise des coûts (taille des entrepôts, auto-suspend).",
   },
 
   // === SEMAINE 23 : MODULE 6 SOFTWARE ENGINEERING & SIMULATION 1 ===
@@ -866,19 +907,32 @@ function getPrepaIaGuide(task: UnifiedTask, recommendedDay: string): TaskActionG
     prepaDay: ref.day,
     prepaMode: mode,
     prepaItemIds: ids,
+    prepaTaskId: task.id,
     interviewTaskLabel: `${task.id} : ${task.title}`,
     label,
   });
   const where = 'Pratique > Prépa IA';
 
-  if (ref.mode === 'cartes') {
+  if (ref.mode === 'points') {
     return {
-      whereLabel: `${where} > Flashcards`,
+      whereLabel: `${where} > Vue d'ensemble > Points faibles`,
       recommendedDay,
       steps: [
-        'Étape 1 : ouvre les flashcards. Seules les cartes dues des jours déjà commencés sont proposées.',
+        "Étape 1 : ouvre la vue d'ensemble. La liste de tes points faibles (oraux notés 3 ou moins, QCM ratés, cartes souvent oubliées) est en bas.",
+        "Étape 2 : clique sur chaque point pour le retravailler : refais l'oral à voix haute, refais le QCM du jour, revois la carte.",
+        'Étape 3 : quand la liste est vide ou que chaque point a été repris une fois, marque la tâche comme terminée.',
+      ],
+      primaryButton: open('apercu', 'Ouvrir mes points faibles'),
+    };
+  }
+  if (ref.mode === 'cartes') {
+    return {
+      whereLabel: `${where} > Flashcards (sur ton téléphone)`,
+      recommendedDay,
+      steps: [
+        "Étape 1 : chaque jour, ouvre les flashcards sur ton téléphone (5 min, dans les transports). Seules les cartes dues des jours déjà commencés sont proposées, avec 8 nouvelles cartes par jour au plus.",
         "Étape 2 : pour chaque carte, réponds dans ta tête ou à voix haute, retourne-la, puis note-toi honnêtement (à revoir, difficile, correct, facile).",
-        "Étape 3 : quand il n'y a plus de carte due, marque la tâche comme terminée. Les cartes ratées reviennent dès le lendemain.",
+        "Étape 3 : en fin de semaine, si tu as fait tes cartes la plupart des jours, marque la tâche comme terminée. Les cartes ratées reviennent dès le lendemain.",
       ],
       primaryButton: open('cartes', 'Ouvrir les flashcards du jour'),
     };
@@ -910,14 +964,15 @@ function getPrepaIaGuide(task: UnifiedTask, recommendedDay: string): TaskActionG
   }
   if (ref.mode === 'revision') {
     return {
-      whereLabel: `${where} > Révision des jours 1 à 4`,
+      whereLabel: `${where} > Révision des jours 1 à 4, puis mini entretien blanc`,
       recommendedDay,
       steps: [
         'Étape 1 (15 min) : fais le quiz de rappel, qui mélange les QCM des jours 1 à 4 (en priorité ceux que tu as ratés).',
-        'Étape 2 (15 min) : reprends à voix haute un cas pratique des jours 1 à 4, sans regarder la réponse.',
+        "Étape 2 (25 min) : passe le mini entretien blanc : présentation de 2 minutes, puis une question orale par jour (1 à 4), en commençant par tes oraux les plus faibles.",
         'Étape 3 : note les notions encore fragiles, puis marque la tâche comme terminée.',
       ],
-      primaryButton: open('revision', 'Lancer le quiz de rappel'),
+      primaryButton: open('revision', 'Étape 1 : quiz de rappel'),
+      secondaryButton: open('blanc', 'Étape 2 : mini entretien blanc'),
     };
   }
 
@@ -953,5 +1008,6 @@ function getPrepaIaGuide(task: UnifiedTask, recommendedDay: string): TaskActionG
     steps,
     primaryButton: buttons[0],
     secondaryButton: buttons[1],
+    extraButtons: buttons.slice(2),
   };
 }

@@ -1,7 +1,7 @@
 # Chapitre 1.20 : Tests unitaires professionnels avec pytest : Fixtures, Parametrize & Mocking
 
 **Module :** Module 1 : Python pour la Data et l'IA  
-**Tâche associée :** `W08-I2` (Séance 2 de la Semaine 8 : 30 min)  
+**Tâche associée :** `W19-I1` (Semaine 19, 40 min)  
 **Exercices pratiques de la séance :** `py-068` (Simulateur d'API avec Mock offline et quota 429), `py-055` (Moteur de règles Data Quality), `py-059` (Tests unitaires avec assertions personnalisées et rapport d'erreurs)
 
 ---

@@ -55,14 +55,14 @@ describe('D-28 : Prépa IA intégrée au planning entretiens (2 h par semaine)',
     expect(Object.keys(prepa.projects.find((p) => p.id === 'bef')!.values)).toHaveLength(6);
   });
 
-  it("donne 2 h par semaine d'entretiens, rien aux fêtes ni les semaines d'examen, 10 min de flashcards chaque semaine", () => {
+  it("donne 2 h par semaine d'entretiens jusqu'en S22 (S23 à S26 renforcées en D-29), rien aux fêtes ni les semaines d'examen, flashcards chaque semaine", () => {
     for (const w of interviews.weeks) {
       const total = w.tasks.reduce((a, t) => a + t.est_min, 0);
       if (NO_INTERVIEW_WEEKS.includes(w.week)) {
         expect(w.tasks, `S${w.week}`).toEqual([]);
         continue;
       }
-      expect(total, `S${w.week}`).toBeLessThanOrEqual(120);
+      expect(total, `S${w.week}`).toBeLessThanOrEqual(w.week >= 23 ? 180 : 120);
       expect(total, `S${w.week}`).toBeGreaterThanOrEqual(w.week === 26 ? 60 : 95);
       expect(w.interview_budget_min).toBe(total);
       const last = w.tasks[w.tasks.length - 1];
@@ -92,7 +92,7 @@ describe('D-28 : Prépa IA intégrée au planning entretiens (2 h par semaine)',
     expect([...cases].sort()).toEqual(prepa.cases.map((k) => k.id).sort());
     expect(qcmDays).toEqual([1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12]);
     for (let i = 1; i < daysInOrder.length; i++) expect(daysInOrder[i]).toBeGreaterThanOrEqual(daysInOrder[i - 1]);
-    expect(interviewTasks.find((t) => t.prepa_ia?.mode === 'blanc')!.original_week).toBe(26);
+    expect(interviewTasks.find((t) => t.prepa_ia?.mode === 'blanc')!.original_week).toBe(25);
     expect(interviewTasks.find((t) => t.prepa_ia?.mode === 'projets')!.original_week).toBe(25);
   });
 
@@ -113,7 +113,7 @@ describe('D-28 : Prépa IA intégrée au planning entretiens (2 h par semaine)',
   it('garde les séances SQL, Python et dbt / Snowflake avec leurs exercices, sans exercice retiré', () => {
     const exIds = new Set((pythonExercises as Array<{ id: string }>).map((e) => e.id));
     const legacy = interviewTasks.filter((t) => !t.prepa_ia);
-    expect(legacy).toHaveLength(27);
+    expect(legacy).toHaveLength(31);
     for (const t of legacy) {
       expect(t.plan_ref, t.id).toBeTruthy();
       const g = getTaskActionGuide(t);
@@ -161,7 +161,7 @@ describe('D-28 : logique de la Prépa IA', () => {
     progress.f1_0 = { read: true };
     expect(isDayStarted(prepa, progress, 1)).toBe(true);
     const { fresh } = getPrepaDueCards(prepa, progress, '2026-12-07');
-    expect(fresh.length).toBe(15);
+    expect(fresh.length).toBe(8);
     expect(fresh.every((c) => c.day === 1)).toBe(true);
     const s1 = reviewPrepaCard(undefined, 4, '2026-12-07');
     expect(s1.due_date).toBe('2026-12-08');

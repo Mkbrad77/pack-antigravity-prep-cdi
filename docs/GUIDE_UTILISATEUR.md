@@ -89,9 +89,12 @@ L'écran **Pratique** regroupe vos outils d'entraînement intensif pour réussir
 ### Prépa IA (depuis décembre 2026, D-28)
 1. Le premier onglet, **Prépa IA**, contient la préparation ML, LLM et MLOps en 13 jours : 75 fiches de cours, 323 flashcards, 146 QCM, 39 oraux, 13 cas pratiques, tes 3 projets (AURIX, Blue EnerFreeze, Zama), ton discours de présentation et un entretien blanc.
 2. Chaque séance « Prépa IA » du planning ouvre directement le bon jour et la bonne partie (fiches à lire, QCM, oraux, cas pratiques).
-3. **Flashcards** : 10 minutes par semaine en répétition espacée. Les cartes d'un jour entrent dans la révision dès que tu as commencé ce jour (une fiche lue ou un exercice fait). Tu peux modifier une carte avec « Modifier la carte ».
-4. **Oral** : chronomètre, mots-clés, puis points attendus à cocher, réponse modèle et note sur 5. Les oraux notés 3 ou moins, les QCM ratés et les cartes oubliées deux fois forment ta liste de points faibles, visible dans **Entretien blanc**.
-5. La progression est enregistrée dans l'appli (et dans les sauvegardes), donc identique sur le PC et le téléphone.
+3. **Flashcards** : 5 minutes par jour sur ton téléphone (D-29), en répétition espacée, avec 8 nouvelles cartes par jour au plus. Les cartes d'un jour entrent dans la révision dès que tu as commencé ce jour (une fiche lue ou un exercice fait). Tu peux modifier une carte avec « Modifier la carte ».
+4. **Vue d'ensemble** : avancement des 13 jours, cartes du jour et liste de tes points faibles (cliquable). Un point faible sort de la liste dès qu'il est maîtrisé.
+5. **Bandeau de séance** : quand tu ouvres la Prépa IA depuis une tâche du planning, un bandeau rappelle la séance et propose « Marquer la séance terminée ». Il indique quand tout est fait.
+6. **Entretiens blancs** : un mini entretien blanc (jours 1 à 4) en S13, l'entretien blanc complet en S25, puis une séance sur les points faibles en S26.
+7. **Oral** : une question à la fois, chronomètre (orange à 2 min, rouge à 2 min 30), mots-clés, puis points attendus à cocher, réponse modèle et note sur 5. Les oraux notés 3 ou moins, les QCM ratés et les cartes oubliées deux fois forment ta liste de points faibles, visible dans **Entretien blanc**.
+8. La progression est enregistrée dans l'appli (et dans les sauvegardes), donc identique sur le PC et le téléphone.
 
 ### A. Simulateur d'Entretien Complet
 1. Configurez votre simulation : rôle visé (Data Engineer ou AI Engineer), niveau d'exigence (Junior, Intermédiaire, Senior) et durée (Express 15 min ou Complet 45 min).

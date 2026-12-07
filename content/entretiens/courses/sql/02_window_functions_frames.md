@@ -1,7 +1,7 @@
 # Chapitres 2.4 à 2.5 : Fonctions de Fenêtrage (Window Functions) : ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD & Frames
 
 **Module :** Module 2 : SQL Avancé  
-**Tâche associée :** `W02-I2` (Séance 2 de la Semaine 2 : 20 min)  
+**Tâche associée :** `W09-I2` (Semaine 9, 35 min), `W26-I3` (Semaine 26, 30 min)  
 **Exercices pratiques de la séance :** `sql-040` (Classement DENSE_RANK par département), `sql-041` (Évolution salariale via LAG), `sql-044` (Moyenne mobile glissante avec ROWS BETWEEN)
 
 ---

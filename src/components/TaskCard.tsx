@@ -349,18 +349,19 @@ export const TaskCard: React.FC<TaskCardProps> = ({
             {task.deliverable}
           </p>
         )}
-        {(guide.secondaryButton || showExternal) && (
+        {(guide.secondaryButton || showExternal || (guide.extraButtons && guide.extraButtons.length > 0)) && (
           <div className="cluster" style={{ marginTop: '0.65rem' }}>
-            {guide.secondaryButton && (
+            {[guide.secondaryButton, ...(guide.extraButtons || [])].filter(Boolean).map((b, i) => (
               <button
+                key={i}
                 type="button"
                 className="btn btn-secondary btn-sm"
-                onClick={() => onNavigate(guide.secondaryButton!)}
+                onClick={() => onNavigate(b!)}
               >
-                <span>{guide.secondaryButton.label}</span>
+                <span>{b!.label}</span>
                 <ArrowRight size={16} aria-hidden />
               </button>
-            )}
+            ))}
             {showExternal && (
               <button
                 type="button"

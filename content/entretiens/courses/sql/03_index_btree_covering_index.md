@@ -1,7 +1,7 @@
 # Chapitres 2.16 à 2.17 : Architecture interne des SGBD : Pages, B-Tree, Index Composites & Covering Index
 
 **Module :** Module 2 : SQL Avancé  
-**Tâche associée :** `W03-I1` (Séance 1 de la Semaine 3 : 20 min)  
+**Tâche associée :** `W08-I1` (Semaine 8, 30 min)  
 **Exercices pratiques de la séance :** `sql-082` (SCAN TABLE vs SEARCH TABLE par clé primaire), `sql-084` (Impact de LIKE '%terme' sur un B-Tree), `sql-087` (Index Couvrant / Covering Index)
 
 ---

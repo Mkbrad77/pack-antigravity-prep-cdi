@@ -5,7 +5,7 @@
  */
 import { DurableObject } from 'cloudflare:workers';
 import { LocalSqliteStore } from '../src/server/db';
-import { handleApiRequest } from '../src/server/api';
+import { handleApiRequest, MAX_BODY_BYTES } from '../src/server/api';
 import type { ApiRuntime } from '../src/server/apiRuntime';
 import { createBundleContentSource } from '../src/server/contentSource';
 import contentFiles from './generated/content.json';
@@ -68,6 +68,12 @@ export class UserDataObject extends DurableObject<Env> {
     if (url.pathname === '/api/sandbox/sql') await ensureSqlJs();
 
     const bodyText = request.method === 'GET' || request.method === 'HEAD' ? '' : await request.text();
+    if (bodyText.length > MAX_BODY_BYTES) {
+      return new Response(JSON.stringify({ error: 'Corps de requête trop volumineux.' }), {
+        status: 413,
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      });
+    }
     const readBody = async (): Promise<Record<string, unknown>> => {
       if (!bodyText.trim()) return {};
       try {

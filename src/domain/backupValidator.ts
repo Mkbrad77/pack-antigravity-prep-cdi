@@ -58,6 +58,12 @@ export function validateBackupPayload(input: unknown): BackupValidationResult {
     }
   }
 
+  for (const key of ['podcast_progress', 'interview_simulations', 'competency_records']) {
+    if (data[key] !== undefined && !Array.isArray(data[key])) {
+      errors.push(`Le tableau "data.${key}" est invalide.`);
+    }
+  }
+
   if (
     data.prepa_ia_progress !== undefined &&
     (data.prepa_ia_progress === null || typeof data.prepa_ia_progress !== 'object' || Array.isArray(data.prepa_ia_progress))

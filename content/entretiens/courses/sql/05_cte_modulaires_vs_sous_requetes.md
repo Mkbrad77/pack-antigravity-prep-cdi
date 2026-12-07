@@ -1,7 +1,7 @@
 # Chapitre 2.6 : CTE Modulaires vs Sous-requêtes Corrélées : Lisibilité, Matérialisation & Optimisation
 
 **Module :** Module 2 : SQL Avancé  
-**Tâche associée :** `W04-I1` (Séance 1 de la Semaine 4 : 30 min)  
+**Tâche associée :** `W08-I2` (Semaine 8, 30 min)  
 **Exercices pratiques de la séance :** `sql-031` (Top clients par CA via CTE), `sql-032` (Marge nette par commande via CTE chaînées), `sql-089` (Remplacement d'une sous-requête corrélée par un JOIN)
 
 ---

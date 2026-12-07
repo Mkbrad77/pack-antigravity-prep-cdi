@@ -1,7 +1,7 @@
 # Chapitre 2.7 : CTE Récursives (WITH RECURSIVE) : Hiérarchies d'entreprise, Graphes de lignage & Séries de dates
 
 **Module :** Module 2 : SQL Avancé  
-**Tâche associée :** `W04-I2` (Séance 2 de la Semaine 4 : 30 min)  
+**Tâche associée :** aucune séance planifiée (cours en accès libre)  
 **Exercices pratiques de la séance :** `sql-037` (Arbre hiérarchique descendant via CTE récursive), `sql-038` (Analyse de rétention multi-mois par CTE)
 
 ---

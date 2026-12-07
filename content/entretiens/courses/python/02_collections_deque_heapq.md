@@ -1,7 +1,7 @@
 # Chapitres 1.4 à 1.6 : Collections avancées (Counter, defaultdict, deque, heapq) & Algorithmes
 
 **Module :** Module 1 : Python pour la Data et l'IA  
-**Tâche associée :** `W01-I2` (Séance 2 de la Semaine 1 : 20 min)  
+**Tâche associée :** `W01-I3` (Semaine 1, 20 min)  
 **Exercices pratiques de la séance :** `py-011` (Top-K avec Counter et heapq), `py-012` (Groupement avec defaultdict), `py-013` (Fenêtre glissante avec deque)
 
 ---

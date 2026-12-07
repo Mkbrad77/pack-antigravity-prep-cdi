@@ -218,7 +218,7 @@ export const CompetencyMatrixView: React.FC = () => {
           <div className="badge badge-neutral" style={{ fontSize: '0.85rem', padding: '0.4rem 0.75rem' }}>
             <span className="muted" style={{ marginRight: '0.4rem' }}>Progression globale :</span>
             <strong style={{ color: 'var(--accent-blue)' }}>
-              {masteredCount} / {ALL_COMPETENCIES.length} validees ({masteredPercent} %)
+              {masteredCount} / {ALL_COMPETENCIES.length} validées ({masteredPercent} %)
             </strong>
           </div>
         </div>
@@ -277,7 +277,7 @@ export const CompetencyMatrixView: React.FC = () => {
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
               <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'var(--text-muted)', display: 'inline-block' }}></span>
-              <span className="muted">A demarrer : <strong style={{ color: 'var(--text-primary)' }}>{notStartedCount}</strong></span>
+              <span className="muted">À démarrer : <strong style={{ color: 'var(--text-primary)' }}>{notStartedCount}</strong></span>
             </div>
           </div>
         </div>
@@ -339,7 +339,7 @@ export const CompetencyMatrixView: React.FC = () => {
                     </span>
                   ) : (
                     <span className="badge badge-neutral" style={{ fontSize: '0.75rem' }}>
-                      A demarrer
+                      À démarrer
                     </span>
                   )}
                 </div>
@@ -353,7 +353,7 @@ export const CompetencyMatrixView: React.FC = () => {
                 <div className="row-between" style={{ fontSize: '0.75rem' }}>
                   <span className="muted">Critère : 3 réussites sur 2 sessions</span>
                   <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
-                    {successes}/3 reussites | {sessions}/2 sessions
+                    {successes}/3 réussites | {sessions}/2 sessions
                   </span>
                 </div>
 

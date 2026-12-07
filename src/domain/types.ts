@@ -232,7 +232,7 @@ export interface RawInterviewTask {
 export interface PrepaIaTaskRef {
   /** Jour de la Prépa IA (1 à 13), 0 pour les flashcards et les projets. */
   day: number;
-  mode: 'fiches' | 'qcm' | 'oral' | 'cas' | 'revision' | 'projets' | 'blanc' | 'cartes';
+  mode: 'fiches' | 'qcm' | 'oral' | 'cas' | 'revision' | 'projets' | 'blanc' | 'cartes' | 'points';
   fiches: string[];
   qcm: boolean;
   oral: string[];
@@ -445,6 +445,24 @@ export interface BackupPayload {
     settings: AppSettings;
     /** Prépa IA (D-28), absent des sauvegardes plus anciennes. */
     prepa_ia_progress?: Record<string, unknown>;
+    /** Écoutes de podcasts, simulations d'entretien et tentatives de compétences (D-29). */
+    podcast_progress?: PodcastProgressRow[];
+    interview_simulations?: Array<{
+      id: string;
+      role: string;
+      seniority: string;
+      total_score: number;
+      duration_seconds: number;
+      details_json: string;
+      created_at: string;
+    }>;
+    competency_records?: Array<{
+      competency_id: string;
+      session_id: string;
+      success: number;
+      notes: string;
+      recorded_at: string;
+    }>;
   };
 }
 
