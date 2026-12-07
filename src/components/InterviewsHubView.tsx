@@ -1,13 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { BookText, Database, FileCode2, Target } from 'lucide-react';
+import { BookText, Brain, Database, FileCode2, Target } from 'lucide-react';
 import { SqlEditorView } from './SqlEditorView';
 import { PythonEditorView } from './PythonEditorView';
 import { InterviewCoursesView } from './InterviewCoursesView';
 import { InterviewSimulatorView } from './InterviewSimulatorView';
 import { CompetencyMatrixView } from './CompetencyMatrixView';
+import { PrepaIaView } from './PrepaIaView';
+import { PrepaIaMode } from '../domain/taskNavigation';
 
 export type InterviewSubTab =
   | 'courses'
+  | 'prepa'
   | 'sql'
   | 'python'
   | 'simulator'
@@ -22,12 +25,17 @@ interface InterviewsHubViewProps {
   initialExerciseIds?: string[];
   activeTaskLabel?: string;
   navigationNonce?: number;
+  todayIso: string;
+  prepaDay?: number;
+  prepaMode?: PrepaIaMode;
+  prepaItemIds?: string[];
 }
 
 const SUB_TABS: Array<{ id: InterviewSubTab; label: string; Icon: React.ComponentType<{ size?: number; 'aria-hidden'?: boolean }>; count: string }> = [
-  { id: 'courses', label: "Cours d'entretien", Icon: BookText, count: '59' },
+  { id: 'prepa', label: 'Prépa IA', Icon: Brain, count: '13 j' },
+  { id: 'courses', label: "Cours d'entretien", Icon: BookText, count: '56' },
   { id: 'sql', label: 'SQL', Icon: Database, count: '105' },
-  { id: 'python', label: 'Python', Icon: FileCode2, count: '70' },
+  { id: 'python', label: 'Python', Icon: FileCode2, count: '49' },
   { id: 'simulator', label: 'Simulateur', Icon: Target, count: '309' },
 ];
 
@@ -40,6 +48,10 @@ export const InterviewsHubView: React.FC<InterviewsHubViewProps> = ({
   initialExerciseIds,
   activeTaskLabel,
   navigationNonce,
+  todayIso,
+  prepaDay,
+  prepaMode,
+  prepaItemIds,
 }) => {
   const [activeSubTab, setActiveSubTab] = useState<InterviewSubTab>(initialSubTab);
 
@@ -81,6 +93,16 @@ export const InterviewsHubView: React.FC<InterviewsHubViewProps> = ({
       </div>
 
       <div role="tabpanel">
+        {activeSubTab === 'prepa' && (
+          <PrepaIaView
+            todayIso={todayIso}
+            initialDay={prepaDay}
+            initialMode={prepaMode}
+            initialItemIds={prepaItemIds}
+            activeTaskLabel={prepaMode ? activeTaskLabel : undefined}
+            navigationNonce={navigationNonce}
+          />
+        )}
         {activeSubTab === 'courses' && (
           <InterviewCoursesView
             initialCategory={initialCategory}

@@ -2,7 +2,7 @@
 
 **Module :** Module 1 : Python pour la Data et l'IA  
 **Tâche associée :** `W10-I2` (Séance 2 de la Semaine 10 : 30 min)  
-**Exercices pratiques de la séance :** `py-002` (Sous-chaîne sans répétition : Fenêtre glissante), `py-004` (Fusion d'intervalles chevauchants), `py-008` (Tri topologique d'un DAG de tâches)
+**Exercices pratiques de la séance :** `py-002` (Fusion d'intervalles chevauchants), `py-009` (Détection de cycle dans un DAG), `py-010` (Tri topologique d'un DAG de tâches). Pour aller plus loin : `py-020` (Sous-chaîne sans répétition : Fenêtre glissante)
 
 ---
 
@@ -21,7 +21,7 @@ Contrairement aux entretiens Software Généralistes qui posent parfois de la pr
 
 ## 2. Explication détaillée des 3 patterns de la séance `W10-I2`
 
-### Pattern 1 : Fenêtre glissante à deux pointeurs `[left, right]` (Exercice `py-002`)
+### Pattern 1 : Fenêtre glissante à deux pointeurs `[left, right]` (Exercice `py-020`)
 Au lieu de tester toutes les sous-chaînes possibles en $O(n^2)$, le pointeur `right` étend la fenêtre d'un caractère à chaque étape, et le pointeur `left` avance uniquement lorsqu'une contrainte d'unicité est violée :
 
 ```python
@@ -37,12 +37,12 @@ def length_of_longest_substring(s: str) -> int:
     return max_len
 ```
 
-### Pattern 2 : Fusion d'intervalles chevauchants (Merge Intervals, Exercice `py-004`)
+### Pattern 2 : Fusion d'intervalles chevauchants (Merge Intervals, Exercice `py-002`)
 Très fréquent pour consolider des historiques de connexions ou des plages de validité :
 1. **Trier les intervalles par borne de début croissante** (`intervals.sort(key=lambda x: x[0])`) en $O(n \log n)$.
 2. Parcourir la liste triée : si `current[0] <= merged[-1][1]` (chevauchement), étendre la fin `merged[-1][1] = max(merged[-1][1], current[1])` ; sinon, ajouter `current` comme nouvel intervalle disjoint.
 
-### Pattern 3 : Tri topologique de Kahn et détection de cycle dans un DAG (Exercice `py-008`)
+### Pattern 3 : Tri topologique de Kahn et détection de cycle dans un DAG (Exercices `py-009` et `py-010`)
 Comment Airflow ou dbt détermine-t-il dans quel ordre exécuter des modèles dépendants et détecte-t-il une dépendance circulaire (`A -> B -> A`) ?
 1. Calculer le **degré entrant (`in_degree`)** de chaque nœud (nombre de prérequis).
 2. Placer tous les nœuds ayant `in_degree == 0` dans une file `deque`.

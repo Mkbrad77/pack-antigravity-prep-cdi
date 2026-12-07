@@ -2,7 +2,7 @@
 
 **Module :** Module 1 : Python pour la Data et l'IA  
 **Tâche associée :** `W08-I2` (Séance 2 de la Semaine 8 : 30 min)  
-**Exercices pratiques de la séance :** `py-068` (Simulateur d'API avec Mock offline et quota 429), `py-055` (Moteur de règles Data Quality), `py-058` (Parseur défensif avec journalisation des rejets)
+**Exercices pratiques de la séance :** `py-068` (Simulateur d'API avec Mock offline et quota 429), `py-055` (Moteur de règles Data Quality), `py-059` (Tests unitaires avec assertions personnalisées et rapport d'erreurs)
 
 ---
 
@@ -33,7 +33,7 @@ def in_memory_db():
 - **Scopes disponibles :** `function` (par défaut, recréé à chaque test), `class`, `module`, `session` (partagé sur toute la suite de tests).
 
 ### 2.2. `@pytest.mark.parametrize` : Couvrir tous les cas limites sans dupliquer le code
-Pour tester une fonction de nettoyage ou un parseur défensif (Exercice `py-058`) sur des entrées nominales, vides, `None` ou malformées :
+Pour tester une fonction de nettoyage ou un parseur défensif (Exercice `py-059`) sur des entrées nominales, vides, `None` ou malformées :
 
 ```python
 @pytest.mark.parametrize(
@@ -54,7 +54,7 @@ Un test unitaire ne doit **jamais** appeler une vraie API externe payante ou sou
 
 ---
 
-## 3. Tester la Qualité des Données (Data Quality) et les Parseurs Défensifs (Exercices `py-055` et `py-058`)
+## 3. Tester la Qualité des Données (Data Quality) et les Parseurs Défensifs (Exercices `py-055` et `py-059`)
 
 En Data Engineering, on distingue deux niveaux de tests :
 1. **Tests unitaires de logique de transformation (`pytest`) :** Vérifient sur un mini-jeu de données synthétique que la fonction gère les `NULL`, les divisions par zéro et les lignes corrompues (Dead Letter Queue).

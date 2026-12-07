@@ -86,6 +86,13 @@ Une fois par semaine (par exemple le dimanche soir) :
 
 L'écran **Pratique** regroupe vos outils d'entraînement intensif pour réussir les entretiens techniques en Data Engineering et AI Engineering :
 
+### Prépa IA (depuis décembre 2026, D-28)
+1. Le premier onglet, **Prépa IA**, contient la préparation ML, LLM et MLOps en 13 jours : 75 fiches de cours, 323 flashcards, 146 QCM, 39 oraux, 13 cas pratiques, tes 3 projets (AURIX, Blue EnerFreeze, Zama), ton discours de présentation et un entretien blanc.
+2. Chaque séance « Prépa IA » du planning ouvre directement le bon jour et la bonne partie (fiches à lire, QCM, oraux, cas pratiques).
+3. **Flashcards** : 10 minutes par semaine en répétition espacée. Les cartes d'un jour entrent dans la révision dès que tu as commencé ce jour (une fiche lue ou un exercice fait). Tu peux modifier une carte avec « Modifier la carte ».
+4. **Oral** : chronomètre, mots-clés, puis points attendus à cocher, réponse modèle et note sur 5. Les oraux notés 3 ou moins, les QCM ratés et les cartes oubliées deux fois forment ta liste de points faibles, visible dans **Entretien blanc**.
+5. La progression est enregistrée dans l'appli (et dans les sauvegardes), donc identique sur le PC et le téléphone.
+
 ### A. Simulateur d'Entretien Complet
 1. Configurez votre simulation : rôle visé (Data Engineer ou AI Engineer), niveau d'exigence (Junior, Intermédiaire, Senior) et durée (Express 15 min ou Complet 45 min).
 2. Entraînez-vous à l'oral sur le **Pitch STAR** ("Parlez-moi de vous") avec le chronomètre intégré et validez votre auto-évaluation en 5 points.
@@ -100,7 +107,7 @@ L'écran **Pratique** regroupe vos outils d'entraînement intensif pour réussir
 4. Les solutions restent masquées jusqu'à votre première tentative réelle.
 
 ### C. Exercices de Programmation Python
-1. Résolvez les 70 exercices couvrant 11 catégories (algorithmes, structures de données, décorateurs, générateurs, programmation orientée objet, concurrence, requêtes API, manipulations Pandas, transformations Spark PySpark et pipelines RAG).
+1. Résolvez les 49 exercices couvrant 11 catégories (algorithmes, structures de données, décorateurs, générateurs, programmation orientée objet, concurrence, requêtes API, manipulations Pandas, transformations Spark PySpark et pipelines RAG).
 2. Exécutez votre code dans la sandbox sécurisée locale (timeout strict de 4 secondes anti-boucle).
 3. Les cas limites sont validés par la suite d'assertions unitaires (`check_assert`).
 4. Débloquez les indices progressifs si vous êtes bloqué sans compromettre l'effort de recherche.

@@ -46,7 +46,7 @@ check_assert(add(2, 3) == 5, 'Addition incorrecte')
     expect(result.stderr).toContain('Timeout');
   });
 
-  it('doit verifier la validite des 70 exercices Python et l absence de tirets cadratins', async () => {
+  it('doit verifier la validite des 49 exercices Python (D-28 : 21 retirés) et l absence de tirets cadratins', async () => {
     const jsonPath = path.resolve(process.cwd(), 'content', 'entretiens', 'python_exercises.json');
     expect(fs.existsSync(jsonPath)).toBe(true);
 
@@ -56,7 +56,7 @@ check_assert(add(2, 3) == 5, 'Addition incorrecte')
     expect(raw).not.toContain('\u2013');
 
     const exercises = JSON.parse(raw);
-    expect(exercises.length).toBe(70);
+    expect(exercises.length).toBe(49);
 
     // Verifier que chaque exercice a les champs obligatoires
     for (const ex of exercises) {

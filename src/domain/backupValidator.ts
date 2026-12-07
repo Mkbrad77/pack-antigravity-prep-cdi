@@ -58,6 +58,13 @@ export function validateBackupPayload(input: unknown): BackupValidationResult {
     }
   }
 
+  if (
+    data.prepa_ia_progress !== undefined &&
+    (data.prepa_ia_progress === null || typeof data.prepa_ia_progress !== 'object' || Array.isArray(data.prepa_ia_progress))
+  ) {
+    errors.push('Le bloc "data.prepa_ia_progress" (Prépa IA) doit être un objet.');
+  }
+
   if (!data.settings || typeof data.settings !== 'object') {
     errors.push('L\'objet "data.settings" est manquant ou invalide.');
   }

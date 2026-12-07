@@ -59,12 +59,17 @@ describe('Moteur de replanification dynamique (planning D-27 : CLF 22/01, dbt 26
   const capOf = (w: number) => getWeekMaxMinutes(w, planningHebdo, defaultSettings).maxMinutes;
   const lastWeek = planningHebdo.weeks.length;
 
-  it('plafonds par type de semaine : 11 h, 6 h aux fêtes, 35 h en semaine école Liora, 20 h après le contrat', () => {
+  it('plafonds par type de semaine : 11 h (12 h en S1 et S2, 11 h 30 en S11 et S13), 6 h aux fêtes, 35 h en semaine école Liora (36 h en S5), 20 h après le contrat', () => {
     expect(lastWeek).toBe(26);
-    expect(capOf(1)).toBe(660);
+    expect(capOf(1)).toBe(720);
+    expect(capOf(2)).toBe(720);
+    expect(capOf(11)).toBe(690);
+    expect(capOf(13)).toBe(690);
+    expect(capOf(7)).toBe(660);
     expect(capOf(3)).toBe(360);
     expect(capOf(4)).toBe(360);
-    expect(capOf(5)).toBe(2100);
+    expect(capOf(5)).toBe(2160);
+    expect(capOf(6)).toBe(2100);
     expect(capOf(10)).toBe(2100);
     expect(capOf(17)).toBe(660);
     expect(capOf(18)).toBe(1200);

@@ -2,7 +2,7 @@
 
 **Module :** Module 1 : Python pour la Data et l'IA  
 **Tâche associée :** `W09-I2` (Séance 2 de la Semaine 9 : 30 min)  
-**Exercices pratiques de la séance :** `py-066` (Endpoint de prédiction avec validation 422), `py-067` (Middleware d'injection de X-Request-ID), `py-051` (Circuit Breaker contre les pannes d'API aval)
+**Exercices pratiques de la séance :** `py-066` (Endpoint de prédiction avec validation 422), `py-056` (Logger contextuel avec identifiant de corrélation, le principe du X-Request-ID), `py-036` (Relance avec backoff exponentiel)
 
 ---
 
@@ -42,15 +42,15 @@ app = FastAPI(lifespan=lifespan)
 ### 2.3. Injection de dépendances avec `Depends(...)`
 `Depends()` permet d'injecter une session de base de données, de vérifier un jeton JWT ou d'appliquer un Rate Limiter par route, tout en permettant de remplacer la dépendance en 1 ligne pendant les tests unitaires via `app.dependency_overrides[get_db] = get_mock_db`.
 
-### 2.4. Codes HTTP, Middlewares de traçabilité et Circuit Breaker (Exercices `py-066`, `py-067`, `py-051`)
+### 2.4. Codes HTTP, Middlewares de traçabilité et Circuit Breaker (Exercices `py-066`, `py-056` et `py-036`)
 - **Codes HTTP précis :**
   - `200 OK` / `201 Created` : Succès synchrone.
   - `202 Accepted` : Tâche longue mise en file d'attente (pattern asynchrone Celery/SQS + polling).
   - `422 Unprocessable Entity` : Payload JSON syntaxiquement valide mais violant le contrat Pydantic (ex: liste `features` vide).
   - `429 Too Many Requests` : Quota d'appels dépassé.
   - `503 Service Unavailable` : Dépendance aval hors service (Circuit Breaker ouvert).
-- **Middleware `X-Request-ID` (`py-067`) :** Injecte un identifiant unique de corrélation dans chaque requête et réponse pour tracer un appel de bout en bout à travers les microservices.
-- **Pattern Circuit Breaker (`py-051`) :** Après $N$ échecs consécutifs d'un service externe (ex: API d'embeddings en panne), le disjoncteur passe à l'état `OPEN` et échoue immédiatement (`fast-fail`) pendant un délai de récupération, évitant d'engorger tous les workers.
+- **Middleware `X-Request-ID` (principe travaillé dans `py-056`) :** Injecte un identifiant unique de corrélation dans chaque requête et réponse pour tracer un appel de bout en bout à travers les microservices.
+- **Pattern Circuit Breaker :** Après $N$ échecs consécutifs d'un service externe (ex: API d'embeddings en panne), le disjoncteur passe à l'état `OPEN` et échoue immédiatement (`fast-fail`) pendant un délai de récupération, évitant d'engorger tous les workers.
 
 ---
 

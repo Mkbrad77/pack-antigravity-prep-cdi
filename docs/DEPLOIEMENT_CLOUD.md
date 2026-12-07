@@ -58,6 +58,6 @@ npx wrangler deploy --dry-run              # bundle sans import Node, taille < 3
 
 ## Limites connues
 
-- Python dans le navigateur ne lance pas de threads : py-049, py-050, py-051, py-053, py-054 sont à faire sur le PC.
+- Python dans le navigateur ne lance pas de threads : py-050 est à faire sur le PC.
 - Premier lancement de Python sur mobile : quelques secondes (téléchargement de Pyodide depuis jsDelivr, puis mis en cache).
 - iPhone, appli installée sur l'écran d'accueil : si la lecture ne reprend pas après une longue pause en arrière-plan, ouvre l'adresse dans un onglet Safari (bug WebKit connu).

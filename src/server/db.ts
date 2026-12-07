@@ -729,6 +729,60 @@ export class LocalSqliteStore {
         throw err;
       }
     }
+
+    const v12Applied = this.db
+      .prepare('SELECT version FROM schema_migrations WHERE version = 12')
+      .get() as { version: number } | undefined;
+
+    if (!v12Applied) {
+      this.db.exec('BEGIN IMMEDIATE;');
+      try {
+        // D-28 : Prépa IA (progression des fiches, flashcards, QCM, oraux, cas et projets) et
+        // nouveau planning entretiens. Les identifiants W..-I.. changent de contenu : leurs états repartent de zéro.
+        this.db.exec(`
+          CREATE TABLE IF NOT EXISTS prepa_ia_progress (
+            item_id TEXT PRIMARY KEY,
+            data_json TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+          );
+          DELETE FROM task_states WHERE task_id LIKE 'W__-I%';
+          DELETE FROM task_history WHERE task_id LIKE 'W__-I%';
+        `);
+        this.db
+          .prepare('INSERT INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)')
+          .run(12, 'v12_prepa_ia_and_interview_plan', new Date().toISOString());
+        this.db.exec('COMMIT;');
+      } catch (err) {
+        this.db.exec('ROLLBACK;');
+        throw err;
+      }
+    }
+  }
+
+  /** Prépa IA (D-28) : progression par élément (fiche, carte, QCM, oral, cas, projet). */
+  public getPrepaIaProgress(): Record<string, unknown> {
+    const rows = this.db
+      .prepare('SELECT item_id, data_json FROM prepa_ia_progress')
+      .all() as Array<{ item_id: string; data_json: string }>;
+    const out: Record<string, unknown> = {};
+    for (const r of rows) {
+      try {
+        out[r.item_id] = JSON.parse(r.data_json);
+      } catch {
+        // ligne illisible ignorée
+      }
+    }
+    return out;
+  }
+
+  public savePrepaIaProgress(itemId: string, data: unknown): void {
+    if (data === null || data === undefined) {
+      this.db.prepare('DELETE FROM prepa_ia_progress WHERE item_id = ?').run(itemId);
+      return;
+    }
+    this.db
+      .prepare('INSERT OR REPLACE INTO prepa_ia_progress (item_id, data_json, updated_at) VALUES (?, ?, ?)')
+      .run(itemId, JSON.stringify(data), new Date().toISOString());
   }
 
   /**
@@ -1138,6 +1192,7 @@ export class LocalSqliteStore {
         error_journal: this.getErrorJournal(),
         flashcards: this.getFlashcards(),
         settings: updatedSettings,
+        prepa_ia_progress: this.getPrepaIaProgress(),
       },
     };
   }
@@ -1156,6 +1211,7 @@ export class LocalSqliteStore {
         DELETE FROM mock_exams;
         DELETE FROM error_journal;
         DELETE FROM flashcards;
+        DELETE FROM prepa_ia_progress;
       `);
 
       const lessonStmt = this.db.prepare(`
@@ -1282,6 +1338,10 @@ export class LocalSqliteStore {
         );
       }
 
+      for (const [itemId, data] of Object.entries(payload.data.prepa_ia_progress || {})) {
+        this.savePrepaIaProgress(itemId, data);
+      }
+
       this.saveSettings(payload.data.settings);
       this.db
         .prepare('INSERT OR REPLACE INTO settings (key, value_json, updated_at) VALUES (?, ?, ?)')
@@ -1309,6 +1369,7 @@ export class LocalSqliteStore {
         DELETE FROM mock_exams;
         DELETE FROM error_journal;
         DELETE FROM flashcards;
+        DELETE FROM prepa_ia_progress;
         DELETE FROM settings;
       `);
       this.db.exec('COMMIT;');

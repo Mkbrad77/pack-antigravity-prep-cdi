@@ -60,7 +60,7 @@ describe('Phase 4 : Preparation aux Entretiens Techniques', () => {
   describe('2. Cours Condenses & Fiches Memo (Lot C)', () => {
     const manifestPath = path.resolve(process.cwd(), 'content', 'entretiens', 'courses', 'manifest.json');
 
-    it('doit contenir un manifest valide referencant les 59 cours/fiches existants sur disque', () => {
+    it('doit contenir un manifest valide referencant les 56 cours/fiches existants sur disque (D-28 : 3 cours Python retirés)', () => {
       expect(fs.existsSync(manifestPath)).toBe(true);
       const raw = fs.readFileSync(manifestPath, 'utf-8');
 
@@ -69,8 +69,8 @@ describe('Phase 4 : Preparation aux Entretiens Techniques', () => {
       expect((raw.match(/\u2013/g) || []).length).toBe(0);
 
       const manifest = JSON.parse(raw);
-      expect(manifest.total_courses_count).toBe(59);
-      expect(manifest.categories.python.length).toBe(13);
+      expect(manifest.total_courses_count).toBe(56);
+      expect(manifest.categories.python.length).toBe(10);
       expect(manifest.categories.sql.length).toBe(14);
       expect(manifest.categories.de.length).toBe(12);
       expect(manifest.categories.aie.length).toBe(10);
@@ -94,8 +94,8 @@ describe('Phase 4 : Preparation aux Entretiens Techniques', () => {
     });
   });
 
-  describe('3. Planning Entretiens 100 % Technique (Zero STAR / Zero Pitch Projet)', () => {
-    it('ne doit contenir aucune reference a la methode STAR ou aux presentations de projets dans planning_entretiens.json', () => {
+  describe('3. Planning Entretiens technique (D-28 : Prépa IA mêlée au SQL et au Python, zéro STAR)', () => {
+    it('ne doit contenir aucune reference a la methode STAR dans planning_entretiens.json et démarre par la Prépa IA et Python', () => {
       const planningPath = path.resolve(process.cwd(), 'data', 'planning_entretiens.json');
       const raw = fs.readFileSync(planningPath, 'utf-8');
       expect(raw.toLowerCase()).not.toContain('cadrage star');
@@ -105,14 +105,18 @@ describe('Phase 4 : Preparation aux Entretiens Techniques', () => {
       const parsed = JSON.parse(raw);
       const w1 = parsed.weeks.find((w: { week: number }) => w.week === 1);
       expect(w1).toBeDefined();
-      expect(w1.tasks.length).toBe(3);
+      expect(w1.tasks.length).toBe(5);
       expect(w1.tasks[0].id).toBe('W01-I1');
-      expect(w1.tasks[0].title).toContain('Structures de données Python');
-      expect(w1.tasks[0].est_min).toBe(20);
+      expect(w1.tasks[0].title).toContain('Prépa IA J1');
+      expect(w1.tasks[0].est_min).toBe(50);
       expect(w1.tasks[1].id).toBe('W01-I2');
+      expect(w1.tasks[1].title).toContain('Structures de données Python');
+      expect(w1.tasks[1].plan_ref).toBe('W01-I1');
       expect(w1.tasks[1].est_min).toBe(20);
       expect(w1.tasks[2].id).toBe('W01-I3');
-      expect(w1.tasks[2].est_min).toBe(20);
+      expect(w1.tasks[2].plan_ref).toBe('W01-I2');
+      expect(w1.tasks[4].prepa_ia.mode).toBe('cartes');
+      expect(w1.tasks.reduce((a: number, t: { est_min: number }) => a + t.est_min, 0)).toBe(120);
     });
   });
 

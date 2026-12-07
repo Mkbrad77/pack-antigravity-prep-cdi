@@ -10,10 +10,14 @@ export type InterviewCourseCategory =
   | 'fiches_software';
 export type InterviewSubTabId =
   | 'courses'
+  | 'prepa'
   | 'sql'
   | 'python'
   | 'simulator'
   | 'competencies';
+
+/** Mode d'ouverture de la Prépa IA (D-28). */
+export type PrepaIaMode = 'fiches' | 'cartes' | 'qcm' | 'oral' | 'cas' | 'revision' | 'projets' | 'discours' | 'blanc';
 
 export type AppNavTab =
   | 'dashboard'
@@ -35,6 +39,10 @@ export interface TaskNavigationTarget {
   interviewSearchQuery?: string;
   interviewExerciseIds?: string[];
   interviewTaskLabel?: string;
+  /** Prépa IA (D-28) : jour, mode et éléments à ouvrir. */
+  prepaDay?: number;
+  prepaMode?: PrepaIaMode;
+  prepaItemIds?: string[];
   courseKey?: CourseKey;
   coursesSubTab?: 'udemy' | 'snowflake_dbt' | 'podcasts' | 'liora';
   podcastCertFilter?: CertCode | 'ALL';
@@ -61,6 +69,10 @@ interface ExactInterviewTaskPlan {
   simulatorFocus?: string;
 }
 
+/**
+ * Plans d'exercices des séances SQL, Python et dbt / Snowflake. Les clés sont les identifiants
+ * d'origine (D-27) : depuis D-28, une séance du planning y renvoie par son champ plan_ref.
+ */
 const EXACT_INTERVIEW_PLANS: Record<string, ExactInterviewTaskPlan> = {
   // === SEMAINE 1 : MODULE 1 PYTHON (CHAPITRES 1.1 À 1.12) ===
   'W01-I1': {
@@ -137,18 +149,6 @@ const EXACT_INTERVIEW_PLANS: Record<string, ExactInterviewTaskPlan> = {
       { id: 'sql-082', title: 'Réécriture de prédicat non-SARGable sur colonne indexée' },
       { id: 'sql-084', title: 'Optimisation par Index Composite et Covering Index' },
       { id: 'sql-087', title: 'Isolation transactionnelle et détection de conflits' },
-    ],
-  },
-  'W05-I2': {
-    recommendedDay: 'Samedi (matin, 30 min)',
-    courseCategory: 'sql',
-    courseId: '14_data_quality_observabilite_star_schema',
-    courseChapterLabel: 'Module 2 SQL (Chap. 2.18 à 2.20)',
-    practiceType: 'sql',
-    exercises: [
-      { id: 'sql-096', title: 'Requête analytique sur Schéma en Étoile (Faits & Dimensions)' },
-      { id: 'sql-101', title: 'Jointure temporelle Point-in-Time sur dimension SCD Type 2' },
-      { id: 'sql-102', title: 'Audit d\'intégrité référentielle et détection d\'orphelins' },
     ],
   },
 
@@ -284,32 +284,8 @@ const EXACT_INTERVIEW_PLANS: Record<string, ExactInterviewTaskPlan> = {
     practiceType: 'python',
     exercises: [
       { id: 'py-002', title: 'Fusion d\'intervalles temporels qui se chevauchent' },
-      { id: 'py-004', title: 'Fenêtre glissante : moyenne mobile et maximum sur flux' },
-      { id: 'py-008', title: 'Tri topologique d\'un DAG de tâches (Algorithme de Kahn)' },
-    ],
-  },
-  'W10-I2': {
-    recommendedDay: 'Samedi (matin, 40 min)',
-    courseCategory: 'python',
-    courseId: '06_memoire_gc_slots_profilage',
-    courseChapterLabel: 'Module 1 Python (Chap. 1.16)',
-    practiceType: 'python',
-    exercises: [
-      { id: 'py-024', title: 'Pipeline de transformation paresseux (Lazy Generator Chain)' },
-      { id: 'py-031', title: 'Optimisation mémoire d\'objets avec __slots__' },
-      { id: 'py-036', title: 'Fenêtre glissante en mémoire constante O(1) avec itertools' },
-    ],
-  },
-  'W10-I3': {
-    recommendedDay: 'Dimanche (matin, 40 min)',
-    courseCategory: 'python',
-    courseId: '11_serialisation_parquet_avro_arrow',
-    courseChapterLabel: 'Module 1 Python (Chap. 1.17)',
-    practiceType: 'python',
-    exercises: [
-      { id: 'py-027', title: 'Lecture et agrégation de JSONL volumineux par chunks' },
-      { id: 'py-042', title: 'Conversion et typage strict de lots CSV vers structure colonnaire' },
-      { id: 'py-046', title: 'Partitionnement de fichiers par date (Hive-style partitioning)' },
+      { id: 'py-009', title: 'Détection de cycle dans un graphe de dépendance (DAG dbt/Airflow)' },
+      { id: 'py-010', title: 'Tri topologique d\'un DAG de tâches (Algorithme de Kahn)' },
     ],
   },
 
@@ -326,18 +302,6 @@ const EXACT_INTERVIEW_PLANS: Record<string, ExactInterviewTaskPlan> = {
       { id: 'py-070', title: 'Validation de schéma imbriqué avec règles métier strictes' },
     ],
   },
-  'W11-I2': {
-    recommendedDay: 'Samedi (matin, 60 min)',
-    courseCategory: 'python',
-    courseId: '09_packaging_clean_architecture_patterns',
-    courseChapterLabel: 'Module 1 Python (Chap. 1.20)',
-    practiceType: 'python',
-    exercises: [
-      { id: 'py-032', title: 'Connecteur générique d\'ingestion avec Protocol / ABC' },
-      { id: 'py-033', title: 'Pattern Strategy et Factory pour sink de données multi-cibles' },
-      { id: 'py-060', title: 'Injection de dépendances pour pipeline ETL testable' },
-    ],
-  },
 
   // === SEMAINE 13 : MODULE 1 PYTHON DATA (CHAPITRES 1.21 ET 1.22) ===
   'W13-I1': {
@@ -350,18 +314,6 @@ const EXACT_INTERVIEW_PLANS: Record<string, ExactInterviewTaskPlan> = {
       { id: 'py-065', title: 'Décorateur @retry avec Exponential Backoff et Jitter' },
       { id: 'py-066', title: 'Circuit Breaker pour protéger une API externe fragile' },
       { id: 'py-069', title: 'Formateur de logs structurés JSON avec contexte d\'exécution' },
-    ],
-  },
-  'W13-I2': {
-    recommendedDay: 'Samedi (matin, 60 min)',
-    courseCategory: 'python',
-    courseId: '05_concurrence_gil_asyncio_multiprocessing',
-    courseChapterLabel: 'Module 1 Python (Chap. 1.22)',
-    practiceType: 'python',
-    exercises: [
-      { id: 'py-049', title: 'Exécution parallèle I/O avec contrôle de concurrence (Semaphore)' },
-      { id: 'py-050', title: 'Ingestion paginée asynchrone tolérante aux pannes partielles' },
-      { id: 'py-052', title: 'Découpage de calcul CPU-bound par lots parallèles' },
     ],
   },
 
@@ -386,17 +338,9 @@ const EXACT_INTERVIEW_PLANS: Record<string, ExactInterviewTaskPlan> = {
     practiceType: 'python',
     exercises: [
       { id: 'py-055', title: 'Assertion d\'égalité de tables de données avec tolérance flottante' },
-      { id: 'py-058', title: 'Isolation d\'appels externes par Mock / Stub déterministe' },
+      { id: 'py-059', title: 'Tests unitaires avec assertions personnalisées et rapport d\'erreurs' },
       { id: 'py-068', title: 'Vérificateur de contrat de schéma et tests paramétrés' },
     ],
-  },
-  'W14-I3': {
-    recommendedDay: 'Dimanche (matin, 30 min)',
-    courseCategory: 'de',
-    courseId: '3_1_etl_vs_elt',
-    courseChapterLabel: 'Module 3 Data Engineering (Chap. 3.1)',
-    practiceType: 'simulator',
-    simulatorFocus: 'Comparer OLTP (Aurora/Postgres) vs NoSQL (DynamoDB) vs OLAP (Redshift/Snowflake/Iceberg)',
   },
 
   // === SEMAINE 15 : MODULE 3 SYSTEM DESIGN & MODÉLISATION (CHAPITRES 3.2 À 3.5) ===
@@ -430,40 +374,6 @@ const EXACT_INTERVIEW_PLANS: Record<string, ExactInterviewTaskPlan> = {
     practiceType: 'simulator',
     simulatorFocus: 'Architecture Médaillon (Bronze, Silver, Gold), Contrats de données et Circuit Breakers',
   },
-  'W15-I4': {
-    recommendedDay: 'Dimanche (matin, 30 min)',
-    courseCategory: 'de',
-    courseId: '3_6_lakehouse_formats_ouverts',
-    courseChapterLabel: 'Module 3 Data Engineering (Chap. 3.5)',
-    practiceType: 'simulator',
-    simulatorFocus: 'Formats Parquet vs Avro et tables ouvertes Apache Iceberg / Delta Lake (Time Travel, Compaction)',
-  },
-
-  // === SEMAINE 16 : MODULE 3 SPARK & STREAMING (CHAPITRES 3.6 À 3.8) ===
-  'W16-I1': {
-    recommendedDay: 'Mercredi (soir, 40 min)',
-    courseCategory: 'de',
-    courseId: '3_10_optimisation_spark',
-    courseChapterLabel: 'Module 3 Data Engineering (Chap. 3.6)',
-    practiceType: 'simulator',
-    simulatorFocus: 'Architecture Apache Spark : Driver, Executors, DAG, Stages, Tasks et mémoire',
-  },
-  'W16-I2': {
-    recommendedDay: 'Samedi (matin, 40 min)',
-    courseCategory: 'de',
-    courseId: '3_10_optimisation_spark',
-    courseChapterLabel: 'Module 3 Data Engineering (Chap. 3.7)',
-    practiceType: 'simulator',
-    simulatorFocus: 'Optimisation PySpark : Shuffle, Broadcast Join, AQE et résolution du Data Skew par Salting',
-  },
-  'W16-I3': {
-    recommendedDay: 'Dimanche (matin, 40 min)',
-    courseCategory: 'de',
-    courseId: '3_12_streaming_kafka',
-    courseChapterLabel: 'Module 3 Data Engineering (Chap. 3.8)',
-    practiceType: 'simulator',
-    simulatorFocus: 'Streaming Kafka et Kinesis : Partitions, Consumer Groups, Offsets et Exactly-Once',
-  },
 
   // === SEMAINE 17 : MODULE 3 IDEMPOTENCE & SYSTEM DESIGN 1 (CHAPITRES 3.11 ET 3.13) ===
   'W17-I1': {
@@ -474,134 +384,8 @@ const EXACT_INTERVIEW_PLANS: Record<string, ExactInterviewTaskPlan> = {
     practiceType: 'simulator',
     simulatorFocus: 'Idempotence absolue, Backfill historique et gestion des Late-Arriving Data',
   },
-  'W17-I2': {
-    recommendedDay: 'Samedi (matin, 60 min)',
-    courseCategory: 'de',
-    courseId: '3_26_etude_cas_pipeline_10m',
-    courseChapterLabel: 'Module 3 Data Engineering (Chap. 3.13)',
-    practiceType: 'simulator',
-    simulatorFocus: 'System Design n°1 : Pipeline e-commerce temps réel + analytique (10M lignes/jour)',
-  },
-
-  // === SEMAINE 18 : MODULE 3 SYSTEM DESIGN 2 (CHAPITRE 3.14) ===
-  'W18-I1': {
-    recommendedDay: 'Samedi (matin, 60 min)',
-    courseCategory: 'de',
-    courseId: '3_27_etude_cas_late_data',
-    courseChapterLabel: 'Module 3 Data Engineering (Chap. 3.14)',
-    practiceType: 'simulator',
-    simulatorFocus: 'System Design n°2 : Plateforme de logs à haut débit, Watermarking et détection d\'anomalies',
-  },
-
-  // === SEMAINE 19 : MODULE 4 AI ENGINEERING (CHAPITRES 4.3 ET 4.6) ===
-  'W19-I1': {
-    recommendedDay: 'Mercredi (soir, 40 min)',
-    courseCategory: 'aie',
-    courseId: '4_6_embeddings_modeles_encodage',
-    courseChapterLabel: 'Module 4 AI Engineering (Chap. 4.3)',
-    practiceType: 'python',
-    exercises: [
-      { id: 'py-047', title: 'Calcul vectoriel de Similarité Cosinus et normalisation L2' },
-      { id: 'py-048', title: 'Recherche des Top-K voisins les plus proches par score de similarité' },
-    ],
-  },
-  'W19-I2': {
-    recommendedDay: 'Samedi (matin, 40 min)',
-    courseCategory: 'aie',
-    courseId: '4_7_bases_vectorielles_hnsw_ivf',
-    courseChapterLabel: 'Module 4 AI Engineering (Chap. 4.6)',
-    practiceType: 'simulator',
-    simulatorFocus: 'Bases vectorielles (pgvector, OpenSearch) : HNSW vs IVF-PQ et pré-filtrage metadata',
-  },
-
-  // === SEMAINE 20 : MODULE 4 RAG, CHUNKING & HYBRID SEARCH (CHAPITRES 4.7 À 4.9) ===
-  'W20-I1': {
-    recommendedDay: 'Mercredi (soir, 40 min)',
-    courseCategory: 'aie',
-    courseId: '4_8_systeme_rag_complet',
-    courseChapterLabel: 'Module 4 AI Engineering (Chap. 4.7)',
-    practiceType: 'simulator',
-    simulatorFocus: 'Architecture RAG de bout en bout et pipeline d\'indexation documentaire idempotent',
-  },
-  'W20-I2': {
-    recommendedDay: 'Samedi (matin, 40 min)',
-    courseCategory: 'aie',
-    courseId: '4_9_strategies_chunking',
-    courseChapterLabel: 'Module 4 AI Engineering (Chap. 4.8)',
-    practiceType: 'python',
-    exercises: [
-      { id: 'py-038', title: 'Découpage de texte (Chunking) avec recouvrement (Overlap)' },
-      { id: 'py-039', title: 'Nettoyage et extraction structurée de documents Markdown' },
-    ],
-  },
-  'W20-I3': {
-    recommendedDay: 'Dimanche (matin, 40 min)',
-    courseCategory: 'aie',
-    courseId: '4_11_reranking_recherche_hybride',
-    courseChapterLabel: 'Module 4 AI Engineering (Chap. 4.9)',
-    practiceType: 'python',
-    exercises: [
-      { id: 'py-003', title: 'Fusion de classements par Reciprocal Rank Fusion (RRF)' },
-      { id: 'py-010', title: 'Sélection Top-K hybride lexicale (BM25) + vectorielle' },
-    ],
-  },
-
-  // === SEMAINE 21 : MODULE 4 ÉVALUATION RAG, AGENTS & PROD (CHAPITRES 4.11, 4.16, 4.19) ===
-  'W21-I1': {
-    recommendedDay: 'Mercredi (soir, 40 min)',
-    courseCategory: 'aie',
-    courseId: '4_16_evaluation_rag_ragas',
-    courseChapterLabel: 'Module 4 AI Engineering (Chap. 4.11)',
-    practiceType: 'simulator',
-    simulatorFocus: 'Évaluation RAG : Recall@K, Precision@K, Faithfulness, Answer Relevance (Ragas)',
-  },
-  'W21-I2': {
-    recommendedDay: 'Samedi (matin, 40 min)',
-    courseCategory: 'aie',
-    courseId: '4_2_inference_structured_outputs_tool_calling',
-    courseChapterLabel: 'Module 4 AI Engineering (Chap. 4.16)',
-    practiceType: 'python',
-    exercises: [
-      { id: 'py-067', title: 'Routeur d\'appel d\'outils (Tool Calling) avec validation stricte' },
-      { id: 'py-051', title: 'Limiteur de débit (Token Bucket / Rate Limiter) pour appels LLM' },
-    ],
-  },
-  'W21-I3': {
-    recommendedDay: 'Dimanche (matin, 40 min)',
-    courseCategory: 'aie',
-    courseId: '4_19_securite_hallucinations_guardrails',
-    courseChapterLabel: 'Module 4 AI Engineering (Chap. 4.19)',
-    practiceType: 'simulator',
-    simulatorFocus: 'Mise en production LLM : Latence TTFT, Cache sémantique, Coûts et Guardrails anti-injection',
-  },
-
-  // === SEMAINE 22 : MODULE 4 SYSTEM DESIGN IA & MODULE 5 ML ESSENTIALS ===
-  'W22-I1': {
-    recommendedDay: 'Mercredi (soir, 60 min)',
-    courseCategory: 'aie',
-    courseId: '4_24_etude_cas_assistant_entreprise',
-    courseChapterLabel: 'Module 4 AI Engineering (Chap. 4.24)',
-    practiceType: 'simulator',
-    simulatorFocus: 'System Design IA : Assistant documentaire multi-tenant avec filtrage RBAC et masquage PII',
-  },
-  'W22-I2': {
-    recommendedDay: 'Samedi (matin, 60 min)',
-    courseCategory: 'fiches_ml',
-    courseId: '5_1_algorithmes_supervises',
-    courseChapterLabel: 'Module 5 ML Essentials (Fiches 5.1 à 5.5)',
-    practiceType: 'simulator',
-    simulatorFocus: 'Fondamentaux ML : Validation croisée sans Data Leakage, Précision/Rappel/PR-AUC, XGBoost et Drift',
-  },
 
   // === SEMAINE 23 : MODULE 6 SOFTWARE ENGINEERING & SIMULATION 1 ===
-  'W23-I1': {
-    recommendedDay: 'Mercredi (soir, 60 min)',
-    courseCategory: 'fiches_software',
-    courseId: '6_1_dockerfile_robuste',
-    courseChapterLabel: 'Module 6 Software & DevOps (Fiches 6.1 à 6.5)',
-    practiceType: 'simulator',
-    simulatorFocus: 'Industrialisation : Docker multi-stage, Git workflow, Slim CI dbt, Linux/Bash et Terraform',
-  },
   'W23-I2': {
     recommendedDay: 'Samedi (matin, 40 min)',
     courseCategory: 'sql',
@@ -614,38 +398,7 @@ const EXACT_INTERVIEW_PLANS: Record<string, ExactInterviewTaskPlan> = {
     ],
   },
 
-  // === SEMAINE 24 : SIMULATIONS SYSTEM DESIGN DATA & AI ===
-  'W24-I1': {
-    recommendedDay: 'Mercredi (soir, 60 min)',
-    courseCategory: 'de',
-    courseId: '3_26_etude_cas_pipeline_10m',
-    courseChapterLabel: 'Simulation n°2 : System Design Data Engineering',
-    practiceType: 'simulator',
-    simulatorFocus: 'Simulation System Design Data Engineering (45 min chrono + 15 min auto-évaluation)',
-  },
-  'W24-I2': {
-    recommendedDay: 'Samedi (matin, 60 min)',
-    courseCategory: 'aie',
-    courseId: '4_24_etude_cas_assistant_entreprise',
-    courseChapterLabel: 'Simulation n°3 : System Design AI / RAG',
-    practiceType: 'simulator',
-    simulatorFocus: 'Simulation System Design AI / RAG industriel (45 min chrono + 15 min auto-évaluation)',
-  },
-
   // === SEMAINE 25 : SPRINT FINAL LIVE CODING & FASTAPI ===
-  'W25-I1': {
-    recommendedDay: 'Mercredi (soir, 90 min)',
-    courseCategory: 'sql',
-    courseId: '11_patterns_dedoublonnage_top_n_gaps_islands',
-    courseChapterLabel: 'Sprint Final Live Coding SQL & Python',
-    practiceType: 'sql',
-    exercises: [
-      { id: 'sql-067', title: 'Déduplication idempotente sur flux CDC' },
-      { id: 'sql-066', title: 'Matrice de rétention de cohortes clients' },
-      { id: 'sql-071', title: 'Sessionisation d\'événements par fenêtre d\'inactivité' },
-      { id: 'sql-101', title: 'Jointure temporelle sur dimension SCD Type 2' },
-    ],
-  },
   'W25-I2': {
     recommendedDay: 'Samedi (matin, 90 min)',
     courseCategory: 'python',
@@ -653,36 +406,19 @@ const EXACT_INTERVIEW_PLANS: Record<string, ExactInterviewTaskPlan> = {
     courseChapterLabel: 'Module 1 Python (Chap. 1.24 à 1.27 : FastAPI & Debugging)',
     practiceType: 'python',
     exercises: [
-      { id: 'py-056', title: 'Validation Pydantic et isolation Dead-Letter Queue' },
-      { id: 'py-065', title: 'Résilience API avec Retry et Backoff exponentiel' },
-      { id: 'py-067', title: 'Exécution sécurisée de routeur d\'endpoints / tools' },
+      { id: 'py-066', title: 'Simulation d\'endpoint FastAPI avec validation de payload Pydantic' },
+      { id: 'py-056', title: 'Logger contextuel avec identifiant de corrélation (Correlation ID)' },
+      { id: 'py-036', title: 'Décorateur de relance avec backoff exponentiel (@retry)' },
     ],
-  },
-
-  // === SEMAINE 26 : RÉPÉTITION GÉNÉRALE ===
-  'W26-I1': {
-    recommendedDay: 'Mercredi (soir, 90 min)',
-    courseCategory: 'de',
-    courseId: '3_17_idempotence_pipelines',
-    courseChapterLabel: 'Répétition Générale Technique (Data, AI, SQL, Python)',
-    practiceType: 'simulator',
-    simulatorFocus: 'Répétition générale multi-sujets : System Design Data/AI + Questions pièges SQL/Python/dbt/AWS',
-  },
-  'W26-I2': {
-    recommendedDay: 'Samedi (matin, 90 min)',
-    courseCategory: 'aie',
-    courseId: '4_16_evaluation_rag_ragas',
-    courseChapterLabel: 'Revue Finale avant prise de poste CDI',
-    practiceType: 'simulator',
-    simulatorFocus: 'Validation finale de la Matrice de Compétences et des Flashcards SM-2',
   },
 };
 
 function getRecommendedDayForTask(task: UnifiedTask): string {
   if (task.recommended_day) return task.recommended_day;
   const id = task.id.toUpperCase();
-  if (EXACT_INTERVIEW_PLANS[id]) {
-    return EXACT_INTERVIEW_PLANS[id].recommendedDay;
+  const planKey = (task.plan_ref || task.id).toUpperCase();
+  if (task.category === 'interview' && EXACT_INTERVIEW_PLANS[planKey]) {
+    return EXACT_INTERVIEW_PLANS[planKey].recommendedDay;
   }
   if (task.category === 'certification') {
     if (task.priority === 'bonus') {
@@ -715,7 +451,8 @@ export function getTaskActionGuide(task: UnifiedTask): TaskActionGuide {
   // 1. TÂCHES PRÉPARATION AUX ENTRETIENS TECHNIQUES (AVEC PLAN EXACT PAR ID)
   // =========================================================================
   if (task.category === 'interview') {
-    const exactPlan = EXACT_INTERVIEW_PLANS[idUpper];
+    if (task.prepa_ia) return getPrepaIaGuide(task, recommendedDay);
+    const exactPlan = EXACT_INTERVIEW_PLANS[(task.plan_ref || idUpper).toUpperCase()];
     if (exactPlan) {
       const courseBtn: TaskNavigationTarget = {
         tab: 'interviews',
@@ -730,7 +467,7 @@ export function getTaskActionGuide(task: UnifiedTask): TaskActionGuide {
         const exSummary = exactPlan.exercises.map((e) => `${e.id} (${e.title})`).join(' + ');
         return {
           whereLabel: `Pratique > Cours d'entretien (${exactPlan.courseChapterLabel}), puis Pratique > Python`,
-          recommendedDay: exactPlan.recommendedDay,
+          recommendedDay,
           exercisesBadgeList: exactPlan.exercises.map((e) => ({ ...e, type: 'python' })),
           steps: [
             `Étape 1 (cours, environ 10 min) : ouvre directement le chapitre "${exactPlan.courseChapterLabel}" avec le bouton "Étape 1".`,
@@ -753,7 +490,7 @@ export function getTaskActionGuide(task: UnifiedTask): TaskActionGuide {
         const exSummary = exactPlan.exercises.map((e) => `${e.id} (${e.title})`).join(' + ');
         return {
           whereLabel: `Pratique > Cours d'entretien (${exactPlan.courseChapterLabel}), puis Pratique > SQL`,
-          recommendedDay: exactPlan.recommendedDay,
+          recommendedDay,
           exercisesBadgeList: exactPlan.exercises.map((e) => ({ ...e, type: 'sql' })),
           steps: [
             `Étape 1 (cours, environ 10 min) : ouvre directement le chapitre "${exactPlan.courseChapterLabel}" avec le bouton "Étape 1".`,
@@ -774,7 +511,7 @@ export function getTaskActionGuide(task: UnifiedTask): TaskActionGuide {
       // Cas System Design / AI / Fiches + Simulateur
       return {
         whereLabel: `Pratique > Cours d'entretien (${exactPlan.courseChapterLabel}), puis Pratique > Simulateur`,
-        recommendedDay: exactPlan.recommendedDay,
+        recommendedDay,
         steps: [
           `Étape 1 (cours, environ 20 min) : étudie le chapitre "${exactPlan.courseChapterLabel}" avec le bouton "Étape 1".`,
           `Étape 2 (entraînement, environ ${Math.max(15, task.effective_est_min - 20)} min) : ${exactPlan.simulatorFocus || 'réponds à 3 à 5 questions d\'entretien sur ce thème dans le simulateur.'}`,
@@ -1115,4 +852,106 @@ export function getSnowflakeAccountForWeek(week: number): string {
     return "ton 2e essai Snowflake standard 30 jours (créé le 29 mai), car l'essai Cortex Code a expiré";
   }
   return "ton essai Snowflake 120 jours de Fred (400 $, AWS us-west-2), ou dans dbt Cloud pour les labs dbt";
+}
+
+/**
+ * Séances de la Prépa IA (D-28) : chaque séance ouvre le bon jour et la bonne partie
+ * (fiches, QCM, oraux, cas pratiques, flashcards, projets, discours, entretien blanc).
+ */
+function getPrepaIaGuide(task: UnifiedTask, recommendedDay: string): TaskActionGuide {
+  const ref = task.prepa_ia!;
+  const open = (mode: PrepaIaMode, label: string, ids: string[] = []): TaskNavigationTarget => ({
+    tab: 'interviews',
+    interviewSubTab: 'prepa',
+    prepaDay: ref.day,
+    prepaMode: mode,
+    prepaItemIds: ids,
+    interviewTaskLabel: `${task.id} : ${task.title}`,
+    label,
+  });
+  const where = 'Pratique > Prépa IA';
+
+  if (ref.mode === 'cartes') {
+    return {
+      whereLabel: `${where} > Flashcards`,
+      recommendedDay,
+      steps: [
+        'Étape 1 : ouvre les flashcards. Seules les cartes dues des jours déjà commencés sont proposées.',
+        "Étape 2 : pour chaque carte, réponds dans ta tête ou à voix haute, retourne-la, puis note-toi honnêtement (à revoir, difficile, correct, facile).",
+        "Étape 3 : quand il n'y a plus de carte due, marque la tâche comme terminée. Les cartes ratées reviennent dès le lendemain.",
+      ],
+      primaryButton: open('cartes', 'Ouvrir les flashcards du jour'),
+    };
+  }
+  if (ref.mode === 'projets') {
+    return {
+      whereLabel: `${where} > Projets, puis Discours`,
+      recommendedDay,
+      steps: [
+        'Étape 1 (25 min) : relis chaque fiche projet (AURIX, Blue EnerFreeze, Zama), complète ce qui manque, puis redis le pitch de chaque projet à voix haute.',
+        'Étape 2 (20 min) : déroule ton discours de présentation bloc par bloc avec le chronomètre (environ 4 min au total).',
+        'Étape 3 : marque la tâche comme terminée quand le discours tient dans le temps sans lire.',
+      ],
+      primaryButton: open('projets', 'Étape 1 : ouvrir les projets'),
+      secondaryButton: open('discours', 'Étape 2 : répéter le discours'),
+    };
+  }
+  if (ref.mode === 'blanc') {
+    return {
+      whereLabel: `${where} > Entretien blanc`,
+      recommendedDay,
+      steps: [
+        "Étape 1 : lance l'entretien blanc. Les questions s'enchaînent avec un chronomètre, comme en vrai (présentation, projets, questions techniques, cas, questions de comportement).",
+        "Étape 2 : réponds à voix haute sans regarder les fiches, puis compare chaque réponse à la réponse modèle et auto-évalue-toi.",
+        'Étape 3 : relis la liste de tes points faibles (cartes ratées, QCM manqués, oraux mal notés), puis marque la tâche comme terminée.',
+      ],
+      primaryButton: open('blanc', "Démarrer l'entretien blanc", ref.oral),
+    };
+  }
+  if (ref.mode === 'revision') {
+    return {
+      whereLabel: `${where} > Révision des jours 1 à 4`,
+      recommendedDay,
+      steps: [
+        'Étape 1 (15 min) : fais le quiz de rappel, qui mélange les QCM des jours 1 à 4 (en priorité ceux que tu as ratés).',
+        'Étape 2 (15 min) : reprends à voix haute un cas pratique des jours 1 à 4, sans regarder la réponse.',
+        'Étape 3 : note les notions encore fragiles, puis marque la tâche comme terminée.',
+      ],
+      primaryButton: open('revision', 'Lancer le quiz de rappel'),
+    };
+  }
+
+  const steps: string[] = [];
+  const buttons: TaskNavigationTarget[] = [];
+  let n = 1;
+  if (ref.fiches.length) {
+    steps.push(
+      `Étape ${n++} (${ref.fiches.length * 10} min) : lis ${ref.fiches.length === 1 ? 'la fiche' : `les ${ref.fiches.length} fiches`} du jour ${ref.day} (objectif, fonctionnement, exemple, vocabulaire, formules), puis redis la réponse orale de chaque fiche à voix haute.`
+    );
+    buttons.push(open('fiches', `Étape ${buttons.length + 1} : lire les fiches`, ref.fiches));
+  }
+  if (ref.qcm) {
+    steps.push(`Étape ${n++} : fais le QCM du jour ${ref.day}, puis relis l'explication de chaque erreur.`);
+    buttons.push(open('qcm', `Étape ${buttons.length + 1} : faire le QCM`));
+  }
+  if (ref.oral.length) {
+    steps.push(
+      `Étape ${n++} (${ref.oral.length * 6} min) : ${ref.oral.length === 1 ? "réponds à l'oral" : `réponds aux ${ref.oral.length} oraux`} à voix haute (2 min chacun), puis coche les points couverts et compare à la réponse modèle.`
+    );
+    buttons.push(open('oral', `Étape ${buttons.length + 1} : s'entraîner à l'oral`, ref.oral));
+  }
+  if (ref.cases.length) {
+    steps.push(
+      `Étape ${n++} (${ref.cases.length * 15} min) : ${ref.cases.length === 1 ? 'résous le cas pratique' : `résous les ${ref.cases.length} cas pratiques`} étape par étape, en répondant avant de dévoiler chaque correction.`
+    );
+    buttons.push(open('cas', `Étape ${buttons.length + 1} : cas pratique${ref.cases.length > 1 ? 's' : ''}`, ref.cases));
+  }
+  steps.push(`Étape ${n} (validation) : quand tout est fait, marque la tâche comme terminée. Les flashcards du jour ${ref.day} entrent dans ta répétition espacée.`);
+  return {
+    whereLabel: `${where} > Jour ${ref.day}`,
+    recommendedDay,
+    steps,
+    primaryButton: buttons[0],
+    secondaryButton: buttons[1],
+  };
 }

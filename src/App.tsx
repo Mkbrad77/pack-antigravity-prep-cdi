@@ -87,7 +87,7 @@ export const App: React.FC = () => {
   const [error, setError] = useState<string>('');
   const [dest, setDest] = useState<Destination>('today');
   const [coursSection, setCoursSection] = useState<CoursSection>('CLF-C02');
-  const [pratiqueSection, setPratiqueSection] = useState<PratiqueSection>('courses');
+  const [pratiqueSection, setPratiqueSection] = useState<PratiqueSection>('prepa');
   const [activeWeek, setActiveWeek] = useState<number>(1);
   const [currentWeek, setCurrentWeek] = useState<number>(1);
   const [isOnline, setIsOnline] = useState<boolean>(typeof navigator === 'undefined' ? true : navigator.onLine);
@@ -518,6 +518,10 @@ export const App: React.FC = () => {
               initialExerciseIds={navTarget?.interviewExerciseIds}
               activeTaskLabel={navTarget?.interviewTaskLabel}
               navigationNonce={navNonce}
+              todayIso={getEffectiveTodayIso(state.settings)}
+              prepaDay={navTarget?.prepaDay}
+              prepaMode={navTarget?.prepaMode}
+              prepaItemIds={navTarget?.prepaItemIds}
             />
           )}
 

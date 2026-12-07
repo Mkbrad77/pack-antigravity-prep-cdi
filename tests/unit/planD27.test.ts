@@ -117,7 +117,7 @@ describe('Planning D-27 : remise à zéro, 26 semaines du 7 décembre 2026 au 6 
       const total = tasks.filter((t) => t.original_week === w.week).reduce((a, t) => a + t.initial_est_min, 0);
       expect(total, `S${w.week}`).toBeLessThanOrEqual(cap);
       expect(total, `S${w.week}`).toBeLessThanOrEqual(w.week_kind === 'post_contract' ? 1500 : cap);
-      if (w.week <= CONTRACT_END_WEEK && !SCHOOL_WEEKS.includes(w.week)) expect(cap, `S${w.week}`).toBeLessThanOrEqual(660);
+      if (w.week <= CONTRACT_END_WEEK && !SCHOOL_WEEKS.includes(w.week)) expect(cap, `S${w.week}`).toBeLessThanOrEqual(720);
     }
     expect([3, 4].map((w) => getWeekMaxMinutes(w, plan, settings).maxMinutes)).toEqual([360, 360]);
   });
@@ -135,9 +135,9 @@ describe('Planning D-27 : remise à zéro, 26 semaines du 7 décembre 2026 au 6 
     expect(guide.primaryButton.coursesSubTab).toBe('liora');
   });
 
-  it("garde les entretiens (2350 min), sans séance à Noël ni les semaines d'examen CLF et dbt", () => {
+  it("garde les entretiens (2478 min depuis D-28), sans séance à Noël ni les semaines d'examen CLF et dbt", () => {
     const total = interviews.weeks.reduce((a, w) => a + w.tasks.reduce((b, t) => b + t.est_min, 0), 0);
-    expect(total).toBe(2350);
+    expect(total).toBe(2478);
     for (const w of [3, 4, 7, 12]) expect(interviews.weeks.find((x) => x.week === w)!.tasks, `S${w}`).toEqual([]);
     for (const w of interviews.weeks) for (const t of w.tasks) expect(t.id.startsWith(`W${String(w.week).padStart(2, '0')}-I`), t.id).toBe(true);
   });

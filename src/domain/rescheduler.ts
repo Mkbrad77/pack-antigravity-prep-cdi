@@ -231,6 +231,9 @@ export function buildUnifiedTasks(
         completed_at: state?.completed_at ?? null,
         notes: state?.notes ?? '',
         topic_ids: it.topic_ids || [],
+        recommended_day: it.recommended_day,
+        plan_ref: it.plan_ref,
+        prepa_ia: it.prepa_ia,
       });
     }
   }
@@ -241,6 +244,7 @@ export function buildUnifiedTasks(
 /**
  * Calcule le plafond hebdomadaire d'une semaine : 660 min par defaut, 360 min en semaine de fetes,
  * et le plafond propre a la semaine quand le planning en donne un (semaines ecole Liora, apres le contrat).
+ * Une semaine normale peut recevoir un supplement (cap_bonus_min, D-28).
  */
 export function getWeekMaxMinutes(
   weekNumber: number,
@@ -253,8 +257,9 @@ export function getWeekMaxMinutes(
     typeof weekMeta?.max_minutes === 'number' && !lightWeek && weekMeta.week_kind !== undefined && weekMeta.week_kind !== 'normal'
       ? weekMeta.max_minutes
       : null;
+  const bonus = !lightWeek && ownMax === null && typeof weekMeta?.cap_bonus_min === 'number' ? weekMeta.cap_bonus_min : 0;
   return {
-    maxMinutes: lightWeek ? settings.holiday_weekly_minutes : ownMax ?? settings.max_weekly_minutes,
+    maxMinutes: lightWeek ? settings.holiday_weekly_minutes : ownMax ?? settings.max_weekly_minutes + bonus,
     lightWeek,
   };
 }

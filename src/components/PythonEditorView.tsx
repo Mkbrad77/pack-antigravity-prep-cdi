@@ -336,7 +336,7 @@ export const PythonEditorView: React.FC<PythonEditorViewProps> = ({
       <div className="row-between" style={{ alignItems: 'flex-end' }}>
         <div style={{ minWidth: 0 }}>
           <h2 style={{ margin: 0, fontSize: '1.2rem' }}>Atelier Python</h2>
-          <div className="muted small">70 exercices d'entretien, validés par des tests unitaires automatiques.</div>
+          <div className="muted small">49 exercices d'entretien, validés par des tests unitaires automatiques.</div>
         </div>
         <div className="cluster" role="group" aria-label="Chronomètre d'entretien">
           <span className="badge badge-neutral mono" style={{ fontSize: '0.88rem', padding: '0.3rem 0.65rem' }}>

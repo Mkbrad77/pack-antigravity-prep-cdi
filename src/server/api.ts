@@ -865,6 +865,29 @@ export async function handleApiRequest(
         return reply(200, JSON.parse(raw));
       }
 
+      // 19 bis. Prépa IA (D-28) : contenu (lecture seule) et progression
+      if (pathname === '/api/entretiens/prepa-ia' && method === 'GET') {
+        const prepaPath = 'content/entretiens/prepa_ia.json';
+        if (!contentSrc.exists(prepaPath)) {
+          return reply(404, { error: 'Contenu de la Prépa IA introuvable' });
+        }
+        return reply(200, JSON.parse(contentSrc.read(prepaPath)));
+      }
+
+      if (pathname === '/api/entretiens/prepa-ia/progress' && method === 'GET') {
+        return reply(200, store.getPrepaIaProgress());
+      }
+
+      if (pathname === '/api/entretiens/prepa-ia/progress' && method === 'POST') {
+        const body = await readBody();
+        const itemId = String(body.item_id || '').slice(0, 80);
+        if (!/^[a-z0-9_:-]+$/i.test(itemId)) {
+          return reply(400, { error: 'item_id invalide.' });
+        }
+        store.savePrepaIaProgress(itemId, body.data ?? null);
+        return reply(200, { success: true });
+      }
+
       // 20. Entretien Technique : Simulations d entretien
       if (pathname === '/api/entretiens/simulations' && method === 'GET') {
         const simulations = store.getInterviewSimulations();

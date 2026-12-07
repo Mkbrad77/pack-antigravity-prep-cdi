@@ -245,7 +245,7 @@ export const InterviewCoursesView: React.FC<InterviewCoursesViewProps> = ({
       <div>
         <h2 style={{ margin: '0 0 0.25rem', fontSize: '1.2rem' }}>Cours d'entretien</h2>
         <p className="muted small" style={{ margin: '0 0 0.75rem' }}>
-          59 chapitres alignés sur tes tâches hebdomadaires, en 6 modules.
+          56 chapitres alignés sur tes tâches hebdomadaires, en 6 modules.
         </p>
         <div className="chips scroll" role="group" aria-label="Modules">
           {CATEGORY_ORDER.map((cat) => {

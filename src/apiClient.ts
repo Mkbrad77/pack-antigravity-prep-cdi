@@ -32,6 +32,7 @@ import { CertReadinessEvaluation } from './domain/readiness';
 import { RescheduleChange, RescheduleTrigger, WeekLoadSummary } from './domain/rescheduler';
 import { ReviewGrade } from './domain/spacedRepetition';
 import { EngineStatusSummary, SandboxEngineType } from './workers/types';
+import type { PrepaIaContent, PrepaProgressMap } from './domain/prepaIa';
 import { ClientExecutionRequest, runPythonInBrowser } from './sandbox/pythonInBrowser';
 
 export interface AppStateResponse {
@@ -564,4 +565,27 @@ export async function recordCompetencyAttempt(data: {
   });
   if (!res.ok) throw new Error('Impossible d enregistrer la tentative de competence.');
   return res.json();
+}
+
+// --- API Client pour la Prépa IA (D-28) ---
+
+export async function fetchPrepaIaContent(): Promise<PrepaIaContent> {
+  const res = await fetch('/api/entretiens/prepa-ia');
+  if (!res.ok) throw new Error('Impossible de charger la Prépa IA.');
+  return res.json();
+}
+
+export async function fetchPrepaIaProgress(): Promise<PrepaProgressMap> {
+  const res = await fetch('/api/entretiens/prepa-ia/progress');
+  if (!res.ok) throw new Error('Impossible de charger ta progression Prépa IA.');
+  return res.json();
+}
+
+export async function savePrepaIaProgress(itemId: string, data: unknown): Promise<void> {
+  const res = await fetch('/api/entretiens/prepa-ia/progress', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ item_id: itemId, data }),
+  });
+  if (!res.ok) throw new Error('Impossible d enregistrer ta progression Prépa IA.');
 }

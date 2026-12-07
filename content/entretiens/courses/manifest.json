@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-10-31T18:00:00.000Z",
-  "total_courses_count": 59,
+  "total_courses_count": 56,
   "categories": {
     "python": [
       {
@@ -36,14 +36,6 @@
         "tags": ["ALGORITHMS", "SLIDING_WINDOW", "INTERVALS", "DAG", "W07-I1"]
       },
       {
-        "id": "06_memoire_gc_slots_profilage",
-        "num": "1.16",
-        "title": "Générateurs (yield, itertools), Gestion mémoire, Garbage Collector et __slots__",
-        "durationMin": 25,
-        "level": "Avancé",
-        "tags": ["GENERATORS", "ITERTOOLS", "MEMORY_O1", "SLOTS", "W07-I2"]
-      },
-      {
         "id": "11_serialisation_parquet_avro_arrow",
         "num": "1.17",
         "title": "Lecture/Écriture de gros fichiers par lots (Chunking CSV/JSONL) et Formats (Parquet, Avro, Arrow)",
@@ -60,28 +52,12 @@
         "tags": ["PYDANTIC", "TYPING", "DATA_CONTRACTS", "DEAD_LETTER", "W08-I1"]
       },
       {
-        "id": "09_packaging_clean_architecture_patterns",
-        "num": "1.20",
-        "title": "POO sobre pour les pipelines Data (Composition, ABC, Protocol, Strategy/Factory) et Clean Architecture",
-        "durationMin": 25,
-        "level": "Intermédiaire",
-        "tags": ["OOP", "PROTOCOL", "CLEAN_ARCH", "PACKAGING", "W08-I2"]
-      },
-      {
         "id": "13_bilan_live_coding_python_data_ai",
         "num": "1.21",
         "title": "Gestion d'erreurs, Logging structuré JSON, Retries avec Exponential Backoff & Méthodologie Live Coding",
         "durationMin": 25,
         "level": "Intermédiaire",
         "tags": ["RETRY_BACKOFF", "LOGGING", "RESILIENCE", "LIVE_CODING", "W09-I1"]
-      },
-      {
-        "id": "05_concurrence_gil_asyncio_multiprocessing",
-        "num": "1.22",
-        "title": "Concurrence en Python : GIL, ThreadPoolExecutor, ProcessPoolExecutor et asyncio (Semaphore)",
-        "durationMin": 25,
-        "level": "Avancé",
-        "tags": ["CONCURRENCY", "ASYNCIO", "GIL", "MULTIPROCESSING", "W09-I2"]
       },
       {
         "id": "07_pandas_polars_vectorisation",

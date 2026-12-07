@@ -162,6 +162,8 @@ export interface RawPlanningWeek {
   week_kind?: 'normal' | 'holiday' | 'school' | 'post_contract';
   /** Plafond propre à la semaine (semaines école et après le contrat). Absent = réglages. */
   max_minutes?: number;
+  /** Minutes ajoutées au plafond d'une semaine normale (D-28 : 2 h d'entretiens sans décaler Udemy). */
+  cap_bonus_min?: number;
   /** Minutes de sprints Liora prévues dans la semaine. */
   liora_min?: number;
   exam: string | null;
@@ -218,6 +220,23 @@ export interface RawInterviewTask {
   priority: TaskPriority;
   deliverable: string;
   topic_ids: string[];
+  /** Jour conseillé (D-28). */
+  recommended_day?: string;
+  /** Plan d'exercices d'origine réutilisé (identifiant historique, D-28). */
+  plan_ref?: string;
+  /** Séance de la Prépa IA (D-28). */
+  prepa_ia?: PrepaIaTaskRef;
+}
+
+/** Partie de la Prépa IA ouverte par une séance du planning entretiens (D-28). */
+export interface PrepaIaTaskRef {
+  /** Jour de la Prépa IA (1 à 13), 0 pour les flashcards et les projets. */
+  day: number;
+  mode: 'fiches' | 'qcm' | 'oral' | 'cas' | 'revision' | 'projets' | 'blanc' | 'cartes';
+  fiches: string[];
+  qcm: boolean;
+  oral: string[];
+  cases: string[];
 }
 
 export interface RawInterviewWeek {
@@ -298,6 +317,9 @@ export interface UnifiedTask {
   url?: string;
   recommended_day?: string;
   skillbuilder?: SkillBuilderTaskRef;
+  /** Entretiens (D-28) : plan d'exercices d'origine et séance Prépa IA. */
+  plan_ref?: string;
+  prepa_ia?: PrepaIaTaskRef;
 }
 
 export interface TaskStateRow {
@@ -421,6 +443,8 @@ export interface BackupPayload {
     error_journal: ErrorJournalEntry[];
     flashcards: Flashcard[];
     settings: AppSettings;
+    /** Prépa IA (D-28), absent des sauvegardes plus anciennes. */
+    prepa_ia_progress?: Record<string, unknown>;
   };
 }
 

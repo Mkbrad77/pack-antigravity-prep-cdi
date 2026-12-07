@@ -57,25 +57,6 @@
     ]
   },
   {
-    "id": "py-004",
-    "title": "Maximum dans une fenêtre glissante (Sliding Window Maximum)",
-    "category": "algo_data",
-    "difficulty": "avance",
-    "description": "Étant donné un tableau nums et une fenêtre de taille k glissant de gauche à droite, renvoie la liste du maximum de chaque fenêtre. Complexité O(N) requise.",
-    "starterCode": "def max_sliding_window(nums: list[int], k: int) -> list[int]:\n    # Ton code ici\n    pass\n",
-    "testCode": "check_assert(max_sliding_window([1, 3, -1, -3, 5, 3, 6, 7], 3) == [3, 3, 5, 5, 6, 7], 'Fenetre k=3')\ncheck_assert(max_sliding_window([1], 1) == [1], 'Fenetre k=1')\n",
-    "hints": [
-      "Utilise une deque monotone stockant les indices ordonnés de manière décroissante selon leur valeur."
-    ],
-    "solutionCode": "from collections import deque\n\ndef max_sliding_window(nums: list[int], k: int) -> list[int]:\n    if not nums or k == 0:\n        return []\n    q = deque()\n    result = []\n    for i, n in enumerate(nums):\n        while q and nums[q[-1]] < n:\n            q.pop()\n        q.append(i)\n        if q[0] <= i - k:\n            q.popleft()\n        if i >= k - 1:\n            result.append(nums[q[0]])\n    return result\n",
-    "solutionExplanation": "La file à double extrémité monotone maintient en tête (q[0]) l'indice du maximum courant. Chaque élément est inséré et retiré au plus une fois, assurant O(N).",
-    "tags": [
-      "DEQUE",
-      "SLIDING_WINDOW",
-      "MONOTONIC_QUEUE"
-    ]
-  },
-  {
     "id": "py-005",
     "title": "Cache LRU (Least Recently Used Cache)",
     "category": "algo_data",
@@ -111,44 +92,6 @@
       "STACK",
       "STRINGS",
       "PARSING"
-    ]
-  },
-  {
-    "id": "py-007",
-    "title": "Recherche binaire dans un tableau trié et décalé",
-    "category": "algo_data",
-    "difficulty": "intermediaire",
-    "description": "Un tableau d'entiers trié par ordre croissant est décalé circulairement (rotated). Trouve l'indice d'une cible en O(log N). Renvoie -1 si absent.",
-    "starterCode": "def search_rotated(nums: list[int], target: int) -> int:\n    # Ton code ici\n    pass\n",
-    "testCode": "check_assert(search_rotated([4, 5, 6, 7, 0, 1, 2], 0) == 4, 'Trouve 0 a indice 4')\ncheck_assert(search_rotated([4, 5, 6, 7, 0, 1, 2], 3) == -1, 'Absent')\ncheck_assert(search_rotated([1], 0) == -1, 'Unique element absent')\ncheck_assert(search_rotated([1], 1) == 0, 'Unique element present')\n",
-    "hints": [
-      "Dans un tableau trié décalé, au moins une des deux moitiés (gauche ou droite) est toujours strictement ordonnée."
-    ],
-    "solutionCode": "def search_rotated(nums: list[int], target: int) -> int:\n    low, high = 0, len(nums) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[low] <= nums[mid]:\n            if nums[low] <= target < nums[mid]:\n                high = mid - 1\n            else:\n                low = mid + 1\n        else:\n            if nums[mid] < target <= nums[high]:\n                low = mid + 1\n            else:\n                high = mid - 1\n    return -1\n",
-    "solutionExplanation": "En déterminant quelle moitié est ordonnée, on élimine la moitié non pertinente à chaque étape, conservant une complexité logarithmique O(log N).",
-    "tags": [
-      "BINARY_SEARCH",
-      "ROTATED_ARRAY",
-      "COMPLEXITY_O_LOG_N"
-    ]
-  },
-  {
-    "id": "py-008",
-    "title": "K-ième plus grand élément (QuickSelect)",
-    "category": "algo_data",
-    "difficulty": "intermediaire",
-    "description": "Trouve le k-ième plus grand élément dans un tableau non trié. Vise une complexité moyenne en O(N).",
-    "starterCode": "def find_kth_largest(nums: list[int], k: int) -> int:\n    # Ton code ici\n    pass\n",
-    "testCode": "check_assert(find_kth_largest([3, 2, 1, 5, 6, 4], 2) == 5, '2e plus grand est 5')\ncheck_assert(find_kth_largest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4) == 4, '4e plus grand est 4')\n",
-    "hints": [
-      "Utilise un min-heap de taille k ou l'algorithme de partitionnement QuickSelect."
-    ],
-    "solutionCode": "import heapq\n\ndef find_kth_largest(nums: list[int], k: int) -> int:\n    heap = []\n    for num in nums:\n        heapq.heappush(heap, num)\n        if len(heap) > k:\n            heapq.heappop(heap)\n    return heap[0]\n",
-    "solutionExplanation": "Un min-heap de taille k maintient les k plus grands éléments rencontrés. À la fin, la racine du tas heap[0] est exactement le k-ième plus grand élément en O(N log k).",
-    "tags": [
-      "HEAP",
-      "QUICKSELECT",
-      "ALGO"
     ]
   },
   {
@@ -247,44 +190,6 @@
       "NAMEDTUPLE",
       "DATA_RECORDS",
       "AGGREGATION"
-    ]
-  },
-  {
-    "id": "py-014",
-    "title": "Dictionnaire imbriqué auto-vivant (Tree / Autovivification)",
-    "category": "collections",
-    "difficulty": "intermediaire",
-    "description": "Implémente une structure de données dictionnaire auto-vivifiante (arborescence infinie) permettant d'assigner tree[\"data\"][\"analytics\"][\"users\"] = 42 sans KeyError préalable.",
-    "starterCode": "from collections import defaultdict\n\ndef create_tree():\n    # Renvoie une fonction ou structure auto-vivifiante\n    pass\n",
-    "testCode": "tree = create_tree()\ntree['cloud']['aws']['regions']['eu-west-3'] = 'Paris'\ncheck_assert(tree['cloud']['aws']['regions']['eu-west-3'] == 'Paris', 'Acces imbrique reussi')\n",
-    "hints": [
-      "defaultdict peut prendre une fonction récursive lambda: create_tree()."
-    ],
-    "solutionCode": "from collections import defaultdict\n\ndef create_tree():\n    return defaultdict(create_tree)\n",
-    "solutionExplanation": "Une fonction récursive defaultdict(create_tree) crée automatiquement un sous-dictionnaire à la volée dès qu'une clé inexistante est accédée, idéal pour parser des structures JSON complexes.",
-    "tags": [
-      "DEFAULTDICT",
-      "RECURSION",
-      "JSON_PARSING"
-    ]
-  },
-  {
-    "id": "py-015",
-    "title": "File d'attente prioritaire avec mise à jour de priorité",
-    "category": "collections",
-    "difficulty": "avance",
-    "description": "Implémente une PriorityQueue avec put(item, priority) et pop() -> item (priorité la plus faible extraite en premier). Si un item est réinséré avec une nouvelle priorité, la mise à jour doit être prise en compte.",
-    "starterCode": "class UpdatablePriorityQueue:\n    def __init__(self):\n        pass\n\n    def put(self, item: str, priority: int) -> None:\n        pass\n\n    def pop(self) -> str:\n        pass\n",
-    "testCode": "pq = UpdatablePriorityQueue()\npq.put('job1', 10)\npq.put('job2', 5)\npq.put('job3', 20)\npq.put('job1', 2) # Mise a jour priorite prioritaire\ncheck_assert(pq.pop() == 'job1', 'job1 doit sortir premier car priorite 2')\ncheck_assert(pq.pop() == 'job2', 'job2 en deuxieme')\ncheck_assert(pq.pop() == 'job3', 'job3 en dernier')\n",
-    "hints": [
-      "Utilise heapq avec des entrées [priority, count, item] et un dictionnaire de repérage pour marquer les entrées obsolètes."
-    ],
-    "solutionCode": "import heapq\n\nclass UpdatablePriorityQueue:\n    def __init__(self):\n        self.heap = []\n        self.entry_finder = {}\n        self.REMOVED = '<removed-task>'\n        self.counter = 0\n\n    def put(self, item: str, priority: int) -> None:\n        if item in self.entry_finder:\n            # Marquer l'ancienne entree comme supprimee\n            old_entry = self.entry_finder.pop(item)\n            old_entry[-1] = self.REMOVED\n        self.counter += 1\n        entry = [priority, self.counter, item]\n        self.entry_finder[item] = entry\n        heapq.heappush(self.heap, entry)\n\n    def pop(self) -> str:\n        while self.heap:\n            priority, count, item = heapq.heappop(self.heap)\n            if item is not self.REMOVED:\n                del self.entry_finder[item]\n                return item\n        raise KeyError('pop from an empty priority queue')\n",
-    "solutionExplanation": "Le pattern de suppression paresseuse (lazy deletion) avec heapq permet la mise à jour de priorités en O(log N) sans avoir à réorganiser l'arbre binaire complet.",
-    "tags": [
-      "HEAPQ",
-      "PRIORITY_QUEUE",
-      "TASK_SCHEDULING"
     ]
   },
   {
@@ -443,25 +348,6 @@
     ]
   },
   {
-    "id": "py-024",
-    "title": "Générateur infini de séquence Fibonacci avec filtre",
-    "category": "generators",
-    "difficulty": "debutant",
-    "description": "Crée un générateur infini fibonacci_gen() qui produit la suite de Fibonacci (0, 1, 1, 2, 3, 5...). Crée une fonction get_first_n_even_fib(n) qui extrait les n premiers termes pairs.",
-    "starterCode": "from typing import Iterator\n\ndef fibonacci_gen() -> Iterator[int]:\n    # Ton code ici\n    pass\n\ndef get_first_n_even_fib(n: int) -> list[int]:\n    # Ton code ici\n    pass\n",
-    "testCode": "check_assert(get_first_n_even_fib(4) == [0, 2, 8, 34], '4 premiers nombres pairs de Fibonacci')\n",
-    "hints": [
-      "Utilise une boucle while True dans le générateur et itertools.islice pour la consommation."
-    ],
-    "solutionCode": "from typing import Iterator\n\ndef fibonacci_gen() -> Iterator[int]:\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a + b\n\ndef get_first_n_even_fib(n: int) -> list[int]:\n    res = []\n    for fib in fibonacci_gen():\n        if fib % 2 == 0:\n            res.append(fib)\n            if len(res) == n:\n                break\n    return res\n",
-    "solutionExplanation": "Les séquences infinies en Python sont rendues possibles sans overflow mémoire grâce aux coroutines de génération paresseuse (lazy evaluation).",
-    "tags": [
-      "GENERATOR",
-      "FIBONACCI",
-      "LAZY_EVALUATION"
-    ]
-  },
-  {
     "id": "py-025",
     "title": "Chaînage de générateurs pour pipeline ETL (Pipe / Stream Processing)",
     "category": "generators",
@@ -520,25 +406,6 @@
     ]
   },
   {
-    "id": "py-028",
-    "title": "Itérateur personnalisé avec protocole __iter__ et __next__",
-    "category": "generators",
-    "difficulty": "intermediaire",
-    "description": "Crée une classe RangeStepIterator qui implémente le protocole d'itération (__iter__ et __next__) prenant start, stop, step (flottants autorisés). Lève StopIteration à la fin.",
-    "starterCode": "class RangeStepIterator:\n    def __init__(self, start: float, stop: float, step: float):\n        pass\n\n    def __iter__(self):\n        return self\n\n    def __next__(self) -> float:\n        pass\n",
-    "testCode": "it = RangeStepIterator(0.0, 1.0, 0.4)\nres = [round(x, 2) for x in it]\ncheck_assert(res == [0.0, 0.4, 0.8], 'Iteration avec step flottant')\n",
-    "hints": [
-      "Maintiens un attribut self.current et incrémente self.current += self.step dans __next__."
-    ],
-    "solutionCode": "class RangeStepIterator:\n    def __init__(self, start: float, stop: float, step: float):\n        self.current = start\n        self.stop = stop\n        self.step = step\n\n    def __iter__(self):\n        return self\n\n    def __next__(self) -> float:\n        if (self.step > 0 and self.current >= self.stop) or (self.step < 0 and self.current <= self.stop):\n            raise StopIteration\n        val = self.current\n        self.current += self.step\n        return val\n",
-    "solutionExplanation": "L'implémentation explicite de __iter__ et __next__ respecte le standard PEP 234 d'itération Python, permettant l'intégration avec toutes les boucles for et fonctions zip/enumerate.",
-    "tags": [
-      "ITERATOR_PROTOCOL",
-      "OOP",
-      "MAGIC_METHODS"
-    ]
-  },
-  {
     "id": "py-029",
     "title": "Pattern Template Method : Pipeline ETL abstrait",
     "category": "oop_patterns",
@@ -556,26 +423,6 @@
       "DESIGN_PATTERNS",
       "TEMPLATE_METHOD",
       "ETL"
-    ]
-  },
-  {
-    "id": "py-030",
-    "title": "Métaclasse Singleton pour gestionnaire de connexion (Pool de base)",
-    "category": "oop_patterns",
-    "difficulty": "intermediaire",
-    "description": "Implémente une métaclasse SingletonMeta garantissant qu'une classe DatabaseConnection ne possède qu'une seule et unique instance physique dans tout le runtime.",
-    "starterCode": "class SingletonMeta(type):\n    # Ton code ici\n    pass\n\nclass DatabaseConnection(metaclass=SingletonMeta):\n    def __init__(self, uri=\"sqlite:///:memory:\"):\n        self.uri = uri\n",
-    "testCode": "db1 = DatabaseConnection(\"conn1\")\ndb2 = DatabaseConnection(\"conn2\")\ncheck_assert(db1 is db2, 'db1 et db2 sont la meme instance physique')\ncheck_assert(db1.uri == \"conn1\", 'L initialisation ne doit pas ecraser la premiere instance')\n",
-    "hints": [
-      "Surcharge la méthode __call__ de la métaclasse en maintenant un dictionnaire de classes vers instances."
-    ],
-    "solutionCode": "class SingletonMeta(type):\n    _instances = {}\n\n    def __call__(cls, *args, **kwargs):\n        if cls not in cls._instances:\n            instance = super().__call__(*args, **kwargs)\n            cls._instances[cls] = instance\n        return cls._instances[cls]\n\nclass DatabaseConnection(metaclass=SingletonMeta):\n    def __init__(self, uri=\"sqlite:///:memory:\"):\n        self.uri = uri\n",
-    "solutionExplanation": "Une métaclasse Singleton intercepte l'instanciation lors de l'appel __call__, assurant le partage de ressources lourdes comme les pools de connexions SQL.",
-    "tags": [
-      "SINGLETON",
-      "METACLASS",
-      "OOP",
-      "DATABASES"
     ]
   },
   {
@@ -614,44 +461,6 @@
       "FACTORY",
       "OOP",
       "CLOUD_STORAGE"
-    ]
-  },
-  {
-    "id": "py-033",
-    "title": "Pattern Strategy pour algorithmes de compression de fichiers",
-    "category": "oop_patterns",
-    "difficulty": "intermediaire",
-    "description": "Implémente le pattern Strategy avec un FileExporter qui accepte un objet CompressionStrategy (GzipStrategy, SnappyStrategy, NoCompressionStrategy) et applique la compression.",
-    "starterCode": "class FileExporter:\n    def __init__(self, strategy):\n        self.strategy = strategy\n\n    def export(self, payload: str) -> str:\n        pass\n",
-    "testCode": "class GzipStrategy:\n    def compress(self, text: str) -> str:\n        return f\"GZIP({text})\"\n\nclass SnappyStrategy:\n    def compress(self, text: str) -> str:\n        return f\"SNAPPY({text})\"\n\nexp_gzip = FileExporter(GzipStrategy())\ncheck_assert(exp_gzip.export(\"data\") == \"GZIP(data)\", 'Compression Gzip')\nexp_snappy = FileExporter(SnappyStrategy())\ncheck_assert(exp_snappy.export(\"data\") == \"SNAPPY(data)\", 'Compression Snappy')\n",
-    "hints": [
-      "FileExporter.export délègue simplement l'appel à self.strategy.compress(payload)."
-    ],
-    "solutionCode": "class FileExporter:\n    def __init__(self, strategy):\n        self.strategy = strategy\n\n    def export(self, payload: str) -> str:\n        return self.strategy.compress(payload)\n",
-    "solutionExplanation": "Le pattern Strategy respecte le principe Open/Closed (SOLID) : on ajoute de nouvelles stratégies de compression sans modifier la classe FileExporter.",
-    "tags": [
-      "STRATEGY",
-      "SOLID",
-      "COMPRESSION"
-    ]
-  },
-  {
-    "id": "py-034",
-    "title": "Protocole Structurel (typing.Protocol pour Duck Typing)",
-    "category": "oop_patterns",
-    "difficulty": "avance",
-    "description": "Définit un Protocol Transformable avec une méthode transform(data: list) -> list. Écris une fonction execute_transformation(step: Transformable, data: list).",
-    "starterCode": "from typing import Protocol\n\nclass Transformable(Protocol):\n    def transform(self, data: list) -> list:\n        ...\n\ndef execute_transformation(step: Transformable, data: list) -> list:\n    # Ton code ici\n    pass\n",
-    "testCode": "class CleanStep:\n    def transform(self, data):\n        return [x.strip() for x in data if x]\n\nres = execute_transformation(CleanStep(), [\"  a \", \"\", \" b \"])\ncheck_assert(res == [\"a\", \"b\"], 'Duck typing structurel reussi')\n",
-    "hints": [
-      "Le protocole permet la vérification de type statique par mypy sans héritage explicite."
-    ],
-    "solutionCode": "from typing import Protocol\n\nclass Transformable(Protocol):\n    def transform(self, data: list) -> list:\n        ...\n\ndef execute_transformation(step: Transformable, data: list) -> list:\n    return step.transform(data)\n",
-    "solutionExplanation": "typing.Protocol (PEP 544) formalise le Duck Typing en Python : n'importe quelle classe possédant la signature requise est acceptée sans couplage d'héritage.",
-    "tags": [
-      "TYPING",
-      "PROTOCOL",
-      "DUCK_TYPING"
     ]
   },
   {
@@ -712,66 +521,6 @@
       "CACHE",
       "MEMOIZE",
       "TTL"
-    ]
-  },
-  {
-    "id": "py-038",
-    "title": "Décorateur de validation de types à l'exécution (@validate_types)",
-    "category": "decorators",
-    "difficulty": "intermediaire",
-    "description": "Crée un décorateur @validate_types qui inspecte func.__annotations__ et lève TypeError si un argument passé à l'exécution ne correspond pas au type annoté.",
-    "starterCode": "import functools\n\ndef validate_types(func):\n    # Ton code ici\n    pass\n",
-    "testCode": "@validate_types\ndef multiply(a: int, b: int) -> int:\n    return a * b\n\ncheck_assert(multiply(3, 4) == 12, 'Types valides')\npassed = False\ntry:\n    multiply(\"3\", 4)\nexcept TypeError:\n    passed = True\ncheck_assert(passed, 'TypeError leve sur argument string')\n",
-    "hints": [
-      "Associe les arguments positionnels aux noms de paramètres via inspect.signature ou zip(func.__annotations__.keys(), args)."
-    ],
-    "solutionCode": "import functools\nimport inspect\n\ndef validate_types(func):\n    sig = inspect.signature(func)\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        bound = sig.bind(*args, **kwargs)\n        bound.apply_defaults()\n        for name, value in bound.arguments.items():\n            expected = func.__annotations__.get(name)\n            if expected is not None and not isinstance(value, expected):\n                raise TypeError(f\"Argument '{name}' doit etre de type {expected.__name__}, recu {type(value).__name__}\")\n        return func(*args, **kwargs)\n    return wrapper\n",
-    "solutionExplanation": "L'inspection de signature dynamique avec inspect.signature permet d'imposer un contrat fort à l'exécution similaire aux briques de base de Pydantic.",
-    "tags": [
-      "DECORATOR",
-      "INSPECT",
-      "TYPING",
-      "VALIDATION"
-    ]
-  },
-  {
-    "id": "py-039",
-    "title": "Décorateur limiteur de débit (Rate Limiter Token Bucket)",
-    "category": "decorators",
-    "difficulty": "avance",
-    "description": "Crée un décorateur @rate_limit(max_per_sec=5) qui limite le nombre d'appels par seconde. Si le quota est dépassé, il bloque avec time.sleep le temps nécessaire.",
-    "starterCode": "import functools\nimport time\n\ndef rate_limit(max_per_sec=5):\n    # Ton code ici\n    pass\n",
-    "testCode": "call_times = []\n\n@rate_limit(max_per_sec=10)\ndef api_call():\n    call_times.append(time.time())\n\nfor _ in range(5):\n    api_call()\n\ncheck_assert(len(call_times) == 5, 'Tous les appels effectues')\n",
-    "hints": [
-      "Maintiens un timestamp du dernier appel et impose un écart minimal de 1.0 / max_per_sec."
-    ],
-    "solutionCode": "import functools\nimport time\n\ndef rate_limit(max_per_sec=5):\n    min_interval = 1.0 / max_per_sec\n    def decorator(func):\n        last_called = 0.0\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):\n            nonlocal last_called\n            now = time.time()\n            elapsed = now - last_called\n            if elapsed < min_interval:\n                time.sleep(min_interval - elapsed)\n            last_called = time.time()\n            return func(*args, **kwargs)\n        return wrapper\n    return decorator\n",
-    "solutionExplanation": "Ce rate limiter protège les API tierces de tout dépassement de quota (429 Too Many Requests) lors d'ingestions massives.",
-    "tags": [
-      "RATE_LIMIT",
-      "CONCURRENCY",
-      "API",
-      "DECORATOR"
-    ]
-  },
-  {
-    "id": "py-040",
-    "title": "Décorateur d'audit et de traçabilité des mutations de données",
-    "category": "decorators",
-    "difficulty": "intermediaire",
-    "description": "Crée un décorateur @audit_log(table_name) qui capture l'identifiant utilisateur passé dans kwargs et enregistre un journal {\"table\": table_name, \"action\": func.__name__, \"user\": user, \"status\": \"OK\"}.",
-    "starterCode": "AUDIT_TRAIL = []\n\ndef audit_log(table_name: str):\n    # Ton code ici\n    pass\n",
-    "testCode": "@audit_log(\"dim_customers\")\ndef update_email(customer_id: int, new_email: str, user=\"admin\"):\n    return True\n\nupdate_email(101, \"new@corp.com\", user=\"auren\")\ncheck_assert(len(AUDIT_TRAIL) == 1, 'Audit enregistre')\ncheck_assert(AUDIT_TRAIL[0]['table'] == 'dim_customers', 'Bonne table')\ncheck_assert(AUDIT_TRAIL[0]['user'] == 'auren', 'Bon utilisateur')\n",
-    "hints": [
-      "Extrait user de kwargs ou arguments et insère dans la liste AUDIT_TRAIL."
-    ],
-    "solutionCode": "import functools\n\nAUDIT_TRAIL = []\n\ndef audit_log(table_name: str):\n    def decorator(func):\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):\n            user = kwargs.get('user', 'unknown')\n            res = func(*args, **kwargs)\n            AUDIT_TRAIL.append({\n                'table': table_name,\n                'action': func.__name__,\n                'user': user,\n                'status': 'OK'\n            })\n            return res\n        return wrapper\n    return decorator\n",
-    "solutionExplanation": "La traçabilité et le lignage d'accès sont des exigences strictes en gouvernance des données (RGPD, SOC2, HIPAA).",
-    "tags": [
-      "GOVERNANCE",
-      "SECURITY",
-      "AUDIT",
-      "DECORATOR"
     ]
   },
   {
@@ -932,26 +681,6 @@
     ]
   },
   {
-    "id": "py-049",
-    "title": "Compteur partagé thread-safe avec Lock",
-    "category": "concurrency",
-    "difficulty": "intermediaire",
-    "description": "Implémente une classe ThreadSafeCounter avec un threading.Lock garantissant l'incrémentation sans race condition sous forte concurrence.",
-    "starterCode": "import threading\n\nclass ThreadSafeCounter:\n    def __init__(self):\n        pass\n\n    def increment(self, step: int = 1) -> None:\n        pass\n\n    def get_value(self) -> int:\n        pass\n",
-    "testCode": "import threading\n\ncounter = ThreadSafeCounter()\nthreads = []\nfor _ in range(10):\n    t = threading.Thread(target=lambda: [counter.increment(1) for _ in range(1000)])\n    threads.append(t)\n    t.start()\nfor t in threads:\n    t.join()\ncheck_assert(counter.get_value() == 10000, 'Valeur exacte 10 000 sans perte de mise a jour')\n",
-    "hints": [
-      "Utilise un threading.Lock() dans un bloc with self.lock: pour protéger l'opération self.value += step."
-    ],
-    "solutionCode": "import threading\n\nclass ThreadSafeCounter:\n    def __init__(self):\n        self.value = 0\n        self.lock = threading.Lock()\n\n    def increment(self, step: int = 1) -> None:\n        with self.lock:\n            self.value += step\n\n    def get_value(self) -> int:\n        with self.lock:\n            return self.value\n",
-    "solutionExplanation": "En Python CPython, bien que le GIL protège les structures C internes, les opérations d'incrémentation au niveau bytecode comportent plusieurs étapes (LOAD, INPLACE_ADD, STORE) et nécessitent un verrou explicite.",
-    "tags": [
-      "CONCURRENCY",
-      "THREADS",
-      "LOCK",
-      "RACE_CONDITION"
-    ]
-  },
-  {
     "id": "py-050",
     "title": "Exécution concurrente avec ThreadPoolExecutor (Map parallèle)",
     "category": "concurrency",
@@ -968,82 +697,6 @@
       "CONCURRENCY",
       "THREAD_POOL",
       "PARALLELISM"
-    ]
-  },
-  {
-    "id": "py-051",
-    "title": "Producteur-Consommateur avec Queue bornée (Pipeline asynchrone)",
-    "category": "concurrency",
-    "difficulty": "avance",
-    "description": "Implémente un pipeline Producer-Consumer utilisant queue.Queue(maxsize=k) où 1 worker produit des items et 1 worker les consomme, avec gestion du signal de fin (None).",
-    "starterCode": "import queue\nimport threading\n\ndef run_bounded_pipeline(items: list[int]) -> list[int]:\n    # Ton code ici\n    pass\n",
-    "testCode": "raw = list(range(10))\nres = run_bounded_pipeline(raw)\ncheck_assert(sorted(res) == [x * 2 for x in raw], 'Tous les elements traites et multiplies par 2')\n",
-    "hints": [
-      "Le producteur pousse les items puis insère None comme sentinelle de fin (poison pill)."
-    ],
-    "solutionCode": "import queue\nimport threading\n\ndef run_bounded_pipeline(items: list[int]) -> list[int]:\n    q = queue.Queue(maxsize=5)\n    processed = []\n\n    def producer():\n        for item in items:\n            q.put(item)\n        q.put(None) # Sentinelle\n\n    def consumer():\n        while True:\n            item = q.get()\n            if item is None:\n                q.task_done()\n                break\n            processed.append(item * 2)\n            q.task_done()\n\n    t_prod = threading.Thread(target=producer)\n    t_cons = threading.Thread(target=consumer)\n    t_prod.start()\n    t_cons.start()\n    t_prod.join()\n    t_cons.join()\n    return processed\n",
-    "solutionExplanation": "Le pattern Poison Pill avec une queue synchronisée garantit un arrêt propre des threads sans interblocage (deadlock).",
-    "tags": [
-      "CONCURRENCY",
-      "QUEUE",
-      "PRODUCER_CONSUMER"
-    ]
-  },
-  {
-    "id": "py-052",
-    "title": "Verrou en lecture-écriture (Read-Write Lock Pattern)",
-    "category": "concurrency",
-    "difficulty": "avance",
-    "description": "Implémente une classe ReadWriteLock qui autorise plusieurs lecteurs simultanés, mais un seul écrivain exclusif (aucun lecteur actif pendant l'écriture).",
-    "starterCode": "import threading\n\nclass RWLock:\n    def __init__(self):\n        pass\n\n    def acquire_read(self):\n        pass\n\n    def release_read(self):\n        pass\n\n    def acquire_write(self):\n        pass\n\n    def release_write(self):\n        pass\n",
-    "testCode": "rw = RWLock()\nrw.acquire_read()\nrw.acquire_read() # 2 lecteurs simultanes\nrw.release_read()\nrw.release_read()\nrw.acquire_write() # Ecrivain exclusif\nrw.release_write()\ncheck_assert(True, 'Cycle RW valide sans deadlock')\n",
-    "hints": [
-      "Utilise un compteur de lecteurs self.readers et un verrou exclusif pour l'écriture, protégé par un lock interne."
-    ],
-    "solutionCode": "import threading\n\nclass RWLock:\n    def __init__(self):\n        self.readers = 0\n        self._mutex = threading.Lock()\n        self._write_lock = threading.Lock()\n\n    def acquire_read(self):\n        with self._mutex:\n            self.readers += 1\n            if self.readers == 1:\n                self._write_lock.acquire()\n\n    def release_read(self):\n        with self._mutex:\n            self.readers -= 1\n            if self.readers == 0:\n                self._write_lock.release()\n\n    def acquire_write(self):\n        self._write_lock.acquire()\n\n    def release_write(self):\n        self._write_lock.release()\n",
-    "solutionExplanation": "Le verrou RWLock permet d'optimiser les caches en mémoire très consultés en lecture sans bloquer les multiples threads lecteurs.",
-    "tags": [
-      "CONCURRENCY",
-      "RWLOCK",
-      "SYNCHRONIZATION"
-    ]
-  },
-  {
-    "id": "py-053",
-    "title": "Barrière de synchronisation de tâches distribuées (threading.Barrier)",
-    "category": "concurrency",
-    "difficulty": "intermediaire",
-    "description": "Simule 3 étapes de calcul parallèles qui doivent attendre que tous les threads aient terminé l'étape 1 avant de commencer l'étape 2 en utilisant threading.Barrier(3).",
-    "starterCode": "import threading\n\ndef run_barrier_sync() -> list[str]:\n    # Ton code ici\n    pass\n",
-    "testCode": "events = run_barrier_sync()\ncheck_assert(len(events) == 6, '6 etapes enregistrees')\ncheck_assert(events[:3].count('step_1_done') == 3, 'Toutes les etapes 1 terminees avant l etape 2')\n",
-    "hints": [
-      "Instancie threading.Barrier(parties=3) et appelle barrier.wait() dans chaque thread."
-    ],
-    "solutionCode": "import threading\n\ndef run_barrier_sync() -> list[str]:\n    barrier = threading.Barrier(3)\n    log = []\n    lock = threading.Lock()\n\n    def worker(worker_id: int):\n        with lock:\n            log.append('step_1_done')\n        barrier.wait()\n        with lock:\n            log.append('step_2_started')\n\n    threads = [threading.Thread(target=worker, args=(i,)) for i in range(3)]\n    for t in threads:\n        t.start()\n    for t in threads:\n        t.join()\n    return log\n",
-    "solutionExplanation": "threading.Barrier force un rendez-vous synchrone entre plusieurs processus ou threads parallèles, crucial pour synchroniser des mini-lots d'entraînement ML.",
-    "tags": [
-      "CONCURRENCY",
-      "BARRIER",
-      "SYNCHRONIZATION"
-    ]
-  },
-  {
-    "id": "py-054",
-    "title": "Limiteur de concurrence avec Semaphore (Web Scraper / Rate Limiter)",
-    "category": "concurrency",
-    "difficulty": "intermediaire",
-    "description": "Crée une fonction process_with_semaphore(items: list, max_concurrent: int) garantissant qu'au plus max_concurrent threads s'exécutent simultanément en utilisant threading.Semaphore.",
-    "starterCode": "import threading\n\ndef process_with_semaphore(items: list[int], max_concurrent: int = 3) -> list[int]:\n    # Ton code ici\n    pass\n",
-    "testCode": "res = process_with_semaphore(list(range(6)), max_concurrent=2)\ncheck_assert(sorted(res) == [x * 10 for x in range(6)], 'Tous les elements traites sous controle de semaphore')\n",
-    "hints": [
-      "Encapsule le traitement du thread dans with sem: ..."
-    ],
-    "solutionCode": "import threading\n\ndef process_with_semaphore(items: list[int], max_concurrent: int = 3) -> list[int]:\n    sem = threading.Semaphore(max_concurrent)\n    results = []\n    lock = threading.Lock()\n\n    def worker(val):\n        with sem:\n            out = val * 10\n            with lock:\n                results.append(out)\n\n    threads = [threading.Thread(target=worker, args=(x,)) for x in items]\n    for t in threads:\n        t.start()\n    for t in threads:\n        t.join()\n    return results\n",
-    "solutionExplanation": "Le sémaphore de comptage régule l'accès concurrent à une ressource limitée (comme le nombre maximal de connexions à une base Snowflake ou Postgres).",
-    "tags": [
-      "SEMAPHORE",
-      "CONCURRENCY",
-      "RESOURCE_MANAGEMENT"
     ]
   },
   {
@@ -1101,25 +754,6 @@
       "EXCEPTIONS",
       "OOP",
       "PIPELINE_ERROR"
-    ]
-  },
-  {
-    "id": "py-058",
-    "title": "Typage strict avec Literal et TypeGuard (PEP 647)",
-    "category": "exceptions_typing_logging",
-    "difficulty": "intermediaire",
-    "description": "Écris une fonction de garde de type is_valid_environment(env: str) -> bool vérifiant si la chaîne vaut \"dev\", \"staging\" ou \"prod\".",
-    "starterCode": "from typing import Literal\n\nEnvironment = Literal['dev', 'staging', 'prod']\n\ndef is_valid_environment(env: str) -> bool:\n    # Ton code ici\n    pass\n",
-    "testCode": "check_assert(is_valid_environment('dev') == True, 'Dev valide')\ncheck_assert(is_valid_environment('prod') == True, 'Prod valide')\ncheck_assert(is_valid_environment('local') == False, 'Local invalide')\n",
-    "hints": [
-      "Compare avec le tuple ('dev', 'staging', 'prod')."
-    ],
-    "solutionCode": "from typing import Literal\n\nEnvironment = Literal['dev', 'staging', 'prod']\nVALID_ENVS = {'dev', 'staging', 'prod'}\n\ndef is_valid_environment(env: str) -> bool:\n    return env in VALID_ENVS\n",
-    "solutionExplanation": "Les types Literal et TypeGuard permettent au linter statique de garantir qu'aucun déploiement accidentel vers un environnement erroné n'est possible.",
-    "tags": [
-      "TYPING",
-      "LITERAL",
-      "TYPEGUARD"
     ]
   },
   {
@@ -1201,25 +835,6 @@
     ]
   },
   {
-    "id": "py-063",
-    "title": "Produit Matriciel 2D from scratch",
-    "category": "ml_metrics",
-    "difficulty": "intermediaire",
-    "description": "Calcule le produit de deux matrices 2D A (de dimension M x K) et B (de dimension K x N). Lève ValueError si les dimensions intérieures sont incompatibles.",
-    "starterCode": "def matrix_multiply(a: list[list[float]], b: list[list[float]]) -> list[list[float]]:\n    # Ton code ici\n    pass\n",
-    "testCode": "m1 = [[1, 2], [3, 4]]\nm2 = [[2, 0], [1, 2]]\nres = matrix_multiply(m1, m2)\ncheck_assert(res == [[4, 4], [10, 8]], 'Produit matriciel 2x2 correct')\n",
-    "hints": [
-      "Vérifie que len(a[0]) == len(b). Utilise 3 boucles imbriquées i, j, k."
-    ],
-    "solutionCode": "def matrix_multiply(a: list[list[float]], b: list[list[float]]) -> list[list[float]]:\n    if not a or not b or not a[0] or not b[0]:\n        return []\n    rows_a, cols_a = len(a), len(a[0])\n    rows_b, cols_b = len(b), len(b[0])\n    if cols_a != rows_b:\n        raise ValueError(f\"Dimensions incompatibles : {cols_a} != {rows_b}\")\n    result = [[0.0 for _ in range(cols_b)] for _ in range(rows_a)]\n    for i in range(rows_a):\n        for j in range(cols_b):\n            result[i][j] = sum(a[i][k] * b[k][j] for k in range(cols_a))\n    return result\n",
-    "solutionExplanation": "La multiplication matricielle est l'opération de calcul élémentaire au cœur des couches linéaires et mécanismes d'auto-attention des Transformers.",
-    "tags": [
-      "ALGEBRA",
-      "MATRIX_MULTIPLICATION",
-      "DEEP_LEARNING"
-    ]
-  },
-  {
     "id": "py-064",
     "title": "Fonction d'activation Softmax avec stabilisation numérique",
     "category": "ml_metrics",
@@ -1274,25 +889,6 @@
       "FASTAPI",
       "REST_API",
       "MODEL_SERVING"
-    ]
-  },
-  {
-    "id": "py-067",
-    "title": "Interception et injection de Headers HTTP (Middleware Mock)",
-    "category": "ml_metrics",
-    "difficulty": "debutant",
-    "description": "Implémente un middleware mock add_request_id_middleware(handler) qui intercepte un dictionnaire de requête, génère un X-Request-ID s'il est absent, et le propage dans les en-têtes de réponse.",
-    "starterCode": "def add_request_id_middleware(handler):\n    # Ton code ici\n    pass\n",
-    "testCode": "def dummy_handler(request):\n    return {'status_code': 200, 'body': 'ok', 'headers': {}}\n\nwrapped = add_request_id_middleware(dummy_handler)\nresp = wrapped({'headers': {}})\ncheck_assert('X-Request-ID' in resp['headers'], 'Header X-Request-ID bien injecte')\n",
-    "hints": [
-      "Génère un identifiant avec f\"req-{time.time_ns()}\" si absent."
-    ],
-    "solutionCode": "import time\n\ndef add_request_id_middleware(handler):\n    def wrapper(request):\n        req_headers = request.get('headers', {})\n        req_id = req_headers.get('X-Request-ID', f\"req-{time.time_ns()}\")\n        response = handler(request)\n        if 'headers' not in response:\n            response['headers'] = {}\n        response['headers']['X-Request-ID'] = req_id\n        return response\n    return wrapper\n",
-    "solutionExplanation": "Les middlewares FastAPI / Starlette permettent d'appliquer des politiques transversales (sécurité, traçabilité, CORS, métriques) sans altérer le code des routes.",
-    "tags": [
-      "FASTAPI",
-      "MIDDLEWARE",
-      "HEADERS"
     ]
   },
   {
