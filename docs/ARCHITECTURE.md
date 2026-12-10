@@ -1,4 +1,4 @@
-# Architecture technique (état au 10 décembre 2026, décisions D-27 à D-34)
+# Architecture technique (état au 10 décembre 2026, décisions D-27 à D-35)
 
 Ce document décrit l'appli telle qu'elle est aujourd'hui. La version d'origine (Phase 2, octobre 2026 : schéma v1, 22 semaines, serveur autonome, moteur SQL dans le navigateur prévu) est archivée dans `docs/archive/ARCHITECTURE_PHASE2_2026-10.md`. L'historique des choix est dans `docs/DECISIONS.md`.
 
@@ -25,7 +25,7 @@ Un seul code métier sert les deux modes : seules la source de contenu, la base 
 
 **Statiques (versionnées dans Git, jamais modifiées par l'appli) :**
 - `data/planning_hebdo.json` : 26 semaines (S1 = 7 décembre 2026, travaillée du vendredi 11 au dimanche 13 ; S26 = 31 mai au 6 juin 2027), type de semaine, budget de chaque semaine (`max_minutes`), tâches de cours, Liora, Quickstarts, podcasts, projet vitrine, examens (planning D-34).
-- `data/planning_entretiens.json` : depuis D-34, 2 séances de pratique de 30 min par semaine (`practice` : Python puis SQL, avec la liste des exercices). Les champs `plan_ref` et `prepa_ia` restent gérés pour les anciens plannings.
+- `data/planning_entretiens.json` : depuis D-34, 2 séances de pratique de 30 min par semaine (`practice` : Python puis SQL, avec la liste des exercices) ; depuis D-35, environ 55 min de Prépa IA par semaine de S2 à S22 (`prepa_ia` : fiches ou QCM d'un jour). Le champ `plan_ref` reste géré pour les anciens plannings.
 - `data/catalogue_formations.json` : 17 formations (13 planifiées ; Toth et Weigel mis de côté avec dbt, Maarek et Nikolai avec DEA-C01), leçons et durées. Seul le cours d'Eden Marco a des éléments `done` (reprise en cours de route, D-34).
 - `data/podcasts_catalog.json`, `data/snowflake_dbt_resources.json`, `data/skillbuilder_aws.json`.
 - `content/` : chapitres et banques des certifications, cours d'entretien (`content/entretiens/courses`, 56 chapitres), 49 exercices Python, 105 exercices SQL, 309 questions d'entretien, Prépa IA (`content/entretiens/prepa_ia.json`).

@@ -548,6 +548,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <code>W{String(activeWeek).padStart(2, '0')}-I2</code>) : 30 min chacune, le bouton ouvre directement les exercices.
             </li>
             <li>
+              <strong>Prépa IA</strong> (de S2 à S22) : environ 55 min par semaine, quelques fiches le week-end et un petit QCM en
+              semaine (le QCM d'un jour déjà vu revient en rappel les semaines sans nouveau QCM).
+            </li>
+            <li>
               <strong>Snowflake :</strong> un Quickstart toutes les deux semaines (semaines paires).
             </li>
             <li>

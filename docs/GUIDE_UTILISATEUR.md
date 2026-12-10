@@ -35,6 +35,7 @@ L'application démarre sur `http://127.0.0.1:5173` et n'est accessible que depui
    - **CORE (obligatoire)** : à traiter en priorité absolue.
    - **BONUS (sacrifiable)** : à faire uniquement si le bloc `core` est terminé et que la jauge hebdomadaire reste sous le budget de la semaine : 5 h en S1, 13 à 15 h jusqu'au 2 avril, 7 h aux fêtes (S3, S4), 35 h en semaine école Liora (S5, S6, S9, S10), 16 h après la fin du contrat (S18 à S26). Le budget réel de chaque semaine est affiché dans le Planning.
    - **Python et SQL** (`W..-I1` et `W..-I2`) : deux séances de 30 min ; le bouton ouvre directement les exercices de la séance, du plus simple au plus avancé.
+   - **Prépa IA** (de S2 à S22, D-35) : environ 55 min par semaine, quelques fiches le week-end et un petit QCM en semaine ; les semaines sans nouveau QCM, le QCM d'un jour déjà vu revient en rappel.
 3. Chaque tâche indique le **nom exact du cours** et les **numéros de leçons** à suivre sur Udemy ou AWS Skill Builder (exemple : `Merico CLF-C02 (leçons 36 à 45)`).
 
 ### B. Pendant l'étude : « Cours > Udemy » et « Journal des séances » (menu profil)
@@ -92,11 +93,11 @@ Une fois par semaine (par exemple le dimanche soir) :
 
 ## 6. Pratique (Python, SQL et préparation aux entretiens)
 
-Depuis D-34, seules les séances **Python** et **SQL** (2 x 30 min par semaine) sont dans le planning. La Prépa IA, le simulateur, les cours d'entretien et la matrice de compétences restent disponibles dans l'écran **Pratique**, hors planning, si tu veux t'en servir. L'écran regroupe :
+Depuis D-34 et D-35, le planning garde les séances **Python** et **SQL** (2 x 30 min par semaine) et une **Prépa IA légère** (fiches et QCM, environ 55 min par semaine de S2 à S22). Les oraux, cas pratiques, flashcards, l'entretien blanc, le simulateur, les cours d'entretien et la matrice de compétences restent disponibles dans l'écran **Pratique**, hors planning. L'écran regroupe :
 
 ### Prépa IA (depuis décembre 2026, D-28)
 1. Le premier onglet, **Prépa IA**, contient la préparation ML, LLM et MLOps en 13 jours : 75 fiches de cours, 323 flashcards, 146 QCM, 39 oraux, 13 cas pratiques, tes 3 projets (AURIX, Blue EnerFreeze, Zama), ton discours de présentation et un entretien blanc.
-2. Chaque jour de la Prépa IA s'ouvre depuis la vue d'ensemble (fiches à lire, QCM, oraux, cas pratiques). Depuis D-34, aucune séance Prépa IA n'est planifiée.
+2. Chaque séance « Prépa IA » du planning ouvre directement le bon jour et la bonne partie : les fiches à lire, ou le QCM du jour (D-35). Les 75 fiches sont lues une fois de S2 à S22 ; une fois le cycle fini, tu peux en refaire un depuis la vue d'ensemble.
 3. **Flashcards** : 5 minutes par jour sur ton téléphone (D-29), en répétition espacée, avec 8 nouvelles cartes par jour au plus. Les cartes d'un jour entrent dans la révision dès que tu as commencé ce jour (une fiche lue ou un exercice fait). Tu peux modifier une carte avec « Modifier la carte ».
 4. **Vue d'ensemble** : avancement des 13 jours, cartes du jour et liste de tes points faibles (cliquable). Un point faible sort de la liste dès qu'il est maîtrisé.
 5. **Bandeau de séance** : quand tu ouvres la Prépa IA depuis une tâche du planning, un bandeau rappelle la séance et propose « Marquer la séance terminée ». Il indique quand tout est fait.

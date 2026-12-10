@@ -85,8 +85,14 @@ describe('D-34 : planning Wavestone (départ le vendredi 11 décembre 2026)', ()
       expect(total, `S${w.week}`).toBeLessThanOrEqual(cap);
       if (w.week === 1) continue;
       if ([3, 4].includes(w.week)) expect(cap, `S${w.week}`).toBe(420);
-      else if (SCHOOL_WEEKS.includes(w.week)) expect(cap, `S${w.week}`).toBe(2100);
-      else if (w.week > CONTRACT_END_WEEK) expect(cap, `S${w.week}`).toBe(960);
+      // D-35 : la Prépa IA (environ 1 h) peut relever le budget des semaines école et après le contrat.
+      else if (SCHOOL_WEEKS.includes(w.week)) {
+        expect(cap, `S${w.week}`).toBeGreaterThanOrEqual(2100);
+        expect(cap, `S${w.week}`).toBeLessThanOrEqual(2160);
+      } else if (w.week > CONTRACT_END_WEEK) {
+        expect(cap, `S${w.week}`).toBeGreaterThanOrEqual(960);
+        expect(cap, `S${w.week}`).toBeLessThanOrEqual(1030);
+      }
       else {
         expect(cap, `S${w.week}`).toBeGreaterThanOrEqual(780);
         expect(cap, `S${w.week}`).toBeLessThanOrEqual(900);
@@ -206,14 +212,16 @@ describe('D-34 : planning Wavestone (départ le vendredi 11 décembre 2026)', ()
     }
   });
 
-  it('remplace la préparation aux entretiens par 2 séances de 30 min de Python et de SQL chaque semaine, sur tous les exercices', () => {
+  it('garde 2 séances de 30 min de Python et de SQL chaque semaine, sur tous les exercices', () => {
     const py = new Set((pythonExercises as Array<{ id: string }>).map((e) => e.id));
     const sql = new Set((sqlExercises as Array<{ id: string }>).map((e) => e.id));
     const seenPy = new Set<string>();
     const seenSql = new Set<string>();
     for (const w of practice.weeks) {
-      expect(w.tasks.map((t) => t.practice?.kind), `S${w.week}`).toEqual(['python', 'sql']);
-      for (const t of w.tasks) {
+      const sessions = w.tasks.filter((t) => t.practice);
+      expect(sessions.map((t) => t.practice!.kind), `S${w.week}`).toEqual(['python', 'sql']);
+      expect(sessions.map((t) => t.id), `S${w.week}`).toEqual([`W${String(w.week).padStart(2, '0')}-I1`, `W${String(w.week).padStart(2, '0')}-I2`]);
+      for (const t of sessions) {
         expect(t.est_min).toBe(30);
         expect(t.prepa_ia).toBeUndefined();
         for (const id of t.practice!.exercise_ids) {
@@ -261,6 +269,51 @@ describe('D-34 : planning Wavestone (départ le vendredi 11 décembre 2026)', ()
       expect(g.whereLabel, k).toContain('Sur Udemy');
       expect(g.steps.join(' '), k).toContain('cochées automatiquement');
     }
+  });
+});
+
+describe('D-35 : Prépa IA légère, fiches et QCM chaque semaine', () => {
+  const prepa = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'content/entretiens/prepa_ia.json'), 'utf-8')) as {
+    fiches: Array<{ id: string; day: number }>;
+    qcm: Array<{ day: number }>;
+  };
+  const prepaTasks = practice.weeks.flatMap((w) => w.tasks.filter((t) => t.prepa_ia).map((t) => ({ ...t, week: w.week })));
+
+  it('lit les 75 fiches une seule fois, dans l’ordre des jours, de S2 à S22 (ni les fêtes ni les semaines d’examen)', () => {
+    const read = prepaTasks.flatMap((t) => t.prepa_ia!.fiches);
+    expect(read).toEqual(prepa.fiches.map((f) => f.id));
+    const weeks = new Set(prepaTasks.map((t) => t.week));
+    for (const w of [1, 3, 4, 7, 19]) expect(weeks.has(w), `S${w}`).toBe(false);
+    expect(Math.min(...weeks)).toBe(2);
+    expect(Math.max(...weeks)).toBe(22);
+    for (const t of prepaTasks) if (t.prepa_ia!.fiches.length) expect(t.prepa_ia!.mode, t.id).toBe('fiches');
+  });
+
+  it('fait le QCM de chaque jour au plus une semaine de Prépa après ses fiches, avec des rappels, et garde une charge légère', () => {
+    const qcmDays = [...new Set(prepa.qcm.map((q) => q.day))].sort((a, b) => a - b);
+    const done = prepaTasks.filter((t) => t.prepa_ia!.qcm);
+    for (const d of qcmDays) expect(done.some((t) => t.prepa_ia!.day === d), `QCM jour ${d}`).toBe(true);
+    expect(done.filter((t) => /rappel/.test(t.title)).length).toBeGreaterThanOrEqual(3);
+    const byWeek = new Map<number, number>();
+    for (const t of prepaTasks) byWeek.set(t.week, (byWeek.get(t.week) || 0) + t.est_min);
+    for (const [w, min] of byWeek) expect(min, `S${w}`).toBeLessThanOrEqual(70);
+    // Un QCM presque chaque semaine : toutes sauf les 2 premières semaines de Prépa et S9.
+    const withQcm = [...byWeek.keys()].filter((w) => done.some((t) => t.week === w));
+    expect(withQcm.length).toBeGreaterThanOrEqual(byWeek.size - 3);
+  });
+
+  it('ouvre la Prépa IA au bon jour et sur la bonne partie (fiches ou QCM)', () => {
+    const all = tasks();
+    const fichesTask = all.find((t) => t.prepa_ia && t.prepa_ia.fiches.length > 0)!;
+    const g = getTaskActionGuide(fichesTask);
+    expect(g.primaryButton.interviewSubTab).toBe('prepa');
+    expect(g.primaryButton.prepaMode).toBe('fiches');
+    expect(g.primaryButton.prepaItemIds).toEqual(fichesTask.prepa_ia!.fiches);
+    expect(g.primaryButton.prepaTaskId).toBe(fichesTask.id);
+    const qcmTask = all.find((t) => t.prepa_ia?.qcm)!;
+    const gq = getTaskActionGuide(qcmTask);
+    expect(gq.primaryButton.prepaMode).toBe('qcm');
+    expect(gq.primaryButton.prepaDay).toBe(qcmTask.prepa_ia!.day);
   });
 });
 

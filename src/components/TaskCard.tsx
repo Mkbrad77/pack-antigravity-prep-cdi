@@ -127,7 +127,9 @@ export const TaskCard: React.FC<TaskCardProps> = ({
               ? task.practice.kind === 'python'
                 ? 'Python'
                 : 'SQL'
-              : 'Entretien'
+              : task.prepa_ia
+                ? 'Prépa IA'
+                : 'Entretien'
             : task.type === 'projet'
               ? 'Projet'
               : task.cert_code === 'DBT'

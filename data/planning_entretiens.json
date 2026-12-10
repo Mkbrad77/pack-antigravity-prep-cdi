@@ -2,9 +2,9 @@
   "meta": {
     "generated": "2026-12-10",
     "source": "D-34 : exercices de content/entretiens (python_exercises.json, sql_exercises.json), du plus simple au plus avancé",
-    "total_budget_min": 1560,
+    "total_budget_min": 2515,
     "weeks_count": 26,
-    "note": "Planning « Python et SQL » D-34 : Auren est embauché chez Wavestone, la préparation aux entretiens sort du planning. Il reste 2 séances de 30 min par semaine (Python puis SQL) qui parcourent les 49 exercices Python et les 105 exercices SQL de l'appli, du niveau débutant au niveau avancé. La Prépa IA et le simulateur restent disponibles dans Pratique, hors planning."
+    "note": "Planning « Python, SQL et Prépa IA » (D-34, D-35). Chaque semaine : 2 séances de 30 min (Python puis SQL) qui parcourent les 49 exercices Python et les 105 exercices SQL. De S2 à S22 (sauf les fêtes et les semaines d'examen CLF et DCA) : environ 55 min de Prépa IA par semaine, avec les 75 fiches dans l'ordre des jours, le QCM de chaque jour la semaine où ses fiches se terminent (ou la suivante), et un QCM de rappel d'un jour déjà vu les semaines sans nouveau QCM. Oraux, cas pratiques, flashcards et entretien blanc restent disponibles dans Pratique, hors planning."
   },
   "weeks": [
     {
@@ -66,7 +66,7 @@
       "week": 2,
       "start": "2026-12-14",
       "end": "2026-12-20",
-      "interview_budget_min": 60,
+      "interview_budget_min": 120,
       "tasks": [
         {
           "id": "W02-I1",
@@ -112,6 +112,36 @@
               "sql-008",
               "sql-009"
             ]
+          }
+        },
+        {
+          "id": "W02-I3",
+          "chapter": "J1",
+          "module": "Prépa IA",
+          "title": "Prépa IA J1 : Fondamentaux du ML (fiches 1 à 6)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 1 à 6",
+          "objective": "Biais, variance, validation, fuites de données",
+          "video_min": 0,
+          "est_min": 60,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Dimanche (après-midi)",
+          "prepa_ia": {
+            "day": 1,
+            "mode": "fiches",
+            "fiches": [
+              "f1_0",
+              "f1_1",
+              "f1_2",
+              "f1_3",
+              "f1_4",
+              "f1_5"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
           }
         }
       ]
@@ -228,7 +258,7 @@
       "week": 5,
       "start": "2027-01-04",
       "end": "2027-01-10",
-      "interview_budget_min": 60,
+      "interview_budget_min": 120,
       "tasks": [
         {
           "id": "W05-I1",
@@ -275,6 +305,60 @@
               "sql-011"
             ]
           }
+        },
+        {
+          "id": "W05-I3",
+          "chapter": "J1",
+          "module": "Prépa IA",
+          "title": "Prépa IA J1 : Fondamentaux du ML (fiches 7 à 8)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 7 à 8",
+          "objective": "Biais, variance, validation, fuites de données",
+          "video_min": 0,
+          "est_min": 20,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Samedi (après-midi)",
+          "prepa_ia": {
+            "day": 1,
+            "mode": "fiches",
+            "fiches": [
+              "f1_6",
+              "f1_7"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W05-I4",
+          "chapter": "J2",
+          "module": "Prépa IA",
+          "title": "Prépa IA J2 : Modèles classiques (fiches 1 à 4)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 1 à 4",
+          "objective": "Linéaire, logistique, arbres, ensembles, clustering",
+          "video_min": 0,
+          "est_min": 40,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Samedi (après-midi)",
+          "prepa_ia": {
+            "day": 2,
+            "mode": "fiches",
+            "fiches": [
+              "f2_0",
+              "f2_1",
+              "f2_2",
+              "f2_3"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
+          }
         }
       ]
     },
@@ -282,7 +366,7 @@
       "week": 6,
       "start": "2027-01-11",
       "end": "2027-01-17",
-      "interview_budget_min": 60,
+      "interview_budget_min": 109,
       "tasks": [
         {
           "id": "W06-I1",
@@ -328,6 +412,56 @@
               "sql-014",
               "sql-015"
             ]
+          }
+        },
+        {
+          "id": "W06-I3",
+          "chapter": "J1",
+          "module": "Prépa IA",
+          "title": "Prépa IA J1 : Fondamentaux du ML (QCM de 19 questions)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "QCM de 19 questions",
+          "objective": "Biais, variance, validation, fuites de données",
+          "video_min": 0,
+          "est_min": 19,
+          "priority": "core",
+          "deliverable": "QCM fait sans relire les fiches, puis explication de chaque erreur relue",
+          "topic_ids": [],
+          "recommended_day": "Jeudi (fin d’après-midi, 15 min)",
+          "prepa_ia": {
+            "day": 1,
+            "mode": "qcm",
+            "fiches": [],
+            "qcm": true,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W06-I4",
+          "chapter": "J2",
+          "module": "Prépa IA",
+          "title": "Prépa IA J2 : Modèles classiques (fiches 5 à 7)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 5 à 7",
+          "objective": "Linéaire, logistique, arbres, ensembles, clustering",
+          "video_min": 0,
+          "est_min": 30,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Samedi (après-midi)",
+          "prepa_ia": {
+            "day": 2,
+            "mode": "fiches",
+            "fiches": [
+              "f2_4",
+              "f2_5",
+              "f2_6"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
           }
         }
       ]
@@ -390,7 +524,7 @@
       "week": 8,
       "start": "2027-01-25",
       "end": "2027-01-31",
-      "interview_budget_min": 60,
+      "interview_budget_min": 115,
       "tasks": [
         {
           "id": "W08-I1",
@@ -437,6 +571,57 @@
               "sql-024"
             ]
           }
+        },
+        {
+          "id": "W08-I3",
+          "chapter": "J2",
+          "module": "Prépa IA",
+          "title": "Prépa IA J2 : Modèles classiques (QCM de 15 questions)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "QCM de 15 questions",
+          "objective": "Linéaire, logistique, arbres, ensembles, clustering",
+          "video_min": 0,
+          "est_min": 15,
+          "priority": "core",
+          "deliverable": "QCM fait sans relire les fiches, puis explication de chaque erreur relue",
+          "topic_ids": [],
+          "recommended_day": "Jeudi (fin de soirée, 15 min)",
+          "prepa_ia": {
+            "day": 2,
+            "mode": "qcm",
+            "fiches": [],
+            "qcm": true,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W08-I4",
+          "chapter": "J3",
+          "module": "Prépa IA",
+          "title": "Prépa IA J3 : Évaluation et cas bancaires (fiches 1 à 4)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 1 à 4",
+          "objective": "Métriques, déséquilibre, séries temporelles, fraude, churn",
+          "video_min": 0,
+          "est_min": 40,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Dimanche (après-midi)",
+          "prepa_ia": {
+            "day": 3,
+            "mode": "fiches",
+            "fiches": [
+              "f3_0",
+              "f3_1",
+              "f3_2",
+              "f3_3"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
+          }
         }
       ]
     },
@@ -444,7 +629,7 @@
       "week": 9,
       "start": "2027-02-01",
       "end": "2027-02-07",
-      "interview_budget_min": 60,
+      "interview_budget_min": 120,
       "tasks": [
         {
           "id": "W09-I1",
@@ -491,6 +676,60 @@
               "sql-029"
             ]
           }
+        },
+        {
+          "id": "W09-I3",
+          "chapter": "J3",
+          "module": "Prépa IA",
+          "title": "Prépa IA J3 : Évaluation et cas bancaires (fiches 5 à 7)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 5 à 7",
+          "objective": "Métriques, déséquilibre, séries temporelles, fraude, churn",
+          "video_min": 0,
+          "est_min": 30,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Samedi (après-midi)",
+          "prepa_ia": {
+            "day": 3,
+            "mode": "fiches",
+            "fiches": [
+              "f3_4",
+              "f3_5",
+              "f3_6"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W09-I4",
+          "chapter": "J4",
+          "module": "Prépa IA",
+          "title": "Prépa IA J4 : Deep learning et NLP (fiches 1 à 3)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 1 à 3",
+          "objective": "Rétropropagation, LSTM, attention, BERT, GPT",
+          "video_min": 0,
+          "est_min": 30,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Samedi (après-midi)",
+          "prepa_ia": {
+            "day": 4,
+            "mode": "fiches",
+            "fiches": [
+              "f4_0",
+              "f4_1",
+              "f4_2"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
+          }
         }
       ]
     },
@@ -498,7 +737,7 @@
       "week": 10,
       "start": "2027-02-08",
       "end": "2027-02-14",
-      "interview_budget_min": 60,
+      "interview_budget_min": 114,
       "tasks": [
         {
           "id": "W10-I1",
@@ -545,6 +784,57 @@
               "sql-035"
             ]
           }
+        },
+        {
+          "id": "W10-I3",
+          "chapter": "J3",
+          "module": "Prépa IA",
+          "title": "Prépa IA J3 : Évaluation et cas bancaires (QCM de 14 questions)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "QCM de 14 questions",
+          "objective": "Métriques, déséquilibre, séries temporelles, fraude, churn",
+          "video_min": 0,
+          "est_min": 14,
+          "priority": "core",
+          "deliverable": "QCM fait sans relire les fiches, puis explication de chaque erreur relue",
+          "topic_ids": [],
+          "recommended_day": "Jeudi (fin d’après-midi, 15 min)",
+          "prepa_ia": {
+            "day": 3,
+            "mode": "qcm",
+            "fiches": [],
+            "qcm": true,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W10-I4",
+          "chapter": "J4",
+          "module": "Prépa IA",
+          "title": "Prépa IA J4 : Deep learning et NLP (fiches 4 à 7)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 4 à 7",
+          "objective": "Rétropropagation, LSTM, attention, BERT, GPT",
+          "video_min": 0,
+          "est_min": 40,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Samedi (après-midi)",
+          "prepa_ia": {
+            "day": 4,
+            "mode": "fiches",
+            "fiches": [
+              "f4_3",
+              "f4_4",
+              "f4_5",
+              "f4_6"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
+          }
         }
       ]
     },
@@ -552,7 +842,7 @@
       "week": 11,
       "start": "2027-02-15",
       "end": "2027-02-21",
-      "interview_budget_min": 60,
+      "interview_budget_min": 111,
       "tasks": [
         {
           "id": "W11-I1",
@@ -599,6 +889,57 @@
               "sql-052"
             ]
           }
+        },
+        {
+          "id": "W11-I3",
+          "chapter": "J4",
+          "module": "Prépa IA",
+          "title": "Prépa IA J4 : Deep learning et NLP (QCM de 11 questions)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "QCM de 11 questions",
+          "objective": "Rétropropagation, LSTM, attention, BERT, GPT",
+          "video_min": 0,
+          "est_min": 11,
+          "priority": "core",
+          "deliverable": "QCM fait sans relire les fiches, puis explication de chaque erreur relue",
+          "topic_ids": [],
+          "recommended_day": "Jeudi (fin de soirée, 15 min)",
+          "prepa_ia": {
+            "day": 4,
+            "mode": "qcm",
+            "fiches": [],
+            "qcm": true,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W11-I4",
+          "chapter": "J6",
+          "module": "Prépa IA",
+          "title": "Prépa IA J6 : LLM et prompting (fiches 1 à 4)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 1 à 4",
+          "objective": "Génération, RLHF, hallucinations, coût",
+          "video_min": 0,
+          "est_min": 40,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Dimanche (après-midi)",
+          "prepa_ia": {
+            "day": 6,
+            "mode": "fiches",
+            "fiches": [
+              "f6_0",
+              "f6_1",
+              "f6_2",
+              "f6_3"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
+          }
         }
       ]
     },
@@ -606,7 +947,7 @@
       "week": 12,
       "start": "2027-02-22",
       "end": "2027-02-28",
-      "interview_budget_min": 60,
+      "interview_budget_min": 109,
       "tasks": [
         {
           "id": "W12-I1",
@@ -653,6 +994,56 @@
               "sql-060"
             ]
           }
+        },
+        {
+          "id": "W12-I3",
+          "chapter": "J1",
+          "module": "Prépa IA",
+          "title": "Prépa IA J1 : Fondamentaux du ML (QCM de 19 questions, rappel)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "QCM de 19 questions (rappel, quelques semaines après les fiches)",
+          "objective": "Biais, variance, validation, fuites de données",
+          "video_min": 0,
+          "est_min": 19,
+          "priority": "core",
+          "deliverable": "QCM fait sans relire les fiches, puis explication de chaque erreur relue",
+          "topic_ids": [],
+          "recommended_day": "Jeudi (fin de soirée, 15 min)",
+          "prepa_ia": {
+            "day": 1,
+            "mode": "qcm",
+            "fiches": [],
+            "qcm": true,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W12-I4",
+          "chapter": "J6",
+          "module": "Prépa IA",
+          "title": "Prépa IA J6 : LLM et prompting (fiches 5 à 7)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 5 à 7",
+          "objective": "Génération, RLHF, hallucinations, coût",
+          "video_min": 0,
+          "est_min": 30,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Dimanche (après-midi)",
+          "prepa_ia": {
+            "day": 6,
+            "mode": "fiches",
+            "fiches": [
+              "f6_4",
+              "f6_5",
+              "f6_6"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
+          }
         }
       ]
     },
@@ -660,7 +1051,7 @@
       "week": 13,
       "start": "2027-03-01",
       "end": "2027-03-07",
-      "interview_budget_min": 60,
+      "interview_budget_min": 117,
       "tasks": [
         {
           "id": "W13-I1",
@@ -707,6 +1098,57 @@
               "sql-070"
             ]
           }
+        },
+        {
+          "id": "W13-I3",
+          "chapter": "J6",
+          "module": "Prépa IA",
+          "title": "Prépa IA J6 : LLM et prompting (QCM de 17 questions)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "QCM de 17 questions",
+          "objective": "Génération, RLHF, hallucinations, coût",
+          "video_min": 0,
+          "est_min": 17,
+          "priority": "core",
+          "deliverable": "QCM fait sans relire les fiches, puis explication de chaque erreur relue",
+          "topic_ids": [],
+          "recommended_day": "Jeudi (fin de soirée, 15 min)",
+          "prepa_ia": {
+            "day": 6,
+            "mode": "qcm",
+            "fiches": [],
+            "qcm": true,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W13-I4",
+          "chapter": "J7",
+          "module": "Prépa IA",
+          "title": "Prépa IA J7 : RAG (fiches 1 à 4)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 1 à 4",
+          "objective": "Découpage, recherche hybride, reranking, évaluation",
+          "video_min": 0,
+          "est_min": 40,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Dimanche (après-midi)",
+          "prepa_ia": {
+            "day": 7,
+            "mode": "fiches",
+            "fiches": [
+              "f7_0",
+              "f7_1",
+              "f7_2",
+              "f7_3"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
+          }
         }
       ]
     },
@@ -714,7 +1156,7 @@
       "week": 14,
       "start": "2027-03-08",
       "end": "2027-03-14",
-      "interview_budget_min": 60,
+      "interview_budget_min": 105,
       "tasks": [
         {
           "id": "W14-I1",
@@ -761,6 +1203,56 @@
               "sql-080"
             ]
           }
+        },
+        {
+          "id": "W14-I3",
+          "chapter": "J2",
+          "module": "Prépa IA",
+          "title": "Prépa IA J2 : Modèles classiques (QCM de 15 questions, rappel)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "QCM de 15 questions (rappel, quelques semaines après les fiches)",
+          "objective": "Linéaire, logistique, arbres, ensembles, clustering",
+          "video_min": 0,
+          "est_min": 15,
+          "priority": "core",
+          "deliverable": "QCM fait sans relire les fiches, puis explication de chaque erreur relue",
+          "topic_ids": [],
+          "recommended_day": "Jeudi (fin de soirée, 15 min)",
+          "prepa_ia": {
+            "day": 2,
+            "mode": "qcm",
+            "fiches": [],
+            "qcm": true,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W14-I4",
+          "chapter": "J7",
+          "module": "Prépa IA",
+          "title": "Prépa IA J7 : RAG (fiches 5 à 7)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 5 à 7",
+          "objective": "Découpage, recherche hybride, reranking, évaluation",
+          "video_min": 0,
+          "est_min": 30,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Dimanche (après-midi)",
+          "prepa_ia": {
+            "day": 7,
+            "mode": "fiches",
+            "fiches": [
+              "f7_4",
+              "f7_5",
+              "f7_6"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
+          }
         }
       ]
     },
@@ -768,7 +1260,7 @@
       "week": 15,
       "start": "2027-03-15",
       "end": "2027-03-21",
-      "interview_budget_min": 60,
+      "interview_budget_min": 120,
       "tasks": [
         {
           "id": "W15-I1",
@@ -815,6 +1307,58 @@
               "sql-094"
             ]
           }
+        },
+        {
+          "id": "W15-I3",
+          "chapter": "J7",
+          "module": "Prépa IA",
+          "title": "Prépa IA J7 : RAG (QCM de 10 questions)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "QCM de 10 questions",
+          "objective": "Découpage, recherche hybride, reranking, évaluation",
+          "video_min": 0,
+          "est_min": 10,
+          "priority": "core",
+          "deliverable": "QCM fait sans relire les fiches, puis explication de chaque erreur relue",
+          "topic_ids": [],
+          "recommended_day": "Jeudi (fin de soirée, 15 min)",
+          "prepa_ia": {
+            "day": 7,
+            "mode": "qcm",
+            "fiches": [],
+            "qcm": true,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W15-I4",
+          "chapter": "J8",
+          "module": "Prépa IA",
+          "title": "Prépa IA J8 : Fine-tuning (fiches 1 à 5)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 1 à 5",
+          "objective": "LoRA, QLoRA, distillation, servir un modèle",
+          "video_min": 0,
+          "est_min": 50,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Dimanche (après-midi)",
+          "prepa_ia": {
+            "day": 8,
+            "mode": "fiches",
+            "fiches": [
+              "f8_0",
+              "f8_1",
+              "f8_2",
+              "f8_3",
+              "f8_4"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
+          }
         }
       ]
     },
@@ -822,7 +1366,7 @@
       "week": 16,
       "start": "2027-03-22",
       "end": "2027-03-28",
-      "interview_budget_min": 60,
+      "interview_budget_min": 114,
       "tasks": [
         {
           "id": "W16-I1",
@@ -869,6 +1413,81 @@
               "sql-100"
             ]
           }
+        },
+        {
+          "id": "W16-I3",
+          "chapter": "J3",
+          "module": "Prépa IA",
+          "title": "Prépa IA J3 : Évaluation et cas bancaires (QCM de 14 questions, rappel)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "QCM de 14 questions (rappel, quelques semaines après les fiches)",
+          "objective": "Métriques, déséquilibre, séries temporelles, fraude, churn",
+          "video_min": 0,
+          "est_min": 14,
+          "priority": "core",
+          "deliverable": "QCM fait sans relire les fiches, puis explication de chaque erreur relue",
+          "topic_ids": [],
+          "recommended_day": "Jeudi (fin de soirée, 15 min)",
+          "prepa_ia": {
+            "day": 3,
+            "mode": "qcm",
+            "fiches": [],
+            "qcm": true,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W16-I4",
+          "chapter": "J8",
+          "module": "Prépa IA",
+          "title": "Prépa IA J8 : Fine-tuning (fiches 6 à 7)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 6 à 7",
+          "objective": "LoRA, QLoRA, distillation, servir un modèle",
+          "video_min": 0,
+          "est_min": 20,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Dimanche (après-midi)",
+          "prepa_ia": {
+            "day": 8,
+            "mode": "fiches",
+            "fiches": [
+              "f8_5",
+              "f8_6"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W16-I5",
+          "chapter": "J9",
+          "module": "Prépa IA",
+          "title": "Prépa IA J9 : Agents et multi-agents (fiches 1 à 2)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 1 à 2",
+          "objective": "Function calling, ADK, LangGraph, MCP, A2A",
+          "video_min": 0,
+          "est_min": 20,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Dimanche (après-midi)",
+          "prepa_ia": {
+            "day": 9,
+            "mode": "fiches",
+            "fiches": [
+              "f9_0",
+              "f9_1"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
+          }
         }
       ]
     },
@@ -876,7 +1495,7 @@
       "week": 17,
       "start": "2027-03-29",
       "end": "2027-04-04",
-      "interview_budget_min": 60,
+      "interview_budget_min": 122,
       "tasks": [
         {
           "id": "W17-I1",
@@ -923,6 +1542,58 @@
               "sql-033"
             ]
           }
+        },
+        {
+          "id": "W17-I3",
+          "chapter": "J8",
+          "module": "Prépa IA",
+          "title": "Prépa IA J8 : Fine-tuning (QCM de 12 questions)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "QCM de 12 questions",
+          "objective": "LoRA, QLoRA, distillation, servir un modèle",
+          "video_min": 0,
+          "est_min": 12,
+          "priority": "core",
+          "deliverable": "QCM fait sans relire les fiches, puis explication de chaque erreur relue",
+          "topic_ids": [],
+          "recommended_day": "Jeudi (fin de soirée, 15 min)",
+          "prepa_ia": {
+            "day": 8,
+            "mode": "qcm",
+            "fiches": [],
+            "qcm": true,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W17-I4",
+          "chapter": "J9",
+          "module": "Prépa IA",
+          "title": "Prépa IA J9 : Agents et multi-agents (fiches 3 à 7)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 3 à 7",
+          "objective": "Function calling, ADK, LangGraph, MCP, A2A",
+          "video_min": 0,
+          "est_min": 50,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Dimanche (après-midi)",
+          "prepa_ia": {
+            "day": 9,
+            "mode": "fiches",
+            "fiches": [
+              "f9_2",
+              "f9_3",
+              "f9_4",
+              "f9_5",
+              "f9_6"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
+          }
         }
       ]
     },
@@ -930,7 +1601,7 @@
       "week": 18,
       "start": "2027-04-05",
       "end": "2027-04-11",
-      "interview_budget_min": 60,
+      "interview_budget_min": 120,
       "tasks": [
         {
           "id": "W18-I1",
@@ -976,6 +1647,58 @@
               "sql-038",
               "sql-041"
             ]
+          }
+        },
+        {
+          "id": "W18-I3",
+          "chapter": "J9",
+          "module": "Prépa IA",
+          "title": "Prépa IA J9 : Agents et multi-agents (QCM de 10 questions)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "QCM de 10 questions",
+          "objective": "Function calling, ADK, LangGraph, MCP, A2A",
+          "video_min": 0,
+          "est_min": 10,
+          "priority": "core",
+          "deliverable": "QCM fait sans relire les fiches, puis explication de chaque erreur relue",
+          "topic_ids": [],
+          "recommended_day": "Mercredi (fin d’après-midi, 15 min)",
+          "prepa_ia": {
+            "day": 9,
+            "mode": "qcm",
+            "fiches": [],
+            "qcm": true,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W18-I4",
+          "chapter": "J10",
+          "module": "Prépa IA",
+          "title": "Prépa IA J10 : MLOps et industrialisation (fiches 1 à 5)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 1 à 5",
+          "objective": "POC vers production, déploiement, dérive, GCP et Azure",
+          "video_min": 0,
+          "est_min": 50,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Vendredi (après-midi)",
+          "prepa_ia": {
+            "day": 10,
+            "mode": "fiches",
+            "fiches": [
+              "f10_0",
+              "f10_1",
+              "f10_2",
+              "f10_3",
+              "f10_4"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
           }
         }
       ]
@@ -1038,7 +1761,7 @@
       "week": 20,
       "start": "2027-04-19",
       "end": "2027-04-25",
-      "interview_budget_min": 60,
+      "interview_budget_min": 111,
       "tasks": [
         {
           "id": "W20-I1",
@@ -1085,6 +1808,81 @@
               "sql-050"
             ]
           }
+        },
+        {
+          "id": "W20-I3",
+          "chapter": "J4",
+          "module": "Prépa IA",
+          "title": "Prépa IA J4 : Deep learning et NLP (QCM de 11 questions, rappel)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "QCM de 11 questions (rappel, quelques semaines après les fiches)",
+          "objective": "Rétropropagation, LSTM, attention, BERT, GPT",
+          "video_min": 0,
+          "est_min": 11,
+          "priority": "core",
+          "deliverable": "QCM fait sans relire les fiches, puis explication de chaque erreur relue",
+          "topic_ids": [],
+          "recommended_day": "Mercredi (fin d’après-midi, 15 min)",
+          "prepa_ia": {
+            "day": 4,
+            "mode": "qcm",
+            "fiches": [],
+            "qcm": true,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W20-I4",
+          "chapter": "J10",
+          "module": "Prépa IA",
+          "title": "Prépa IA J10 : MLOps et industrialisation (fiches 6 à 7)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 6 à 7",
+          "objective": "POC vers production, déploiement, dérive, GCP et Azure",
+          "video_min": 0,
+          "est_min": 20,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Vendredi (après-midi)",
+          "prepa_ia": {
+            "day": 10,
+            "mode": "fiches",
+            "fiches": [
+              "f10_5",
+              "f10_6"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W20-I5",
+          "chapter": "J11",
+          "module": "Prépa IA",
+          "title": "Prépa IA J11 : Sécurité, coût, équité (fiches 1 à 2)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 1 à 2",
+          "objective": "Injection, intégration robuste, RGPD, AI Act, SHAP",
+          "video_min": 0,
+          "est_min": 20,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Vendredi (après-midi)",
+          "prepa_ia": {
+            "day": 11,
+            "mode": "fiches",
+            "fiches": [
+              "f11_0",
+              "f11_1"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
+          }
         }
       ]
     },
@@ -1092,7 +1890,7 @@
       "week": 21,
       "start": "2027-04-26",
       "end": "2027-05-02",
-      "interview_budget_min": 60,
+      "interview_budget_min": 127,
       "tasks": [
         {
           "id": "W21-I1",
@@ -1139,6 +1937,58 @@
               "sql-069"
             ]
           }
+        },
+        {
+          "id": "W21-I3",
+          "chapter": "J10",
+          "module": "Prépa IA",
+          "title": "Prépa IA J10 : MLOps et industrialisation (QCM de 17 questions)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "QCM de 17 questions",
+          "objective": "POC vers production, déploiement, dérive, GCP et Azure",
+          "video_min": 0,
+          "est_min": 17,
+          "priority": "core",
+          "deliverable": "QCM fait sans relire les fiches, puis explication de chaque erreur relue",
+          "topic_ids": [],
+          "recommended_day": "Mercredi (fin d’après-midi, 15 min)",
+          "prepa_ia": {
+            "day": 10,
+            "mode": "qcm",
+            "fiches": [],
+            "qcm": true,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W21-I4",
+          "chapter": "J11",
+          "module": "Prépa IA",
+          "title": "Prépa IA J11 : Sécurité, coût, équité (fiches 3 à 7)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 3 à 7",
+          "objective": "Injection, intégration robuste, RGPD, AI Act, SHAP",
+          "video_min": 0,
+          "est_min": 50,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Vendredi (après-midi)",
+          "prepa_ia": {
+            "day": 11,
+            "mode": "fiches",
+            "fiches": [
+              "f11_2",
+              "f11_3",
+              "f11_4",
+              "f11_5",
+              "f11_6"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
+          }
         }
       ]
     },
@@ -1146,7 +1996,7 @@
       "week": 22,
       "start": "2027-05-03",
       "end": "2027-05-09",
-      "interview_budget_min": 60,
+      "interview_budget_min": 121,
       "tasks": [
         {
           "id": "W22-I1",
@@ -1192,6 +2042,80 @@
               "sql-075",
               "sql-076"
             ]
+          }
+        },
+        {
+          "id": "W22-I3",
+          "chapter": "J11",
+          "module": "Prépa IA",
+          "title": "Prépa IA J11 : Sécurité, coût, équité (QCM de 16 questions)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "QCM de 16 questions",
+          "objective": "Injection, intégration robuste, RGPD, AI Act, SHAP",
+          "video_min": 0,
+          "est_min": 16,
+          "priority": "core",
+          "deliverable": "QCM fait sans relire les fiches, puis explication de chaque erreur relue",
+          "topic_ids": [],
+          "recommended_day": "Mercredi (fin d’après-midi, 15 min)",
+          "prepa_ia": {
+            "day": 11,
+            "mode": "qcm",
+            "fiches": [],
+            "qcm": true,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W22-I4",
+          "chapter": "J12",
+          "module": "Prépa IA",
+          "title": "Prépa IA J12 : Conception de systèmes (fiches 1 à 4)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "fiches 1 à 4",
+          "objective": "Trois cas complets de conception de systèmes",
+          "video_min": 0,
+          "est_min": 40,
+          "priority": "core",
+          "deliverable": "Fiches lues et réponse orale de chaque fiche redite à voix haute",
+          "topic_ids": [],
+          "recommended_day": "Vendredi (après-midi)",
+          "prepa_ia": {
+            "day": 12,
+            "mode": "fiches",
+            "fiches": [
+              "f12_0",
+              "f12_1",
+              "f12_2",
+              "f12_3"
+            ],
+            "qcm": false,
+            "oral": [],
+            "cases": []
+          }
+        },
+        {
+          "id": "W22-I5",
+          "chapter": "J12",
+          "module": "Prépa IA",
+          "title": "Prépa IA J12 : Conception de systèmes (QCM de 5 questions)",
+          "resource": "Pratique > Prépa IA",
+          "lectures": "QCM de 5 questions",
+          "objective": "Trois cas complets de conception de systèmes",
+          "video_min": 0,
+          "est_min": 5,
+          "priority": "core",
+          "deliverable": "QCM fait sans relire les fiches, puis explication de chaque erreur relue",
+          "topic_ids": [],
+          "recommended_day": "Mercredi (fin d’après-midi, 15 min)",
+          "prepa_ia": {
+            "day": 12,
+            "mode": "qcm",
+            "fiches": [],
+            "qcm": true,
+            "oral": [],
+            "cases": []
           }
         }
       ]

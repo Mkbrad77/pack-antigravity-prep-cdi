@@ -151,4 +151,19 @@ test.describe('Parcours utilisateur complet (E2E Navigateur + SQLite)', () => {
     await expect(page.getByText(/Avancée depuis S\d+/).first()).toBeVisible();
     await request.post('/api/reset');
   });
+  test('Prépa IA légère (D-35) : en S2, ouvrir les fiches depuis Aujourd’hui, marquer la séance terminée depuis le bandeau', async ({ page, request }) => {
+    await request.post('/api/reset');
+    await request.post('/api/settings', { data: { simulated_today: '2026-12-14' } });
+    await page.goto('/');
+    await expect(page.getByTestId('dashboard-week-heading')).toContainText('Semaine 2');
+    const card = page.getByTestId('dashboard-task-W02-I3');
+    await expect(card).toBeVisible();
+    await card.getByRole('button', { name: /lire les fiches/i }).click();
+    await expect(page.getByTestId('prepa-ia-view')).toBeVisible();
+    await expect(page.getByTestId('prepa-session-banner')).toBeVisible();
+    await page.getByRole('button', { name: /Marquer W02-I3 terminée/i }).click();
+    await page.getByTestId('nav-tab-today').click();
+    await expect(page.getByTestId('reopen-task-W02-I3')).toBeVisible();
+    await request.post('/api/reset');
+  });
 });

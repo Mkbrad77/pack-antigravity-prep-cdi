@@ -151,7 +151,7 @@ export const PlanningView: React.FC<PlanningViewProps> = ({
                 {([
                   ['ALL', 'Tout'],
                   ['certification', 'Certifications'],
-                  ['interview', 'Python et SQL'],
+                  ['interview', 'Python, SQL et Prépa IA'],
                 ] as Array<[CategoryFilter, string]>).map(([id, label]) => (
                   <button key={id} type="button" className="segment" aria-pressed={category === id} onClick={() => setCategory(id)}>
                     {label}

@@ -16,7 +16,7 @@ Auren est embauché chez Wavestone (BU AI, consultant junior, arrivée le 7 juin
 5. Cours Zeal Vora (Docker Certified Associate 2026) et Catalin Stefan (n8n) : départ à la **leçon 1**, 0 % initial.
 6. Cours 365 Careers (Data Science Bootcamp), Yohan Pagnoux (cahier des charges), John Burress (Management Consulting Essential Training, Presentation Skills) : départ à la **leçon 1**, 0 % initial, après le 2 avril sur un compte Udemy personnel.
 7. École Liora (DataScientest), sprints 10 à 14 : départ au **premier exercice du sprint 10**, dès décembre.
-8. **Mis de côté, hors planning :** dbt Analytics Engineering (Toth, Weigel, 16 podcasts dbt, dbt Learn ; D-34) et AWS DEA-C01 (Maarek, Nikolai ; D-27). La préparation aux entretiens (Prépa IA, simulateur, cours d'entretien) sort aussi du planning (D-34) mais reste dans l'écran Pratique.
+8. **Mis de côté, hors planning :** dbt Analytics Engineering (Toth, Weigel, 16 podcasts dbt, dbt Learn ; D-34) et AWS DEA-C01 (Maarek, Nikolai ; D-27). La préparation aux entretiens sort du planning (D-34), sauf les fiches et les QCM de la Prépa IA, gardés légers (D-35) ; oraux, cas, simulateur et cours d'entretien restent dans l'écran Pratique.
 
 **Interdictions formelles :**
 - Ne jamais présumer ou affirmer qu'un cours est « déjà commencé », « déjà avancé » ou « déjà fait », sauf les 29 éléments d'Eden Marco listés dans le catalogue.
@@ -32,7 +32,7 @@ Calendrier : 26 semaines du lundi 7 décembre 2026 au dimanche 6 juin 2027 ; la 
 4. **Docker DCA :** cours avant le 2 avril, révisions en S18 et S19, examen le **vendredi 16 avril 2027 (S19)**.
 5. **Après le contrat :** Data Science Bootcamp et cahier des charges, puis projet vitrine (agent RAG sur AWS, S23 à S26) et cours de consulting (Consulting Essentials, Presentation Skills) juste avant Wavestone.
 6. **Snowflake :** un Quickstart toutes les deux semaines (semaines paires), même calendrier des comptes d'essai.
-7. **Python et SQL :** 2 séances de 30 min chaque semaine (`W..-I1` Python, `W..-I2` SQL), qui parcourent les 49 exercices Python et les 105 exercices SQL.
+7. **Python et SQL :** 2 séances de 30 min chaque semaine (`W..-I1` Python, `W..-I2` SQL), qui parcourent les 49 exercices Python et les 105 exercices SQL. **Prépa IA (D-35) :** environ 55 min par semaine de S2 à S22 (sauf fêtes et semaines d'examen) : les 75 fiches dans l'ordre des jours, le QCM de chaque jour juste après ses fiches, et un QCM de rappel d'un jour déjà vu les semaines sans nouveau QCM.
 8. **Mode avance :** les tâches futures déjà faites comptent comme avance ; le bouton « Avancer » remonte environ 2 h de prochaines tâches par clic dans la semaine en cours, sans dépasser 15 h (ou le budget de la semaine s'il est plus élevé), en commençant avant le 2 avril par les cours à racheter. Les examens ne bougent jamais.
 
 **Auto-renommage des fichiers Audio NotebookLM :**

@@ -1,6 +1,6 @@
-# Planning hebdomadaire D-34 : préparation Wavestone (11 décembre 2026 au 6 juin 2027)
+# Planning hebdomadaire D-34 et D-35 : préparation Wavestone (11 décembre 2026 au 6 juin 2027)
 
-Version lisible de `data/planning_hebdo.json` et `data/planning_entretiens.json`, générée le 10 décembre 2026. Les durées sont des estimations : vidéo x coefficient du cours / vitesse de lecture (1,25x), plus quiz et exercices ; durées de la plateforme pour Liora.
+Version lisible de `data/planning_hebdo.json` et `data/planning_entretiens.json`, générée le 10 décembre 2026. Les durées sont des estimations : vidéo x coefficient du cours / vitesse de lecture (1,25x), plus quiz et exercices ; durées de la plateforme pour Liora ; 10 min par fiche et 1 min par question de QCM pour la Prépa IA.
 
 ## 1. Repères
 
@@ -11,9 +11,10 @@ Version lisible de `data/planning_hebdo.json` et `data/planning_entretiens.json`
 | Fin de la formation Liora | samedi 27 mars 2027 (S16) |
 | Fin du contrat Devoteam (fin d'Udemy gratuit) | vendredi 2 avril 2027 (S17) |
 | Docker Certified Associate (DCA) | vendredi 16 avril 2027 (S19) |
+| Fin du premier cycle de Prépa IA | dimanche 9 mai 2027 (S22) |
 | Arrivée chez Wavestone | lundi 7 juin 2027 |
 
-Budgets : 5 h en S1, 13 à 15 h par semaine jusqu'au 2 avril, 7 h aux fêtes (S3, S4), 35 h en semaine école Liora (S5, S6, S9, S10), 16 h après le contrat. Chaque budget comprend 2 séances de 30 min de Python et de SQL. Mis de côté : dbt (D-34) et DEA-C01 (D-27).
+Budgets : 5 h en S1, 13 à 15 h par semaine jusqu'au 2 avril, 7 h aux fêtes (S3, S4), environ 35 h en semaine école Liora (S5, S6, S9, S10), 16 h après le contrat (jusqu'à 17 h les semaines de Prépa IA). Chaque budget comprend 2 séances de 30 min de Python et de SQL et, de S2 à S22, environ 55 min de Prépa IA (fiches et QCM). Mis de côté : dbt (D-34) et DEA-C01 (D-27).
 
 Cours à racheter sur un compte Udemy personnel après le 2 avril : Data Science Bootcamp, cahier des charges, Consulting Essentials, Presentation Skills (sauf si le mode avance permet de les finir avant).
 
@@ -30,7 +31,7 @@ CLF-C02 : préparation (semaine 1/7) (démarrage le vendredi 11 décembre). Poin
 | W01-I1 | Samedi (matin, 30 min) | 30 min | Pratique Python (30 min) : py-001 (Two Sum : Indices de la somme cible) ; py-006 (Validation de parenthèses et balises imbriquées) |
 | W01-I2 | Dimanche (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-001 (Clients actifs en France) ; sql-002 (Commandes superieures a 100 EUR validees) ; sql-003 (Produits Accessoires ou Audio abordables) ; sql-004 (Clients avec email manquant ou NULL) ; sql-005 (Commandes avec statut invalide ou manquant) |
 
-### S2 : du 2026-12-14 au 2026-12-20 (13 h 51 sur 14 h)
+### S2 : du 2026-12-14 au 2026-12-20 (14 h 51 sur 14 h 51)
 
 CLF-C02 : préparation (semaine 2/7). Point d'étape : Merico CLF-C02 leçons 33 à 62 cochées ; École Liora exercices 1 à 4 cochés.
 
@@ -47,6 +48,7 @@ CLF-C02 : préparation (semaine 2/7). Point d'étape : Merico CLF-C02 leçons 33
 | W02-C9 | Dimanche (après-midi) | 20 min | Snowflake (2/2) : Quickstart « Getting Started With User-Defined SQL Functions » (UDF et UDTF) |
 | W02-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-011 (Regroupement d'anagrammes) ; py-012 (Compteur d'erreurs HTTP par code d'état (Counter)) |
 | W02-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-006 (Employes actifs a haute remuneration) ; sql-007 (Transactions suspectes ou signalees) ; sql-008 (Sessions mobiles ou tablettes) ; sql-009 (Comptes a decouvert ou suspendus) |
+| W02-I3 | Dimanche (après-midi) | 60 min | Prépa IA J1 : Fondamentaux du ML (fiches 1 à 6) |
 
 ### S3 : du 2026-12-21 au 2026-12-27 (6 h 47 sur 7 h)
 
@@ -74,7 +76,7 @@ CLF-C02 : préparation (semaine 4/7) (semaine des fêtes, 7 h). Point d'étape :
 | W04-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-017 (Aplatissement de matrice et filtrage par compréhension) ; py-018 (Compréhension de dictionnaire : Inversion clé/valeur avec gestion des doublons) |
 | W04-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-056 (Regroupement des plateformes desktop vs mobile) ; sql-058 (Ratio de remise appliquee sur les articles) ; sql-059 (Extraction annee et mois des commandes) ; sql-061 (Detection d'incoherence temporelle (fin avant debut)) |
 
-### S5 : du 2027-01-04 au 2027-01-10 (34 h 43 sur 35 h)
+### S5 : du 2027-01-04 au 2027-01-10 (35 h 43 sur 35 h 43)
 
 CLF-C02 : préparation (semaine 5/7) + semaine école Liora. Point d'étape : Merico CLF-C02 leçons 121 à 198 cochées ; Ed Donner (LLM Engineering) leçons 1 à 19 cochées ; École Liora exercices 9 à 26 cochés.
 
@@ -95,8 +97,10 @@ CLF-C02 : préparation (semaine 5/7) + semaine école Liora. Point d'étape : Me
 | W05-C13 | Dimanche (matin) | 70 min | AWS Skill Builder (CLF-C02, français) : Domain 4 Review (Facturation, tarification et support) et Exam Prep Summary |
 | W05-I1 | Mercredi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-019 (Nettoyage et normalisation de texte pour tokenisation LLM) ; py-021 (Compression Run-Length Encoding (RLE) de données) |
 | W05-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-065 (Detection des dates de commande futures) ; sql-072 (Consolidation des adresses de livraison uniques) ; sql-093 (Projection stricte des colonnes requises) ; sql-011 (Nombre de clients par pays normalise) |
+| W05-I3 | Samedi (après-midi) | 20 min | Prépa IA J1 : Fondamentaux du ML (fiches 7 à 8) |
+| W05-I4 | Samedi (après-midi) | 40 min | Prépa IA J2 : Modèles classiques (fiches 1 à 4) |
 
-### S6 : du 2027-01-11 au 2027-01-17 (34 h 02 sur 35 h)
+### S6 : du 2027-01-11 au 2027-01-17 (34 h 51 sur 35 h)
 
 CLF-C02 : préparation (semaine 6/7) + semaine école Liora. Point d'étape : Ed Donner (LLM Engineering) leçons 20 à 105 cochées ; École Liora exercices 27 à 38 cochés.
 
@@ -116,6 +120,8 @@ CLF-C02 : préparation (semaine 6/7) + semaine école Liora. Point d'étape : Ed
 | W06-C12 | Dimanche (matin) | 45 min | Quickstart Snowflake ML #2 (Beginner) : Getting Started with ML Development in Snowflake (Snowpark ML) |
 | W06-I1 | Mercredi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-022 (Vérification de palindrome ignorant la casse et la ponctuation) ; py-023 (Générateur de lots pour ingestion de données (Batch Generator)) |
 | W06-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-012 (Chiffre d'affaires total par statut de commande) ; sql-013 (Categories a prix moyen superieur a 50 EUR) ; sql-014 (Clients recurrents (au moins 2 commandes)) ; sql-015 (Masse salariale par departement actif) |
+| W06-I3 | Jeudi (fin d’après-midi, 15 min) | 19 min | Prépa IA J1 : Fondamentaux du ML (QCM de 19 questions) |
+| W06-I4 | Samedi (après-midi) | 30 min | Prépa IA J2 : Modèles classiques (fiches 5 à 7) |
 
 ### S7 : du 2027-01-18 au 2027-01-24 (11 h 56 sur 13 h)
 
@@ -132,7 +138,7 @@ EXAMEN N°1 : AWS Cloud Practitioner (vendredi 22/01). Point d'étape : Ed Donne
 | W07-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-035 (Décorateur de mesure de temps d'exécution (@timed)) ; py-045 (Détection d'anomalies par écart type (Z-Score)) |
 | W07-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-016 (Volume et montant des transactions par categorie) ; sql-017 (Comptes a haute frequence de transactions) ; sql-018 (Frequence des types d'evenements normalises) ; sql-019 (Departements a haut salaire moyen) |
 
-### S8 : du 2027-01-25 au 2027-01-31 (13 h 07 sur 14 h)
+### S8 : du 2027-01-25 au 2027-01-31 (14 h 02 sur 14 h 02)
 
 IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril) + rattrapage Liora. Point d'étape : Ed Donner (LLM Engineering) leçons 138 à 179 cochées ; École Liora exercices 39 à 39 cochés.
 
@@ -146,8 +152,10 @@ IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2
 | W08-C6 | Samedi (matin) | 60 min | Quickstart Snowflake ML #3 (Beginner) : Build an End-to-End ML Model in Snowflake (XGBoost & MLOps) |
 | W08-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-047 (Calcul de métriques de classification binaire (Confusion Matrix)) ; py-057 (Gestionnaire d'exceptions personnalisées avec code d'erreur hiérarchique) |
 | W08-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-020 (Pages les plus consultees et duree moyenne) ; sql-022 (Clients sans aucune commande (Anti-Join)) ; sql-023 (Lignes de commande avec nom et marge brute produit) ; sql-024 (Employes avec intitule de poste et nom du departement) |
+| W08-I3 | Jeudi (fin de soirée, 15 min) | 15 min | Prépa IA J2 : Modèles classiques (QCM de 15 questions) |
+| W08-I4 | Dimanche (après-midi) | 40 min | Prépa IA J3 : Évaluation et cas bancaires (fiches 1 à 4) |
 
-### S9 : du 2027-02-01 au 2027-02-07 (34 h 54 sur 35 h)
+### S9 : du 2027-02-01 au 2027-02-07 (35 h 54 sur 35 h 54)
 
 IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril) + semaine école Liora. Point d'étape : Ed Donner (LLM Engineering) leçons 180 à 210 cochées ; Eden Marco (agents, RAG agentique, MCP) leçons 4 à 119 cochées ; École Liora exercices 40 à 47 cochés.
 
@@ -166,8 +174,10 @@ IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2
 | W09-C11 | Samedi (matin) | 93 min | Eden Marco (agents, RAG agentique, MCP) : Agents de réflexion et Reflexion ; RAG agentique : Corrective, Self et Adaptive RAG (leçons 107 à 119) |
 | W09-I1 | Mercredi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-059 (Tests unitaires avec Assertions personnalisées et rapport d'erreurs) ; py-060 (Débogueur de pipeline : Isolation de la première division par zéro) |
 | W09-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-026 (Transactions bancaires avec alerte de fraude confirmee) ; sql-027 (Commandes avec client inconnu ou orphelin) ; sql-028 (Sessions et formule d'abonnement actif) ; sql-029 (Produits jamais commandes) |
+| W09-I3 | Samedi (après-midi) | 30 min | Prépa IA J3 : Évaluation et cas bancaires (fiches 5 à 7) |
+| W09-I4 | Samedi (après-midi) | 30 min | Prépa IA J4 : Deep learning et NLP (fiches 1 à 3) |
 
-### S10 : du 2027-02-08 au 2027-02-14 (34 h 47 sur 35 h)
+### S10 : du 2027-02-08 au 2027-02-14 (35 h 41 sur 35 h 41)
 
 IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril) + semaine école Liora. Point d'étape : Eden Marco (agents, RAG agentique, MCP) leçons 120 à 209 cochées ; FastAPI (Hitesh Choudhary, Piyush Garg) leçons 1 à 35 cochées ; École Liora exercices 48 à 61 cochés.
 
@@ -187,8 +197,10 @@ IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2
 | W10-C12 | Samedi (après-midi) | 45 min | Quickstart Snowflake ML #5 (Beginner) : Introduction to Snowflake Feature Store with Snowflake Notebooks |
 | W10-I1 | Mercredi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-062 (Normalisation Min-Max et Standardisation Z de vecteurs de features) ; py-002 (Fusion d'intervalles temporels chevauchants) |
 | W10-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-030 (Matrice croisee departements et postes (CROSS JOIN)) ; sql-031 (Top clients par chiffre d'affaires via CTE) ; sql-034 (Panier moyen et ecart individuel via CTE) ; sql-035 (Sessions a fort volume d'evenements via CTE) |
+| W10-I3 | Jeudi (fin d’après-midi, 15 min) | 14 min | Prépa IA J3 : Évaluation et cas bancaires (QCM de 14 questions) |
+| W10-I4 | Samedi (après-midi) | 40 min | Prépa IA J4 : Deep learning et NLP (fiches 4 à 7) |
 
-### S11 : du 2027-02-15 au 2027-02-21 (13 h 56 sur 14 h)
+### S11 : du 2027-02-15 au 2027-02-21 (14 h 47 sur 14 h 47)
 
 IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril) + rattrapage Liora. Point d'étape : FastAPI (Hitesh Choudhary, Piyush Garg) leçons 36 à 75 cochées ; Amazon Bedrock (Rahul Trisal) leçons 1 à 23 cochées ; École Liora exercices 62 à 62 cochés.
 
@@ -202,8 +214,10 @@ IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2
 | W11-C6 | Samedi (matin) | 64 min | Amazon Bedrock (Rahul Trisal) : Projet 1 : assistant Equipment SME (Lambda, API Gateway, Streamlit, CloudWatch, Guardrails, choix et évaluation des modèles) (leçons 18 à 23) |
 | W11-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-003 (Top K éléments les plus fréquents) ; py-020 (Plus longue sous-chaîne sans répétition de caractères) |
 | W11-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-039 (Numerotation des commandes par client via ROW_NUMBER()) ; sql-040 (Classement des salaires par departement via DENSE_RANK()) ; sql-049 (Historique des offres d'abonnements par utilisateur) ; sql-052 (Pivotage des statuts de commande en colonnes) |
+| W11-I3 | Jeudi (fin de soirée, 15 min) | 11 min | Prépa IA J4 : Deep learning et NLP (QCM de 11 questions) |
+| W11-I4 | Dimanche (après-midi) | 40 min | Prépa IA J6 : LLM et prompting (fiches 1 à 4) |
 
-### S12 : du 2027-02-22 au 2027-02-28 (13 h 45 sur 14 h)
+### S12 : du 2027-02-22 au 2027-02-28 (14 h 34 sur 14 h 34)
 
 IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril) + rattrapage Liora. Point d'étape : Amazon Bedrock (Rahul Trisal) leçons 24 à 75 cochées ; École Liora exercices 63 à 63 cochés.
 
@@ -217,8 +231,10 @@ IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2
 | W12-C6 | Samedi (matin) | 60 min | Quickstart Snowflake ML #8 (Intermediate) : Develop and Manage ML Models with Feature Store and Model Registry |
 | W12-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-025 (Chaînage de générateurs pour pipeline ETL (Pipe / Stream Processing)) ; py-026 (Générateur de fenêtrage temporel (Tumbling Window Generator)) |
 | W12-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-054 (Niveau de risque d'une transaction bancaire) ; sql-055 (Classification d'anciennete des collaborateurs) ; sql-057 (Statut reel d'un abonnement avec correction des dates echues) ; sql-060 (Duree de session en secondes et minutes) |
+| W12-I3 | Jeudi (fin de soirée, 15 min) | 19 min | Prépa IA J1 : Fondamentaux du ML (QCM de 19 questions, rappel) |
+| W12-I4 | Dimanche (après-midi) | 30 min | Prépa IA J6 : LLM et prompting (fiches 5 à 7) |
 
-### S13 : du 2027-03-01 au 2027-03-07 (13 h 57 sur 14 h)
+### S13 : du 2027-03-01 au 2027-03-07 (14 h 54 sur 14 h 54)
 
 IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril) + rattrapage Liora. Point d'étape : Paulo Dichone (agents en production) leçons 1 à 103 cochées ; École Liora exercices 64 à 64 cochés.
 
@@ -232,8 +248,10 @@ IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2
 | W13-C6 | Samedi (matin) | 105 min | Paulo Dichone (agents en production) : LangGraph : graphes, routage, boucles, human in the loop, checkpoints (leçons 90 à 103) |
 | W13-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-027 (Parcours paresseux de pagination API (Cursor Pagination Generator)) ; py-029 (Pattern Template Method : Pipeline ETL abstrait) |
 | W13-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-062 (Commandes passees pendant le week-end) ; sql-063 (Anciennete en annees des employes) ; sql-064 (Transactions realisees sur une plage horaire donnee) ; sql-070 (Identification des doublons homonymes par nom complet) |
+| W13-I3 | Jeudi (fin de soirée, 15 min) | 17 min | Prépa IA J6 : LLM et prompting (QCM de 17 questions) |
+| W13-I4 | Dimanche (après-midi) | 40 min | Prépa IA J7 : RAG (fiches 1 à 4) |
 
-### S14 : du 2027-03-08 au 2027-03-14 (13 h 53 sur 14 h)
+### S14 : du 2027-03-08 au 2027-03-14 (14 h 38 sur 14 h 38)
 
 IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril). Point d'étape : Paulo Dichone (agents en production) leçons 104 à 155 cochées ; Zeal Vora (Docker DCA) leçons 1 à 4 cochées ; École Liora exercices 65 à 65 cochés.
 
@@ -248,8 +266,10 @@ IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2
 | W14-C7 | Samedi (après-midi) | 60 min | Quickstart Snowflake ML #9 (Intermediate) : Orchestrate ML Pipelines with ML Jobs and Task Graphs |
 | W14-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-031 (Gestionnaire de contexte personnalisé (__enter__ et __exit__)) ; py-032 (Pattern Factory pour connecteurs de stockage (S3, GCS, Local)) |
 | W14-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-074 (Verification de l'unicite des clics par seconde) ; sql-078 (Equilibre global des ecritures financieres) ; sql-079 (Comptes dormants sans transaction recente) ; sql-080 (Verification des virements suspects a montant identique) |
+| W14-I3 | Jeudi (fin de soirée, 15 min) | 15 min | Prépa IA J2 : Modèles classiques (QCM de 15 questions, rappel) |
+| W14-I4 | Dimanche (après-midi) | 30 min | Prépa IA J7 : RAG (fiches 5 à 7) |
 
-### S15 : du 2027-03-15 au 2027-03-21 (13 h 57 sur 14 h)
+### S15 : du 2027-03-15 au 2027-03-21 (14 h 57 sur 14 h 57)
 
 IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril). Point d'étape : Zeal Vora (Docker DCA) leçons 5 à 111 cochées ; École Liora exercices 66 à 67 cochés.
 
@@ -264,8 +284,10 @@ IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2
 | W15-C7 | Samedi (après-midi) | 15 min | S'inscrire à l'examen Docker Certified Associate (DCA, 199 $) pour le vendredi 16 avril |
 | W15-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-036 (Décorateur de relance avec backoff exponentiel (@retry)) ; py-037 (Décorateur de mémoïsation avec TTL (Cache avec expiration)) |
 | W15-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-081 (Chiffre d'affaires mensuel recurrent (MRR) actif) ; sql-082 (Analyse du plan d'execution (SCAN TABLE vs SEARCH TABLE)) ; sql-083 (Scan sequentiel sur colonne non indexee) ; sql-094 (Prevention d'un produit cartesien involontaire) |
+| W15-I3 | Jeudi (fin de soirée, 15 min) | 10 min | Prépa IA J7 : RAG (QCM de 10 questions) |
+| W15-I4 | Dimanche (après-midi) | 50 min | Prépa IA J8 : Fine-tuning (fiches 1 à 5) |
 
-### S16 : du 2027-03-22 au 2027-03-28 (13 h 51 sur 14 h)
+### S16 : du 2027-03-22 au 2027-03-28 (14 h 45 sur 14 h 45)
 
 IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril). Point d'étape : Zeal Vora (Docker DCA) leçons 112 à 185 cochées ; École Liora exercices 68 à 68 cochés.
 
@@ -280,8 +302,11 @@ IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2
 | W16-C7 | Samedi (après-midi) | 45 min | Quickstart Snowflake ML #10 (Beginner) : Getting Started with ML Observability in Snowflake |
 | W16-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-041 (Aplatissement de dictionnaire JSON hiérarchique complexe (Flatten JSON)) ; py-042 (Parser de logs Apache / Nginx par expression régulière) |
 | W16-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-097 (Generation de cle de substitution (Surrogate Key) pour dim_customers) ; sql-098 (Dimension a variation lente Type 1 (SCD Type 1)) ; sql-099 (Table de faits sans fait (Factless Fact Table) de presence aux sessions) ; sql-100 (Gestion du membre par defaut (-1) pour les cles etrangeres manquantes) |
+| W16-I3 | Jeudi (fin de soirée, 15 min) | 14 min | Prépa IA J3 : Évaluation et cas bancaires (QCM de 14 questions, rappel) |
+| W16-I4 | Dimanche (après-midi) | 20 min | Prépa IA J8 : Fine-tuning (fiches 6 à 7) |
+| W16-I5 | Dimanche (après-midi) | 20 min | Prépa IA J9 : Agents et multi-agents (fiches 1 à 2) |
 
-### S17 : du 2027-03-29 au 2027-04-04 (12 h 49 sur 14 h)
+### S17 : du 2027-03-29 au 2027-04-04 (13 h 51 sur 14 h)
 
 IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril). Point d'étape : Zeal Vora (Docker DCA) leçons 186 à 212 cochées ; Catalin Stefan (n8n) leçons 1 à 64 cochées.
 
@@ -295,8 +320,10 @@ IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2
 | W17-C6 | Samedi (matin) | 87 min | Catalin Stefan (n8n) : Human in the loop (Gmail, Telegram, générique) ; Projets avancés : scraper LinkedIn, sentiment crypto, images, mèmes (leçons 53 à 64) |
 | W17-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-043 (Anonymisation et masquage des données sensibles PII (RGPD)) ; py-044 (Fusion intelligente de deux flux d'événements désordonnés) |
 | W17-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-104 (Calcul de fraicheur des donnees (Data Freshness / SLA)) ; sql-025 (Hierarchie employes et managers (Self-Join)) ; sql-032 (Marge nette par commande via CTE chainees) ; sql-033 (Taux de fraude par compte via CTE) |
+| W17-I3 | Jeudi (fin de soirée, 15 min) | 12 min | Prépa IA J8 : Fine-tuning (QCM de 12 questions) |
+| W17-I4 | Dimanche (après-midi) | 50 min | Prépa IA J9 : Agents et multi-agents (fiches 3 à 7) |
 
-### S18 : du 2027-04-05 au 2027-04-11 (15 h 57 sur 16 h)
+### S18 : du 2027-04-05 au 2027-04-11 (16 h 57 sur 16 h 57)
 
 Après le contrat : Data Science et cahier des charges (compte Udemy personnel). Point d'étape : 365 Careers (Data Science Bootcamp) leçons 1 à 113 cochées.
 
@@ -311,6 +338,8 @@ Après le contrat : Data Science et cahier des charges (compte Udemy personnel).
 | W18-C7 | Jeudi (matin) | 45 min | Quickstart Snowflake ML #11 (Intermediate) : Scale Embeddings with Snowflake Notebooks on Container Runtime |
 | W18-I1 | Mardi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-046 (Déduplication de flux avec fenêtre de rétention d'identifiants) ; py-050 (Exécution concurrente avec ThreadPoolExecutor (Map parallèle)) |
 | W18-I2 | Jeudi (fin d’après-midi, 30 min) | 30 min | Pratique SQL (30 min) : sql-036 (Ecart de salaire a la moyenne du departement via CTE) ; sql-037 (Arbre hierarchique descendant via CTE recursive) ; sql-038 (Clients multi-commandes sur plusieurs mois) ; sql-041 (Evolution salariale et augmentation via LAG()) |
+| W18-I3 | Mercredi (fin d’après-midi, 15 min) | 10 min | Prépa IA J9 : Agents et multi-agents (QCM de 10 questions) |
+| W18-I4 | Vendredi (après-midi) | 50 min | Prépa IA J10 : MLOps et industrialisation (fiches 1 à 5) |
 
 ### S19 : du 2027-04-12 au 2027-04-18 (15 h 25 sur 16 h)
 
@@ -327,7 +356,7 @@ EXAMEN N°2 : Docker Certified Associate (vendredi 16/04). Point d'étape : 365 
 | W19-I1 | Mardi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-055 (Mini-validateur de schéma de données (Mini-Pydantic)) ; py-056 (Logger contextuel avec identifiant de corrélation (Correlation ID)) |
 | W19-I2 | Jeudi (fin d’après-midi, 30 min) | 30 min | Pratique SQL (30 min) : sql-042 (Intervalle de temps entre evenements consecutifs via LEAD()) ; sql-043 (Solde cumule courant des transactions via SUM() OVER) ; sql-044 (Moyenne mobile glissante sur 3 transactions) ; sql-045 (Employe le mieux remunere de chaque departement) |
 
-### S20 : du 2027-04-19 au 2027-04-25 (15 h 56 sur 16 h)
+### S20 : du 2027-04-19 au 2027-04-25 (16 h 47 sur 16 h 47)
 
 Après le contrat : Data Science et cahier des charges (compte Udemy personnel). Point d'étape : 365 Careers (Data Science Bootcamp) leçons 176 à 327 cochées.
 
@@ -341,8 +370,11 @@ Après le contrat : Data Science et cahier des charges (compte Udemy personnel).
 | W20-C6 | Mercredi (après-midi) | 60 min | Quickstart Snowflake Devoteam : Getting Started : Data Engineering with Snowflake & Snowpark Python |
 | W20-I1 | Mardi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-061 (Similarité Cosinus vectorielle pour RAG et Embeddings) ; py-064 (Fonction d'activation Softmax avec stabilisation numérique) |
 | W20-I2 | Jeudi (fin d’après-midi, 30 min) | 30 min | Pratique SQL (30 min) : sql-046 (Premiere et derniere transaction d'un compte) ; sql-047 (Detection de double-clics rapproches via LAG()) ; sql-048 (Part en pourcentage du CA par produit) ; sql-050 (Quartiles de remuneration de l'entreprise via NTILE(4)) |
+| W20-I3 | Mercredi (fin d’après-midi, 15 min) | 11 min | Prépa IA J4 : Deep learning et NLP (QCM de 11 questions, rappel) |
+| W20-I4 | Vendredi (après-midi) | 20 min | Prépa IA J10 : MLOps et industrialisation (fiches 6 à 7) |
+| W20-I5 | Vendredi (après-midi) | 20 min | Prépa IA J11 : Sécurité, coût, équité (fiches 1 à 2) |
 
-### S21 : du 2027-04-26 au 2027-05-02 (15 h 59 sur 16 h)
+### S21 : du 2027-04-26 au 2027-05-02 (17 h 06 sur 17 h 06)
 
 Après le contrat : Data Science et cahier des charges (compte Udemy personnel). Point d'étape : 365 Careers (Data Science Bootcamp) leçons 328 à 505 cochées.
 
@@ -357,8 +389,10 @@ Après le contrat : Data Science et cahier des charges (compte Udemy personnel).
 | W21-C7 | Samedi 1er mai | 15 min | Activer l'essai Snowflake Cortex Code 30 jours (40 $ CoCo + 360 $ de compute), relais de l'essai 120 jours de Fred |
 | W21-I1 | Mardi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-065 (Recherche des K plus proches voisins (KNN / Top-K Nearest Neighbors)) ; py-066 (Simulation d'endpoint FastAPI avec validation de payload Pydantic) |
 | W21-I2 | Jeudi (fin d’après-midi, 30 min) | 30 min | Pratique SQL (30 min) : sql-066 (Delai en jours entre deux promotions salariales) ; sql-067 (Dedoublonnage des clients par email (garder le plus ancien)) ; sql-068 (Elimination des doublons de flux Kafka exacts) ; sql-069 (Detection des debits bancaires repetes a l'identique) |
+| W21-I3 | Mercredi (fin d’après-midi, 15 min) | 17 min | Prépa IA J10 : MLOps et industrialisation (QCM de 17 questions) |
+| W21-I4 | Vendredi (après-midi) | 50 min | Prépa IA J11 : Sécurité, coût, équité (fiches 3 à 7) |
 
-### S22 : du 2027-05-03 au 2027-05-09 (15 h 56 sur 16 h)
+### S22 : du 2027-05-03 au 2027-05-09 (16 h 57 sur 16 h 57)
 
 Après le contrat : Data Science et cahier des charges (compte Udemy personnel). Point d'étape : 365 Careers (Data Science Bootcamp) leçons 506 à 524 cochées ; Yohan Pagnoux (cahier des charges) leçons 1 à 11 cochées ; Consulting Essentials (John Burress) leçons 1 à 48 cochées.
 
@@ -376,6 +410,9 @@ Après le contrat : Data Science et cahier des charges (compte Udemy personnel).
 | W22-C10 | Vendredi (après-midi) | 60 min | Quickstart Snowflake GenAI (Devoteam) : From Zero to Agents : Building End-to-End Data Pipelines for an AI Agent |
 | W22-I1 | Mardi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-068 (Simulateur d'Appels API avec Mock offline et gestion de quotas) ; py-069 (Découpage sémantique de texte en Chunks avec chevauchement (RAG Chunking)) |
 | W22-I2 | Jeudi (fin d’après-midi, 30 min) | 30 min | Pratique SQL (30 min) : sql-071 (Dernier etat connu d'un abonnement utilisateur (Snapshot)) ; sql-073 (Purge des doublons avec preservation de l'enregistrement le plus complet) ; sql-075 (Historique Slowly Changing Dimension (SCD Type 2)) ; sql-076 (Detection des chevauchements d'abonnements) |
+| W22-I3 | Mercredi (fin d’après-midi, 15 min) | 16 min | Prépa IA J11 : Sécurité, coût, équité (QCM de 16 questions) |
+| W22-I4 | Vendredi (après-midi) | 40 min | Prépa IA J12 : Conception de systèmes (fiches 1 à 4) |
+| W22-I5 | Mercredi (fin d’après-midi, 15 min) | 5 min | Prépa IA J12 : Conception de systèmes (QCM de 5 questions) |
 
 ### S23 : du 2027-05-10 au 2027-05-16 (15 h 59 sur 16 h)
 
