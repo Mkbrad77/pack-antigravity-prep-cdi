@@ -10,7 +10,13 @@ export type CourseKey =
   | 'n8n'
   | 'cahier'
   | 'datascience'
-  | 'liora';
+  | 'liora'
+  | 'eden'
+  | 'paulo'
+  | 'fastapi'
+  | 'bedrock'
+  | 'consulting'
+  | 'presentation';
 export type TaskPriority = 'core' | 'bonus';
 export type TaskStatus = 'todo' | 'in_progress' | 'done' | 'postponed' | 'skipped' | 'compressed';
 export type TaskCategory = 'certification' | 'interview';
@@ -226,6 +232,14 @@ export interface RawInterviewTask {
   plan_ref?: string;
   /** Séance de la Prépa IA (D-28). */
   prepa_ia?: PrepaIaTaskRef;
+  /** Séance de pratique Python ou SQL (D-34) : exercices de l'appli à résoudre. */
+  practice?: PracticeTaskRef;
+}
+
+/** Séance de pratique (D-34) : exercices Python ou SQL de l'onglet Pratique. */
+export interface PracticeTaskRef {
+  kind: 'python' | 'sql';
+  exercise_ids: string[];
 }
 
 /** Partie de la Prépa IA ouverte par une séance du planning entretiens (D-28). */
@@ -320,6 +334,8 @@ export interface UnifiedTask {
   /** Entretiens (D-28) : plan d'exercices d'origine et séance Prépa IA. */
   plan_ref?: string;
   prepa_ia?: PrepaIaTaskRef;
+  /** Séance de pratique Python ou SQL (D-34). */
+  practice?: PracticeTaskRef;
 }
 
 export interface TaskStateRow {
@@ -337,7 +353,7 @@ export interface TaskStateRow {
 export interface TaskHistoryEntry {
   id: number;
   task_id: string;
-  action: 'complete' | 'reopen' | 'postpone' | 'compress' | 'skip' | 'edit_duration' | 'restore' | 'promote';
+  action: 'complete' | 'reopen' | 'postpone' | 'compress' | 'skip' | 'edit_duration' | 'restore' | 'promote' | 'advance';
   from_week: number;
   to_week: number;
   old_duration_min: number;

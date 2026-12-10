@@ -1,130 +1,63 @@
 {
   "meta": {
-    "generated": "2026-12-07",
-    "source": "docs/05_planning_entretiens_et_replanification.md",
-    "total_budget_min": 2698,
+    "generated": "2026-12-10",
+    "source": "D-34 : exercices de content/entretiens (python_exercises.json, sql_exercises.json), du plus simple au plus avancé",
+    "total_budget_min": 1560,
     "weeks_count": 26,
-    "note": "Planning entretiens D-29 : 2 h par semaine jusqu'en S22, Prépa IA mêlée au SQL, au Python et au dbt / Snowflake ; S23 à S26 renforcées (Data Engineering, entretien blanc complet en S25, points faibles en S26) ; flashcards 5 min par jour sur le téléphone. Pas de séance aux fêtes (S3, S4) ni les semaines d'examen CLF (S7) et dbt (S12)."
+    "note": "Planning « Python et SQL » D-34 : Auren est embauché chez Wavestone, la préparation aux entretiens sort du planning. Il reste 2 séances de 30 min par semaine (Python puis SQL) qui parcourent les 49 exercices Python et les 105 exercices SQL de l'appli, du niveau débutant au niveau avancé. La Prépa IA et le simulateur restent disponibles dans Pratique, hors planning."
   },
   "weeks": [
     {
       "week": 1,
       "start": "2026-12-07",
       "end": "2026-12-13",
-      "interview_budget_min": 120,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W01-I1",
-          "chapter": "J1",
-          "module": "Prépa IA",
-          "title": "Prépa IA J1 : Fondamentaux du ML (fiches 1 à 5)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 1 à 5",
-          "objective": "Biais, variance, validation, fuites de données",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-001 (Two Sum : Indices de la somme cible) ; py-006 (Validation de parenthèses et balises imbriquées)",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (débutant)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 50,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
+          "deliverable": "Les exercices passent les tests automatiques",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 1,
-            "mode": "fiches",
-            "fiches": [
-              "f1_0",
-              "f1_1",
-              "f1_2",
-              "f1_3",
-              "f1_4"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Lundi (soir, 50 min)"
+          "recommended_day": "Samedi (matin, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-001",
+              "py-006"
+            ]
+          }
         },
         {
           "id": "W01-I2",
-          "chapter": "1.1-1.3",
-          "module": "Module 1 : Python pour la Data et l'IA",
-          "title": "Structures de données Python (List, Dict, Set, Tuple), mutabilité, hashabilité et compréhensions",
-          "resource": "Programme Entretiens (Module 1 : Python)",
-          "lectures": "Chapitres 1.1 à 1.3",
-          "objective": "Maîtriser les structures internes Python, la complexité d'accès O(1) des dicts/sets et les compréhensions.",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-001 (Clients actifs en France) ; sql-002 (Commandes superieures a 100 EUR validees) ; sql-003 (Produits Accessoires ou Audio abordables) ; sql-004 (Clients avec email manquant ou NULL) ; sql-005 (Commandes avec statut invalide ou manquant)",
+          "resource": "Pratique > SQL",
+          "lectures": "5 exercices (débutant)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 20,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "3 exercices Python structures de données résolus",
-          "topic_ids": [
-            "glue"
-          ],
-          "plan_ref": "W01-I1",
-          "recommended_day": "Mercredi (soir, 20 min)"
-        },
-        {
-          "id": "W01-I3",
-          "chapter": "1.4-1.6",
-          "title": "Manipulation de chaînes, tri personnalisé (sorted, key), recherche binaire (bisect) et complexité Big O",
-          "module": "Module 1 : Python pour la Data et l'IA",
-          "resource": "Programme Entretiens (Module 1 : Python)",
-          "lectures": "Chapitres 1.4 à 1.6",
-          "objective": "Analyser la complexité temps/espace (Big O) et résoudre des problèmes de tri et recherche.",
-          "video_min": 0,
-          "est_min": 20,
-          "priority": "core",
-          "deliverable": "3 exercices Python tri et complexité résolus",
-          "topic_ids": [
-            "glue"
-          ],
-          "plan_ref": "W01-I2",
-          "recommended_day": "Samedi (matin, 20 min)"
-        },
-        {
-          "id": "W01-I4",
-          "chapter": "J1",
-          "module": "Prépa IA",
-          "title": "Prépa IA J1 : Fondamentaux du ML (fiches 6 à 7)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 6 à 7",
-          "objective": "Biais, variance, validation, fuites de données",
-          "video_min": 0,
-          "est_min": 20,
-          "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 1,
-            "mode": "fiches",
-            "fiches": [
-              "f1_5",
-              "f1_6"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Dimanche (matin, 20 min)"
-        },
-        {
-          "id": "W01-I5",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
+          "recommended_day": "Dimanche (matin, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-001",
+              "sql-002",
+              "sql-003",
+              "sql-004",
+              "sql-005"
+            ]
           }
         }
       ]
@@ -133,129 +66,52 @@
       "week": 2,
       "start": "2026-12-14",
       "end": "2026-12-20",
-      "interview_budget_min": 118,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W02-I1",
-          "chapter": "J1",
-          "module": "Prépa IA",
-          "title": "Prépa IA J1 : Fondamentaux du ML (fiche 8, QCM de 19 questions, 1 oral)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiche 8, QCM de 19 questions, 1 oral",
-          "objective": "Biais, variance, validation, fuites de données",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-011 (Regroupement d'anagrammes) ; py-012 (Compteur d'erreurs HTTP par code d'état (Counter))",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (débutant)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 35,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute ; qcm fait, erreurs relues ; oraux enregistrés et auto-évalués",
+          "deliverable": "Les exercices passent les tests automatiques",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 1,
-            "mode": "fiches",
-            "fiches": [
-              "f1_7"
-            ],
-            "qcm": true,
-            "oral": [
-              "o1_0"
-            ],
-            "cases": []
-          },
-          "recommended_day": "Lundi (soir, 35 min)"
+          "recommended_day": "Mercredi (soir, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-011",
+              "py-012"
+            ]
+          }
         },
         {
           "id": "W02-I2",
-          "chapter": "J1",
-          "module": "Prépa IA",
-          "title": "Prépa IA J1 : Fondamentaux du ML (3 oraux, 1 cas pratique)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "3 oraux, 1 cas pratique",
-          "objective": "Biais, variance, validation, fuites de données",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-006 (Employes actifs a haute remuneration) ; sql-007 (Transactions suspectes ou signalees) ; sql-008 (Sessions mobiles ou tablettes) ; sql-009 (Comptes a decouvert ou suspendus)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (débutant)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 33,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Oraux enregistrés et auto-évalués ; cas pratiques résolus étape par étape",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 1,
-            "mode": "oral",
-            "fiches": [],
-            "qcm": false,
-            "oral": [
-              "o1_1",
-              "o1_2",
-              "o1_3"
-            ],
-            "cases": [
-              "k1_0"
+          "recommended_day": "Samedi (matin, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-006",
+              "sql-007",
+              "sql-008",
+              "sql-009"
             ]
-          },
-          "recommended_day": "Mercredi (soir, 33 min)"
-        },
-        {
-          "id": "W02-I3",
-          "chapter": "1.7-1.12",
-          "module": "Module 1 : Python pour la Data et l'IA",
-          "title": "Fonctions avancées (*args, **kwargs), Decorators et Context Managers (with)",
-          "resource": "Programme Entretiens (Module 1 : Python)",
-          "lectures": "Chapitres 1.7 à 1.12",
-          "objective": "Écrire des décorateurs propres (functools.wraps) et des gestionnaires de contexte pour les connexions data.",
-          "video_min": 0,
-          "est_min": 20,
-          "priority": "core",
-          "deliverable": "2 exercices Python décorateurs et context managers résolus",
-          "topic_ids": [
-            "glue"
-          ],
-          "plan_ref": "W01-I3",
-          "recommended_day": "Samedi (matin, 20 min)"
-        },
-        {
-          "id": "W02-I4",
-          "chapter": "J2",
-          "module": "Prépa IA",
-          "title": "Prépa IA J2 : Modèles classiques (fiches 1 à 2)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 1 à 2",
-          "objective": "Linéaire, logistique, arbres, ensembles, clustering",
-          "video_min": 0,
-          "est_min": 20,
-          "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
-          "topic_ids": [],
-          "prepa_ia": {
-            "day": 2,
-            "mode": "fiches",
-            "fiches": [
-              "f2_0",
-              "f2_1"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Dimanche (matin, 20 min)"
-        },
-        {
-          "id": "W02-I5",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
           }
         }
       ]
@@ -264,134 +120,160 @@
       "week": 3,
       "start": "2026-12-21",
       "end": "2026-12-27",
-      "interview_budget_min": 0,
-      "tasks": []
+      "interview_budget_min": 60,
+      "tasks": [
+        {
+          "id": "W03-I1",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-013 (Modélisation d'enregistrement immuable (namedtuple vs dataclass)) ; py-016 (Union et intersection d'ensembles de clés clients)",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (débutant)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
+          "video_min": 0,
+          "est_min": 30,
+          "priority": "core",
+          "deliverable": "Les exercices passent les tests automatiques",
+          "topic_ids": [],
+          "recommended_day": "Mercredi (soir, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-013",
+              "py-016"
+            ]
+          }
+        },
+        {
+          "id": "W03-I2",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-010 (Evenements de parcours de commande) ; sql-021 (Detail des commandes avec identite client (INNER JOIN)) ; sql-051 (Segmentation des clients selon volume d'achat) ; sql-053 (Normalisation geographique des pays)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (débutant)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
+          "video_min": 0,
+          "est_min": 30,
+          "priority": "core",
+          "deliverable": "Les requêtes donnent le résultat attendu",
+          "topic_ids": [],
+          "recommended_day": "Samedi (matin, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-010",
+              "sql-021",
+              "sql-051",
+              "sql-053"
+            ]
+          }
+        }
+      ]
     },
     {
       "week": 4,
       "start": "2026-12-28",
       "end": "2027-01-03",
-      "interview_budget_min": 0,
-      "tasks": []
+      "interview_budget_min": 60,
+      "tasks": [
+        {
+          "id": "W04-I1",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-017 (Aplatissement de matrice et filtrage par compréhension) ; py-018 (Compréhension de dictionnaire : Inversion clé/valeur avec gestion des doublons)",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (débutant)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
+          "video_min": 0,
+          "est_min": 30,
+          "priority": "core",
+          "deliverable": "Les exercices passent les tests automatiques",
+          "topic_ids": [],
+          "recommended_day": "Mercredi (soir, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-017",
+              "py-018"
+            ]
+          }
+        },
+        {
+          "id": "W04-I2",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-056 (Regroupement des plateformes desktop vs mobile) ; sql-058 (Ratio de remise appliquee sur les articles) ; sql-059 (Extraction annee et mois des commandes) ; sql-061 (Detection d'incoherence temporelle (fin avant debut))",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (débutant)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
+          "video_min": 0,
+          "est_min": 30,
+          "priority": "core",
+          "deliverable": "Les requêtes donnent le résultat attendu",
+          "topic_ids": [],
+          "recommended_day": "Samedi (matin, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-056",
+              "sql-058",
+              "sql-059",
+              "sql-061"
+            ]
+          }
+        }
+      ]
     },
     {
       "week": 5,
       "start": "2027-01-04",
       "end": "2027-01-10",
-      "interview_budget_min": 120,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W05-I1",
-          "chapter": "J2",
-          "module": "Prépa IA",
-          "title": "Prépa IA J2 : Modèles classiques (fiches 3 à 5)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 3 à 5",
-          "objective": "Linéaire, logistique, arbres, ensembles, clustering",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-019 (Nettoyage et normalisation de texte pour tokenisation LLM) ; py-021 (Compression Run-Length Encoding (RLE) de données)",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (débutant)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
           "est_min": 30,
           "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
+          "deliverable": "Les exercices passent les tests automatiques",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 2,
-            "mode": "fiches",
-            "fiches": [
-              "f2_2",
-              "f2_3",
-              "f2_4"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Lundi (soir, 30 min)"
+          "recommended_day": "Mercredi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-019",
+              "py-021"
+            ]
+          }
         },
         {
           "id": "W05-I2",
-          "chapter": "2.1-2.3",
-          "module": "Module 2 : SQL avancé et optimisation",
-          "title": "Agrégations (GROUP BY, HAVING) et pièges des jointures (INNER, LEFT, FULL JOIN, gestion des NULL)",
-          "resource": "Programme Entretiens (Module 2 : SQL)",
-          "lectures": "Chapitres 2.1 à 2.3",
-          "objective": "Éviter les duplications de lignes sur les jointures 1-N et les filtrages implicites sur LEFT JOIN.",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-065 (Detection des dates de commande futures) ; sql-072 (Consolidation des adresses de livraison uniques) ; sql-093 (Projection stricte des colonnes requises) ; sql-011 (Nombre de clients par pays normalise)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (débutant, intermédiaire)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
           "est_min": 30,
           "priority": "core",
-          "deliverable": "3 exercices SQL jointures et agrégations résolus",
-          "topic_ids": [
-            "athena",
-            "redshift"
-          ],
-          "plan_ref": "W02-I1",
-          "recommended_day": "Mercredi (soir, 30 min)"
-        },
-        {
-          "id": "W05-I3",
-          "chapter": "2.4-2.5",
-          "module": "Module 2 : SQL avancé et optimisation",
-          "title": "Opérateurs ensemblistes (UNION vs UNION ALL, INTERSECT, EXCEPT) et sous-requêtes corrélées vs EXISTS",
-          "resource": "Programme Entretiens (Module 2 : SQL)",
-          "lectures": "Chapitres 2.4 et 2.5",
-          "objective": "Choisir entre sous-requête corrélée, EXISTS et jointure selon la volumétrie des tables.",
-          "video_min": 0,
-          "est_min": 30,
-          "priority": "core",
-          "deliverable": "3 exercices SQL sous-requêtes et opérateurs ensemblistes résolus",
-          "topic_ids": [
-            "athena",
-            "redshift"
-          ],
-          "plan_ref": "W02-I2",
-          "recommended_day": "Samedi (matin, 30 min)"
-        },
-        {
-          "id": "W05-I4",
-          "chapter": "J2",
-          "module": "Prépa IA",
-          "title": "Prépa IA J2 : Modèles classiques (fiches 6 à 7)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 6 à 7",
-          "objective": "Linéaire, logistique, arbres, ensembles, clustering",
-          "video_min": 0,
-          "est_min": 20,
-          "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 2,
-            "mode": "fiches",
-            "fiches": [
-              "f2_5",
-              "f2_6"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Dimanche (matin, 20 min)"
-        },
-        {
-          "id": "W05-I5",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
+          "recommended_day": "Samedi (matin, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-065",
+              "sql-072",
+              "sql-093",
+              "sql-011"
+            ]
           }
         }
       ]
@@ -400,89 +282,52 @@
       "week": 6,
       "start": "2027-01-11",
       "end": "2027-01-17",
-      "interview_budget_min": 120,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W06-I1",
-          "chapter": "J2",
-          "module": "Prépa IA",
-          "title": "Prépa IA J2 : Modèles classiques (QCM de 15 questions, 5 oraux, 1 cas pratique)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "QCM de 15 questions, 5 oraux, 1 cas pratique",
-          "objective": "Linéaire, logistique, arbres, ensembles, clustering",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-022 (Vérification de palindrome ignorant la casse et la ponctuation) ; py-023 (Générateur de lots pour ingestion de données (Batch Generator))",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (débutant)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 60,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Qcm fait, erreurs relues ; oraux enregistrés et auto-évalués ; cas pratiques résolus étape par étape",
+          "deliverable": "Les exercices passent les tests automatiques",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 2,
-            "mode": "qcm",
-            "fiches": [],
-            "qcm": true,
-            "oral": [
-              "o2_0",
-              "o2_1",
-              "o2_2",
-              "o2_3",
-              "o2_4"
-            ],
-            "cases": [
-              "k2_0"
+          "recommended_day": "Mercredi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-022",
+              "py-023"
             ]
-          },
-          "recommended_day": "Mercredi (soir, 60 min)"
+          }
         },
         {
           "id": "W06-I2",
-          "chapter": "J3",
-          "module": "Prépa IA",
-          "title": "Prépa IA J3 : Évaluation et cas bancaires (fiches 1 à 5)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 1 à 5",
-          "objective": "Métriques, déséquilibre, séries temporelles, fraude, churn",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-012 (Chiffre d'affaires total par statut de commande) ; sql-013 (Categories a prix moyen superieur a 50 EUR) ; sql-014 (Clients recurrents (au moins 2 commandes)) ; sql-015 (Masse salariale par departement actif)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (intermédiaire)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 50,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 3,
-            "mode": "fiches",
-            "fiches": [
-              "f3_0",
-              "f3_1",
-              "f3_2",
-              "f3_3",
-              "f3_4"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Samedi (matin, 50 min)"
-        },
-        {
-          "id": "W06-I3",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
+          "recommended_day": "Samedi (matin, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-012",
+              "sql-013",
+              "sql-014",
+              "sql-015"
+            ]
           }
         }
       ]
@@ -491,104 +336,106 @@
       "week": 7,
       "start": "2027-01-18",
       "end": "2027-01-24",
-      "interview_budget_min": 0,
-      "tasks": []
+      "interview_budget_min": 60,
+      "tasks": [
+        {
+          "id": "W07-I1",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-035 (Décorateur de mesure de temps d'exécution (@timed)) ; py-045 (Détection d'anomalies par écart type (Z-Score))",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (débutant)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
+          "video_min": 0,
+          "est_min": 30,
+          "priority": "core",
+          "deliverable": "Les exercices passent les tests automatiques",
+          "topic_ids": [],
+          "recommended_day": "Mercredi (soir, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-035",
+              "py-045"
+            ]
+          }
+        },
+        {
+          "id": "W07-I2",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-016 (Volume et montant des transactions par categorie) ; sql-017 (Comptes a haute frequence de transactions) ; sql-018 (Frequence des types d'evenements normalises) ; sql-019 (Departements a haut salaire moyen)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (intermédiaire)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
+          "video_min": 0,
+          "est_min": 30,
+          "priority": "core",
+          "deliverable": "Les requêtes donnent le résultat attendu",
+          "topic_ids": [],
+          "recommended_day": "Samedi (matin, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-016",
+              "sql-017",
+              "sql-018",
+              "sql-019"
+            ]
+          }
+        }
+      ]
     },
     {
       "week": 8,
       "start": "2027-01-25",
       "end": "2027-01-31",
-      "interview_budget_min": 116,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W08-I1",
-          "chapter": "2.16-2.17",
-          "module": "Module 2 : SQL avancé et optimisation",
-          "title": "Transactions ACID, niveaux d'isolation et fonctionnement des Index (B-Tree, index composites)",
-          "resource": "Programme Entretiens (Module 2 : SQL)",
-          "lectures": "Chapitres 2.16 et 2.17",
-          "objective": "Comprendre les lectures fantômes (isolation) et l'impact des index B-Tree vs moteurs colonnaires OLAP.",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-047 (Calcul de métriques de classification binaire (Confusion Matrix)) ; py-057 (Gestionnaire d'exceptions personnalisées avec code d'erreur hiérarchique)",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (débutant)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
           "est_min": 30,
           "priority": "core",
-          "deliverable": "2 exercices d'optimisation et quiz index/ACID validés",
-          "topic_ids": [
-            "rds_aurora",
-            "redshift"
-          ],
-          "plan_ref": "W05-I1",
-          "recommended_day": "Mercredi (soir, 30 min)"
+          "deliverable": "Les exercices passent les tests automatiques",
+          "topic_ids": [],
+          "recommended_day": "Mercredi (soir, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-047",
+              "py-057"
+            ]
+          }
         },
         {
           "id": "W08-I2",
-          "chapter": "2.6",
-          "module": "Module 2 : SQL avancé et optimisation",
-          "title": "CTE simples et chaînées (lisibilité vs matérialisation)",
-          "resource": "Programme Entretiens (Module 2 : SQL)",
-          "lectures": "Chapitre 2.6",
-          "objective": "Structurer des requêtes analytiques modulaires et comprendre l'optimiseur sur les CTE.",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-020 (Pages les plus consultees et duree moyenne) ; sql-022 (Clients sans aucune commande (Anti-Join)) ; sql-023 (Lignes de commande avec nom et marge brute produit) ; sql-024 (Employes avec intitule de poste et nom du departement)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (intermédiaire)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
           "est_min": 30,
           "priority": "core",
-          "deliverable": "2 exercices SQL résolus",
-          "topic_ids": [
-            "athena",
-            "redshift",
-            "dbt_models"
-          ],
-          "plan_ref": "W06-I1",
-          "recommended_day": "Samedi (matin, 30 min)"
-        },
-        {
-          "id": "W08-I3",
-          "chapter": "J3",
-          "module": "Prépa IA",
-          "title": "Prépa IA J3 : Évaluation et cas bancaires (fiches 6 à 7, QCM de 14 questions, 2 oraux)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 6 à 7, QCM de 14 questions, 2 oraux",
-          "objective": "Métriques, déséquilibre, séries temporelles, fraude, churn",
-          "video_min": 0,
-          "est_min": 46,
-          "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute ; qcm fait, erreurs relues ; oraux enregistrés et auto-évalués",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 3,
-            "mode": "fiches",
-            "fiches": [
-              "f3_5",
-              "f3_6"
-            ],
-            "qcm": true,
-            "oral": [
-              "o3_0",
-              "o3_1"
-            ],
-            "cases": []
-          },
-          "recommended_day": "Dimanche (matin, 46 min)"
-        },
-        {
-          "id": "W08-I4",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
+          "recommended_day": "Samedi (matin, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-020",
+              "sql-022",
+              "sql-023",
+              "sql-024"
+            ]
           }
         }
       ]
@@ -597,121 +444,52 @@
       "week": 9,
       "start": "2027-02-01",
       "end": "2027-02-07",
-      "interview_budget_min": 117,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W09-I1",
-          "chapter": "J3",
-          "module": "Prépa IA",
-          "title": "Prépa IA J3 : Évaluation et cas bancaires (2 oraux, 1 cas pratique)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "2 oraux, 1 cas pratique",
-          "objective": "Métriques, déséquilibre, séries temporelles, fraude, churn",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-059 (Tests unitaires avec Assertions personnalisées et rapport d'erreurs) ; py-060 (Débogueur de pipeline : Isolation de la première division par zéro)",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (débutant)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 27,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Oraux enregistrés et auto-évalués ; cas pratiques résolus étape par étape",
+          "deliverable": "Les exercices passent les tests automatiques",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 3,
-            "mode": "oral",
-            "fiches": [],
-            "qcm": false,
-            "oral": [
-              "o3_2",
-              "o3_3"
-            ],
-            "cases": [
-              "k3_0"
+          "recommended_day": "Mercredi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-059",
+              "py-060"
             ]
-          },
-          "recommended_day": "Lundi (soir, 27 min)"
+          }
         },
         {
           "id": "W09-I2",
-          "chapter": "2.7",
-          "module": "Module 2 : SQL avancé et optimisation",
-          "title": "Fonctions de fenêtrage : anatomie (OVER, PARTITION BY, ORDER BY, frame clauses)",
-          "resource": "Programme Entretiens (Module 2 : SQL)",
-          "lectures": "Chapitre 2.7",
-          "objective": "Maîtriser ROWS vs RANGE et les fenêtres glissantes sans erreur de syntaxe.",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-026 (Transactions bancaires avec alerte de fraude confirmee) ; sql-027 (Commandes avec client inconnu ou orphelin) ; sql-028 (Sessions et formule d'abonnement actif) ; sql-029 (Produits jamais commandes)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (intermédiaire)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 35,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "3 requêtes analytiques commentées",
-          "topic_ids": [
-            "athena",
-            "redshift"
-          ],
-          "plan_ref": "W06-I2",
-          "recommended_day": "Mercredi (soir, 35 min)"
-        },
-        {
-          "id": "W09-I3",
-          "chapter": "2.8",
-          "module": "Module 2 : SQL avancé et optimisation",
-          "title": "ROW_NUMBER et le patron de déduplication (le classique absolu d'entretien)",
-          "resource": "Programme Entretiens (Module 2 : SQL)",
-          "lectures": "Chapitre 2.8",
-          "objective": "Écrire en moins de 5 minutes une déduplication idempotente avec gestion des ex-aequo (QUALIFY / CTE).",
-          "video_min": 0,
-          "est_min": 35,
-          "priority": "core",
-          "deliverable": "Script SQL de déduplication idempotent",
-          "topic_ids": [
-            "athena",
-            "redshift",
-            "dbt_models"
-          ],
-          "plan_ref": "W06-I3",
-          "recommended_day": "Samedi (matin, 35 min)"
-        },
-        {
-          "id": "W09-I4",
-          "chapter": "J4",
-          "module": "Prépa IA",
-          "title": "Prépa IA J4 : Deep learning et NLP (fiche 1)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiche 1",
-          "objective": "Rétropropagation, LSTM, attention, BERT, GPT",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 4,
-            "mode": "fiches",
-            "fiches": [
-              "f4_0"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Dimanche (matin, 10 min)"
-        },
-        {
-          "id": "W09-I5",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
+          "recommended_day": "Samedi (matin, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-026",
+              "sql-027",
+              "sql-028",
+              "sql-029"
+            ]
           }
         }
       ]
@@ -720,121 +498,52 @@
       "week": 10,
       "start": "2027-02-08",
       "end": "2027-02-14",
-      "interview_budget_min": 120,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W10-I1",
-          "chapter": "J4",
-          "module": "Prépa IA",
-          "title": "Prépa IA J4 : Deep learning et NLP (fiches 2 à 5)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 2 à 5",
-          "objective": "Rétropropagation, LSTM, attention, BERT, GPT",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-062 (Normalisation Min-Max et Standardisation Z de vecteurs de features) ; py-002 (Fusion d'intervalles temporels chevauchants)",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (débutant, intermédiaire)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 40,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
+          "deliverable": "Les exercices passent les tests automatiques",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 4,
-            "mode": "fiches",
-            "fiches": [
-              "f4_1",
-              "f4_2",
-              "f4_3",
-              "f4_4"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Lundi (soir, 40 min)"
+          "recommended_day": "Mercredi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-062",
+              "py-002"
+            ]
+          }
         },
         {
           "id": "W10-I2",
-          "chapter": "2.9",
-          "module": "Module 2 : SQL avancé et optimisation",
-          "title": "RANK, DENSE_RANK, NTILE : top-N par groupe et centiles",
-          "resource": "Programme Entretiens (Module 2 : SQL)",
-          "lectures": "Chapitre 2.9",
-          "objective": "Distinguer ROW_NUMBER, RANK et DENSE_RANK sur des cas avec doublons.",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-030 (Matrice croisee departements et postes (CROSS JOIN)) ; sql-031 (Top clients par chiffre d'affaires via CTE) ; sql-034 (Panier moyen et ecart individuel via CTE) ; sql-035 (Sessions a fort volume d'evenements via CTE)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (intermédiaire)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 25,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "2 exercices top-N par catégorie",
-          "topic_ids": [
-            "athena",
-            "redshift"
-          ],
-          "plan_ref": "W08-I1",
-          "recommended_day": "Mercredi (soir, 25 min)"
-        },
-        {
-          "id": "W10-I3",
-          "chapter": "2.11",
-          "module": "Module 2 : SQL avancé et optimisation",
-          "title": "LAG et LEAD : comparaison ligne à ligne, calcul de rétention et de churn",
-          "resource": "Programme Entretiens (Module 2 : SQL)",
-          "lectures": "Chapitre 2.11",
-          "objective": "Calculer les écarts temporels entre événements et le taux de rétention mensuel.",
-          "video_min": 0,
-          "est_min": 25,
-          "priority": "core",
-          "deliverable": "Requête d'analyse de cohortes / churn",
-          "topic_ids": [
-            "athena",
-            "redshift"
-          ],
-          "plan_ref": "W08-I2",
-          "recommended_day": "Samedi (matin, 25 min)"
-        },
-        {
-          "id": "W10-I4",
-          "chapter": "J4",
-          "module": "Prépa IA",
-          "title": "Prépa IA J4 : Deep learning et NLP (fiches 6 à 7)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 6 à 7",
-          "objective": "Rétropropagation, LSTM, attention, BERT, GPT",
-          "video_min": 0,
-          "est_min": 20,
-          "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 4,
-            "mode": "fiches",
-            "fiches": [
-              "f4_5",
-              "f4_6"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Dimanche (matin, 20 min)"
-        },
-        {
-          "id": "W10-I5",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
+          "recommended_day": "Samedi (matin, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-030",
+              "sql-031",
+              "sql-034",
+              "sql-035"
+            ]
           }
         }
       ]
@@ -843,98 +552,52 @@
       "week": 11,
       "start": "2027-02-15",
       "end": "2027-02-21",
-      "interview_budget_min": 110,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W11-I1",
-          "chapter": "J4",
-          "module": "Prépa IA",
-          "title": "Prépa IA J4 : Deep learning et NLP (QCM de 11 questions, 4 oraux, 1 cas pratique)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "QCM de 11 questions, 4 oraux, 1 cas pratique",
-          "objective": "Rétropropagation, LSTM, attention, BERT, GPT",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-003 (Top K éléments les plus fréquents) ; py-020 (Plus longue sous-chaîne sans répétition de caractères)",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (intermédiaire)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 50,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Qcm fait, erreurs relues ; oraux enregistrés et auto-évalués ; cas pratiques résolus étape par étape",
+          "deliverable": "Les exercices passent les tests automatiques",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 4,
-            "mode": "qcm",
-            "fiches": [],
-            "qcm": true,
-            "oral": [
-              "o4_0",
-              "o4_1",
-              "o4_2",
-              "o4_3"
-            ],
-            "cases": [
-              "k4_0"
+          "recommended_day": "Mercredi (soir, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-003",
+              "py-020"
             ]
-          },
-          "recommended_day": "Mercredi (soir, 50 min)"
+          }
         },
         {
           "id": "W11-I2",
-          "chapter": "2.12",
-          "module": "Module 2 : SQL avancé et optimisation",
-          "title": "Agrégations conditionnelles (CASE WHEN dans SUM/COUNT, pivot manuel)",
-          "resource": "Programme Entretiens (Module 2 : SQL)",
-          "lectures": "Chapitre 2.12",
-          "objective": "Transformer des lignes en colonnes proprement avec SUM(CASE WHEN ...) et FILTER.",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-039 (Numerotation des commandes par client via ROW_NUMBER()) ; sql-040 (Classement des salaires par departement via DENSE_RANK()) ; sql-049 (Historique des offres d'abonnements par utilisateur) ; sql-052 (Pivotage des statuts de commande en colonnes)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (intermédiaire)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 25,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Requête de pivot mensuel",
-          "topic_ids": [
-            "athena",
-            "redshift",
-            "dbt_jinja_macros"
-          ],
-          "plan_ref": "W08-I3",
-          "recommended_day": "Samedi (matin, 25 min)"
-        },
-        {
-          "id": "W11-I3",
-          "chapter": "2.14",
-          "module": "Module 2 : SQL avancé et optimisation",
-          "title": "Séries temporelles et dates : intervalles, jours ouvrés, détection de trous (gaps and islands)",
-          "resource": "Programme Entretiens (Module 2 : SQL)",
-          "lectures": "Chapitre 2.14",
-          "objective": "Identifier des séquences continues (islands) et des ruptures de flux (gaps) par différence de rangs.",
-          "video_min": 0,
-          "est_min": 25,
-          "priority": "core",
-          "deliverable": "Résolution du problème Gaps & Islands",
-          "topic_ids": [
-            "athena",
-            "redshift"
-          ],
-          "plan_ref": "W08-I4",
-          "recommended_day": "Dimanche (matin, 25 min)"
-        },
-        {
-          "id": "W11-I4",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
+          "recommended_day": "Samedi (matin, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-039",
+              "sql-040",
+              "sql-049",
+              "sql-052"
+            ]
           }
         }
       ]
@@ -943,98 +606,106 @@
       "week": 12,
       "start": "2027-02-22",
       "end": "2027-02-28",
-      "interview_budget_min": 0,
-      "tasks": []
+      "interview_budget_min": 60,
+      "tasks": [
+        {
+          "id": "W12-I1",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-025 (Chaînage de générateurs pour pipeline ETL (Pipe / Stream Processing)) ; py-026 (Générateur de fenêtrage temporel (Tumbling Window Generator))",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (intermédiaire)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
+          "video_min": 0,
+          "est_min": 30,
+          "priority": "core",
+          "deliverable": "Les exercices passent les tests automatiques",
+          "topic_ids": [],
+          "recommended_day": "Mercredi (soir, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-025",
+              "py-026"
+            ]
+          }
+        },
+        {
+          "id": "W12-I2",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-054 (Niveau de risque d'une transaction bancaire) ; sql-055 (Classification d'anciennete des collaborateurs) ; sql-057 (Statut reel d'un abonnement avec correction des dates echues) ; sql-060 (Duree de session en secondes et minutes)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (intermédiaire)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
+          "video_min": 0,
+          "est_min": 30,
+          "priority": "core",
+          "deliverable": "Les requêtes donnent le résultat attendu",
+          "topic_ids": [],
+          "recommended_day": "Samedi (matin, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-054",
+              "sql-055",
+              "sql-057",
+              "sql-060"
+            ]
+          }
+        }
+      ]
     },
     {
       "week": 13,
       "start": "2027-03-01",
       "end": "2027-03-07",
-      "interview_budget_min": 120,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W13-I1",
-          "chapter": "J5",
-          "module": "Prépa IA",
-          "title": "Prépa IA J5 : révision des jours 1 à 4 (quiz de rappel) et mini entretien blanc",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Jours 1 à 4, quiz et mini entretien blanc",
-          "objective": "Relire les cours, cas pratiques à voix haute, quiz de rappel",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-027 (Parcours paresseux de pagination API (Cursor Pagination Generator)) ; py-029 (Pattern Template Method : Pipeline ETL abstrait)",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (intermédiaire)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 40,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Quiz de rappel fait, mini entretien blanc passé et auto-évalué",
+          "deliverable": "Les exercices passent les tests automatiques",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 5,
-            "mode": "revision",
-            "fiches": [],
-            "qcm": true,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Mercredi (soir, 40 min)"
+          "recommended_day": "Mercredi (soir, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-027",
+              "py-029"
+            ]
+          }
         },
         {
           "id": "W13-I2",
-          "chapter": "2.21",
-          "module": "Module 2 : SQL avancé et optimisation",
-          "title": "Lecture d'un plan d'exécution (EXPLAIN, scan complet, hash join, broadcast join)",
-          "resource": "Programme Entretiens (Module 2 : SQL)",
-          "lectures": "Chapitre 2.21",
-          "objective": "Diagnostiquer un goulot d'étranglement dans un plan d'exécution distribué.",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-062 (Commandes passees pendant le week-end) ; sql-063 (Anciennete en annees des employes) ; sql-064 (Transactions realisees sur une plage horaire donnee) ; sql-070 (Identification des doublons homonymes par nom complet)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (intermédiaire)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 35,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Analyse commentée de 2 plans d'exécution",
-          "topic_ids": [
-            "redshift",
-            "athena"
-          ],
-          "plan_ref": "W09-I1",
-          "recommended_day": "Samedi (matin, 35 min)"
-        },
-        {
-          "id": "W13-I3",
-          "chapter": "2.23",
-          "module": "Module 2 : SQL avancé et optimisation",
-          "title": "Partitionnement, clustering, formats colonnaires (Parquet, Iceberg) : impact sur les requêtes",
-          "resource": "Programme Entretiens (Module 2 : SQL)",
-          "lectures": "Chapitre 2.23",
-          "objective": "Justifier le choix des clés de partitionnement et de tri (pruning, micro-partitions Snowflake, S3 Iceberg).",
-          "video_min": 0,
-          "est_min": 35,
-          "priority": "core",
-          "deliverable": "Fiche comparative Parquet / Iceberg / Clustering",
-          "topic_ids": [
-            "s3",
-            "lakehouse_iceberg",
-            "redshift"
-          ],
-          "plan_ref": "W09-I2",
-          "recommended_day": "Dimanche (matin, 35 min)"
-        },
-        {
-          "id": "W13-I4",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
+          "recommended_day": "Samedi (matin, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-062",
+              "sql-063",
+              "sql-064",
+              "sql-070"
+            ]
           }
         }
       ]
@@ -1043,95 +714,52 @@
       "week": 14,
       "start": "2027-03-08",
       "end": "2027-03-14",
-      "interview_budget_min": 120,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W14-I1",
-          "chapter": "2.24",
-          "module": "Module 2 : SQL avancé et optimisation",
-          "title": "Pièges d'entretien : NOT IN avec NULL, COUNT(*) vs COUNT(col), WHERE vs HAVING",
-          "resource": "Programme Entretiens (Module 2 : SQL)",
-          "lectures": "Chapitre 2.24",
-          "objective": "Éviter les bugs silencieux liés à la logique ternaire NULL en SQL.",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-031 (Gestionnaire de contexte personnalisé (__enter__ et __exit__)) ; py-032 (Pattern Factory pour connecteurs de stockage (S3, GCS, Local))",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (intermédiaire)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
           "est_min": 30,
           "priority": "core",
-          "deliverable": "Quiz d'auto-évaluation sans erreur",
-          "topic_ids": [
-            "athena",
-            "redshift"
-          ],
-          "plan_ref": "W09-I3",
-          "recommended_day": "Mercredi (soir, 30 min)"
+          "deliverable": "Les exercices passent les tests automatiques",
+          "topic_ids": [],
+          "recommended_day": "Mercredi (soir, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-031",
+              "py-032"
+            ]
+          }
         },
         {
           "id": "W14-I2",
-          "chapter": "1.15",
-          "module": "Module 1 : Python pour la Data et l'IA",
-          "title": "Algorithmique utile en entretien data : deux pointeurs, fenêtre glissante, tri + fusion d'intervalles",
-          "resource": "Programme Entretiens (Python Data)",
-          "lectures": "Chapitre 1.15",
-          "objective": "Résoudre les problèmes classiques de manipulation de listes et d'intervalles en O(n log n) ou O(n).",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-074 (Verification de l'unicite des clics par seconde) ; sql-078 (Equilibre global des ecritures financieres) ; sql-079 (Comptes dormants sans transaction recente) ; sql-080 (Verification des virements suspects a montant identique)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (intermédiaire)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
           "est_min": 30,
           "priority": "core",
-          "deliverable": "2 problèmes codés en Python pur",
-          "topic_ids": [
-            "glue"
-          ],
-          "plan_ref": "W10-I1",
-          "recommended_day": "Samedi (matin, 30 min)"
-        },
-        {
-          "id": "W14-I3",
-          "chapter": "J6",
-          "module": "Prépa IA",
-          "title": "Prépa IA J6 : LLM et prompting (fiches 1 à 5)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 1 à 5",
-          "objective": "Génération, RLHF, hallucinations, coût",
-          "video_min": 0,
-          "est_min": 50,
-          "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 6,
-            "mode": "fiches",
-            "fiches": [
-              "f6_0",
-              "f6_1",
-              "f6_2",
-              "f6_3",
-              "f6_4"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Dimanche (matin, 50 min)"
-        },
-        {
-          "id": "W14-I4",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
+          "recommended_day": "Samedi (matin, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-074",
+              "sql-078",
+              "sql-079",
+              "sql-080"
+            ]
           }
         }
       ]
@@ -1140,103 +768,52 @@
       "week": 15,
       "start": "2027-03-15",
       "end": "2027-03-21",
-      "interview_budget_min": 120,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W15-I1",
-          "chapter": "J6",
-          "module": "Prépa IA",
-          "title": "Prépa IA J6 : LLM et prompting (fiches 6 à 7, QCM de 17 questions)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 6 à 7, QCM de 17 questions",
-          "objective": "Génération, RLHF, hallucinations, coût",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-036 (Décorateur de relance avec backoff exponentiel (@retry)) ; py-037 (Décorateur de mémoïsation avec TTL (Cache avec expiration))",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (intermédiaire)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 37,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute ; qcm fait, erreurs relues",
+          "deliverable": "Les exercices passent les tests automatiques",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 6,
-            "mode": "fiches",
-            "fiches": [
-              "f6_5",
-              "f6_6"
-            ],
-            "qcm": true,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Mercredi (soir, 37 min)"
+          "recommended_day": "Mercredi (soir, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-036",
+              "py-037"
+            ]
+          }
         },
         {
           "id": "W15-I2",
-          "chapter": "J6",
-          "module": "Prépa IA",
-          "title": "Prépa IA J6 : LLM et prompting (3 oraux, 1 cas pratique)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "3 oraux, 1 cas pratique",
-          "objective": "Génération, RLHF, hallucinations, coût",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-081 (Chiffre d'affaires mensuel recurrent (MRR) actif) ; sql-082 (Analyse du plan d'execution (SCAN TABLE vs SEARCH TABLE)) ; sql-083 (Scan sequentiel sur colonne non indexee) ; sql-094 (Prevention d'un produit cartesien involontaire)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (intermédiaire)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 33,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Oraux enregistrés et auto-évalués ; cas pratiques résolus étape par étape",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 6,
-            "mode": "oral",
-            "fiches": [],
-            "qcm": false,
-            "oral": [
-              "o6_0",
-              "o6_1",
-              "o6_2"
-            ],
-            "cases": [
-              "k6_0"
+          "recommended_day": "Samedi (matin, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-081",
+              "sql-082",
+              "sql-083",
+              "sql-094"
             ]
-          },
-          "recommended_day": "Samedi (matin, 33 min)"
-        },
-        {
-          "id": "W15-I3",
-          "chapter": "1.19",
-          "module": "Module 1 : Python pour la Data et l'IA",
-          "title": "Typage (typing, dataclasses, Pydantic) et validation de schémas",
-          "resource": "Programme Entretiens (Python Data)",
-          "lectures": "Chapitre 1.19",
-          "objective": "Valider des payloads JSON entrants et isoler les enregistrements invalides (dead-letter).",
-          "video_min": 0,
-          "est_min": 40,
-          "priority": "core",
-          "deliverable": "Validateur de schéma d'événements avec Pydantic",
-          "topic_ids": [
-            "glue",
-            "genai_ml"
-          ],
-          "plan_ref": "W11-I1",
-          "recommended_day": "Dimanche (matin, 40 min)"
-        },
-        {
-          "id": "W15-I4",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
           }
         }
       ]
@@ -1245,88 +822,52 @@
       "week": 16,
       "start": "2027-03-22",
       "end": "2027-03-28",
-      "interview_budget_min": 108,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W16-I1",
-          "chapter": "J7",
-          "module": "Prépa IA",
-          "title": "Prépa IA J7 : RAG (fiches 1 à 5)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 1 à 5",
-          "objective": "Découpage, recherche hybride, reranking, évaluation",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-041 (Aplatissement de dictionnaire JSON hiérarchique complexe (Flatten JSON)) ; py-042 (Parser de logs Apache / Nginx par expression régulière)",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (intermédiaire)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 50,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
+          "deliverable": "Les exercices passent les tests automatiques",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 7,
-            "mode": "fiches",
-            "fiches": [
-              "f7_0",
-              "f7_1",
-              "f7_2",
-              "f7_3",
-              "f7_4"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Mercredi (soir, 50 min)"
+          "recommended_day": "Mercredi (soir, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-041",
+              "py-042"
+            ]
+          }
         },
         {
           "id": "W16-I2",
-          "chapter": "J7",
-          "module": "Prépa IA",
-          "title": "Prépa IA J7 : RAG (fiches 6 à 7, QCM de 10 questions, 3 oraux)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 6 à 7, QCM de 10 questions, 3 oraux",
-          "objective": "Découpage, recherche hybride, reranking, évaluation",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-097 (Generation de cle de substitution (Surrogate Key) pour dim_customers) ; sql-098 (Dimension a variation lente Type 1 (SCD Type 1)) ; sql-099 (Table de faits sans fait (Factless Fact Table) de presence aux sessions) ; sql-100 (Gestion du membre par defaut (-1) pour les cles etrangeres manquantes)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (intermédiaire)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 48,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute ; qcm fait, erreurs relues ; oraux enregistrés et auto-évalués",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 7,
-            "mode": "fiches",
-            "fiches": [
-              "f7_5",
-              "f7_6"
-            ],
-            "qcm": true,
-            "oral": [
-              "o7_0",
-              "o7_1",
-              "o7_2"
-            ],
-            "cases": []
-          },
-          "recommended_day": "Samedi (matin, 48 min)"
-        },
-        {
-          "id": "W16-I3",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
+          "recommended_day": "Samedi (matin, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-097",
+              "sql-098",
+              "sql-099",
+              "sql-100"
+            ]
           }
         }
       ]
@@ -1335,103 +876,52 @@
       "week": 17,
       "start": "2027-03-29",
       "end": "2027-04-04",
-      "interview_budget_min": 115,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W17-I1",
-          "chapter": "J7",
-          "module": "Prépa IA",
-          "title": "Prépa IA J7 : RAG (1 cas pratique)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "1 cas pratique",
-          "objective": "Découpage, recherche hybride, reranking, évaluation",
-          "video_min": 0,
-          "est_min": 15,
-          "priority": "core",
-          "deliverable": "Cas pratiques résolus étape par étape",
-          "topic_ids": [],
-          "prepa_ia": {
-            "day": 7,
-            "mode": "cas",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": [
-              "k7_0"
-            ]
-          },
-          "recommended_day": "Mercredi (soir, 15 min)"
-        },
-        {
-          "id": "W17-I2",
-          "chapter": "1.21",
-          "module": "Module 1 : Python pour la Data et l'IA",
-          "title": "Gestion d'erreurs, journalisation (logging), retries avec backoff",
-          "resource": "Programme Entretiens (Python Data)",
-          "lectures": "Chapitre 1.21",
-          "objective": "Implémenter la résilience réseau face au throttling API (HTTP 429 / 503) avec jitter.",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-043 (Anonymisation et masquage des données sensibles PII (RGPD)) ; py-044 (Fusion intelligente de deux flux d'événements désordonnés)",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (intermédiaire)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
           "est_min": 30,
           "priority": "core",
-          "deliverable": "Décorateur de retry avec backoff exponentiel",
-          "topic_ids": [
-            "monitoring",
-            "orchestration"
-          ],
-          "plan_ref": "W13-I1",
-          "recommended_day": "Samedi (matin, 30 min)"
+          "deliverable": "Les exercices passent les tests automatiques",
+          "topic_ids": [],
+          "recommended_day": "Mercredi (soir, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-043",
+              "py-044"
+            ]
+          }
         },
         {
-          "id": "W17-I3",
-          "chapter": "J8",
-          "module": "Prépa IA",
-          "title": "Prépa IA J8 : Fine-tuning (fiches 1 à 6)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 1 à 6",
-          "objective": "LoRA, QLoRA, distillation, servir un modèle",
+          "id": "W17-I2",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-104 (Calcul de fraicheur des donnees (Data Freshness / SLA)) ; sql-025 (Hierarchie employes et managers (Self-Join)) ; sql-032 (Marge nette par commande via CTE chainees) ; sql-033 (Taux de fraude par compte via CTE)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (intermédiaire, avancé)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 60,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 8,
-            "mode": "fiches",
-            "fiches": [
-              "f8_0",
-              "f8_1",
-              "f8_2",
-              "f8_3",
-              "f8_4",
-              "f8_5"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Dimanche (matin, 60 min)"
-        },
-        {
-          "id": "W17-I4",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
+          "recommended_day": "Samedi (matin, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-104",
+              "sql-025",
+              "sql-032",
+              "sql-033"
+            ]
           }
         }
       ]
@@ -1440,103 +930,52 @@
       "week": 18,
       "start": "2027-04-05",
       "end": "2027-04-11",
-      "interview_budget_min": 111,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W18-I1",
-          "chapter": "J8",
-          "module": "Prépa IA",
-          "title": "Prépa IA J8 : Fine-tuning (fiche 7, QCM de 12 questions, 1 oral)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiche 7, QCM de 12 questions, 1 oral",
-          "objective": "LoRA, QLoRA, distillation, servir un modèle",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-046 (Déduplication de flux avec fenêtre de rétention d'identifiants) ; py-050 (Exécution concurrente avec ThreadPoolExecutor (Map parallèle))",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (intermédiaire)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 28,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute ; qcm fait, erreurs relues ; oraux enregistrés et auto-évalués",
+          "deliverable": "Les exercices passent les tests automatiques",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 8,
-            "mode": "fiches",
-            "fiches": [
-              "f8_6"
-            ],
-            "qcm": true,
-            "oral": [
-              "o8_0"
-            ],
-            "cases": []
-          },
-          "recommended_day": "Mercredi (soir, 28 min)"
+          "recommended_day": "Mardi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-046",
+              "py-050"
+            ]
+          }
         },
         {
           "id": "W18-I2",
-          "chapter": "J8",
-          "module": "Prépa IA",
-          "title": "Prépa IA J8 : Fine-tuning (3 oraux, 1 cas pratique)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "3 oraux, 1 cas pratique",
-          "objective": "LoRA, QLoRA, distillation, servir un modèle",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-036 (Ecart de salaire a la moyenne du departement via CTE) ; sql-037 (Arbre hierarchique descendant via CTE recursive) ; sql-038 (Clients multi-commandes sur plusieurs mois) ; sql-041 (Evolution salariale et augmentation via LAG())",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (avancé)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 33,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Oraux enregistrés et auto-évalués ; cas pratiques résolus étape par étape",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 8,
-            "mode": "oral",
-            "fiches": [],
-            "qcm": false,
-            "oral": [
-              "o8_1",
-              "o8_2",
-              "o8_3"
-            ],
-            "cases": [
-              "k8_0"
+          "recommended_day": "Jeudi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-036",
+              "sql-037",
+              "sql-038",
+              "sql-041"
             ]
-          },
-          "recommended_day": "Samedi (matin, 33 min)"
-        },
-        {
-          "id": "W18-I3",
-          "chapter": "1.23",
-          "module": "Module 1 : Python pour la Data et l'IA",
-          "title": "Manipulation de données avec Pandas / Polars : opérations fréquentes en test technique",
-          "resource": "Programme Entretiens (Python Data)",
-          "lectures": "Chapitre 1.23",
-          "objective": "Réaliser des agrégations vectorisées, jointures et nettoyages sans boucles for.",
-          "video_min": 0,
-          "est_min": 40,
-          "priority": "core",
-          "deliverable": "Exercice de nettoyage et jointure complexe",
-          "topic_ids": [
-            "glue"
-          ],
-          "plan_ref": "W14-I1",
-          "recommended_day": "Dimanche (matin, 40 min)"
-        },
-        {
-          "id": "W18-I4",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
           }
         }
       ]
@@ -1545,102 +984,52 @@
       "week": 19,
       "start": "2027-04-12",
       "end": "2027-04-18",
-      "interview_budget_min": 120,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W19-I1",
-          "chapter": "1.25",
-          "module": "Module 1 : Python pour la Data et l'IA",
-          "title": "Tests unitaires avec pytest (fixtures, parametrisation, mock d'appels externes)",
-          "resource": "Programme Entretiens (Python Data)",
-          "lectures": "Chapitre 1.25",
-          "objective": "Tester une transformation de données isolée sans dépendre d'S3 ou d'une API externe.",
-          "video_min": 0,
-          "est_min": 40,
-          "priority": "core",
-          "deliverable": "Suite de 5 tests unitaires avec mocks",
-          "topic_ids": [
-            "dbt_tests"
-          ],
-          "plan_ref": "W14-I2",
-          "recommended_day": "Mercredi (soir, 40 min)"
-        },
-        {
-          "id": "W19-I2",
-          "chapter": "J9",
-          "module": "Prépa IA",
-          "title": "Prépa IA J9 : Agents et multi-agents (fiches 1 à 3)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 1 à 3",
-          "objective": "Function calling, ADK, LangGraph, MCP, A2A",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-055 (Mini-validateur de schéma de données (Mini-Pydantic)) ; py-056 (Logger contextuel avec identifiant de corrélation (Correlation ID))",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (intermédiaire)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
           "est_min": 30,
           "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
+          "deliverable": "Les exercices passent les tests automatiques",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 9,
-            "mode": "fiches",
-            "fiches": [
-              "f9_0",
-              "f9_1",
-              "f9_2"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Samedi (matin, 30 min)"
+          "recommended_day": "Mardi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-055",
+              "py-056"
+            ]
+          }
         },
         {
-          "id": "W19-I3",
-          "chapter": "J9",
-          "module": "Prépa IA",
-          "title": "Prépa IA J9 : Agents et multi-agents (fiches 4 à 7)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 4 à 7",
-          "objective": "Function calling, ADK, LangGraph, MCP, A2A",
+          "id": "W19-I2",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-042 (Intervalle de temps entre evenements consecutifs via LEAD()) ; sql-043 (Solde cumule courant des transactions via SUM() OVER) ; sql-044 (Moyenne mobile glissante sur 3 transactions) ; sql-045 (Employe le mieux remunere de chaque departement)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (avancé)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 40,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 9,
-            "mode": "fiches",
-            "fiches": [
-              "f9_3",
-              "f9_4",
-              "f9_5",
-              "f9_6"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Dimanche (matin, 40 min)"
-        },
-        {
-          "id": "W19-I4",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
+          "recommended_day": "Jeudi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-042",
+              "sql-043",
+              "sql-044",
+              "sql-045"
+            ]
           }
         }
       ]
@@ -1649,96 +1038,52 @@
       "week": 20,
       "start": "2027-04-19",
       "end": "2027-04-25",
-      "interview_budget_min": 113,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W20-I1",
-          "chapter": "J9",
-          "module": "Prépa IA",
-          "title": "Prépa IA J9 : Agents et multi-agents (QCM de 10 questions, 3 oraux, 1 cas pratique)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "QCM de 10 questions, 3 oraux, 1 cas pratique",
-          "objective": "Function calling, ADK, LangGraph, MCP, A2A",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-061 (Similarité Cosinus vectorielle pour RAG et Embeddings) ; py-064 (Fonction d'activation Softmax avec stabilisation numérique)",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (intermédiaire)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 43,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Qcm fait, erreurs relues ; oraux enregistrés et auto-évalués ; cas pratiques résolus étape par étape",
+          "deliverable": "Les exercices passent les tests automatiques",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 9,
-            "mode": "qcm",
-            "fiches": [],
-            "qcm": true,
-            "oral": [
-              "o9_0",
-              "o9_1",
-              "o9_2"
-            ],
-            "cases": [
-              "k9_0"
+          "recommended_day": "Mardi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-061",
+              "py-064"
             ]
-          },
-          "recommended_day": "Mercredi (soir, 43 min)"
+          }
         },
         {
           "id": "W20-I2",
-          "chapter": "3.2",
-          "module": "Module 3 : Ingénierie des données et System Design",
-          "title": "Modélisation dimensionnelle (Kimball) : faits, dimensions, grain, schéma étoile vs flocon",
-          "resource": "Programme Entretiens (Module 3 : System Design)",
-          "lectures": "Chapitre 3.2",
-          "objective": "Définir la granularité exacte d'une table de faits et concevoir ses dimensions conformes.",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-046 (Premiere et derniere transaction d'un compte) ; sql-047 (Detection de double-clics rapproches via LAG()) ; sql-048 (Part en pourcentage du CA par produit) ; sql-050 (Quartiles de remuneration de l'entreprise via NTILE(4))",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (avancé)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
           "est_min": 30,
           "priority": "core",
-          "deliverable": "Schéma en étoile e-commerce",
-          "topic_ids": [
-            "redshift",
-            "dbt_models"
-          ],
-          "plan_ref": "W15-I1",
-          "recommended_day": "Samedi (matin, 30 min)"
-        },
-        {
-          "id": "W20-I3",
-          "chapter": "3.3",
-          "module": "Module 3 : Ingénierie des données et System Design",
-          "title": "Dimensions à évolution lente (SCD Types 1, 2, 3) et implémentation SQL / dbt snapshots",
-          "resource": "Programme Entretiens (Module 3 : System Design)",
-          "lectures": "Chapitre 3.3",
-          "objective": "Implémenter l'historisation SCD Type 2 avec valid_from, valid_to et is_current.",
-          "video_min": 0,
-          "est_min": 30,
-          "priority": "core",
-          "deliverable": "Implémentation SQL + snapshot dbt d'un SCD2",
-          "topic_ids": [
-            "dbt_snapshots",
-            "redshift"
-          ],
-          "plan_ref": "W15-I2",
-          "recommended_day": "Dimanche (matin, 30 min)"
-        },
-        {
-          "id": "W20-I4",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
+          "recommended_day": "Jeudi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-046",
+              "sql-047",
+              "sql-048",
+              "sql-050"
+            ]
           }
         }
       ]
@@ -1747,104 +1092,52 @@
       "week": 21,
       "start": "2027-04-26",
       "end": "2027-05-02",
-      "interview_budget_min": 110,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W21-I1",
-          "chapter": "3.4",
-          "module": "Module 3 : Ingénierie des données et System Design",
-          "title": "Architecture médaillon (Bronze, Silver, Gold) : contrats, qualité, rejouabilité",
-          "resource": "Programme Entretiens (Module 3 : System Design)",
-          "lectures": "Chapitre 3.4",
-          "objective": "Définir les responsabilités de chaque couche et la correspondance staging/intermediate/marts dbt.",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-065 (Recherche des K plus proches voisins (KNN / Top-K Nearest Neighbors)) ; py-066 (Simulation d'endpoint FastAPI avec validation de payload Pydantic)",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (intermédiaire)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
           "est_min": 30,
           "priority": "core",
-          "deliverable": "Schéma d'architecture médaillon AWS/Snowflake",
-          "topic_ids": [
-            "s3",
-            "dbt_models",
-            "lakehouse_iceberg"
-          ],
-          "plan_ref": "W15-I3",
-          "recommended_day": "Mercredi (soir, 30 min)"
+          "deliverable": "Les exercices passent les tests automatiques",
+          "topic_ids": [],
+          "recommended_day": "Mardi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-065",
+              "py-066"
+            ]
+          }
         },
         {
           "id": "W21-I2",
-          "chapter": "J10",
-          "module": "Prépa IA",
-          "title": "Prépa IA J10 : MLOps et industrialisation (fiches 1 à 3)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 1 à 3",
-          "objective": "POC vers production, déploiement, dérive, GCP et Azure",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-066 (Delai en jours entre deux promotions salariales) ; sql-067 (Dedoublonnage des clients par email (garder le plus ancien)) ; sql-068 (Elimination des doublons de flux Kafka exacts) ; sql-069 (Detection des debits bancaires repetes a l'identique)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (avancé)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
           "est_min": 30,
           "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 10,
-            "mode": "fiches",
-            "fiches": [
-              "f10_0",
-              "f10_1",
-              "f10_2"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Samedi (matin, 30 min)"
-        },
-        {
-          "id": "W21-I3",
-          "chapter": "J10",
-          "module": "Prépa IA",
-          "title": "Prépa IA J10 : MLOps et industrialisation (fiches 4 à 7)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 4 à 7",
-          "objective": "POC vers production, déploiement, dérive, GCP et Azure",
-          "video_min": 0,
-          "est_min": 40,
-          "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
-          "topic_ids": [],
-          "prepa_ia": {
-            "day": 10,
-            "mode": "fiches",
-            "fiches": [
-              "f10_3",
-              "f10_4",
-              "f10_5",
-              "f10_6"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Dimanche (matin, 40 min)"
-        },
-        {
-          "id": "W21-I4",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
+          "recommended_day": "Jeudi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-066",
+              "sql-067",
+              "sql-068",
+              "sql-069"
+            ]
           }
         }
       ]
@@ -1853,104 +1146,52 @@
       "week": 22,
       "start": "2027-05-03",
       "end": "2027-05-09",
-      "interview_budget_min": 120,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W22-I1",
-          "chapter": "J10",
-          "module": "Prépa IA",
-          "title": "Prépa IA J10 : MLOps et industrialisation (QCM de 17 questions, 3 oraux, 1 cas pratique)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "QCM de 17 questions, 3 oraux, 1 cas pratique",
-          "objective": "POC vers production, déploiement, dérive, GCP et Azure",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-068 (Simulateur d'Appels API avec Mock offline et gestion de quotas) ; py-069 (Découpage sémantique de texte en Chunks avec chevauchement (RAG Chunking))",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (intermédiaire)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 50,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Qcm fait, erreurs relues ; oraux enregistrés et auto-évalués ; cas pratiques résolus étape par étape",
+          "deliverable": "Les exercices passent les tests automatiques",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 10,
-            "mode": "qcm",
-            "fiches": [],
-            "qcm": true,
-            "oral": [
-              "o10_0",
-              "o10_1",
-              "o10_2"
-            ],
-            "cases": [
-              "k10_0"
+          "recommended_day": "Mardi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-068",
+              "py-069"
             ]
-          },
-          "recommended_day": "Mercredi (soir, 50 min)"
+          }
         },
         {
           "id": "W22-I2",
-          "chapter": "3.11",
-          "module": "Module 3 : Ingénierie des données et System Design",
-          "title": "Idempotence, backfill, gestion des données en retard (late-arriving data)",
-          "resource": "Programme Entretiens (Module 3 : System Design)",
-          "lectures": "Chapitre 3.11",
-          "objective": "Concevoir des jobs rejouables sans effets de bord (MERGE/overwrite par partition) et gérer les watermarks.",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-071 (Dernier etat connu d'un abonnement utilisateur (Snapshot)) ; sql-073 (Purge des doublons avec preservation de l'enregistrement le plus complet) ; sql-075 (Historique Slowly Changing Dimension (SCD Type 2)) ; sql-076 (Detection des chevauchements d'abonnements)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (avancé)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
           "est_min": 30,
           "priority": "core",
-          "deliverable": "Patron de pipeline idempotent avec watermark",
-          "topic_ids": [
-            "orchestration",
-            "dbt_models"
-          ],
-          "plan_ref": "W17-I1",
-          "recommended_day": "Samedi (matin, 30 min)"
-        },
-        {
-          "id": "W22-I3",
-          "chapter": "J11",
-          "module": "Prépa IA",
-          "title": "Prépa IA J11 : Sécurité, coût, équité (fiches 1 à 3)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 1 à 3",
-          "objective": "Injection, intégration robuste, RGPD, AI Act, SHAP",
-          "video_min": 0,
-          "est_min": 30,
-          "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 11,
-            "mode": "fiches",
-            "fiches": [
-              "f11_0",
-              "f11_1",
-              "f11_2"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Dimanche (matin, 30 min)"
-        },
-        {
-          "id": "W22-I4",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
+          "recommended_day": "Jeudi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-071",
+              "sql-073",
+              "sql-075",
+              "sql-076"
+            ]
           }
         }
       ]
@@ -1959,102 +1200,52 @@
       "week": 23,
       "start": "2027-05-10",
       "end": "2027-05-16",
-      "interview_budget_min": 139,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W23-I1",
-          "chapter": "J11",
-          "module": "Prépa IA",
-          "title": "Prépa IA J11 : Sécurité, coût, équité (fiches 4 à 7)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 4 à 7",
-          "objective": "Injection, intégration robuste, RGPD, AI Act, SHAP",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-070 (Détection d'incohérences de schéma entre lots de données (Schema Drift)) ; py-005 (Cache LRU (Least Recently Used Cache))",
+          "resource": "Pratique > Python",
+          "lectures": "2 exercices (intermédiaire, avancé)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 40,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
+          "deliverable": "Les exercices passent les tests automatiques",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 11,
-            "mode": "fiches",
-            "fiches": [
-              "f11_3",
-              "f11_4",
-              "f11_5",
-              "f11_6"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Mercredi (soir, 40 min)"
+          "recommended_day": "Mardi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-070",
+              "py-005"
+            ]
+          }
         },
         {
           "id": "W23-I2",
-          "chapter": "J11",
-          "module": "Prépa IA",
-          "title": "Prépa IA J11 : Sécurité, coût, équité (QCM de 16 questions, 3 oraux, 1 cas pratique)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "QCM de 16 questions, 3 oraux, 1 cas pratique",
-          "objective": "Injection, intégration robuste, RGPD, AI Act, SHAP",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-077 (Reconstitution du solde bancaire initial) ; sql-084 (Impact d'un LIKE avec wildcard en debut de chaine) ; sql-085 (Plan de jointure par boucle imbriquee (Nested Loop)) ; sql-086 (Plan d'agregation GROUP BY avec table temporaire (USE TEMP B-TREE))",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (avancé)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 49,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Qcm fait, erreurs relues ; oraux enregistrés et auto-évalués ; cas pratiques résolus étape par étape",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 11,
-            "mode": "qcm",
-            "fiches": [],
-            "qcm": true,
-            "oral": [
-              "o11_0",
-              "o11_1",
-              "o11_2"
-            ],
-            "cases": [
-              "k11_0"
+          "recommended_day": "Jeudi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-077",
+              "sql-084",
+              "sql-085",
+              "sql-086"
             ]
-          },
-          "recommended_day": "Samedi (matin, 49 min)"
-        },
-        {
-          "id": "W23-I3",
-          "chapter": "DE",
-          "module": "Module 3 : Ingénierie des données et System Design",
-          "title": "OLTP vs OLAP, stockage en colonnes et micro-partitions Snowflake, ETL vs ELT",
-          "resource": "Programme Entretiens (Module 3 : Data Engineering)",
-          "lectures": "Cours et oral",
-          "objective": "Savoir expliquer pourquoi un entrepôt analytique stocke en colonnes et comment Snowflake élague les micro-partitions.",
-          "video_min": 0,
-          "est_min": 40,
-          "priority": "core",
-          "deliverable": "Oral de 3 min : OLTP vs OLAP et le rôle des micro-partitions, redit sans notes",
-          "topic_ids": [],
-          "plan_ref": "W14-I3",
-          "recommended_day": "Dimanche (matin, 40 min)"
-        },
-        {
-          "id": "W23-I4",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
           }
         }
       ]
@@ -2063,130 +1254,51 @@
       "week": 24,
       "start": "2027-05-17",
       "end": "2027-05-23",
-      "interview_budget_min": 151,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W24-I1",
-          "chapter": "1.24-1.27",
-          "module": "Sprint Final CDI",
-          "title": "APIs REST Python (FastAPI, Pydantic, async) & Debugging de pipelines Data/IA en temps limité",
-          "resource": "Programme Entretiens (Module 1 : Python)",
-          "lectures": "Chapitres 1.24, 1.26 et 1.27",
-          "objective": "Construire un endpoint FastAPI validé par Pydantic et diagnostiquer rapidement des bugs de pipelines.",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-009 (Détection de cycle dans un graphe de dépendance (DAG dbt/Airflow))",
+          "resource": "Pratique > Python",
+          "lectures": "1 exercice (avancé)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 45,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Exercices FastAPI / Pydantic et debugging validés",
-          "topic_ids": [
-            "glue",
-            "genai_ml"
-          ],
-          "plan_ref": "W25-I2",
-          "recommended_day": "Lundi (soir, 45 min)"
+          "deliverable": "Les exercices passent les tests automatiques",
+          "topic_ids": [],
+          "recommended_day": "Mardi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-009"
+            ]
+          }
         },
         {
           "id": "W24-I2",
-          "chapter": "J12",
-          "module": "Prépa IA",
-          "title": "Prépa IA J12 : Conception de systèmes (fiches 1 à 3)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiches 1 à 3",
-          "objective": "Trois cas complets de conception de systèmes",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-087 (Index couvrant (Covering Index concept)) ; sql-088 (Non-utilisation d'index due a une fonction sur colonne) ; sql-089 (Remplacement d'une sous-requete correlee par une jointure) ; sql-090 (Securite de NOT EXISTS vs piege de NOT IN avec valeurs NULL)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (avancé)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
           "est_min": 30,
           "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 12,
-            "mode": "fiches",
-            "fiches": [
-              "f12_0",
-              "f12_1",
-              "f12_2"
-            ],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Mercredi (soir, 30 min)"
-        },
-        {
-          "id": "W24-I3",
-          "chapter": "J12",
-          "module": "Prépa IA",
-          "title": "Prépa IA J12 : Conception de systèmes (fiche 4, QCM de 5 questions, 1 oral, 1 cas pratique)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "fiche 4, QCM de 5 questions, 1 oral, 1 cas pratique",
-          "objective": "Trois cas complets de conception de systèmes",
-          "video_min": 0,
-          "est_min": 36,
-          "priority": "core",
-          "deliverable": "Fiches lues et réponses orales redites à voix haute ; qcm fait, erreurs relues ; oraux enregistrés et auto-évalués ; cas pratiques résolus étape par étape",
-          "topic_ids": [],
-          "prepa_ia": {
-            "day": 12,
-            "mode": "fiches",
-            "fiches": [
-              "f12_3"
-            ],
-            "qcm": true,
-            "oral": [
-              "o12_0"
-            ],
-            "cases": [
-              "k12_0"
+          "recommended_day": "Jeudi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-087",
+              "sql-088",
+              "sql-089",
+              "sql-090"
             ]
-          },
-          "recommended_day": "Samedi (matin, 36 min)"
-        },
-        {
-          "id": "W24-I4",
-          "chapter": "J12",
-          "module": "Prépa IA",
-          "title": "Prépa IA J12 : Conception de systèmes (2 cas pratiques)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "2 cas pratiques",
-          "objective": "Trois cas complets de conception de systèmes",
-          "video_min": 0,
-          "est_min": 30,
-          "priority": "core",
-          "deliverable": "Cas pratiques résolus étape par étape",
-          "topic_ids": [],
-          "prepa_ia": {
-            "day": 12,
-            "mode": "cas",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": [
-              "k12_1",
-              "k12_2"
-            ]
-          },
-          "recommended_day": "Dimanche (matin, 30 min)"
-        },
-        {
-          "id": "W24-I5",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
           }
         }
       ]
@@ -2195,94 +1307,51 @@
       "week": 25,
       "start": "2027-05-24",
       "end": "2027-05-30",
-      "interview_budget_min": 155,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W25-I1",
-          "chapter": "Projets",
-          "module": "Prépa IA",
-          "title": "Prépa IA : tes projets (AURIX, Blue EnerFreeze, Zama) et ton discours de présentation",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Projets et discours",
-          "objective": "Pitch de chaque projet et présentation de 4 min chronométrée",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-010 (Tri topologique d'un DAG de tâches)",
+          "resource": "Pratique > Python",
+          "lectures": "1 exercice (avancé)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 45,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Fiches projets relues, discours répété à voix haute et chronométré",
+          "deliverable": "Les exercices passent les tests automatiques",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 0,
-            "mode": "projets",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Mercredi (soir, 45 min)"
+          "recommended_day": "Mardi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-010"
+            ]
+          }
         },
         {
           "id": "W25-I2",
-          "chapter": "DE",
-          "module": "Module 3 : Ingénierie des données et System Design",
-          "title": "Formats Parquet et Avro, tables ouvertes Iceberg (et tables Iceberg dans Snowflake)",
-          "resource": "Programme Entretiens (Module 3 : Data Engineering)",
-          "lectures": "Cours et oral",
-          "objective": "Savoir choisir un format de fichier et expliquer ce qu'apporte une table ouverte (transactions, time travel, évolution de schéma).",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-091 (Elimination d'un DISTINCT inutile au profit d'un EXISTS) ; sql-092 (Pushdown de predicat dans une sous-requete) ; sql-095 (Optimisation du calcul du Top 1 par groupe) ; sql-096 (Table de faits fact_orders conforme au modele en etoile)",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (avancé)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 40,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Tableau Parquet / Avro / Iceberg / Delta fait de mémoire, puis vérifié",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "plan_ref": "W15-I4",
-          "recommended_day": "Samedi (matin, 40 min)"
-        },
-        {
-          "id": "W25-I3",
-          "chapter": "J13",
-          "module": "Prépa IA",
-          "title": "Prépa IA J13 : entretien blanc complet chronométré (questions orales et cas de conception)",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Entretien blanc",
-          "objective": "Entretien chronométré, questions de comportement, quiz de tes erreurs, oral sur tes points faibles",
-          "video_min": 0,
-          "est_min": 60,
-          "priority": "core",
-          "deliverable": "Entretien blanc fait en conditions réelles, points faibles notés",
-          "topic_ids": [],
-          "prepa_ia": {
-            "day": 13,
-            "mode": "blanc",
-            "fiches": [],
-            "qcm": false,
-            "oral": [
-              "o13_0",
-              "o13_1"
-            ],
-            "cases": []
-          },
-          "recommended_day": "Dimanche (matin, 60 min)"
-        },
-        {
-          "id": "W25-I4",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
+          "recommended_day": "Jeudi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-091",
+              "sql-092",
+              "sql-095",
+              "sql-096"
+            ]
           }
         }
       ]
@@ -2291,104 +1360,51 @@
       "week": 26,
       "start": "2027-05-31",
       "end": "2027-06-06",
-      "interview_budget_min": 155,
+      "interview_budget_min": 60,
       "tasks": [
         {
           "id": "W26-I1",
-          "chapter": "DE",
-          "module": "Module 3 : Ingénierie des données et System Design",
-          "title": "Orchestration : DAG, dépendances, retries, SLA et reprise sur panne (Airflow, MWAA, jobs dbt)",
-          "resource": "Programme Entretiens (Module 3 : Data Engineering)",
-          "lectures": "Cours et oral",
-          "objective": "Savoir concevoir un DAG robuste et expliquer comment il reprend après une panne sans doublons.",
+          "chapter": "Python",
+          "module": "Pratique Python",
+          "title": "Pratique Python (30 min) : py-048 (Calcul de l'aire sous la courbe ROC (ROC-AUC from scratch))",
+          "resource": "Pratique > Python",
+          "lectures": "1 exercice (avancé)",
+          "objective": "Garder la main en Python : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
-          "est_min": 40,
+          "est_min": 30,
           "priority": "core",
-          "deliverable": "Schéma d'un DAG ingestion > dbt > tests > publication, avec retries et alertes",
+          "deliverable": "Les exercices passent les tests automatiques",
           "topic_ids": [],
-          "plan_ref": "D29-ORCH",
-          "recommended_day": "Lundi (soir, 40 min)"
+          "recommended_day": "Mardi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "python",
+            "exercise_ids": [
+              "py-048"
+            ]
+          }
         },
         {
           "id": "W26-I2",
-          "chapter": "DE",
-          "module": "Module 3 : Ingénierie des données et System Design",
-          "title": "Cas de conception : pipeline ELT batch Snowflake + dbt (ingestion, incrémental, tests, coûts)",
-          "resource": "Programme Entretiens (Module 3 : Data Engineering)",
-          "lectures": "Cours et oral",
-          "objective": "Mener un cas de conception Data Engineer de bout en bout en 45 minutes, comme en entretien.",
-          "video_min": 0,
-          "est_min": 45,
-          "priority": "core",
-          "deliverable": "Cas résolu à voix haute en 45 min, puis comparé à la correction",
-          "topic_ids": [],
-          "plan_ref": "D29-ELT",
-          "recommended_day": "Mercredi (soir, 45 min)"
-        },
-        {
-          "id": "W26-I3",
-          "chapter": "SIM-1",
-          "module": "Simulations d'entretiens",
-          "title": "Live coding SQL chronométré : fenêtrage et dédoublonnage en conditions réelles",
-          "resource": "Simulateur Entretiens",
-          "lectures": "Simulation 1",
-          "objective": "Résoudre un exercice de fenêtrage SQL et un exercice d'itérateur Python en temps limité en expliquant à voix haute.",
+          "chapter": "SQL",
+          "module": "Pratique SQL",
+          "title": "Pratique SQL (30 min) : sql-101 (Audit d'integrite referentielle (Cles orphelines)) ; sql-102 (Audit de completude (Taux de valeurs non NULL)) ; sql-103 (Reconciliation de montant (Quantite x Prix unitaire = Total)) ; sql-105 (Pipeline ELT complet (Staging vers Mart analytique))",
+          "resource": "Pratique > SQL",
+          "lectures": "4 exercices (avancé)",
+          "objective": "Garder la main en SQL : résoudre les exercices sans regarder le corrigé, puis comparer avec la solution.",
           "video_min": 0,
           "est_min": 30,
           "priority": "core",
-          "deliverable": "Score et grille d'auto-évaluation n°1",
-          "topic_ids": [
-            "athena",
-            "redshift",
-            "glue"
-          ],
-          "plan_ref": "W23-I2",
-          "recommended_day": "Samedi (matin, 30 min)"
-        },
-        {
-          "id": "W26-I4",
-          "chapter": "Points faibles",
-          "module": "Prépa IA",
-          "title": "Prépa IA : retravailler les points faibles de l'entretien blanc",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Points faibles",
-          "objective": "Reprendre les oraux, QCM et cartes ratés lors de l'entretien blanc",
-          "video_min": 0,
-          "est_min": 30,
-          "priority": "core",
-          "deliverable": "Chaque point faible retravaillé une fois",
+          "deliverable": "Les requêtes donnent le résultat attendu",
           "topic_ids": [],
-          "prepa_ia": {
-            "day": 0,
-            "mode": "points",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
-          },
-          "recommended_day": "Dimanche (matin, 30 min)"
-        },
-        {
-          "id": "W26-I5",
-          "chapter": "Flashcards",
-          "module": "Prépa IA",
-          "title": "Prépa IA : flashcards, 5 min par jour sur ton téléphone",
-          "resource": "Pratique > Prépa IA",
-          "lectures": "Cartes à revoir",
-          "objective": "Revoir chaque jour les cartes dues des jours commencés (SM-2, 8 nouvelles cartes par jour au plus)",
-          "video_min": 0,
-          "est_min": 10,
-          "priority": "core",
-          "deliverable": "Cartes dues revues chaque jour de la semaine",
-          "topic_ids": [],
-          "recommended_day": "Chaque jour (5 min, dans les transports)",
-          "prepa_ia": {
-            "day": 0,
-            "mode": "cartes",
-            "fiches": [],
-            "qcm": false,
-            "oral": [],
-            "cases": []
+          "recommended_day": "Jeudi (fin d’après-midi, 30 min)",
+          "practice": {
+            "kind": "sql",
+            "exercise_ids": [
+              "sql-101",
+              "sql-102",
+              "sql-103",
+              "sql-105"
+            ]
           }
         }
       ]

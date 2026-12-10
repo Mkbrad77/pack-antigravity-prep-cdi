@@ -5,7 +5,7 @@ import { PodcastEpisode, UnifiedTask } from '../domain/types';
 import { RescheduleTrigger } from '../domain/rescheduler';
 import { TaskNavigationTarget } from '../domain/taskNavigation';
 import { certColor } from '../ui/navigation';
-import { CERT_PHASES, CONTRACT_END_WEEK, FORMATIONS_PHASE, RESERVE_PHASE, certForWeek } from '../domain/phases';
+import { CERT_PHASES, CONTRACT_END_WEEK, FORMATIONS_PHASE, RESERVE_PHASE, WAVESTONE_PHASE, certForWeek } from '../domain/phases';
 import { TaskCard } from './TaskCard';
 
 interface PlanningViewProps {
@@ -23,26 +23,26 @@ interface PlanningViewProps {
   onPlayQueue?: (episode: PodcastEpisode, queue: string[]) => void;
 }
 
-type PeriodFilter = 'ALL' | 'CLF' | 'DBT' | 'DCA' | 'FORMATIONS' | 'RESERVE';
+type PeriodFilter = 'ALL' | 'CLF' | 'DCA' | 'FORMATIONS' | 'WAVESTONE' | 'RESERVE';
 type CategoryFilter = 'ALL' | 'certification' | 'interview';
 type PriorityFilter = 'ALL' | 'core' | 'bonus';
 
 const PERIODS: Array<{ id: PeriodFilter; label: string; from: number; to: number; color?: string }> = [
   { id: 'ALL', label: 'Toutes', from: 1, to: 99 },
   { id: 'CLF', label: `CLF-C02 (${CERT_PHASES['CLF-C02'].label})`, from: 1, to: CERT_PHASES['CLF-C02'].examWeek, color: 'CLF-C02' },
-  { id: 'DBT', label: `dbt (${CERT_PHASES.DBT.label})`, from: CERT_PHASES.DBT.fromWeek, to: CERT_PHASES.DBT.examWeek, color: 'DBT' },
   { id: 'DCA', label: `Docker DCA (${CERT_PHASES.DCA.label})`, from: CERT_PHASES.DCA.fromWeek, to: CERT_PHASES.DCA.examWeek, color: 'DCA' },
   { id: 'FORMATIONS', label: `Formations (${FORMATIONS_PHASE.label})`, from: FORMATIONS_PHASE.fromWeek, to: FORMATIONS_PHASE.toWeek, color: 'UDEMY' },
-  { id: 'RESERVE', label: `Réserve (${RESERVE_PHASE.label})`, from: RESERVE_PHASE.fromWeek, to: 99 },
+  { id: 'WAVESTONE', label: `Avant Wavestone (${WAVESTONE_PHASE.label})`, from: WAVESTONE_PHASE.fromWeek, to: WAVESTONE_PHASE.toWeek, color: 'UDEMY' },
+  { id: 'RESERVE', label: `Marge (${RESERVE_PHASE.label})`, from: RESERVE_PHASE.fromWeek, to: 99 },
 ];
 
-const DBT_EXAM_WEEK = CERT_PHASES.DBT.examWeek;
+const CLF_EXAM_WEEK = CERT_PHASES['CLF-C02'].examWeek;
 const DCA_EXAM_WEEK = CERT_PHASES.DCA.examWeek;
 
 function weekColor(week: number): string {
   const cert = certForWeek(week);
   if (cert) return certColor(cert);
-  if (week < RESERVE_PHASE.fromWeek) return certColor('UDEMY');
+  if (week >= FORMATIONS_PHASE.fromWeek && week < RESERVE_PHASE.fromWeek) return certColor('UDEMY');
   return 'var(--text-muted)';
 }
 
@@ -151,7 +151,7 @@ export const PlanningView: React.FC<PlanningViewProps> = ({
                 {([
                   ['ALL', 'Tout'],
                   ['certification', 'Certifications'],
-                  ['interview', 'Entretiens'],
+                  ['interview', 'Python et SQL'],
                 ] as Array<[CategoryFilter, string]>).map(([id, label]) => (
                   <button key={id} type="button" className="segment" aria-pressed={category === id} onClick={() => setCategory(id)}>
                     {label}
@@ -306,10 +306,10 @@ export const PlanningView: React.FC<PlanningViewProps> = ({
         </summary>
         <div className="disclosure-body stack">
           <p className="text-secondary small" style={{ margin: 0 }}>
-            Règles appliquées : plafond de 11 h par semaine (660 min) jusqu'au 2 avril (12 h en S1 et S2, 11 h 30 en S11 et S13), 6 h (360 min) en semaine allégée,
-            35 h en semaine école Liora (36 h en S5) et 20 h après le contrat. Les tâches bonus sont sacrifiées en premier, l'examen le plus
-            proche est protégé (CLF-C02 en S{CERT_PHASES['CLF-C02'].examWeek}, dbt en S{CERT_PHASES.DBT.examWeek}, Docker DCA en S{CERT_PHASES.DCA.examWeek}) et les tâches
-            d'entretien peuvent être comprimées à 50 %. Les semaines S{RESERVE_PHASE.fromWeek} à S{RESERVE_PHASE.toWeek} servent de réserve.
+            Règles appliquées (D-34) : 5 h en S1, 13 à 15 h par semaine jusqu'au 2 avril, 7 h en semaine allégée (fêtes), 35 h en semaine
+            école Liora et 16 h après le contrat. Les tâches bonus sont sacrifiées en premier, l'examen le plus proche est protégé (CLF-C02
+            en S{CERT_PHASES['CLF-C02'].examWeek}, Docker DCA en S{CERT_PHASES.DCA.examWeek}) et les séances de pratique Python et SQL peuvent être
+            comprimées. Les semaines S{CONTRACT_END_WEEK} et S{RESERVE_PHASE.toWeek} gardent de la marge pour rattraper.
           </p>
           <div className="grid-2">
             <div className="card card-sm">
@@ -339,15 +339,15 @@ export const PlanningView: React.FC<PlanningViewProps> = ({
               </div>
             </div>
             <div className="card card-sm">
-              <h3 style={{ margin: '0 0 0.5rem', fontSize: '0.98rem' }}>Scénarios d'examen (dbt S{DBT_EXAM_WEEK}, Docker DCA S{DCA_EXAM_WEEK}) et fatigue</h3>
+              <h3 style={{ margin: '0 0 0.5rem', fontSize: '0.98rem' }}>Scénarios d'examen (CLF-C02 S{CLF_EXAM_WEEK}, Docker DCA S{DCA_EXAM_WEEK}) et fatigue</h3>
               <div className="cluster">
                 <button
                   type="button"
                   data-testid="btn-postpone-clf-exam"
                   className="btn btn-secondary btn-sm"
-                  onClick={() => onTriggerReschedule({ type: 'low_mock_score', week: DBT_EXAM_WEEK - 1, certCode: 'DBT', scorePct: 72 })}
+                  onClick={() => onTriggerReschedule({ type: 'low_mock_score', week: CLF_EXAM_WEEK - 1, certCode: 'CLF-C02', scorePct: 72 })}
                 >
-                  Blanc dbt sous 80 % : examen décalé d'une semaine
+                  Blanc CLF-C02 sous 80 % : examen décalé d'une semaine
                 </button>
                 <button
                   type="button"
@@ -356,14 +356,14 @@ export const PlanningView: React.FC<PlanningViewProps> = ({
                   onClick={() =>
                     onTriggerReschedule({
                       type: 'exam_failure',
-                      week: DBT_EXAM_WEEK,
-                      certCode: 'DBT',
-                      rawScore: 62,
-                      failedDateIso: state.settings.exam_dates.DBT,
+                      week: CLF_EXAM_WEEK,
+                      certCode: 'CLF-C02',
+                      rawScore: 650,
+                      failedDateIso: state.settings.exam_dates['CLF-C02'],
                     })
                   }
                 >
-                  Échec dbt : nouvelle tentative à J+14
+                  Échec CLF-C02 : nouvelle tentative à J+14
                 </button>
                 <button
                   type="button"
@@ -393,9 +393,9 @@ export const PlanningView: React.FC<PlanningViewProps> = ({
                   type="button"
                   data-testid="btn-exam-fatigue"
                   className="btn btn-warning btn-sm"
-                  onClick={() => onTriggerReschedule({ type: 'exam_week_fatigue', week: DBT_EXAM_WEEK })}
+                  onClick={() => onTriggerReschedule({ type: 'exam_week_fatigue', week: CLF_EXAM_WEEK })}
                 >
-                  Fatigue en semaine d'examen dbt (S{DBT_EXAM_WEEK})
+                  Fatigue en semaine d'examen CLF-C02 (S{CLF_EXAM_WEEK})
                 </button>
                 <button
                   type="button"
@@ -403,7 +403,7 @@ export const PlanningView: React.FC<PlanningViewProps> = ({
                   className="btn btn-secondary btn-sm"
                   onClick={() => onTriggerReschedule({ type: 'enforce_light_week', week: 4 })}
                 >
-                  Forcer la semaine allégée (S4, 6 h max)
+                  Forcer la semaine allégée (S4, 7 h max)
                 </button>
               </div>
             </div>

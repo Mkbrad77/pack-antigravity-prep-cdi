@@ -94,8 +94,8 @@ describe('Phase 4 : Preparation aux Entretiens Techniques', () => {
     });
   });
 
-  describe('3. Planning Entretiens technique (D-28 : Prépa IA mêlée au SQL et au Python, zéro STAR)', () => {
-    it('ne doit contenir aucune reference a la methode STAR dans planning_entretiens.json et démarre par la Prépa IA et Python', () => {
+  describe('3. Planning Python et SQL (D-34 : 2 séances de 30 min par semaine, zéro STAR)', () => {
+    it('ne doit contenir aucune reference a la methode STAR dans planning_entretiens.json et démarre par Python puis SQL', () => {
       const planningPath = path.resolve(process.cwd(), 'data', 'planning_entretiens.json');
       const raw = fs.readFileSync(planningPath, 'utf-8');
       expect(raw.toLowerCase()).not.toContain('cadrage star');
@@ -105,18 +105,12 @@ describe('Phase 4 : Preparation aux Entretiens Techniques', () => {
       const parsed = JSON.parse(raw);
       const w1 = parsed.weeks.find((w: { week: number }) => w.week === 1);
       expect(w1).toBeDefined();
-      expect(w1.tasks.length).toBe(5);
+      expect(w1.tasks.length).toBe(2);
       expect(w1.tasks[0].id).toBe('W01-I1');
-      expect(w1.tasks[0].title).toContain('Prépa IA J1');
-      expect(w1.tasks[0].est_min).toBe(50);
+      expect(w1.tasks[0].practice.kind).toBe('python');
       expect(w1.tasks[1].id).toBe('W01-I2');
-      expect(w1.tasks[1].title).toContain('Structures de données Python');
-      expect(w1.tasks[1].plan_ref).toBe('W01-I1');
-      expect(w1.tasks[1].est_min).toBe(20);
-      expect(w1.tasks[2].id).toBe('W01-I3');
-      expect(w1.tasks[2].plan_ref).toBe('W01-I2');
-      expect(w1.tasks[4].prepa_ia.mode).toBe('cartes');
-      expect(w1.tasks.reduce((a: number, t: { est_min: number }) => a + t.est_min, 0)).toBe(120);
+      expect(w1.tasks[1].practice.kind).toBe('sql');
+      expect(w1.tasks.reduce((a: number, t: { est_min: number }) => a + t.est_min, 0)).toBe(60);
     });
   });
 

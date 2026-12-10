@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Catalogue des 44 Podcasts & Débats Techniques NotebookLM (CLF-C02, dbt, DEA-C01)",
-    "updated_at": "2026-12-07",
+    "updated_at": "2026-12-10",
     "sp_repetition_rule": "Chaque épisode suit un cycle de 3 écoutes récursives : Écoute 1 (Découverte à 1.0x le jour du cours), Écoute 2 (Consolidation à 1.25x à J+3), Écoute 3 (Rappel rapide & Pièges à 1.25x/1.5x le week-end et avant l'examen)."
   },
   "episodes": [
@@ -15,9 +15,9 @@
       "level": "Niveau 1 : Fondamental",
       "kind": "Macro-Thème",
       "est_min": 25,
-      "primary_week": 1,
-      "review_weeks": [1, 7],
-      "schedule_days": "Semaine 1 : Lundi (Écoute 1), Jeudi (Écoute 2), Dimanche (Écoute 3)",
+      "primary_week": 2,
+      "review_weeks": [2, 7],
+      "schedule_days": "Semaine 2 : Lundi (Écoute 1), Jeudi (Écoute 2), Dimanche (Écoute 3)",
       "keywords": ["fondations", "architecture", "well-architected", "infrastructure", "globale", "avantages"],
       "key_traps": [
         "Ne pas confondre Haute Disponibilité (Multi-AZ), Tolérance aux pannes (zéro interruption), Scalabilité et Élasticité.",
@@ -35,9 +35,9 @@
       "level": "Niveau 1 : Fondamental",
       "kind": "Micro-Thème",
       "est_min": 22,
-      "primary_week": 1,
-      "review_weeks": [1, 7],
-      "schedule_days": "Semaine 1 : Lundi soir (Écoute 1), Jeudi (Écoute 2), Dimanche (Écoute 3)",
+      "primary_week": 2,
+      "review_weeks": [2, 7],
+      "schedule_days": "Semaine 2 : Lundi soir (Écoute 1), Jeudi (Écoute 2), Dimanche (Écoute 3)",
       "keywords": ["migrations", "caf", "adoption", "perspectives", "echouent"],
       "key_traps": [
         "Ne jamais confondre les 6 perspectives du CAF (Business, People, Governance, Platform, Security, Operations) avec les 6 piliers Well-Architected.",
@@ -54,9 +54,9 @@
       "level": "Niveau 2 : Intermédiaire",
       "kind": "Micro-Thème",
       "est_min": 22,
-      "primary_week": 1,
-      "review_weeks": [1, 2, 7],
-      "schedule_days": "Semaine 1 : Mardi (Écoute 1), Vendredi (Écoute 2) + Semaine 7 (Rappel)",
+      "primary_week": 2,
+      "review_weeks": [2, 7],
+      "schedule_days": "Semaine 2 : Mardi (Écoute 1), Vendredi (Écoute 2) + Semaine 7 (Rappel)",
       "keywords": ["responsabilite", "partagee", "shared", "iaas", "paas"],
       "key_traps": [
         "Sur EC2 (IaaS), le patching de l'OS invité (Linux/Windows) et les Security Groups sont à 100 % à la charge du client.",
@@ -73,9 +73,9 @@
       "level": "Niveau 2 : Intermédiaire",
       "kind": "Micro-Thème",
       "est_min": 32,
-      "primary_week": 1,
-      "review_weeks": [1, 2, 7],
-      "schedule_days": "Semaine 1 : Mercredi (Écoute 1), Samedi (Écoute 2) + Semaine 7 (Rappel)",
+      "primary_week": 2,
+      "review_weeks": [2, 7],
+      "schedule_days": "Semaine 2 : Mercredi (Écoute 1), Samedi (Écoute 2) + Semaine 7 (Rappel)",
       "keywords": ["iam", "regles", "identity", "organizations", "scp", "mfa"],
       "key_traps": [
         "Un Deny explicite (Explicit Deny) dans une politique IAM ou une SCP l'emporte TOUJOURS sur n'importe quel Allow.",
@@ -93,9 +93,9 @@
       "level": "Niveau 3 : Avancé & Pièges",
       "kind": "Micro-Thème Critique",
       "est_min": 18,
-      "primary_week": 1,
-      "review_weeks": [1, 2, 7],
-      "schedule_days": "Semaine 1 : Jeudi (Écoute 1), Dimanche (Écoute 2) + Semaine 7 (Veille d'examen)",
+      "primary_week": 2,
+      "review_weeks": [2, 7],
+      "schedule_days": "Semaine 2 : Jeudi (Écoute 1), Dimanche (Écoute 2) + Semaine 7 (Veille d'examen)",
       "keywords": ["securite", "comparatif", "guardduty", "inspector", "macie", "waf", "shield"],
       "key_traps": [
         "GuardDuty = menaces ML sur logs (CloudTrail, VPC Flow, DNS) ; Inspector = vulnérabilités CVE sur EC2/ECR/Lambda ; Macie = données sensibles PII sur S3.",
@@ -113,9 +113,9 @@
       "level": "Niveau 2 : Intermédiaire",
       "kind": "Macro-Thème",
       "est_min": 20,
-      "primary_week": 1,
-      "review_weeks": [1, 2, 7],
-      "schedule_days": "Semaine 1 : Vendredi (Écoute 1), Dimanche (Écoute 2) + Semaine 7 (Rappel)",
+      "primary_week": 2,
+      "review_weeks": [2, 7],
+      "schedule_days": "Semaine 2 : Vendredi (Écoute 1), Dimanche (Écoute 2) + Semaine 7 (Rappel)",
       "keywords": ["calcul", "compute", "ec2", "lambda", "fargate", "ecs", "eks"],
       "key_traps": [
         "AWS Fargate est le moteur serverless pour conteneurs (ECS et EKS) sans gestion d'instances EC2.",
@@ -133,9 +133,9 @@
       "level": "Niveau 3 : Avancé & Pièges",
       "kind": "Micro-Thème Critique",
       "est_min": 20,
-      "primary_week": 2,
-      "review_weeks": [2, 7],
-      "schedule_days": "Semaine 2 : Lundi (Écoute 1), Jeudi (Écoute 2), Dimanche (Écoute 3)",
+      "primary_week": 5,
+      "review_weeks": [5, 7],
+      "schedule_days": "Semaine 5 : Lundi (Écoute 1), Jeudi (Écoute 2), Dimanche (Écoute 3)",
       "keywords": ["options", "achat", "ec2", "spot", "savings", "reserved", "dedicated"],
       "key_traps": [
         "Compute Savings Plans s'applique à EC2, Fargate ET Lambda (jusqu'à 66 % de réduction), alors que EC2 Instance Savings Plans est lié à une famille dans une région (jusqu'à 72 %).",
@@ -153,9 +153,9 @@
       "level": "Niveau 2 : Intermédiaire",
       "kind": "Micro-Thème",
       "est_min": 28,
-      "primary_week": 2,
-      "review_weeks": [2, 7],
-      "schedule_days": "Semaine 2 : Mardi (Écoute 1), Vendredi (Écoute 2), Dimanche (Écoute 3)",
+      "primary_week": 5,
+      "review_weeks": [5, 7],
+      "schedule_days": "Semaine 5 : Mardi (Écoute 1), Vendredi (Écoute 2), Dimanche (Écoute 3)",
       "keywords": ["stockage", "s3", "glacier", "ebs", "efs", "fsx"],
       "key_traps": [
         "S3 One Zone-IA stocke les données dans une seule AZ (idéal pour des données facilement recréables comme des miniatures), tandis que S3 Standard-IA réplique sur au moins 3 AZ.",
@@ -172,9 +172,9 @@
       "level": "Niveau 2 : Intermédiaire",
       "kind": "Micro-Thème",
       "est_min": 20,
-      "primary_week": 2,
-      "review_weeks": [2, 7],
-      "schedule_days": "Semaine 2 : Mercredi (Écoute 1), Samedi (Écoute 2) + Semaine 7 (Rappel)",
+      "primary_week": 5,
+      "review_weeks": [5, 7],
+      "schedule_days": "Semaine 5 : Mercredi (Écoute 1), Samedi (Écoute 2) + Semaine 7 (Rappel)",
       "keywords": ["bases", "donnees", "analytique", "rds", "aurora", "dynamodb", "redshift", "athena"],
       "key_traps": [
         "RDS Multi-AZ assure la Haute Disponibilité (réplication synchrone vers une instance standby non lisible), tandis que RDS Read Replicas (réplication asynchrone) sert à scaler les lectures.",
@@ -191,9 +191,9 @@
       "level": "Niveau 3 : Avancé & Pièges",
       "kind": "Micro-Thème Critique",
       "est_min": 21,
-      "primary_week": 2,
-      "review_weeks": [2, 7],
-      "schedule_days": "Semaine 2 : Jeudi (Écoute 1), Dimanche (Écoute 2) + Semaine 7 (Rappel)",
+      "primary_week": 5,
+      "review_weeks": [5, 7],
+      "schedule_days": "Semaine 5 : Jeudi (Écoute 1), Dimanche (Écoute 2) + Semaine 7 (Rappel)",
       "keywords": ["reseau", "vpc", "nacl", "cloudfront", "direct connect", "endpoints"],
       "key_traps": [
         "Security Group = niveau instance, Stateful, règles Allow uniquement. Network ACL = niveau Subnet, Stateless, règles Allow et Deny.",
@@ -211,9 +211,9 @@
       "level": "Niveau 2 : Intermédiaire",
       "kind": "Micro-Thème",
       "est_min": 20,
-      "primary_week": 2,
-      "review_weeks": [2, 7],
-      "schedule_days": "Semaine 2 : Vendredi (Écoute 1), Dimanche (Écoute 2) + Semaine 7 (Rappel)",
+      "primary_week": 5,
+      "review_weeks": [5, 7],
+      "schedule_days": "Semaine 5 : Vendredi (Écoute 1), Dimanche (Écoute 2) + Semaine 7 (Rappel)",
       "keywords": ["factures", "astronomiques", "facturation", "budgets", "cost explorer", "support"],
       "key_traps": [
         "Pricing Calculator = estimer avant déploiement ; Cost Explorer = analyser les 12 derniers mois et prévoir les 12 prochains ; AWS Budgets = alerter quand un seuil est franchi.",
@@ -230,9 +230,9 @@
       "level": "Niveau 3 : Avancé & Pièges",
       "kind": "Grand Débat Pièges",
       "est_min": 15,
-      "primary_week": 5,
-      "review_weeks": [5, 7],
-      "schedule_days": "Semaine 5 Dimanche (Écoute 1) + Semaine 7 Mardi (Écoute 2) & Jeudi veille d'examen (Écoute 3)",
+      "primary_week": 6,
+      "review_weeks": [6, 7],
+      "schedule_days": "Semaine 6 Dimanche (Écoute 1) + Semaine 7 Mardi (Écoute 2) & Jeudi veille d'examen (Écoute 3)",
       "keywords": ["pieges", "examen", "clf-c02", "cloudwatch", "cloudtrail", "config", "rekognition", "textract"],
       "key_traps": [
         "CloudWatch (métriques/logs de performance) vs CloudTrail (qui a appelé quelle API et quand) vs AWS Config (historique de configuration et conformité).",
@@ -250,14 +250,15 @@
       "level": "Niveau 1 : Fondamental",
       "kind": "Macro-Thème",
       "est_min": 21,
-      "primary_week": 8,
-      "review_weeks": [8, 12],
-      "schedule_days": "Semaine 8 Lundi (Écoute 1), Jeudi (Écoute 2) + Semaine 12 (Rappel Examen)",
+      "primary_week": 0,
+      "review_weeks": [],
+      "schedule_days": "Mis de côté (D-34) : hors planning, à replanifier plus tard",
       "keywords": ["architecture", "dbt_project", "profiles", "ref", "source", "dag"],
       "key_traps": [
         "Ne jamais coder de noms de tables en dur : utiliser source() uniquement dans la couche Staging (stg_) et ref() partout ailleurs.",
         "Deux modèles .sql ne peuvent pas avoir le même nom de fichier dans un même projet dbt (sauf versionnage ou projets distincts en dbt Mesh)."
-      ]
+      ],
+      "parked": true
     },
     {
       "id": "DBT-AUDIO-02",
@@ -269,15 +270,16 @@
       "level": "Niveau 2 : Intermédiaire",
       "kind": "Micro-Thème",
       "est_min": 22,
-      "primary_week": 8,
-      "review_weeks": [8, 12],
-      "schedule_days": "Semaine 8 Mardi (Écoute 1), Vendredi (Écoute 2) + Semaine 12 (Rappel Examen)",
+      "primary_week": 0,
+      "review_weeks": [],
+      "schedule_days": "Mis de côté (D-34) : hors planning, à replanifier plus tard",
       "keywords": ["compilation", "hierarchie", "configurations", "grants", "schema", "persist_docs"],
       "key_traps": [
         "Ordre de priorité du plus fort au plus faible : 1) bloc {{ config() }} dans le .sql, 2) fichier .yml de propriétés, 3) dbt_project.yml.",
         "Les tags, pre-hook et post-hook se cumulent (append), tandis que materialized ou schema s'écrasent. Pour cumuler des grants, il faut utiliser +select.",
         "Par défaut, generate_schema_name concatène target.schema et custom_schema (ex: dbt_auren_finance)."
-      ]
+      ],
+      "parked": true
     },
     {
       "id": "DBT-AUDIO-03",
@@ -289,15 +291,16 @@
       "level": "Niveau 2 : Intermédiaire",
       "kind": "Micro-Thème",
       "est_min": 22,
-      "primary_week": 8,
-      "review_weeks": [8, 12],
-      "schedule_days": "Semaine 8 Mercredi (Écoute 1), Samedi (Écoute 2) + Semaine 12 (Rappel Examen)",
+      "primary_week": 0,
+      "review_weeks": [],
+      "schedule_days": "Mis de côté (D-34) : hors planning, à replanifier plus tard",
       "keywords": ["sources", "freshness", "seeds", "analyses", "loaded_at_field"],
       "key_traps": [
         "Pour désactiver la fraîcheur sur une table spécifique d'une source, on configure freshness: null sur cette table.",
         "dbt source freshness génère l'artefact target/sources.json et accepte la propriété filter: pour limiter le scan sur les tables partitionnées.",
         "Pour changer le type d'une colonne d'un Seed existant (+column_types), il faut relancer dbt seed --full-refresh."
-      ]
+      ],
+      "parked": true
     },
     {
       "id": "DBT-AUDIO-04",
@@ -309,14 +312,15 @@
       "level": "Niveau 2 : Intermédiaire",
       "kind": "Macro-Thème",
       "est_min": 20,
-      "primary_week": 8,
-      "review_weeks": [8, 12],
-      "schedule_days": "Semaine 8 Jeudi (Écoute 1), Dimanche (Écoute 2) + Semaine 12 (Rappel Examen)",
+      "primary_week": 0,
+      "review_weeks": [],
+      "schedule_days": "Mis de côté (D-34) : hors planning, à replanifier plus tard",
       "keywords": ["materialisations", "ephemeral", "view", "table", "incremental"],
       "key_traps": [
         "La matérialisation par défaut dans dbt est view.",
         "Un modèle ephemeral n'existe pas dans Snowflake (compilé comme CTE) : il ne peut pas être interrogé par un outil BI, ne supporte pas les Model Contracts, et ralentit les requêtes s'il est référencé par trop de modèles avals."
-      ]
+      ],
+      "parked": true
     },
     {
       "id": "DBT-AUDIO-05",
@@ -328,14 +332,15 @@
       "level": "Niveau 3 : Avancé & Pièges",
       "kind": "Micro-Thème Critique",
       "est_min": 23,
-      "primary_week": 8,
-      "review_weeks": [8, 9, 12],
-      "schedule_days": "Semaine 8 Vendredi (Écoute 1), Semaine 9 Lundi (Écoute 2) + Semaine 12 (Rappel Examen)",
+      "primary_week": 0,
+      "review_weeks": [],
+      "schedule_days": "Mis de côté (D-34) : hors planning, à replanifier plus tard",
       "keywords": ["incrementaux", "incremental", "snowflake", "on_schema_change", "unique_key", "merge"],
       "key_traps": [
         "Les 4 conditions pour que is_incremental() retourne True : materialized='incremental', la table existe déjà en base, c'est une table (pas une vue), et pas de flag --full-refresh.",
         "La valeur par défaut de on_schema_change est 'ignore' (les nouvelles colonnes ajoutées au SQL sont silencieusement ignorées sans --full-refresh, sauf si on configure 'append_new_columns' ou 'sync_all_columns')."
-      ]
+      ],
+      "parked": true
     },
     {
       "id": "DBT-AUDIO-06",
@@ -347,15 +352,16 @@
       "level": "Niveau 3 : Avancé & Pièges",
       "kind": "Micro-Thème Critique",
       "est_min": 20,
-      "primary_week": 8,
-      "review_weeks": [8, 9, 12],
-      "schedule_days": "Semaine 8 Samedi (Écoute 1), Semaine 9 Mardi (Écoute 2) + Semaine 12 (Rappel Examen)",
+      "primary_week": 0,
+      "review_weeks": [],
+      "schedule_days": "Mis de côté (D-34) : hors planning, à replanifier plus tard",
       "keywords": ["historisation", "snapshots", "scd", "timestamp", "check", "dbt_valid_to"],
       "key_traps": [
         "Pour les enregistrements actuellement actifs dans un snapshot, la colonne dbt_valid_to vaut NULL (sauf configuration dbt_valid_to_current).",
         "La stratégie timestamp est toujours préférée à check car elle gère les ajouts/suppressions de colonnes sans faux positifs.",
         "Le flag --full-refresh n'a AUCUN effet sur les snapshots afin de protéger l'historique SCD Type 2."
-      ]
+      ],
+      "parked": true
     },
     {
       "id": "DBT-AUDIO-07",
@@ -367,15 +373,16 @@
       "level": "Niveau 2 : Intermédiaire",
       "kind": "Micro-Thème",
       "est_min": 18,
-      "primary_week": 8,
-      "review_weeks": [8, 9, 12],
-      "schedule_days": "Semaine 8 Dimanche (Écoute 1), Semaine 9 Mercredi (Écoute 2) + Semaine 12 (Rappel Examen)",
+      "primary_week": 0,
+      "review_weeks": [],
+      "schedule_days": "Mis de côté (D-34) : hors planning, à replanifier plus tard",
       "keywords": ["integrite", "tests", "generiques", "singuliers", "accepted_values", "relationships"],
       "key_traps": [
         "Un test dbt est une requête SELECT qui cherche les lignes invalides : 0 ligne retournée = PASS ; 1 ou plusieurs lignes = FAIL/WARN.",
         "Il ne faut jamais mettre de point-virgule (;) à la fin d'un fichier .sql de test singulier ou de modèle.",
         "Les 4 seuls tests génériques natifs de dbt Core sont : unique, not_null, accepted_values et relationships."
-      ]
+      ],
+      "parked": true
     },
     {
       "id": "DBT-AUDIO-08",
@@ -387,14 +394,15 @@
       "level": "Niveau 3 : Avancé & Pièges",
       "kind": "Micro-Thème Critique",
       "est_min": 20,
-      "primary_week": 8,
-      "review_weeks": [8, 12],
-      "schedule_days": "Semaine 8 Lundi (Écoute 1), Jeudi (Écoute 2) + Semaine 12 (Rappel Examen)",
+      "primary_week": 0,
+      "review_weeks": [],
+      "schedule_days": "Mis de côté (D-34) : hors planning, à replanifier plus tard",
       "keywords": ["unit_tests", "warn_if", "error_if", "store_failures", "severity", "unitaires"],
       "key_traps": [
         "Les Unit Tests (unit_tests avec given / expect) testent la logique SQL/Jinja avec des données mockées statiques AVANT la matérialisation du modèle dans dbt build.",
         "Pour avoir à la fois un seuil d'avertissement et d'erreur avec warn_if et error_if, severity doit rester sur 'error' (si severity: warn, le test n'échouera jamais en erreur)."
-      ]
+      ],
+      "parked": true
     },
     {
       "id": "DBT-AUDIO-09",
@@ -406,14 +414,15 @@
       "level": "Niveau 3 : Avancé & Pièges",
       "kind": "Micro-Thème Critique",
       "est_min": 22,
-      "primary_week": 9,
-      "review_weeks": [9, 12],
-      "schedule_days": "Semaine 9 Lundi (Écoute 1), Jeudi (Écoute 2) + Semaine 12 (Rappel Examen)",
+      "primary_week": 0,
+      "review_weeks": [],
+      "schedule_days": "Mis de côté (D-34) : hors planning, à replanifier plus tard",
       "keywords": ["contracts", "contrats", "constraints", "versions", "access", "protected", "public", "private"],
       "key_traps": [
         "Sur Snowflake, la contrainte DDL NOT NULL d'un contrat est réellement appliquée (enforced), mais PRIMARY KEY et UNIQUE sont purement informatifs : il faut conserver un data_test unique !",
         "Le niveau d'accès par défaut d'un modèle dans dbt est 'protected' (accessible dans tout le projet courant, mais pas depuis un projet externe sans passer à 'public')."
-      ]
+      ],
+      "parked": true
     },
     {
       "id": "DBT-AUDIO-10",
@@ -425,14 +434,15 @@
       "level": "Niveau 3 : Avancé & Pièges",
       "kind": "Micro-Thème Critique",
       "est_min": 22,
-      "primary_week": 9,
-      "review_weeks": [9, 12],
-      "schedule_days": "Semaine 9 Mardi (Écoute 1), Vendredi (Écoute 2) + Semaine 12 (Rappel Examen)",
+      "primary_week": 0,
+      "review_weeks": [],
+      "schedule_days": "Mis de côté (D-34) : hors planning, à replanifier plus tard",
       "keywords": ["jinja", "macros", "execute", "run_query", "env_var", "target"],
       "key_traps": [
         "Durant la phase de Parsing (construction du DAG), execute vaut False et run_query() retourne None : il faut toujours entourer l'itération sur les résultats de run_query() par {% if execute %}.",
         "Une variable passée en CLI via --vars écrase toujours la valeur définie dans dbt_project.yml."
-      ]
+      ],
+      "parked": true
     },
     {
       "id": "DBT-AUDIO-11",
@@ -444,14 +454,15 @@
       "level": "Niveau 2 : Intermédiaire",
       "kind": "Micro-Thème",
       "est_min": 20,
-      "primary_week": 9,
-      "review_weeks": [9, 12],
-      "schedule_days": "Semaine 9 Mercredi (Écoute 1), Samedi (Écoute 2) + Semaine 12 (Rappel Examen)",
+      "primary_week": 0,
+      "review_weeks": [],
+      "schedule_days": "Mis de côté (D-34) : hors planning, à replanifier plus tard",
       "keywords": ["packages", "dbt_utils", "hooks", "on-run-end", "operations", "surrogate_key"],
       "key_traps": [
         "La variable contextuelle results (contenant les statuts et temps d'exécution de tous les nœuds) n'est disponible QUE dans on-run-end.",
         "dbt_utils.generate_surrogate_key remplace l'ancienne macro surrogate_key car elle distingue correctement les valeurs NULL des chaînes vides."
-      ]
+      ],
+      "parked": true
     },
     {
       "id": "DBT-AUDIO-12",
@@ -463,14 +474,15 @@
       "level": "Niveau 3 : Avancé & Pièges",
       "kind": "Micro-Thème Critique",
       "est_min": 22,
-      "primary_week": 9,
-      "review_weeks": [9, 12],
-      "schedule_days": "Semaine 9 Jeudi (Écoute 1), Dimanche (Écoute 2) + Semaine 12 (Veille d'examen)",
+      "primary_week": 0,
+      "review_weeks": [],
+      "schedule_days": "Mis de côté (D-34) : hors planning, à replanifier plus tard",
       "keywords": ["selecteurs", "select", "exclude", "graphe", "intersection", "union", "arobase"],
       "key_traps": [
         "Dans --select, une virgule sans espace (A,B) signifie une INTERSECTION (ET logique), tandis qu'un espace (A B) signifie une UNION (OU logique).",
         "L'opérateur @modele sélectionne le modèle, tous ses descendants, ET tous les ancêtres nécessaires pour construire ces descendants (idéal en CI)."
-      ]
+      ],
+      "parked": true
     },
     {
       "id": "DBT-AUDIO-13",
@@ -482,14 +494,15 @@
       "level": "Niveau 3 : Avancé & Pièges",
       "kind": "Micro-Thème Critique",
       "est_min": 20,
-      "primary_week": 9,
-      "review_weeks": [9, 10, 12],
-      "schedule_days": "Semaine 9 Vendredi (Écoute 1), Semaine 10 Lundi (Écoute 2) + Semaine 12 (Rappel Examen)",
+      "primary_week": 0,
+      "review_weeks": [],
+      "schedule_days": "Mis de côté (D-34) : hors planning, à replanifier plus tard",
       "keywords": ["build", "retry", "clone", "empty", "fail-fast"],
       "key_traps": [
         "Dans dbt build, si un test de sévérité error échoue sur un modèle parent, tous les modèles enfants en aval sont immédiatement marqués SKIPPED et ne sont pas construits.",
         "dbt retry relance la dernière commande à partir du point d'échec en lisant run_results.json."
-      ]
+      ],
+      "parked": true
     },
     {
       "id": "DBT-AUDIO-14",
@@ -501,14 +514,15 @@
       "level": "Niveau 3 : Avancé & Pièges",
       "kind": "Micro-Thème Critique",
       "est_min": 24,
-      "primary_week": 9,
-      "review_weeks": [9, 10, 12],
-      "schedule_days": "Semaine 9 Samedi (Écoute 1), Semaine 10 Mardi (Écoute 2) + Semaine 12 (Veille d'examen)",
+      "primary_week": 0,
+      "review_weeks": [],
+      "schedule_days": "Mis de côté (D-34) : hors planning, à replanifier plus tard",
       "keywords": ["artefacts", "manifest", "defer", "slim ci", "state", "modified"],
       "key_traps": [
         "manifest.json est le SEUL artefact requis pour state:modified et --defer ; catalog.json est généré uniquement par dbt docs generate ; sources.json uniquement par dbt source freshness.",
         "Modifier une description dans un fichier .yml ne déclenche state:modified.persisted_descriptions QUE si persist_docs est activé !"
-      ]
+      ],
+      "parked": true
     },
     {
       "id": "DBT-AUDIO-15",
@@ -520,14 +534,15 @@
       "level": "Niveau 2 : Intermédiaire",
       "kind": "Micro-Thème",
       "est_min": 20,
-      "primary_week": 11,
-      "review_weeks": [11, 12],
-      "schedule_days": "Semaine 11 Lundi (Écoute 1), Mercredi (Écoute 2) + Semaine 12 Jeudi veille d'examen (Écoute 3)",
+      "primary_week": 0,
+      "review_weeks": [],
+      "schedule_days": "Mis de côté (D-34) : hors planning, à replanifier plus tard",
       "keywords": ["documentation", "exposures", "mesh", "catalog", "docs"],
       "key_traps": [
         "Dans une Exposure, les champs owner.name et owner.email sont obligatoires, et on sélectionne tous ses modèles amont avec dbt build --select +exposure:nom_exposure.",
         "En dbt Mesh, référencer un modèle d'un autre projet s'écrit {{ ref('projet_amont', 'nom_modele') }} et exige que le modèle amont ait access: public."
-      ]
+      ],
+      "parked": true
     },
     {
       "id": "DBT-AUDIO-16",
@@ -539,14 +554,15 @@
       "level": "Niveau 3 : Avancé & Pièges",
       "kind": "Grand Débat Pièges",
       "est_min": 25,
-      "primary_week": 11,
-      "review_weeks": [11, 12],
-      "schedule_days": "Semaine 11 Mardi (Écoute 1), Mercredi (Écoute 2) + Semaine 12 Jeudi veille d'examen (Écoute 3)",
+      "primary_week": 0,
+      "review_weeks": [],
+      "schedule_days": "Mis de côté (D-34) : hors planning, à replanifier plus tard",
       "keywords": ["debogage", "refactoring", "pieges", "finaux", "examen dbt"],
       "key_traps": [
         "Distinguer une erreur de Compilation (Jinja, cycle DAG, ref introuvable : visible dans target/compiled/) d'une erreur d'Exécution Base de Données (SQL invalide ou droits Snowflake : visible dans target/run/ et logs/dbt.log).",
         "Toujours valider un refactoring SQL legacy avec le package audit_helper (compare_relations)."
-      ]
+      ],
+      "parked": true
     },
     {
       "id": "DEA-AUDIO-01",

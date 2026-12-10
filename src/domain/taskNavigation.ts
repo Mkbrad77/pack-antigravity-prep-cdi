@@ -492,6 +492,7 @@ export function getTaskActionGuide(task: UnifiedTask): TaskActionGuide {
   // 1. TÂCHES PRÉPARATION AUX ENTRETIENS TECHNIQUES (AVEC PLAN EXACT PAR ID)
   // =========================================================================
   if (task.category === 'interview') {
+    if (task.practice) return getPracticeGuide(task, recommendedDay);
     if (task.prepa_ia) return getPrepaIaGuide(task, recommendedDay);
     const exactPlan = EXACT_INTERVIEW_PLANS[(task.plan_ref || idUpper).toUpperCase()];
     if (exactPlan) {
@@ -809,7 +810,46 @@ export function getTaskActionGuide(task: UnifiedTask): TaskActionGuide {
   };
 }
 
+/**
+ * Séances de pratique Python et SQL (D-34) : 30 min, le bouton ouvre l'atelier déjà filtré sur les exercices de la séance.
+ */
+function getPracticeGuide(task: UnifiedTask, recommendedDay: string): TaskActionGuide {
+  const ref = task.practice!;
+  const label = ref.kind === 'python' ? 'Python' : 'SQL';
+  const n = ref.exercise_ids.length;
+  return {
+    whereLabel: `Pratique > ${label} (exercices ${ref.exercise_ids.join(', ')})`,
+    recommendedDay,
+    exercisesBadgeList: ref.exercise_ids.map((id) => ({ id, title: '', type: ref.kind })),
+    steps: [
+      `Étape 1 : ouvre l'atelier ${label} avec le bouton ci-dessous, il est déjà filtré sur ${n > 1 ? `les ${n} exercices` : "l'exercice"} de la séance.`,
+      ref.kind === 'python'
+        ? 'Étape 2 (environ 25 min) : écris ta solution sans regarder le corrigé, lance les tests, puis compare avec la solution expliquée.'
+        : 'Étape 2 (environ 25 min) : écris tes requêtes sans regarder le corrigé, vérifie le résultat, puis compare avec la solution expliquée.',
+      'Étape 3 : marque la séance comme terminée.',
+    ],
+    primaryButton: {
+      tab: 'interviews',
+      interviewSubTab: ref.kind,
+      interviewExerciseIds: ref.exercise_ids,
+      interviewTaskLabel: `${task.id} : ${task.title}`,
+      label: `Ouvrir ${n > 1 ? `les ${n} exercices` : "l'exercice"} ${label}`,
+    },
+    secondaryButton: {
+      tab: 'interviews',
+      interviewSubTab: ref.kind,
+      label: `Voir tous les exercices ${label}`,
+    },
+  };
+}
+
 const FORMATION_NAMES: Partial<Record<CourseKey, string>> = {
+  eden: 'LangChain & LangGraph : agents, RAG agentique, MCP (Eden Marco)',
+  paulo: 'Production AI Agents with LangChain + LangGraph (Paulo Dichone)',
+  fastapi: 'FastAPI with GenAI and AgenticAI (Hitesh Choudhary, Piyush Garg)',
+  bedrock: 'Generative AI on AWS : Amazon Bedrock, RAG et Kiro (Rahul Trisal)',
+  consulting: 'Management Consulting Essential Training (John Burress)',
+  presentation: 'Management Consulting Presentation Skills (John Burress)',
   llm: 'LLM Engineering (Ed Donner)',
   docker: 'Docker Certified Associate (Zeal Vora)',
   n8n: 'n8n (Catalin Stefan)',

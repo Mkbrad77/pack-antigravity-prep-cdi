@@ -1,4 +1,4 @@
-# Architecture technique (état au 8 décembre 2026, décisions D-27 à D-33)
+# Architecture technique (état au 10 décembre 2026, décisions D-27 à D-34)
 
 Ce document décrit l'appli telle qu'elle est aujourd'hui. La version d'origine (Phase 2, octobre 2026 : schéma v1, 22 semaines, serveur autonome, moteur SQL dans le navigateur prévu) est archivée dans `docs/archive/ARCHITECTURE_PHASE2_2026-10.md`. L'historique des choix est dans `docs/DECISIONS.md`.
 
@@ -24,9 +24,9 @@ Un seul code métier sert les deux modes : seules la source de contenu, la base 
 ## 2. Données statiques et données utilisateur
 
 **Statiques (versionnées dans Git, jamais modifiées par l'appli) :**
-- `data/planning_hebdo.json` : 26 semaines (S1 = 7 décembre 2026, S26 = 31 mai au 6 juin 2027), type de semaine, plafonds (`max_minutes`, `cap_bonus_min`), tâches de cours, Liora, Quickstarts, podcasts, examens.
-- `data/planning_entretiens.json` : séances d'entretien par semaine (`plan_ref` vers un plan d'exercices, `prepa_ia` vers une partie de la Prépa IA).
-- `data/catalogue_formations.json` : 11 formations (9 actives, Maarek et Nikolai mises de côté avec DEA-C01), leçons et durées.
+- `data/planning_hebdo.json` : 26 semaines (S1 = 7 décembre 2026, travaillée du vendredi 11 au dimanche 13 ; S26 = 31 mai au 6 juin 2027), type de semaine, budget de chaque semaine (`max_minutes`), tâches de cours, Liora, Quickstarts, podcasts, projet vitrine, examens (planning D-34).
+- `data/planning_entretiens.json` : depuis D-34, 2 séances de pratique de 30 min par semaine (`practice` : Python puis SQL, avec la liste des exercices). Les champs `plan_ref` et `prepa_ia` restent gérés pour les anciens plannings.
+- `data/catalogue_formations.json` : 17 formations (13 planifiées ; Toth et Weigel mis de côté avec dbt, Maarek et Nikolai avec DEA-C01), leçons et durées. Seul le cours d'Eden Marco a des éléments `done` (reprise en cours de route, D-34).
 - `data/podcasts_catalog.json`, `data/snowflake_dbt_resources.json`, `data/skillbuilder_aws.json`.
 - `content/` : chapitres et banques des certifications, cours d'entretien (`content/entretiens/courses`, 56 chapitres), 49 exercices Python, 105 exercices SQL, 309 questions d'entretien, Prépa IA (`content/entretiens/prepa_ia.json`).
 
@@ -48,6 +48,7 @@ Chaque migration est appliquée une seule fois, dans une transaction, et inscrit
 | 12 | `v12_prepa_ia_and_interview_plan` | Table `prepa_ia_progress`, nouveau planning entretiens (D-28) |
 | 13 | `v13_task_priority_override` | Colonne `priority_override` (bonus promu en tâche principale, D-30) |
 | 14 | `v14_docker_dca_exam_date` | Date d'examen Docker DCA dans les réglages existants (D-32) |
+| 15 | `v15_d34_wavestone_plan` | Planning D-34 : états des tâches remis à zéro, 29 éléments d'Eden Marco cochés, dbt sans date d'examen, nouveaux plafonds par défaut |
 
 La sauvegarde JSON (`exportBackup` / `importBackup`, validée par `src/domain/backupValidator.ts`) couvre toutes les tables utilisateur. Les champs ajoutés après coup sont facultatifs : une ancienne sauvegarde reste valide.
 
@@ -55,11 +56,11 @@ La sauvegarde JSON (`exportBackup` / `importBackup`, validée par `src/domain/ba
 
 ## 4. Moteurs métier (`src/domain`)
 
-- **Phases et examens** (`phases.ts`) : CLF-C02 (S1 à S7, examen le 22 janvier 2027), dbt (S7 à S12, 26 février), Docker DCA (S13 à S19, 16 avril). DEA-C01 mise de côté. Fin du contrat : S17 (2 avril).
-- **Tâches unifiées et replanification** (`rescheduler.ts`) : `buildUnifiedTasks` fusionne le planning et les états enregistrés ; `getWeekMaxMinutes` donne le plafond réel de chaque semaine ; `reschedulePlanning` applique les scénarios (report, semaine ratée, fatigue en semaine d'examen, score blanc faible, échec). Règles : jamais de dépassement de plafond, bonus sacrifiés en premier, aucune tâche de certification après son examen, semaines de fêtes en dernier recours (`orderedCandidateWeeks`), compression des séances d'entretien à 50 %, explication en français de chaque décision.
+- **Phases et examens** (`phases.ts`) : CLF-C02 (S1 à S7, examen le 22 janvier 2027), Docker DCA (S14 à S19, 16 avril). dbt et DEA-C01 mises de côté. Fin du contrat : S17 (2 avril). Cours à racheter après le contrat (`BUY_AFTER_CONTRACT_COURSES`) et plafond du mode avance (`ADVANCE_WEEK_CAP_MIN`, 15 h).
+- **Tâches unifiées et replanification** (`rescheduler.ts`) : `buildUnifiedTasks` fusionne le planning et les états enregistrés ; `getWeekMaxMinutes` donne le plafond réel de chaque semaine ; `reschedulePlanning` applique les scénarios (report, semaine ratée, fatigue en semaine d'examen, score blanc faible, échec). Règles : jamais de dépassement de plafond, bonus sacrifiés en premier, aucune tâche de certification après son examen, semaines de fêtes en dernier recours (`orderedCandidateWeeks`), compression des séances de pratique, explication en français de chaque décision. Mode avance (D-34) : `computeAdvanceMinutes`, `selectTasksToPullForward` et le déclencheur `pull_forward` (bouton « Avancer » de l'écran Aujourd'hui).
 - **Progression pondérée** (`progression.ts`) : par minutes estimées, par cours et par certification (dbt : Toth et Weigel ; DCA : cours Docker).
 - **Préparation aux examens** (`readiness.ts`) : indicateur « Prêt pour l'examen » à partir des examens blancs.
-- **Navigation des tâches** (`taskNavigation.ts`) : guide « Comment faire » et boutons qui ouvrent le bon écran, avec les plans d'exercices des séances d'entretien (`EXACT_INTERVIEW_PLANS`).
+- **Navigation des tâches** (`taskNavigation.ts`) : guide « Comment faire » et boutons qui ouvrent le bon écran ; les séances Python et SQL ouvrent l'atelier filtré sur leurs exercices (`getPracticeGuide`, D-34).
 - **Prépa IA** (`prepaIa.ts`) : cartes dues et nouvelles (8 par jour), SM-2, points faibles, entretien blanc.
 - **Répétition espacée** (`spacedRepetition.ts`) : SM-2, carte maîtrisée si `repetitions >= 3` et `interval_days >= 14`.
 - **Simulateur et compétences** (`interviewSimulator.ts`, `competencies.ts`, D-33) : sélection des questions par rôle et par niveau, 20 compétences avec leur lieu d'entraînement.
@@ -70,7 +71,7 @@ La sauvegarde JSON (`exportBackup` / `importBackup`, validée par `src/domain/ba
 ## 5. Interface (`src/App.tsx`, `src/ui`, `src/components`)
 
 - **Coque** : 9 destinations (`src/ui/navigation.ts`). Cinq principales dans la barre du bas sur téléphone ou le rail latéral sur PC (Aujourd'hui, Planning, Cours, Pratique, Podcasts), quatre dans le menu profil (Révision, Journal, Compétences, Réglages). Les cibles des tâches (`TaskNavigationTarget`) sont traduites par `resolveTarget()`.
-- **Écrans** : `DashboardView` (Aujourd'hui), `PlanningView`, `CoursHubView` (certifications CLF-C02 et dbt, Udemy, Snowflake, école Liora), `InterviewsHubView` (Pratique : Prépa IA, cours d'entretien, SQL, Python, simulateur), `CoursesView` (podcasts), `CompetencyMatrixView`, `SpacedRepetitionView`, `SessionsView`, `SettingsView`.
+- **Écrans** : `DashboardView` (Aujourd'hui), `PlanningView`, `CoursHubView` (certification CLF-C02, Udemy, Snowflake, école Liora, dbt et DEA-C01 mises de côté), `InterviewsHubView` (Pratique : Prépa IA, cours d'entretien, SQL, Python, simulateur), `CoursesView` (podcasts), `CompetencyMatrixView`, `SpacedRepetitionView`, `SessionsView`, `SettingsView`.
 - **Composants partagés** : `TaskCard`, `DocBrowser`, `MarkdownViewer`, `PodcastPlayerBar`.
 - **Thème** : `src/ui/theme.ts` et variables CSS des deux thèmes dans `src/index.css`.
 

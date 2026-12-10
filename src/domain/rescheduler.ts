@@ -7,7 +7,7 @@ import {
   TaskStateRow,
   UnifiedTask,
 } from './types';
-import { addDaysIso, CERT_PHASES, formatLongFrDate, TOTAL_WEEKS } from './phases';
+import { addDaysIso, ADVANCE_STEP_MIN, ADVANCE_WEEK_CAP_MIN, BUY_AFTER_CONTRACT_COURSES, CERT_PHASES, CONTRACT_END_WEEK, formatLongFrDate, TOTAL_WEEKS } from './phases';
 
 const CERT_NAMES: Record<CertCode, string> = {
   'CLF-C02': 'CLF-C02',
@@ -55,12 +55,19 @@ export type RescheduleTrigger =
   | {
       type: 'enforce_light_week';
       week: number;
+    }
+  | {
+      /** D-34 : mode avance, remonte les prochaines tâches dans la semaine en cours. */
+      type: 'pull_forward';
+      week: number;
+      /** Minutes à ajouter au maximum (défaut : environ 2 h par clic, sans dépasser le plafond de la semaine). */
+      maxMinutes?: number;
     };
 
 export interface RescheduleChange {
   taskId: string;
   taskTitle: string;
-  action: 'postpone' | 'skip' | 'compress' | 'promote';
+  action: 'postpone' | 'skip' | 'compress' | 'promote' | 'advance';
   fromWeek: number;
   toWeek: number;
   oldDurationMin: number;
@@ -245,6 +252,7 @@ export function buildUnifiedTasks(
         recommended_day: it.recommended_day,
         plan_ref: it.plan_ref,
         prepa_ia: it.prepa_ia,
+        practice: it.practice,
       });
     }
   }
@@ -253,9 +261,9 @@ export function buildUnifiedTasks(
 }
 
 /**
- * Calcule le plafond hebdomadaire d'une semaine : 660 min par defaut, 360 min en semaine de fetes,
- * et le plafond propre a la semaine quand le planning en donne un (semaines ecole Liora, apres le contrat).
- * Une semaine normale peut recevoir un supplement (cap_bonus_min, D-28).
+ * Calcule le plafond hebdomadaire d'une semaine (D-34) : le budget propre a la semaine donne par le planning
+ * (5 h en S1, 13 a 15 h en semaine normale, 7 h aux fetes, 35 h en semaine ecole, 16 h apres le contrat).
+ * Sans budget dans le planning : reglages (semaine normale, ou semaine de fetes) plus l'eventuel supplement cap_bonus_min.
  */
 export function getWeekMaxMinutes(
   weekNumber: number,
@@ -264,13 +272,10 @@ export function getWeekMaxMinutes(
 ): { maxMinutes: number; lightWeek: boolean } {
   const weekMeta = planningHebdo.weeks.find((w) => w.week === weekNumber);
   const lightWeek = Boolean(weekMeta?.light_week);
-  const ownMax =
-    typeof weekMeta?.max_minutes === 'number' && !lightWeek && weekMeta.week_kind !== undefined && weekMeta.week_kind !== 'normal'
-      ? weekMeta.max_minutes
-      : null;
+  const ownMax = typeof weekMeta?.max_minutes === 'number' && weekMeta.week_kind !== undefined ? weekMeta.max_minutes : null;
   const bonus = !lightWeek && ownMax === null && typeof weekMeta?.cap_bonus_min === 'number' ? weekMeta.cap_bonus_min : 0;
   return {
-    maxMinutes: lightWeek ? settings.holiday_weekly_minutes : ownMax ?? settings.max_weekly_minutes + bonus,
+    maxMinutes: ownMax ?? (lightWeek ? settings.holiday_weekly_minutes : settings.max_weekly_minutes + bonus),
     lightWeek,
   };
 }
@@ -332,10 +337,10 @@ export function computeProportionalCompressedDuration(
 
 /**
  * Ordre de priorite stricte pour l'application du Principe 2 (Priorite a l'examen le plus proche).
- * Ordre officiel (D-27, voir src/domain/phases.ts) :
- * 1. S1-S7 : AWS CLF-C02 (examen 22 janv. 2027), démarrage dbt le week-end de S7
- * 2. S7-S12 : dbt Analytics Engineering (examen 26 févr. 2027)
- * 3. Ensuite : examens (Docker DCA), sprints Liora, entretiens, puis formations Udemy
+ * Ordre officiel (D-34, voir src/domain/phases.ts) :
+ * 1. S1-S7 : AWS CLF-C02 (examen 22 janv. 2027)
+ * 2. Jusqu'a S19 : Docker DCA (examen 16 avr. 2027), sprints Liora, pratique Python et SQL, puis formations Udemy
+ * 3. Ensuite : examens, pratique Python et SQL, puis formations
  */
 export function getTaskExamPriorityRank(task: UnifiedTask, currentWeek: number): number {
   if (task.priority === 'bonus') return 100;
@@ -343,17 +348,9 @@ export function getTaskExamPriorityRank(task: UnifiedTask, currentWeek: number):
 
   if (currentWeek <= CERT_PHASES['CLF-C02'].examWeek) {
     if (task.category === 'certification' && task.cert_code === 'CLF-C02') return 1;
-    if (task.category === 'certification' && task.cert_code === 'DBT') return 2;
     if (isLiora) return 3;
     if (task.category === 'interview') return 4;
     return 5;
-  }
-
-  if (currentWeek <= CERT_PHASES.DBT.examWeek) {
-    if (task.category === 'certification' && task.cert_code === 'DBT') return 1;
-    if (isLiora) return 2;
-    if (task.category === 'interview') return 3;
-    return 4;
   }
 
   if (currentWeek <= CERT_PHASES.DCA.examWeek) {
@@ -394,6 +391,91 @@ export function orderedCandidateWeeks(
   for (let w = first; w <= maxWeek; w++) range.push(w);
   const isLight = (w: number) => getWeekMaxMinutes(w, planningHebdo, settings).lightWeek;
   return [...range.filter((w) => !isLight(w)), ...range.filter((w) => isLight(w))];
+}
+
+/** Plafond du mode avance (D-34) : 15 h dans la semaine, ou le budget de la semaine s'il est plus élevé. */
+export function getAdvanceCapMinutes(
+  week: number,
+  planningHebdo: PlanningHebdoData,
+  settings: Pick<AppSettings, 'max_weekly_minutes' | 'holiday_weekly_minutes'>
+): number {
+  return Math.max(getWeekMaxMinutes(week, planningHebdo, settings).maxMinutes, ADVANCE_WEEK_CAP_MIN);
+}
+
+/** Minutes d'avance (D-34) : tâches prévues après la semaine en cours et déjà terminées. */
+export function computeAdvanceMinutes(tasks: UnifiedTask[], currentWeek: number): number {
+  return tasks
+    .filter((t) => t.status === 'done' && t.original_week > currentWeek)
+    .reduce((sum, t) => sum + t.effective_est_min, 0);
+}
+
+function isPullable(t: UnifiedTask, week: number): boolean {
+  if (t.status === 'done' || t.status === 'skipped') return false;
+  if (t.target_week <= week) return false;
+  // Les examens et les séances de pratique hebdomadaires ne bougent pas.
+  if (t.type === 'certification' || t.category === 'interview') return false;
+  return true;
+}
+
+/**
+ * Choisit les tâches à remonter dans la semaine en cours (D-34). Avant la fin du contrat, les cours à racheter
+ * après le 2 avril passent d'abord (Consulting, Présentations, cahier des charges, Data Science, dans l'ordre des
+ * leçons), puis les tâches suivantes du planning dans l'ordre. Une tâche n'est remontée que si toutes les tâches
+ * précédentes du même cours sont faites ou déjà dans la semaine. Un clic remonte environ 2 h (ADVANCE_STEP_MIN),
+ * ou une seule tâche plus longue, sans jamais dépasser le plafond du mode avance.
+ */
+export function selectTasksToPullForward(
+  tasks: UnifiedTask[],
+  week: number,
+  planningHebdo: PlanningHebdoData,
+  settings: Pick<AppSettings, 'max_weekly_minutes' | 'holiday_weekly_minutes'>,
+  maxMinutes?: number
+): UnifiedTask[] {
+  const cap = getAdvanceCapMinutes(week, planningHebdo, settings);
+  const weekTotal = tasks
+    .filter((t) => t.target_week === week && t.status !== 'skipped')
+    .reduce((sum, t) => sum + t.effective_est_min, 0);
+  const capRoom = cap - weekTotal;
+  if (capRoom <= 0) return [];
+  const step = typeof maxMinutes === 'number' ? maxMinutes : ADVANCE_STEP_MIN;
+
+  const order = (t: UnifiedTask) => t.target_week * 1000 + (t.first_lecture ?? 0) + (t.id.includes('-B') ? 500 : 0);
+  const candidates = tasks.filter((t) => isPullable(t, week)).sort((a, b) => order(a) - order(b) || a.id.localeCompare(b.id));
+  const buyFirst = week <= CONTRACT_END_WEEK;
+  const buyRank = (t: UnifiedTask) => (t.course_key ? BUY_AFTER_CONTRACT_COURSES.indexOf(t.course_key) : -1);
+  const ranked = buyFirst
+    ? [
+        ...candidates.filter((t) => buyRank(t) >= 0).sort((a, b) => buyRank(a) - buyRank(b) || order(a) - order(b)),
+        ...candidates.filter((t) => buyRank(t) < 0),
+      ]
+    : candidates;
+
+  const picked: UnifiedTask[] = [];
+  const pickedIds = new Set<string>();
+  const blockedBefore = (t: UnifiedTask): boolean =>
+    Boolean(t.course_key) &&
+    tasks.some(
+      (o) =>
+        o.course_key === t.course_key &&
+        o.id !== t.id &&
+        (o.first_lecture ?? 0) < (t.first_lecture ?? 0) &&
+        o.status !== 'done' &&
+        o.status !== 'skipped' &&
+        o.target_week > week &&
+        !pickedIds.has(o.id)
+    );
+  let added = 0;
+  for (const t of ranked) {
+    // Une tâche trop longue pour la place restante est laissée ; les cours gardent l'ordre des leçons (blockedBefore).
+    if (added + t.effective_est_min > capRoom) continue;
+    if (picked.length > 0 && added + t.effective_est_min > step) continue;
+    if (blockedBefore(t)) continue;
+    picked.push(t);
+    pickedIds.add(t.id);
+    added += t.effective_est_min;
+    if (added >= step) break;
+  }
+  return picked;
 }
 
 /**
@@ -866,9 +948,40 @@ export function reschedulePlanning(
         `Nouvelle charge totale de la Semaine ${examWeek} : ${afterLoad.totalActiveMinutes} min (sur ${afterLoad.maxMinutes} min).`
       );
     }
+  } else if (trigger.type === 'pull_forward') {
+    const week = trigger.week;
+    const picked = selectTasksToPullForward(tasks, week, planningHebdo, settings, trigger.maxMinutes);
+    for (const t of picked) {
+      const from = t.target_week;
+      t.target_week = week;
+      changes.push({
+        taskId: t.id,
+        taskTitle: t.title,
+        action: 'advance',
+        fromWeek: from,
+        toWeek: week,
+        oldDurationMin: t.effective_est_min,
+        newDurationMin: t.effective_est_min,
+        reason: BUY_AFTER_CONTRACT_COURSES.includes(t.course_key as CourseKey) && week <= CONTRACT_END_WEEK
+          ? `Avance : cours prévu après le 2 avril remonté en Semaine ${week} (encore gratuit avec Udemy Devoteam).`
+          : `Avance : tâche de la Semaine ${from} remontée en Semaine ${week}.`,
+      });
+    }
+    const after = computeWeekLoadSummary(week, tasks, planningHebdo, settings);
+    if (picked.length === 0) {
+      explanationFr.push(
+        `Semaine ${week} : aucune tâche ne peut être avancée sans dépasser ${Math.round(getAdvanceCapMinutes(week, planningHebdo, settings) / 60)} h dans la semaine (ou il ne reste plus de tâche à avancer).`
+      );
+    } else {
+      const total = picked.reduce((sum, t) => sum + t.effective_est_min, 0);
+      explanationFr.push(
+        `Avance : ${picked.length} tâche${picked.length > 1 ? 's' : ''} (${total} min) remontée${picked.length > 1 ? 's' : ''} en Semaine ${week}. Les dates d'examen ne changent pas.`,
+        `Charge de la Semaine ${week} : ${after.totalActiveMinutes} min (plafond du mode avance : ${getAdvanceCapMinutes(week, planningHebdo, settings)} min).`
+      );
+    }
   } else if (trigger.type === 'low_mock_score') {
     const { certCode, scorePct, week } = trigger;
-    if (certCode === 'CLF-C02' || certCode === 'DBT' || certCode === 'DCA') {
+    if (certCode === 'CLF-C02' || certCode === 'DCA') {
       const examTask = findExamTask(tasks, certCode);
       const examWeek = examTask?.target_week ?? CERT_PHASES[certCode].examWeek;
       const newDate = addDaysIso(settings.exam_dates[certCode], 7);
@@ -920,29 +1033,27 @@ export function reschedulePlanning(
         `Alerte de préparation en Semaine ${week} : score blanc ${CERT_NAMES[certCode]} à ${scorePct} % (inférieur au seuil de sécurité de 80 %).`,
         `L'examen ${CERT_NAMES[certCode]} est décalé d'une semaine au vendredi ${formatLongFrDate(newDate)} (Semaine ${examWeek + 1}).`,
         certCode === 'CLF-C02'
-          ? `La préparation dbt continue en parallèle : l'examen dbt du ${formatLongFrDate(settings.exam_dates.DBT)} est conservé.`
-          : certCode === 'DBT'
-            ? 'Les formations Udemy qui suivent (LLM, Docker) absorbent la semaine de décalage, sans toucher à la fin du parcours.'
-            : 'Les formations Udemy qui suivent (n8n, cahier des charges, Data Science) absorbent la semaine de décalage, sans toucher à la fin du parcours.'
+          ? 'Les formations IA qui suivent (Ed Donner, Eden Marco) absorbent la semaine de décalage, sans toucher à la fin du parcours.'
+          : 'Les formations qui suivent (Data Science, cahier des charges) absorbent la semaine de décalage, sans toucher à la fin du parcours.'
       );
 
       if (examTask) {
         relieveOverloadedArrivalWeek(examTask.target_week, certCode);
       }
     } else {
-      explanationFr.push(`La certification ${certCode} est mise de côté (D-27) : aucun examen n'est planifié.`);
+      explanationFr.push(`La certification ${certCode} est mise de côté (D-27, D-34) : aucun examen n'est planifié.`);
     }
   } else if (trigger.type === 'exam_failure') {
     const { certCode, rawScore, failedDateIso } = trigger;
     const retakeDate = addDaysIso(failedDateIso, 14);
 
-    if (certCode === 'CLF-C02' || certCode === 'DBT' || certCode === 'DCA') {
+    if (certCode === 'CLF-C02' || certCode === 'DCA') {
       updatedExamDates[certCode] = retakeDate;
       const examTask = findExamTask(tasks, certCode);
       const examWeek = examTask?.target_week ?? CERT_PHASES[certCode].examWeek;
       const retakeWeek = examWeek + 2;
       const threshold =
-        certCode === 'CLF-C02' ? '700/1000' : certCode === 'DBT' ? '65 %' : 'seuil annoncé par Mirantis';
+        certCode === 'CLF-C02' ? '700/1000' : 'seuil annoncé par Mirantis';
       explanationFr.push(
         `Échec ${CERT_NAMES[certCode]} enregistré le ${failedDateIso} (score ${rawScore}, seuil ${threshold}). Délai de 14 jours appliqué : nouvelle date de passage fixée au ${formatLongFrDate(retakeDate)} (Semaine ${retakeWeek}).`,
         `La Semaine ${examWeek + 1} commence par une remédiation ciblée ${CERT_NAMES[certCode]} (relecture des erreurs, flashcards, examen blanc), les formations Udemy suivent.`
@@ -965,7 +1076,7 @@ export function reschedulePlanning(
         relieveOverloadedArrivalWeek(retakeWeek, certCode);
       }
     } else {
-      explanationFr.push(`La certification ${certCode} est mise de côté (D-27) : aucun examen n'est planifié.`);
+      explanationFr.push(`La certification ${certCode} est mise de côté (D-27, D-34) : aucun examen n'est planifié.`);
     }
   }
 

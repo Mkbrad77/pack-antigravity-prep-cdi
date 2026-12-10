@@ -1,6 +1,8 @@
 # Guide d'utilisation quotidien : Cockpit Préparation CDI (Data & AI Engineer)
 
-Ce guide explique comment démarrer et utiliser chaque jour votre application, sur votre PC Windows ou sur votre téléphone (version en ligne), du lundi 7 décembre 2026 au samedi 6 juin 2027 (26 semaines, D-27 à D-33).
+Ce guide explique comment démarrer et utiliser chaque jour votre application, sur votre PC Windows ou sur votre téléphone (version en ligne), du vendredi 11 décembre 2026 au dimanche 6 juin 2027 (26 semaines, la semaine 1 étant celle du lundi 7 décembre ; planning D-34). Le 7 juin 2027, tu arrives chez Wavestone (BU AI).
+
+> **Nouveau planning (D-34, 10 décembre 2026)** : la certification dbt et la préparation aux entretiens sortent du planning. À la place : IA générative et agentique (Ed Donner, Eden Marco, FastAPI, Amazon Bedrock, Paulo Dichone), Docker DCA, n8n, puis Data Science, cahier des charges, cours de consulting et un projet vitrine. Python et SQL restent : 2 séances de 30 min par semaine. Snowflake : un Quickstart toutes les deux semaines.
 
 ---
 
@@ -23,16 +25,16 @@ L'application démarre sur `http://127.0.0.1:5173` et n'est accessible que depui
 
 ---
 
-## 2. Routine quotidienne recommandée (11 h par semaine jusqu'au 2 avril, 20 h ensuite)
+## 2. Routine quotidienne recommandée (13 à 15 h par semaine jusqu'au 2 avril, 16 h ensuite)
 
 ### A. Début de séance : écran « Aujourd'hui »
-1. Vérifiez la **Semaine active** (Semaine 1 à partir du lundi 7 décembre 2026, calculée selon la date) ainsi que les **comptes à rebours** jusqu'à vos trois examens (D-27) :
+1. Vérifiez la **Semaine active** (Semaine 1 = semaine du lundi 7 décembre 2026, travaillée seulement du vendredi 11 au dimanche 13) ainsi que les **comptes à rebours** jusqu'à vos deux examens (D-34) :
    - **AWS CLF-C02** : vendredi 22 janvier 2027
-   - **dbt Analytics Engineering** : vendredi 26 février 2027
-   - **Docker Certified Associate (DCA)** : vendredi 16 avril 2027 (la certification AWS DEA-C01 est mise de côté)
-2. Consultez vos tâches de la semaine, séparées en deux colonnes (**Certifications** et **Entretiens Techniques**) et hiérarchisées par priorité :
+   - **Docker Certified Associate (DCA)** : vendredi 16 avril 2027 (dbt et AWS DEA-C01 sont mises de côté)
+2. Consultez vos tâches de la semaine, hiérarchisées par priorité :
    - **CORE (obligatoire)** : à traiter en priorité absolue.
-   - **BONUS (sacrifiable)** : à faire uniquement si le bloc `core` est terminé et que la jauge hebdomadaire reste sous le plafond de la semaine : 11 h (660 min) jusqu'au 2 avril, 12 h en S1 et S2, 11 h 30 en S11 et S13, 6 h (360 min) aux fêtes (S3, S4), 35 h en semaine école Liora (36 h en S5), 20 h après la fin du contrat (S18 à S26). Le plafond réel de chaque semaine est affiché dans le Planning.
+   - **BONUS (sacrifiable)** : à faire uniquement si le bloc `core` est terminé et que la jauge hebdomadaire reste sous le budget de la semaine : 5 h en S1, 13 à 15 h jusqu'au 2 avril, 7 h aux fêtes (S3, S4), 35 h en semaine école Liora (S5, S6, S9, S10), 16 h après la fin du contrat (S18 à S26). Le budget réel de chaque semaine est affiché dans le Planning.
+   - **Python et SQL** (`W..-I1` et `W..-I2`) : deux séances de 30 min ; le bouton ouvre directement les exercices de la séance, du plus simple au plus avancé.
 3. Chaque tâche indique le **nom exact du cours** et les **numéros de leçons** à suivre sur Udemy ou AWS Skill Builder (exemple : `Merico CLF-C02 (leçons 36 à 45)`).
 
 ### B. Pendant l'étude : « Cours > Udemy » et « Journal des séances » (menu profil)
@@ -44,20 +46,25 @@ L'application démarre sur `http://127.0.0.1:5173` et n'est accessible que depui
 
 ### C. Fin de séance : validation ou replanification
 1. Retournez sur **Aujourd'hui** et cliquez sur **Terminer** en face de la tâche achevée.
-2. Si vous manquez de temps pour finir une tâche cette semaine, cliquez sur **Reporter** : le **moteur de replanification dynamique** déplace la tâche sans décaler vos 26 semaines, sacrifie d'abord les tâches `bonus` si le plafond de la semaine est atteint, ou comprime proportionnellement à 50 % un chapitre d'entretien en protégeant l'examen le plus proche. Une tâche de certification n'est jamais reportée après son examen (CLF-C02, dbt et Docker DCA), et les semaines de fêtes ne servent qu'en dernier recours (D-29 à D-32).
-3. Si vous avez eu un imprévu majeur (semaine entière manquée, report d'examen CLF-C02, dbt ou Docker DCA, ou nouvelle tentative à J+14) ou au contraire de l'avance, ouvrez **2. Planning & Replanification** et cliquez sur le bouton du scénario correspondant : un encadré vous explique en détail chaque décision prise par l'algorithme.
+2. Si vous manquez de temps pour finir une tâche cette semaine, cliquez sur **Reporter** : le **moteur de replanification dynamique** déplace la tâche sans décaler vos 26 semaines, sacrifie d'abord les tâches `bonus` si le plafond de la semaine est atteint, ou comprime proportionnellement à 50 % un chapitre d'entretien en protégeant l'examen le plus proche. Une tâche de certification n'est jamais reportée après son examen (CLF-C02 et Docker DCA), et les semaines de fêtes ne servent qu'en dernier recours (D-29 à D-32).
+3. Si vous avez eu un imprévu majeur (semaine entière manquée, report d'examen CLF-C02 ou Docker DCA, ou nouvelle tentative à J+14), ouvrez **2. Planning & Replanification** et cliquez sur le bouton du scénario correspondant : un encadré vous explique en détail chaque décision prise par l'algorithme.
+
+### D. En avance : le mode avance (D-34)
+1. Vous pouvez toujours cocher des tâches des semaines suivantes : elles comptent comme de l'**avance**, affichée en heures dans la carte « Avance » de l'écran Aujourd'hui.
+2. Le bouton **Avancer** remonte environ 2 h de prochaines tâches par clic dans la semaine en cours, dans l'ordre des leçons, sans dépasser 15 h dans la semaine (ou le budget de la semaine s'il est plus élevé). Les examens et les séances Python et SQL ne bougent jamais.
+3. Jusqu'au 2 avril, l'avance sert d'abord aux cours prévus après le contrat (Consulting Essentials, Presentation Skills, cahier des charges, Data Science) : chaque cours fini avant la fin de l'accès Udemy Devoteam n'a pas à être racheté. Après le 2 avril, l'avance s'accumule en fin de parcours.
 
 ---
 
 ## 3. Examens blancs et indicateur « Prêt pour l'examen »
 
-Dans **Cours**, choisissez la certification (CLF-C02 ou dbt ; la DEA-C01 est mise de côté et la préparation Docker DCA se fait dans le cours Udemy Docker) :
+Dans **Cours**, choisissez la certification (CLF-C02 ; dbt et DEA-C01 sont mises de côté, leurs contenus restent consultables, et la préparation Docker DCA se fait dans le cours Udemy Docker) :
 1. Après chaque examen blanc (AWS Skill Builder, Nikolai Schuler, 6 Practice Exams Udemy, etc.), saisissez la date, la source, le score global en `%` et, si disponible, vos scores par domaine (`D1` à `D4`).
 2. L'application met à jour automatiquement l'indicateur **« Prêt pour l'examen »** :
    - **CLF-C02** : prêt dès `>= 80 %` au dernier examen blanc (seuil officiel AWS : `700/1000`).
    - **Docker DCA** : prêt dès `>= 80 %` au dernier examen blanc (seuil de réussite : celui annoncé par Mirantis).
    - **DEA-C01** (mise de côté) : prêt dès `>= 80 %` sur **2 examens blancs consécutifs** (seuil officiel AWS : `720/1000`).
-   - **dbt** : prêt dès `>= 75 %` au dernier examen blanc (seuil officiel dbt Labs : `65 %`).
+   - **dbt** (mise de côté) : prêt dès `>= 75 %` au dernier examen blanc (seuil officiel dbt Labs : `65 %`).
 3. Tout domaine sous le seuil est signalé en rouge. Notez chaque question ratée dans le **Journal de mes erreurs** en bas de page pour planifier la relecture des leçons correspondantes.
 
 ---
@@ -74,26 +81,26 @@ Une fois par semaine (par exemple le dimanche soir) :
 
 ## 5. Règle Fondamentale : Départ à 0 % et Synchronisation Tâches - Leçons
 
-1. **Départ strict à 0 %** :
-   - Depuis la remise à zéro du 7 décembre 2026 (D-27), l'application démarre strictement à **0 %** sur les 9 formations actives (Merico, Toth, Weigel, LLM Engineering, Docker, n8n, cahier des charges, Data Science, sprints Liora) ; Maarek et Nikolai (DEA-C01) sont mis de côté.
-   - Chaque leçon est planifiée une seule fois, dans l'ordre : Merico commence en Semaine 1, les cours dbt après l'examen CLF-C02, LLM Engineering et Docker après l'examen dbt.
-   - Aucune leçon n'est considérée comme pré-acquise ou pré-cochée.
+1. **Départ à 0 %** :
+   - Depuis le nouveau planning du 10 décembre 2026 (D-34), l'application démarre à **0 %** sur les 13 formations planifiées (Merico, Ed Donner, Eden Marco, FastAPI, Amazon Bedrock, Paulo Dichone, Docker, n8n, Data Science, cahier des charges, Consulting Essentials, Presentation Skills, sprints Liora), **sauf le cours d'Eden Marco**, repris là où tu t'étais arrêté (29 éléments déjà faits sur Udemy). Toth et Weigel (dbt), Maarek et Nikolai (DEA-C01) sont mis de côté.
+   - Chaque leçon est planifiée une seule fois, dans l'ordre : Merico et Liora (sprint 10) dès décembre, Ed Donner, Eden Marco, FastAPI, Bedrock, Paulo Dichone, Docker et n8n avant le 2 avril (Udemy Devoteam gratuit), puis Data Science, cahier des charges, projet vitrine et cours de consulting avant l'arrivée chez Wavestone.
+   - En dehors d'Eden Marco, aucune leçon n'est considérée comme pré-acquise ou pré-cochée.
 2. **Synchronisation automatique** :
    - Lorsque vous validez une tâche hebdomadaire de cours Udemy sur l'écran Aujourd'hui ou dans le Planning (par exemple `W01-C2` couvrant les leçons 36 à 45 de Merico), l'application coche automatiquement toutes les leçons correspondantes dans le catalogue (`lesson_progress`) et actualise immédiatement votre taux d'avancement pondéré.
 
 ---
 
-## 6. Préparation aux Entretiens Techniques (écran « Pratique »)
+## 6. Pratique (Python, SQL et préparation aux entretiens)
 
-L'écran **Pratique** regroupe vos outils d'entraînement intensif pour réussir les entretiens techniques en Data Engineering et AI Engineering :
+Depuis D-34, seules les séances **Python** et **SQL** (2 x 30 min par semaine) sont dans le planning. La Prépa IA, le simulateur, les cours d'entretien et la matrice de compétences restent disponibles dans l'écran **Pratique**, hors planning, si tu veux t'en servir. L'écran regroupe :
 
 ### Prépa IA (depuis décembre 2026, D-28)
 1. Le premier onglet, **Prépa IA**, contient la préparation ML, LLM et MLOps en 13 jours : 75 fiches de cours, 323 flashcards, 146 QCM, 39 oraux, 13 cas pratiques, tes 3 projets (AURIX, Blue EnerFreeze, Zama), ton discours de présentation et un entretien blanc.
-2. Chaque séance « Prépa IA » du planning ouvre directement le bon jour et la bonne partie (fiches à lire, QCM, oraux, cas pratiques).
+2. Chaque jour de la Prépa IA s'ouvre depuis la vue d'ensemble (fiches à lire, QCM, oraux, cas pratiques). Depuis D-34, aucune séance Prépa IA n'est planifiée.
 3. **Flashcards** : 5 minutes par jour sur ton téléphone (D-29), en répétition espacée, avec 8 nouvelles cartes par jour au plus. Les cartes d'un jour entrent dans la révision dès que tu as commencé ce jour (une fiche lue ou un exercice fait). Tu peux modifier une carte avec « Modifier la carte ».
 4. **Vue d'ensemble** : avancement des 13 jours, cartes du jour et liste de tes points faibles (cliquable). Un point faible sort de la liste dès qu'il est maîtrisé.
 5. **Bandeau de séance** : quand tu ouvres la Prépa IA depuis une tâche du planning, un bandeau rappelle la séance et propose « Marquer la séance terminée ». Il indique quand tout est fait.
-6. **Entretiens blancs** : un mini entretien blanc (jours 1 à 4) en S13, l'entretien blanc complet en S25, puis une séance sur les points faibles en S26.
+6. **Entretiens blancs** : disponibles dans la Prépa IA (version courte des jours 1 à 4, ou complète), sans date imposée depuis D-34.
 7. **Oral** : une question à la fois, chronomètre (orange à 2 min, rouge à 2 min 30), mots-clés, puis points attendus à cocher, réponse modèle et note sur 5. Les oraux notés 3 ou moins, les QCM ratés et les cartes oubliées deux fois forment ta liste de points faibles, visible dans **Entretien blanc**.
 8. La progression est enregistrée dans l'appli (et dans les sauvegardes), donc identique sur le PC et le téléphone.
 

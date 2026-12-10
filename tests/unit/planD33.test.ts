@@ -66,10 +66,10 @@ describe('D-33 : simulateur d’entretien', () => {
 });
 
 describe('D-33 : matrice de compétences', () => {
-  it('garde 20 compétences dont 3 marquées hors planning (Spark, streaming, concurrence)', () => {
+  it('garde 20 compétences dont 4 marquées hors planning (Spark, streaming, concurrence, et dbt depuis D-34)', () => {
     expect(ALL_COMPETENCIES).toHaveLength(20);
     expect(ALL_COMPETENCIES.filter((c) => c.outOfPlan).map((c) => c.id).sort()).toEqual(
-      ['de_streaming', 'python_concurrency', 'python_distributed'].sort()
+      ['de_dbt', 'de_streaming', 'python_concurrency', 'python_distributed'].sort()
     );
   });
 

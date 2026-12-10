@@ -43,14 +43,14 @@ describe('Calcul de progression pondérée par les minutes (remise à zéro D-27
     for (const b of stats.blocks) expect(b.weightedPercent, b.blockId).toBe(0);
   });
 
-  it('démarre à 0 % partout : certifications, nouveaux cours et sprints Liora', () => {
+  it("démarre à 0 % partout, sauf les 29 éléments du cours d'Eden Marco déjà faits sur Udemy (D-34)", () => {
     const tasks = buildUnifiedTasks(planningHebdo, planningEntretiens, {});
     const all = computeAllCertificationsProgress(catalogue, {}, tasks);
 
     expect(all.certifications['CLF-C02'].courseWeightedPercent).toBe(0);
     for (const c of catalogue.udemy_courses) {
-      expect(c.items.filter((i) => i.done), c.key).toEqual([]);
-      expect(all.courses[c.key].weightedPercent, c.key).toBe(0);
+      expect(c.items.filter((i) => i.done), c.key).toHaveLength(c.key === 'eden' ? 29 : 0);
+      if (c.key !== 'eden') expect(all.courses[c.key].weightedPercent, c.key).toBe(0);
     }
     expect(all.certifications['DEA-C01'].courseWeightedPercent).toBe(0);
     expect(all.certifications['DEA-C01'].combinedWeightedPercent).toBe(0);

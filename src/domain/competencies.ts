@@ -67,6 +67,8 @@ export const ALL_COMPETENCIES: CompetencyDef[] = [
     name: 'Transformations dbt & Tests de données',
     description: 'Modèles ref(), sources, tests génériques, tests singuliers et snapshots.',
     practice: { kind: 'course', category: 'de' },
+    // D-34 : certification dbt mise de côté.
+    outOfPlan: true,
   },
   {
     id: 'de_streaming',

@@ -15,27 +15,25 @@ const weekLoad = (week: number, coreOnly = false) =>
     .filter((t) => t.original_week === week && (!coreOnly || t.priority === 'core'))
     .reduce((sum, t) => sum + t.effective_est_min, 0);
 
-describe('Quickstarts Snowflake et dbt en continu (D-23, D-27)', () => {
-  it('prévoit au moins un Quickstart obligatoire chaque semaine de S1 à S26 pour garder la main sur Snowflake', () => {
+describe('Quickstarts Snowflake toutes les deux semaines (D-34)', () => {
+  it('prévoit un Quickstart obligatoire chaque semaine paire de S2 à S26, aucun les semaines impaires', () => {
     for (let week = 1; week <= 26; week += 1) {
-      const qs = tasks.filter((t) => t.original_week === week && t.priority === 'core' && /quickstart/i.test(t.type));
-      expect(qs.length, `S${week}`).toBeGreaterThan(0);
+      const qs = tasks.filter((t) => t.original_week === week && t.priority === 'core' && /quickstart/i.test(t.type) && !/signup/.test(t.url || ''));
+      if (week % 2 === 0) expect(qs.length, `S${week}`).toBeGreaterThan(0);
+      else expect(qs.length, `S${week}`).toBe(0);
     }
   });
 
-  it('démarre en S1 avec l\'essai standard 30 jours et les guides Notebooks et UDF', () => {
-    const s1 = tasks.filter((t) => t.original_week === 1 && /quickstart/i.test(t.type)).map((t) => t.url);
-    expect(s1).toEqual([
+  it("démarre en S2 avec l'essai standard 30 jours et les guides Notebooks et UDF", () => {
+    const s2 = tasks.filter((t) => t.original_week === 2 && /quickstart/i.test(t.type)).map((t) => t.url);
+    expect(s2).toEqual([
       'https://quickstarts.snowflake.com/guide/getting_started_with_snowflake_notebooks/index.html',
       'https://quickstarts.snowflake.com/guide/getting_started_with_user_defined_sql_functions/index.html',
     ]);
-    // Onboarding Devoteam (bonus) avant la fin du contrat.
-    const onboarding = tasks.find((t) => t.priority === 'bonus' && /Onboarding Devoteam/.test(t.title))!;
-    expect(onboarding.original_week).toBeLessThanOrEqual(17);
   });
 
-  it('respecte le plafond de chaque semaine (11 h, 6 h aux fêtes, 35 h en semaine école, 20 h après le contrat)', () => {
-    const settings = { max_weekly_minutes: 660, holiday_weekly_minutes: 360 };
+  it('respecte le plafond de chaque semaine (D-34 : 5 h en S1, 13 à 15 h, 7 h aux fêtes, 35 h en semaine école, 16 h après le contrat)', () => {
+    const settings = { max_weekly_minutes: 840, holiday_weekly_minutes: 420 };
     for (const w of plan.weeks) {
       const cap = getWeekMaxMinutes(w.week, plan, settings).maxMinutes;
       expect(weekLoad(w.week), `S${w.week}`).toBeLessThanOrEqual(cap);
@@ -50,10 +48,10 @@ describe('Quickstarts Snowflake et dbt en continu (D-23, D-27)', () => {
   it('indique le bon compte Snowflake dans le guide selon la semaine', () => {
     const qs = (week: number) => tasks.find((t) => t.original_week === week && /quickstart/i.test(t.type) && t.url && !/signup/.test(t.url))!;
     const step = (week: number) => getTaskActionGuide(qs(week)).steps[1];
-    expect(step(1)).toContain('essai Snowflake standard 30 jours');
+    expect(step(2)).toContain('essai Snowflake standard 30 jours');
     expect(step(6)).toContain('120 jours');
-    expect(step(21)).toContain('120 jours');
-    expect(step(23)).toContain('Cortex Code');
+    expect(step(20)).toContain('120 jours');
+    expect(step(22)).toContain('Cortex Code');
     expect(step(26)).toContain('2e essai Snowflake standard');
   });
 
@@ -69,6 +67,6 @@ describe('Quickstarts Snowflake et dbt en continu (D-23, D-27)', () => {
       expect(trial.recommended_week).toBeGreaterThan(0);
       expect(trial.activation_advice.length).toBeGreaterThan(0);
     }
-    expect(hub.free_trials.map((t) => t.recommended_week)).toEqual([1, 4, 21, 25]);
+    expect(hub.free_trials.map((t) => t.recommended_week)).toEqual([2, 4, 21, 25]);
   });
 });

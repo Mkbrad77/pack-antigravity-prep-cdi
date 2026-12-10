@@ -19,14 +19,14 @@ interface CoursHubViewProps {
 
 const SECTIONS: Array<{ id: CoursSection; label: string; hint: string }> = [
   { id: 'CLF-C02', label: 'AWS CLF-C02', hint: CERT_PHASES['CLF-C02'].label },
-  { id: 'DBT', label: 'dbt', hint: CERT_PHASES.DBT.label },
-  { id: 'UDEMY', label: 'Udemy', hint: '8 cours' },
+  { id: 'UDEMY', label: 'Udemy', hint: '12 cours' },
   { id: 'LIORA', label: 'École Liora', hint: 'Sprints 10 à 14' },
   { id: 'SNOWFLAKE', label: 'Snowflake', hint: 'Quickstarts' },
+  { id: 'DBT', label: 'dbt', hint: 'De côté' },
   { id: 'DEA-C01', label: 'AWS DEA-C01', hint: 'De côté' },
 ];
 
-// Écran « Cours » : une page par certification (DEA-C01 mise de côté, D-27), les cours Udemy,
+// Écran « Cours » : une page par certification (DEA-C01 et dbt mises de côté, D-27 et D-34), les cours Udemy,
 // les sprints de l'école Liora et les ressources Snowflake/dbt.
 export const CoursHubView: React.FC<CoursHubViewProps> = ({
   state,

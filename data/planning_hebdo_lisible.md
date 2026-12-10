@@ -1,356 +1,449 @@
-# Planning hebdomadaire détaillé : CLF-C02, DEA-C01, dbt (2 novembre 2026 au 2 avril 2027)
+# Planning hebdomadaire D-34 : préparation Wavestone (11 décembre 2026 au 6 juin 2027)
 
-Ce planning remplace le fichier `plan-aws-clf-dea-dbt-nov2026-mars2027.md` envoyé plus tôt. Les dates des examens CLF (20 novembre) et DEA (4 ou 5 février) restent les mêmes. Deux changements : les thèmes hebdomadaires du DEA sont réordonnés selon les leçons réelles de tes cours, et l'examen dbt passe du 12 au 19 mars, car les deux cours dbt et le projet représentent environ 34 heures de travail.
+Version lisible de `data/planning_hebdo.json` et `data/planning_entretiens.json`, générée le 10 décembre 2026. Les durées sont des estimations : vidéo x coefficient du cours / vitesse de lecture (1,25x), plus quiz et exercices ; durées de la plateforme pour Liora.
 
 ## 1. Repères
 
-| Examen | Date visée | Fenêtre de repli |
-|---|---|---|
-| AWS Cloud Practitioner CLF-C02 | vendredi 20 novembre 2026 | semaine du 23 novembre |
-| AWS Certified Data Engineer Associate DEA-C01 | jeudi 4 ou vendredi 5 février 2027 | 12 puis 19 février |
-| dbt Analytics Engineering | vendredi 19 mars 2027 | 26 mars puis 2 avril au plus tard |
+| Élément | Date |
+|---|---|
+| Départ | vendredi 11 décembre 2026 (semaine 1 : vendredi à dimanche) |
+| AWS Cloud Practitioner CLF-C02 | vendredi 22 janvier 2027 (S7) |
+| Fin de la formation Liora | samedi 27 mars 2027 (S16) |
+| Fin du contrat Devoteam (fin d'Udemy gratuit) | vendredi 2 avril 2027 (S17) |
+| Docker Certified Associate (DCA) | vendredi 16 avril 2027 (S19) |
+| Arrivée chez Wavestone | lundi 7 juin 2027 |
 
-Fin du contrat : 2 avril 2027.
+Budgets : 5 h en S1, 13 à 15 h par semaine jusqu'au 2 avril, 7 h aux fêtes (S3, S4), 35 h en semaine école Liora (S5, S6, S9, S10), 16 h après le contrat. Chaque budget comprend 2 séances de 30 min de Python et de SQL. Mis de côté : dbt (D-34) et DEA-C01 (D-27).
 
-## 2. Comment lire les durées
+Cours à racheter sur un compte Udemy personnel après le 2 avril : Data Science Bootcamp, cahier des charges, Consulting Essentials, Presentation Skills (sauf si le mode avance permet de les finir avant).
 
-- Vidéo : durée affichée par Udemy ou Skill Builder, pour les leçons non terminées.
-- Temps estimé : vidéo multipliée par un coefficient (CLF français 1,15 ; DEA principal 1,4 ; dbt principal 1,4 ; dbt examen 1,2) plus 10 à 30 minutes par quiz ou exercice. Il inclut les pauses, les notes et les laboratoires.
-- Examens blancs : 190 minutes estimées pour un test de 65 questions (conditions réelles puis correction). Nombre de questions et durées à confirmer dans Udemy.
-- Priorité « core » : à faire. Priorité « bonus » : première à sauter en cas de retard.
+## 2. Semaine par semaine
 
-## 3. Cours utilisés
+### S1 : du 2026-12-07 au 2026-12-13 (4 h 52 sur 5 h)
 
-| Alias | Cours | Rôle |
-|---|---|---|
-| Udemy FR CLF (Merico) | AWS Certified Cloud Practitioner CLF-C02 2026 (en français) - Amadou Merico | CLF : cours principal (départ à 0 %, leçons 1 à 203) |
-| Udemy DEA principal (Maarek et Kane) | AWS Certified Data Engineer Associate 2026 - Hands On! - Stéphane Maarek et Frank Kane | DEA : cours principal |
-| Udemy DEA secondaire (Schuler) | Complete AWS Certified Data Engineer Associate - DEA-C01 - Nikolai Schuler | DEA : examen blanc et rattrapage ciblé seulement |
-| Udemy dbt principal (Toth) | The Complete dbt Bootcamp: Zero to Hero + Certification Prep - Zoltan C. Toth | dbt : cours principal et pratique (départ à 0 %, leçons 1 à 123 et 162 à 164) |
-| Udemy dbt examen (Weigel) | The Complete dbt Certification Course - Daniel Weigel | dbt : sujets absents du cours Toth et examen blanc |
-| Udemy Practice Tests DEA | Practice Tests AWS Certified Data Engineer Associate (6 tests, 390 questions) | DEA : examens blancs |
-| AWS Skill Builder | Exam Prep Overview, Domain Reviews, Official Practice Question Sets, micro-certifications | CLF et DEA : ressources officielles gratuites |
+CLF-C02 : préparation (semaine 1/7) (démarrage le vendredi 11 décembre). Point d'étape : Merico CLF-C02 leçons 1 à 32 cochées.
 
-## 4. Totaux par phase
-
-| Phase | Semaines | Heures core | Heures bonus |
+| Tâche | Jour conseillé | Durée | Contenu |
 |---|---|---|---|
-| CLF | 1 à 3 | 22 h 10 | 3 h 45 |
-| DEA | 4 à 14 | 60 h 20 | 14 h 50 |
-| dbt | 15 à 20 | 34 h 10 | 1 h 55 |
-| Réserve | 21 à 22 | 8 h | 0 h |
-
-## 5. Budget entraînement aux entretiens (hors certifications)
-
-Chaque semaine inclut un budget d'entraînement aux entretiens (ligne « Budget » de chaque semaine). La phase 1 de l'application affine les sujets. Répartition indicative :
-
-| Période | Semaines | Thèmes |
-|---|---|---|
-| 2 nov au 29 nov | 1 à 4 | Python (structures de données, générateurs, complexité) et SQL fondamental (jointures, agrégations, CTE) |
-| 30 nov au 3 jan | 5 à 9 | SQL avancé (fonctions de fenêtre, déduplication, EXPLAIN) et Python (POO, concurrence, tests pytest) |
-| 4 jan au 7 fév | 10 à 14 | System Design Data Engineering (idempotence, incrémental, batch vs streaming, Lakehouse Iceberg) |
-| 8 fév au 21 mars | 15 à 20 | AI Engineering & LLM (RAG, chunking, recherche hybride, agents, évaluation RAGAS), ML Engineering et MLOps |
-| 22 mars au 2 avril | 21 et 22 | Simulations complètes d'entretiens techniques chronométrés et consolidation System Design |
-
-## 6. Semaine par semaine
-
-### Semaine 1 : du 02/11/2026 au 08/11/2026 (CLF)
-**CLF-C02 : fondamentaux cloud, calcul, réseau, stockage et bases de données (départ à 0 %)**
-
-Budget : certification 8 h + entretiens 1 h = 9 h. Tâches core : 8 h. Bonus : 0 h.
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Préparation | Compte AWS : alerte de facturation à 5 €, MFA sur le compte racine, réservation de l'examen CLF-C02 pour le vendredi 20 novembre, échéance dans le planificateur Udemy |  | 0 h 30 | Créer ou vérifier le compte AWS (leçon 14 du cours). |
-| core | AWS Skill Builder | Exam Prep Overview: AWS Certified Cloud Practitioner (CLF-C02 - English) : Panorama officiel de l'examen et des 4 domaines | 20 min | 0 h 20 |  |
-| core | Udemy FR CLF (Merico) | leçons 1 à 60 : Fondamentaux du Cloud AWS, infrastructure globale, IAM de base, EC2, AMI, Security Groups, ELB et Auto Scaling (quiz 1 à 5) | 350 min | 3 h 10 | Priorité aux concepts et quiz 1 à 5 ; labs console en lecture accélérée x1.5. |
-| core | Udemy FR CLF (Merico) | leçons 61 à 86 : Réseau AWS : VPC, sous-réseaux, connectivité hybride, Route 53, CloudFront, Global Accelerator, Outposts (quiz 6 à 8) | 195 min | 1 h 50 |  |
-| core | Udemy FR CLF (Merico) | leçons 87 à 120 : Stockage (S3, EBS, EFS, FSx) et Bases de données (RDS, Aurora, DynamoDB, DMS, ElastiCache) (quiz 9 à 11) | 227 min | 2 h 10 | Inclut les fondamentaux S3 utiles pour la suite (DEA-C01). |
-
-Point de contrôle : Fin de semaine : leçons 1 à 120 et quiz 1 à 11 du cours français terminés (fondamentaux, EC2, VPC, S3 et bases de données).
-
-### Semaine 2 : du 09/11/2026 au 15/11/2026 (CLF)
-**CLF-C02 : analytique, sécurité (30 %), surveillance, facturation et architecture**
-
-Budget : certification 8 h + entretiens 1 h = 9 h. Tâches core : 7 h 40. Bonus : 0 h 40.
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Udemy FR CLF (Merico) | leçons 121 à 136 : Analytique et IA/ML (Athena, Glue, EMR, Redshift, Kinesis, QuickSight) puis intégration SQS et SNS (quiz 12 à 14) | 84 min | 1 h 35 |  |
-| core | Udemy FR CLF (Merico) | leçons 137 à 157 : Sécurité et conformité (30 % de l'examen) : responsabilité partagée, IAM, Organizations, Config, GuardDuty, Shield, WAF, KMS, Secrets Manager, Macie, Artifact (quiz 15 et 16) | 160 min | 2 h 45 |  |
-| core | Udemy FR CLF (Merico) | leçons 169 à 188 : Surveillance (CloudWatch, CloudTrail, Trusted Advisor) et Tarification, Billing, Cost Explorer, Budgets, supports AWS (quiz 19 et 20) | 123 min | 1 h 55 |  |
-| core | Udemy FR CLF (Merico) | leçons 189 à 199 : Stratégies de migration, Snow, Transfer Family, Disaster Recovery, Well-Architected Framework et CAF (quiz 21 et 22) | 77 min | 1 h 25 |  |
-| bonus | Udemy FR CLF (Merico) | leçons 158 à 168 : Développer et déployer sur AWS (CloudFormation, CDK, CodePipeline) (2 quiz, 0 exercices) | 50 min | 0 h 40 |  |
-
-Point de contrôle : Dimanche 15 novembre : tout le cours français (leçons 1 à 199, hors bonus) est terminé avant la semaine d'examens blancs.
-
-### Semaine 3 : du 16/11/2026 au 22/11/2026 (CLF)
-**CLF-C02 : examens blancs et passage de l'examen**
-
-Budget : certification 7 h + entretiens 1 h = 8 h. Tâches core : 6 h 30. Bonus : 3 h 05. (EXAMEN le 20/11/2026)
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Udemy FR CLF (Merico) | leçons 200 à 203 : Comment planifier l'examen, rappel du programme | 12 min | 0 h 15 |  |
-| core | Examen blanc (Quiz 23 du cours Merico) | Examen pratique 1 (25 questions) du cours français, corrigé et erreurs notées |  | 0 h 55 |  |
-| core | Examen blanc (Quiz 24 du cours Merico) | Examen pratique 2 (25 questions) et correction |  | 0 h 55 |  |
-| core | Examen blanc (Quiz 25 du cours Merico) | Examen pratique 3 (25 questions) et correction |  | 0 h 55 |  |
-| core | AWS Skill Builder | Official Practice Question Set: AWS Certified Cloud Practitioner (CLF-C02 - English) : Jeu officiel de questions d'entraînement CLF-C02 (référence la plus proche de l'examen réel) | 30 min | 1 h |  |
-| core | Examen officiel | EXAMEN AWS CLOUD PRACTITIONER CLF-C02 : vendredi 20 novembre |  | 2 h 30 | Durée indicative, à confirmer sur la page officielle de l'examen. |
-| bonus | Examen blanc (Quiz 26 du cours Merico) | Examen pratique 4 (25 questions) et correction |  | 0 h 55 |  |
-| bonus | AWS Skill Builder | Domain 1 Review: AWS Certified Cloud Practitioner (CLF-C02 - English) : Revue du domaine le plus faible (choisir selon les erreurs : domaine 1, 2, 3 ou 4) | 65 min | 1 h 15 | Choisir un seul domaine, le plus faible. |
-| bonus | Examen blanc (Quiz 27 du cours Merico) | Examen pratique 5 (25 questions), réserve en cas de score faible |  | 0 h 55 |  |
-
-Point de contrôle : Seuil conseillé avant l'examen : 80 % ou plus sur les examens blancs. Sinon, décaler l'examen au vendredi 27 novembre au plus tard et prendre 2 heures de la semaine 4 pour le CLF (le DEA a de la marge grâce aux semaines allégées 8 et 9).
-
-### Semaine 4 : du 23/11/2026 au 29/11/2026 (DEA)
-**DEA-C01 : cadrage, fondamentaux data et S3**
-
-Budget : certification 6 h + entretiens 2 h = 8 h. Tâches core : 5 h 05. Bonus : 0 h.
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | AWS Skill Builder | Exam Prep Overview: AWS Certified Data Engineer - Associate (DEA-C01 - English) : Panorama officiel de l'examen DEA-C01 (les 4 domaines et leur poids) | 15 min | 0 h 15 |  |
-| core | AWS Skill Builder | Exam Prep Plan Overview: AWS Certified Data Engineer - Associate (DEA-C01 - English) : Aperçu du plan d'étude officiel DEA-C01 | 15 min | 0 h 15 |  |
-| core | Préparation | Fixer l'échéance DEA dans le planificateur Udemy (examen cible : semaine du 1er février) et réserver la date |  | 0 h 15 |  |
-| core | Udemy DEA principal (Maarek et Kane) | leçons 1 à 21 : Vue d'ensemble, fondamentaux de la data engineering, SQL, Git (1 quiz, 0 exercices) | 98 min | 2 h 35 | Les 3 exercices de codage SQL sont facultatifs (bonus). |
-| core | Udemy DEA principal (Maarek et Kane) | leçons 22 à 43 : Stockage S3 : bases, politiques, versioning, réplication, classes, cycle de vie, événements, performance | 74 min | 1 h 45 |  |
-
-Point de contrôle : Livrable : fiche d'une page « S3 pour data engineer » (classes de stockage, cycle de vie, événements, partitionnement).
-
-### Semaine 5 : du 30/11/2026 au 06/12/2026 (DEA)
-**DEA-C01 : fin du stockage, Glue et Lake Formation**
-
-Budget : certification 6 h + entretiens 2 h = 8 h. Tâches core : 4 h 50. Bonus : 0 h.
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Udemy DEA principal (Maarek et Kane) | leçons 44 à 61 : S3 chiffrement, Access Points, S3 Tables/Iceberg, Storage Lens, EBS, EFS, Backup (1 quiz, 0 exercices) | 85 min | 2 h 15 |  |
-| core | Udemy DEA principal (Maarek et Kane) | leçons 136 à 150 : Analytique : Glue (jobs, catalogue, bookmarks, qualité), DataBrew, Workflows, Lake Formation | 66 min | 1 h 35 |  |
-| core | Laboratoire | Mini-lab : S3 vers Glue Crawler vers Athena sur un petit CSV, puis suppression des ressources |  | 1 h | Suivre les leçons « Hands On » du cours, rester dans l'offre gratuite. |
-
-Point de contrôle : Livrable : schéma d'un data lake simple (S3 brut, Glue Catalog, Athena) avec le rôle de chaque service.
-
-### Semaine 6 : du 07/12/2026 au 13/12/2026 (DEA)
-**DEA-C01 : ingestion en streaming et calcul serverless**
-
-Budget : certification 6 h + entretiens 2 h = 8 h. Tâches core : 4 h 20. Bonus : 2 h 30.
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Udemy DEA principal (Maarek et Kane) | leçons 167 à 183 : Kinesis Data Streams, Firehose, Managed Flink, MSK, comparaison Kinesis et MSK | 91 min | 2 h 10 |  |
-| core | Udemy DEA principal (Maarek et Kane) | leçons 117 à 127 : EC2 pour le big data, Lambda, SAM, Batch (1 quiz, 0 exercices) | 45 min | 1 h 20 |  |
-| core | Udemy DEA principal (Maarek et Kane) | leçons 108 à 116 : Migration et transfert : DMS, DataSync, Snow, Data Exchange, Transfer Family (1 quiz, 0 exercices) | 25 min | 0 h 50 |  |
-| bonus | AWS Skill Builder (micro-certification) | AWS Data Streaming Demonstrated : Micro-certification officielle sur le streaming (bonus, utile pour le CV) | 140 min | 2 h 30 |  |
-
-Point de contrôle : Livrable : tableau « Kinesis Data Streams / Firehose / MSK / SQS : quand choisir quoi ».
-
-### Semaine 7 : du 14/12/2026 au 20/12/2026 (DEA)
-**DEA-C01 : orchestration, Athena, Spark et EMR**
-
-Budget : certification 6 h + entretiens 2 h = 8 h. Tâches core : 5 h 35. Bonus : 2 h.
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Udemy DEA principal (Maarek et Kane) | leçons 193 à 206 : SQS, SNS, Step Functions, AppFlow, EventBridge, MWAA (1 quiz, 0 exercices) | 61 min | 1 h 45 |  |
-| core | Udemy DEA principal (Maarek et Kane) | leçons 151 à 166 : Athena (performance, CTAS, fédération), Spark, EMR, Iceberg | 98 min | 2 h 20 |  |
-| core | AWS Skill Builder | Domain 1 Review: AWS Certified Data Engineer - Associate (DEA-C01 - English) : Revue officielle du Domaine 1 : ingestion et transformation (34 % de l'examen) | 80 min | 1 h 30 |  |
-| bonus | AWS Skill Builder (micro-certification) | AWS Data Lakehouse Demonstrated : Micro-certification officielle lakehouse (bonus) | 110 min | 2 h |  |
-
-Point de contrôle : Livrable : schéma d'un pipeline orchestré (déclencheur, ingestion, transformation, reprise sur erreur).
-
-### Semaine 8 : du 21/12/2026 au 27/12/2026 (DEA)
-**DEA-C01 : consolidation et premier diagnostic (semaine allégée)**
-
-Budget : certification 4 h + entretiens 2 h = 6 h. Tâches core : 2 h 50. Bonus : 3 h 05. (semaine allégée)
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Révision | Relire les fiches des semaines 4 à 7 et refaire les quiz ratés des sections S3, Glue, Kinesis, Athena |  | 1 h 30 |  |
-| core | AWS Skill Builder | Official Practice Question Set: AWS Certified Data Engineer - Associate (DEA-C01 - English) : Jeu officiel de questions d'entraînement DEA-C01 : premier diagnostic, noter les domaines faibles | 40 min | 1 h 20 |  |
-| bonus | Udemy DEA principal (Maarek et Kane) | leçons 184 à 192 : OpenSearch et QuickSight (rapide, culture générale) (1 quiz, 0 exercices) | 63 min | 1 h 45 |  |
-| bonus | Udemy DEA principal (Maarek et Kane) | leçons 128 à 135 : Conteneurs : Docker, ECS, ECR, EKS (rapide) (1 quiz, 0 exercices) | 43 min | 1 h 20 |  |
-
-Point de contrôle : Semaine de fêtes : si une séance saute, ne rien rattraper. Seul le diagnostic officiel est indispensable.
-
-### Semaine 9 : du 28/12/2026 au 03/01/2027 (DEA)
-**DEA-C01 : DynamoDB (semaine allégée)**
-
-Budget : certification 4 h + entretiens 2 h = 6 h. Tâches core : 2 h. Bonus : 0 h 55. (semaine allégée)
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Udemy DEA principal (Maarek et Kane) | leçons 62 à 79 : DynamoDB : clés, index, streams, capacité, TTL, sécurité | 84 min | 2 h |  |
-| bonus | Udemy DEA principal (Maarek et Kane) | leçons 80 à 90 : RDS, Aurora et autres bases AWS | 36 min | 0 h 55 |  |
-
-Point de contrôle : Semaine de fêtes : DynamoDB en priorité, RDS/Aurora reportés si besoin.
-
-### Semaine 10 : du 04/01/2027 au 10/01/2027 (DEA)
-**DEA-C01 : Redshift et modélisation**
-
-Budget : certification 6 h + entretiens 2 h = 8 h. Tâches core : 5 h. Bonus : 0 h.
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Udemy DEA principal (Maarek et Kane) | leçons 80 à 107 : RDS/Aurora (si non fait), bases NoSQL AWS, Redshift complet (architecture, distribution, COPY, WLM, Spectrum, Serverless, hands-on) (1 quiz, 0 exercices) | 139 min | 3 h 30 |  |
-| core | AWS Skill Builder | Domain 2 Review: AWS Certified Data Engineer - Associate (DEA-C01 - English) : Revue officielle du Domaine 2 : gestion des stockages (26 %) | 80 min | 1 h 30 |  |
-
-Point de contrôle : Livrable : tableau « Redshift / Athena / Snowflake : usages » (utilise ton avantage Snowflake).
-
-### Semaine 11 : du 11/01/2027 au 17/01/2027 (DEA)
-**DEA-C01 : opérations, supervision, qualité**
-
-Budget : certification 7 h 30 + entretiens 1 h = 8 h 30. Tâches core : 7 h 10. Bonus : 0 h.
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Udemy DEA principal (Maarek et Kane) | leçons 246 à 265 : CloudWatch, CloudTrail, Config, CloudFormation, SSM, Well-Architected (1 quiz, 0 exercices) | 96 min | 2 h 30 |  |
-| core | AWS Skill Builder | Domain 3 Review: AWS Certified Data Engineer - Associate (DEA-C01 - English) : Revue officielle du Domaine 3 : opérations et support (22 %) | 80 min | 1 h 30 |  |
-| core | Examen blanc (Practice Tests DEA-C01 (390 questions, 6 tests)) | Udemy Practice Test #1 (65 questions) en conditions réelles puis correction |  | 3 h 10 | Durée et nombre de questions à confirmer dans Udemy. |
-
-Point de contrôle : Livrable : fiche « Quel service pour surveiller ou auditer quoi ? » (CloudWatch, CloudTrail, Config, Glue Data Quality).
-
-### Semaine 12 : du 18/01/2027 au 24/01/2027 (DEA)
-**DEA-C01 : sécurité et gouvernance**
-
-Budget : certification 8 h + entretiens 1 h = 9 h. Tâches core : 7 h 45. Bonus : 0 h.
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Udemy DEA principal (Maarek et Kane) | leçons 207 à 231 : Moindre privilège, masquage, salage, IAM, KMS, Macie, Secrets Manager, WAF, Shield (1 quiz, 0 exercices) | 97 min | 2 h 35 |  |
-| core | Udemy DEA principal (Maarek et Kane) | leçons 233 à 237 : VPC, groupes de sécurité, NACL, PrivateLink (notions utiles à la sécurité des pipelines) | 20 min | 0 h 30 |  |
-| core | AWS Skill Builder | Domain 4 Review: AWS Certified Data Engineer - Associate (DEA-C01 - English) : Revue officielle du Domaine 4 : sécurité et gouvernance (18 %) | 80 min | 1 h 30 |  |
-| core | Examen blanc (Practice Tests DEA-C01 (390 questions, 6 tests)) | Udemy Practice Test #2 (65 questions) et correction |  | 3 h 10 |  |
-
-Point de contrôle : Après les 4 revues de domaine : classer les erreurs par domaine et choisir 2 sujets à retravailler.
-
-### Semaine 13 : du 25/01/2027 au 31/01/2027 (DEA)
-**DEA-C01 : examens blancs et correction ciblée**
-
-Budget : certification 8 h + entretiens 1 h = 9 h. Tâches core : 7 h 50. Bonus : 3 h 10.
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Examen blanc (Exercice pratique 1 du cours Maarek) | Examen blanc Maarek et Kane v1.0 en conditions réelles puis correction |  | 3 h 10 |  |
-| core | Examen blanc (Practice Tests DEA-C01 (390 questions, 6 tests)) | Udemy Practice Test #3 (65 questions) et correction |  | 3 h 10 |  |
-| core | Révision | Reprise ciblée des 2 sujets faibles avec les leçons concernées (voir carte des sujets) |  | 1 h 30 |  |
-| bonus | Examen blanc (Practice Tests DEA-C01) | Udemy Practice Test #4 (réserve si les scores restent sous 80 %) |  | 3 h 10 |  |
-
-Point de contrôle : Objectif : plus de 80 % deux fois de suite avant de passer l'examen. Sinon, décaler l'examen d'une semaine (réserve).
-
-### Semaine 14 : du 01/02/2027 au 07/02/2027 (DEA)
-**DEA-C01 : dernière révision et examen**
-
-Budget : certification 8 h + entretiens 1 h = 9 h. Tâches core : 7 h 55. Bonus : 3 h 10. (EXAMEN le 05/02/2027)
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Udemy DEA principal (Maarek et Kane) | leçons 309 à 317 : Conclusion, relecture du guide d'examen, conseils d'examen | 32 min | 0 h 45 |  |
-| core | Examen blanc (Exercice pratique 2 du cours Maarek) | Examen blanc Maarek et Kane v1.1 (2026) en conditions réelles puis correction |  | 3 h 10 |  |
-| core | Révision | Relecture des fiches d'erreurs, repos la veille de l'examen |  | 1 h |  |
-| core | Examen officiel | EXAMEN AWS CERTIFIED DATA ENGINEER ASSOCIATE DEA-C01 : jeudi 4 ou vendredi 5 février |  | 3 h | Durée indicative, à confirmer sur la page officielle. |
-| bonus | Examen blanc (Réserve) | Examen blanc Nikolai Schuler (réserve) ou Udemy Practice Tests #5 et #6 |  | 3 h 10 |  |
-
-Point de contrôle : Si le score aux blancs est inférieur à 80 %, reporter l'examen au 12 février, puis 19 février au plus tard.
-
-### Semaine 15 : du 08/02/2027 au 14/02/2027 (dbt)
-**dbt : fondations, snapshots, tests, contrats et début du projet (départ à 0 %)**
-
-Budget : certification 6 h + entretiens 2 h = 8 h. Tâches core : 5 h 50. Bonus : 0 h.
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Udemy dbt principal (Toth) | leçons 1 à 49 : Fondations dbt sur Snowflake, matérialisations, seeds, sources, fraîcheur, snapshots, tests génériques, singuliers et unitaires, contrats de données et contraintes (3 quiz, 6 exercices) | 196 min | 3 h 50 | Leçons 1 à 32 en vitesse accélérée (acquis SnowPro Core et dbt Fundamentals) puis focus sur snapshots, tests unitaires et contrats (leçons 33 à 49). |
-| core | Projet dbt | Projet dbt sur Snowflake : dépôt Git, déclaration des sources, couche staging |  | 2 h |  |
-
-Point de contrôle : Livrable : dépôt GitHub du projet dbt avec sources et staging propres.
-
-### Semaine 16 : du 15/02/2027 au 21/02/2027 (dbt)
-**dbt : Jinja, macros, documentation, hooks, exposures**
-
-Budget : certification 6 h + entretiens 2 h = 8 h. Tâches core : 5 h 25. Bonus : 1 h 55.
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Udemy dbt principal (Toth) | leçons 50 à 72 : Jinja, macros, packages, documentation et lineage, analyses, hooks, grants, exposures (3 quiz, 2 exercices) | 90 min | 3 h 55 | Les leçons 68 à 70 (BI Preset) sont facultatives. |
-| core | Projet dbt | Projet dbt : couche intermediate, macros utiles, documentation des modèles |  | 1 h 30 |  |
-| bonus | Udemy dbt principal (Toth) | leçons 73 à 82 : dbt-expectations et débogage de tests (intérêt entretien, hors programme probable de l'examen) (1 quiz, 1 exercices) | 49 min | 1 h 55 |  |
-
-Point de contrôle : Livrable : modèles intermediate documentés et testés.
-
-### Semaine 17 : du 22/02/2027 au 28/02/2027 (dbt)
-**dbt : commandes, sélecteurs, Python, incrémental, versions**
-
-Budget : certification 6 h + entretiens 2 h = 8 h. Tâches core : 5 h 05. Bonus : 0 h.
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Udemy dbt principal (Toth) | leçons 83 à 107 : Logs, commandes avancées, --empty et --sample, tags, sélecteurs, modèles Python, variables, microbatch, versions (2 quiz, 1 exercices) | 89 min | 3 h 05 |  |
-| core | Projet dbt | Projet dbt : marts, un modèle incrémental (microbatch si pertinent), tests |  | 2 h |  |
-
-Point de contrôle : Livrable : marts finaux avec au moins un modèle incrémental.
-
-### Semaine 18 : du 01/03/2027 au 07/03/2027 (dbt)
-**dbt : Slim CI, état, débogage, contrats et accès**
-
-Budget : certification 6 h + entretiens 2 h = 8 h. Tâches core : 4 h 45. Bonus : 0 h.
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Udemy dbt principal (Toth) | leçons 108 à 123 : Slim CI, cibles, variables d'environnement, defer, retry, GitHub Actions | 79 min | 1 h 55 |  |
-| core | Udemy dbt examen (Weigel) | leçons 66 à 76 : Environnements, contrats, versions, accès aux modèles (groupes, privé, protégé) : sujet absent du cours Toth | 68 min | 1 h 25 |  |
-| core | Udemy dbt examen (Weigel) | leçons 77 à 84 : Débogage : logs, erreurs d'exécution, de compilation, de base, fichiers compilés, correctifs | 40 min | 0 h 50 |  |
-| core | Udemy dbt examen (Weigel) | leçons 85 à 89 : État : manifest, run_results, state:modified, sélecteurs de résultat, retry | 26 min | 0 h 35 |  |
-
-Point de contrôle : Livrable : pipeline GitHub Actions qui lance dbt build sur un environnement de test.
-
-### Semaine 19 : du 08/03/2027 au 14/03/2027 (dbt)
-**dbt : tests avancés, fraîcheur, nouveautés de l'examen 2026**
-
-Budget : certification 6 h + entretiens 2 h = 8 h. Tâches core : 5 h 05. Bonus : 0 h.
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Udemy dbt examen (Weigel) | leçons 104 à 112 : Tests : singuliers, génériques, personnalisés, unitaires, sévérité, sélection indirecte | 55 min | 1 h 10 |  |
-| core | Udemy dbt examen (Weigel) | leçons 113 à 119 : Documentation, exposures, fraîcheur des sources, sélecteurs et espaces de noms avancés | 41 min | 0 h 50 |  |
-| core | Udemy dbt examen (Weigel) | leçons 120 à 130 : Nouveautés de l'examen mai-juin 2026, dbt show, snapshots, microbatch, --sample, conseils finaux | 56 min | 1 h 10 |  |
-| core | Udemy dbt principal (Toth) | leçons 162 à 164 : Guide de préparation à la certification, entretien conseil, réflexion 2026 et examen exemple | 47 min | 1 h 10 |  |
-| core | Projet dbt | Projet dbt : finaliser README, tests et documentation, publier sur GitHub |  | 0 h 45 |  |
-
-Point de contrôle : Livrable : dépôt GitHub final du projet dbt (utile en entretien).
-
-### Semaine 20 : du 15/03/2027 au 21/03/2027 (dbt)
-**dbt : examens blancs et passage de l'examen**
-
-Budget : certification 8 h + entretiens 1 h = 9 h. Tâches core : 8 h. Bonus : 0 h. (EXAMEN le 19/03/2027)
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Examen blanc (Exercice pratique 2 : Final Test du cours Weigel) | Examen blanc Weigel (65 questions, 2 h) puis correction |  | 3 h |  |
-| core | Examen blanc (Exercice pratique 1 du cours Toth) | Examen exemple du cours Toth (Knowledge Check / Certification Exam Sample) |  | 1 h 30 |  |
-| core | Révision | Relecture ciblée des erreurs |  | 1 h |  |
-| core | Examen officiel | EXAMEN dbt ANALYTICS ENGINEERING : vendredi 19 mars |  | 2 h 30 | 65 questions, 2 heures, 65 % pour réussir, dbt Core 1.11 selon le guide d'étude consulté. À reconfirmer sur la page dbt. |
-
-Point de contrôle : Si les blancs sont sous 65 %, décaler l'examen d'une à deux semaines (réserve jusqu'au 2 avril).
-
-### Semaine 21 : du 22/03/2027 au 28/03/2027 (Réserve)
-**Réserve 1 : rattrapage ou repassage d'un examen, ou consolidation entretiens**
-
-Budget : certification 4 h + entretiens 4 h = 8 h. Tâches core : 4 h. Bonus : 0 h. (semaine allégée)
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Réserve | Marge de sécurité : repasser un examen raté, rattraper un retard ou renforcer les entretiens |  | 4 h |  |
-
-Point de contrôle : Aucun nouveau contenu obligatoire.
-
-### Semaine 22 : du 29/03/2027 au 04/04/2027 (Réserve)
-**Réserve 2 (fin du contrat le 2 avril 2027)**
-
-Budget : certification 4 h + entretiens 4 h = 8 h. Tâches core : 4 h. Bonus : 0 h. (semaine allégée)
-
-| Priorité | Ressource | Leçons ou contenu | Vidéo | Estimé | Note |
-|---|---|---|---|---|---|
-| core | Réserve | Marge de sécurité : repasser un examen raté, rattraper un retard ou renforcer les entretiens |  | 4 h |  |
-
-Point de contrôle : Aucun nouveau contenu obligatoire.
+| W01-C1 | Vendredi (soir) | 146 min | Merico CLF-C02 : Cloud computing, infrastructure globale, compte AWS, IAM CLI (leçons 1 à 22) |
+| W01-C2 | Samedi (matin) | 86 min | Merico CLF-C02 : Cloud computing, infrastructure globale, compte AWS, IAM CLI ; EC2, AMI, sécurité, ELB, Auto Scaling, tarification (leçons 23 à 32) |
+| W01-I1 | Samedi (matin, 30 min) | 30 min | Pratique Python (30 min) : py-001 (Two Sum : Indices de la somme cible) ; py-006 (Validation de parenthèses et balises imbriquées) |
+| W01-I2 | Dimanche (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-001 (Clients actifs en France) ; sql-002 (Commandes superieures a 100 EUR validees) ; sql-003 (Produits Accessoires ou Audio abordables) ; sql-004 (Clients avec email manquant ou NULL) ; sql-005 (Commandes avec statut invalide ou manquant) |
+
+### S2 : du 2026-12-14 au 2026-12-20 (13 h 51 sur 14 h)
+
+CLF-C02 : préparation (semaine 2/7). Point d'étape : Merico CLF-C02 leçons 33 à 62 cochées ; École Liora exercices 1 à 4 cochés.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W02-C1 | Lundi (soir) | 120 min | École Liora, sprint 10 : Onboarding MLOps (Bienvenue dans la formation AI Engineering, Méthodologie et ressources) |
+| W02-C2 | Mardi (soir) | 120 min | École Liora, sprint 10 : Onboarding MLOps (Projets fils rouge, Modalités d'évaluation) |
+| W02-C3 | Mercredi (soir) | 143 min | Merico CLF-C02 : EC2, AMI, sécurité, ELB, Auto Scaling, tarification (leçons 33 à 46) |
+| W02-C4 | Jeudi (soir) | 150 min | Merico CLF-C02 : EC2, AMI, sécurité, ELB, Auto Scaling, tarification ; VPC et connectivité hybride (leçons 47 à 61) |
+| W02-C5 | Vendredi (soir) | 3 min | Merico CLF-C02 : VPC et connectivité hybride (leçon 62) |
+| W02-C6 | Samedi (matin) | 90 min | Podcasts NotebookLM (Écoute récursive Mobile/Transports) : CLF-AUDIO-01 à CLF-AUDIO-06 (Fondations, CAF, Responsabilité Partagée, IAM, Sécurité, Compute) |
+| W02-C7 | Samedi (après-midi) | 100 min | AWS Skill Builder (CLF-C02, français) : Exam Prep Overview, Exam Prep Plan Overview et Domain 1 Review (Concepts du cloud) |
+| W02-C8 | Dimanche (matin) | 25 min | Snowflake (1/2) : créer ton essai Snowflake standard 30 jours + Quickstart « A Getting Started Guide With Snowflake Notebooks » |
+| W02-C9 | Dimanche (après-midi) | 20 min | Snowflake (2/2) : Quickstart « Getting Started With User-Defined SQL Functions » (UDF et UDTF) |
+| W02-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-011 (Regroupement d'anagrammes) ; py-012 (Compteur d'erreurs HTTP par code d'état (Counter)) |
+| W02-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-006 (Employes actifs a haute remuneration) ; sql-007 (Transactions suspectes ou signalees) ; sql-008 (Sessions mobiles ou tablettes) ; sql-009 (Comptes a decouvert ou suspendus) |
+
+### S3 : du 2026-12-21 au 2026-12-27 (6 h 47 sur 7 h)
+
+CLF-C02 : préparation (semaine 3/7) (semaine des fêtes, 7 h). Point d'étape : Merico CLF-C02 leçons 63 à 87 cochées ; École Liora exercices 5 à 6 cochés.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W03-C1 | Lundi (soir) | 120 min | École Liora, sprint 10 : Onboarding MLOps (Exemples d'architectures, Cadrage projet) |
+| W03-C2 | Mardi (soir) | 131 min | Merico CLF-C02 : VPC et connectivité hybride ; Route 53, CloudFront, Local Zone, Outposts, Wavelength (leçons 63 à 79) |
+| W03-C3 | Mercredi (soir) | 96 min | Merico CLF-C02 : Route 53, CloudFront, Local Zone, Outposts, Wavelength ; Stockage : EBS, S3, EFS, FSx (leçons 80 à 87) |
+| W03-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-013 (Modélisation d'enregistrement immuable (namedtuple vs dataclass)) ; py-016 (Union et intersection d'ensembles de clés clients) |
+| W03-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-010 (Evenements de parcours de commande) ; sql-021 (Detail des commandes avec identite client (INNER JOIN)) ; sql-051 (Segmentation des clients selon volume d'achat) ; sql-053 (Normalisation geographique des pays) |
+
+### S4 : du 2026-12-28 au 2027-01-03 (6 h 56 sur 7 h)
+
+CLF-C02 : préparation (semaine 4/7) (semaine des fêtes, 7 h). Point d'étape : Merico CLF-C02 leçons 88 à 120 cochées ; École Liora exercices 7 à 8 cochés.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W04-C1 | Lundi (soir) | 75 min | École Liora, sprint 10 : Onboarding MLOps / Linux & Bash MLOps (Bilan d'onboarding, Introduction à Linux) |
+| W04-C2 | Mardi (soir) | 142 min | Merico CLF-C02 : Stockage : EBS, S3, EFS, FSx ; Bases de données : RDS, DynamoDB, DMS, ElastiCache (leçons 88 à 107) |
+| W04-C3 | Mercredi (soir) | 79 min | Merico CLF-C02 : Bases de données : RDS, DynamoDB, DMS, ElastiCache (leçons 108 à 120) |
+| W04-C4 | Jeudi (soir) | 45 min | Quickstart Snowflake ML #1 (Beginner) : Getting Started with Snowflake Notebooks on Container Runtime |
+| W04-C5 | Samedi 2 janvier | 15 min | Activer l'essai Snowflake 120 jours de Fred (400 $, AWS us-west-2), relais de l'essai standard 30 jours |
+| W04-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-017 (Aplatissement de matrice et filtrage par compréhension) ; py-018 (Compréhension de dictionnaire : Inversion clé/valeur avec gestion des doublons) |
+| W04-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-056 (Regroupement des plateformes desktop vs mobile) ; sql-058 (Ratio de remise appliquee sur les articles) ; sql-059 (Extraction annee et mois des commandes) ; sql-061 (Detection d'incoherence temporelle (fin avant debut)) |
+
+### S5 : du 2027-01-04 au 2027-01-10 (34 h 43 sur 35 h)
+
+CLF-C02 : préparation (semaine 5/7) + semaine école Liora. Point d'étape : Merico CLF-C02 leçons 121 à 198 cochées ; Ed Donner (LLM Engineering) leçons 1 à 19 cochées ; École Liora exercices 9 à 26 cochés.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W05-C1 | Lundi (matin, école) | 225 min | École Liora, sprint 10 : Linux & Bash MLOps (Manipulation de fichier et dossier, Les flux de redirection, Utilisateurs et droits, Script Shell, Processus) |
+| W05-C2 | Mardi (matin, école) | 240 min | École Liora, sprint 10, sprint 11 : Linux & Bash MLOps / MLflow (Crontab, Linux et Bash : JQ, Linux et Bash : bonnes pratiques, Examen Linux et Bash MLOps, MLflow : introduction) |
+| W05-C3 | Mercredi (matin, école) | 225 min | École Liora, sprint 11 : MLflow (MLflow Tracking, MLflow Projects, MLflow Models) |
+| W05-C4 | Jeudi (matin, école) | 225 min | École Liora, sprint 11 : MLflow / DVC et DagsHub (MLflow Model Registry, Conclusion MLflow, Introduction au Data Version Control, Introduction à DVC) |
+| W05-C5 | Vendredi (matin, école) | 60 min | École Liora, sprint 11 : DVC et DagsHub (DVC : le tracking) |
+| W05-C6 | Lundi (après-midi) | 222 min | Merico CLF-C02 : Analytique et IA/ML : Athena, Glue, EMR, Redshift, Kinesis, MSK, QuickSight ; Intégration d'applications : SQS, SNS ; Sécurité : responsabilité partagée, IAM, Organizations, KMS, Macie, GuardDuty, etc. (leçons 121 à 143) |
+| W05-C7 | Mardi (après-midi) | 239 min | Merico CLF-C02 : Sécurité : responsabilité partagée, IAM, Organizations, KMS, Macie, GuardDuty, etc. ; Développer et déployer : CodeCommit, CloudFormation, CDK ; Monitoring : CloudWatch, CloudTrail, Trusted Advisor ; Facturation, tarification, support (leçons 144 à 178) |
+| W05-C8 | Mercredi (après-midi) | 113 min | Merico CLF-C02 : Facturation, tarification, support ; Migration, Snow, Transfer, Disaster Recovery ; Well-Architected, bonnes pratiques, CAF (leçons 179 à 198) |
+| W05-C9 | Jeudi (après-midi) | 184 min | Ed Donner (LLM Engineering) : semaine 1, jour 1 : Running Your First LLM Locally with Ollama and Open Source Models ; semaine 1, jour 2 : LLM Engineering Building Blocks: Models, Tools & Techniques (leçons 1 à 19) |
+| W05-C10 | Vendredi (après-midi) | 90 min | Podcasts NotebookLM (Écoute récursive Mobile/Transports) : CLF-AUDIO-07 à CLF-AUDIO-11 (Achats EC2, Stockage S3/EBS/EFS, BD & Analytics, Réseau VPC, Facturation & Support) |
+| W05-C11 | Samedi (matin) | 65 min | AWS Skill Builder (CLF-C02, français) : Domain 3 Review (Technologies et services cloud) |
+| W05-C12 | Samedi (après-midi) | 65 min | AWS Skill Builder (CLF-C02, français) : Domain 2 Review (Sécurité et conformité) |
+| W05-C13 | Dimanche (matin) | 70 min | AWS Skill Builder (CLF-C02, français) : Domain 4 Review (Facturation, tarification et support) et Exam Prep Summary |
+| W05-I1 | Mercredi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-019 (Nettoyage et normalisation de texte pour tokenisation LLM) ; py-021 (Compression Run-Length Encoding (RLE) de données) |
+| W05-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-065 (Detection des dates de commande futures) ; sql-072 (Consolidation des adresses de livraison uniques) ; sql-093 (Projection stricte des colonnes requises) ; sql-011 (Nombre de clients par pays normalise) |
+
+### S6 : du 2027-01-11 au 2027-01-17 (34 h 02 sur 35 h)
+
+CLF-C02 : préparation (semaine 6/7) + semaine école Liora. Point d'étape : Ed Donner (LLM Engineering) leçons 20 à 105 cochées ; École Liora exercices 27 à 38 cochés.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W06-C1 | Lundi (matin, école) | 240 min | École Liora, sprint 11 : DVC et DagsHub (DVC : entraînement et sauvegarde d'un modèle, DVC : les pipelines, Introduction à DagsHub, DVC et DagsHub : évaluation) |
+| W06-C2 | Mardi (matin, école) | 240 min | École Liora, sprint 11 : Nginx (Introduction à Nginx, Reverse proxy, Load balancing, Sécurité et monitoring) |
+| W06-C3 | Mercredi (matin, école) | 240 min | École Liora, sprint 11, sprint 12 : Nginx / Airflow (Patterns avancés et bonnes pratiques, Évaluation, Airflow avancé : introduction et installation) |
+| W06-C4 | Jeudi (matin, école) | 165 min | École Liora, sprint 12 : Airflow (Airflow avancé : premiers DAGs) |
+| W06-C5 | Lundi (après-midi) | 202 min | Ed Donner (LLM Engineering) : semaine 1, jour 3 : Base, Chat, and Reasoning Models: Understanding LLM Types ; semaine 1, jour 4 : Understanding Transformers: The Architecture Behind GPT and LLMs ; semaine 1, jour 5 : Building a Sales Brochure Generator with OpenAI Chat Completions API (leçons 20 à 37) |
+| W06-C6 | Mardi (après-midi) | 200 min | Ed Donner (LLM Engineering) : semaine 2, jour 1 : Connecting to Multiple Frontier Models with APIs (OpenAI, Claude, Gemini ; semaine 2, jour 2 : Building Data Science UIs with Gradio (No Front-End Skills Required) ; semaine 2, jour 3 : Building Chat UIs with Gradio: Your First Conversational AI Assistant ; semaine 2, jour 4 : How LLM Tool Calling Really Works (No Magic, Just Prompts) (leçons 38 à 56) |
+| W06-C7 | Mercredi (après-midi) | 194 min | Ed Donner (LLM Engineering) : semaine 2, jour 5 : Introduction to Agentic AI and Building Multi-Tool Workflows ; semaine 3, jour 1 : Introduction to Hugging Face Platform: Models, Datasets, and Spaces ; semaine 3, jour 2 : Introduction to Hugging Face Pipelines for Quick AI Inference ; semaine 3, jour 3 : Tokenizers: How LLMs Convert Text to Numbers (leçons 57 à 75) |
+| W06-C8 | Jeudi (après-midi) | 231 min | Ed Donner (LLM Engineering) : semaine 3, jour 4 : Deep Dive into Transformers, Quantization, and Neural Networks ; semaine 3, jour 5 : Visualizing Token-by-Token Inference in GPT Models ; semaine 4, jour 1 : Choosing the Right LLM: Model Selection Strategy and Basics ; semaine 4, jour 2 : Navigating AI Leaderboards: Artificial Analysis, HuggingFace & More ; semaine 4, jour 3 : Selecting LLMs for Code Generation: Python to C++ with Cursor (leçons 76 à 98) |
+| W06-C9 | Vendredi (après-midi) | 75 min | Ed Donner (LLM Engineering) : semaine 4, jour 4 : Open Source Models for Code Generation: Qwen, DeepSeek & Ollama ; semaine 4, jour 5 : Model Evaluation: Technical Metrics vs Business Outcomes (leçons 99 à 105) |
+| W06-C10 | Samedi (matin) | 45 min | Podcasts NotebookLM : CLF-AUDIO-12 (Les 25 pièges CLF-C02) et rappels de CLF-AUDIO-01 à CLF-AUDIO-06 |
+| W06-C11 | Samedi (après-midi) | 105 min | Merico CLF-C02 : Examens pratiques 1 à 3 (3 x 25 questions) avec correction |
+| W06-C12 | Dimanche (matin) | 45 min | Quickstart Snowflake ML #2 (Beginner) : Getting Started with ML Development in Snowflake (Snowpark ML) |
+| W06-I1 | Mercredi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-022 (Vérification de palindrome ignorant la casse et la ponctuation) ; py-023 (Générateur de lots pour ingestion de données (Batch Generator)) |
+| W06-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-012 (Chiffre d'affaires total par statut de commande) ; sql-013 (Categories a prix moyen superieur a 50 EUR) ; sql-014 (Clients recurrents (au moins 2 commandes)) ; sql-015 (Masse salariale par departement actif) |
+
+### S7 : du 2027-01-18 au 2027-01-24 (11 h 56 sur 13 h)
+
+EXAMEN N°1 : AWS Cloud Practitioner (vendredi 22/01). Point d'étape : Ed Donner (LLM Engineering) leçons 106 à 137 cochées ; Certification AWS CLF-C02 obtenue (score >= 700/1000).
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W07-C1 | Lundi (soir) | 134 min | Merico CLF-C02 : Examens pratiques 4 et 5, leçons 199 à 203 (CAF, planifier l'examen) + Official Practice Question Set |
+| W07-B1 | Mercredi (soir) | 40 min | Relecture des 4 Fiches Express CLF-C02 et réécoute accélérée (1.5x) de CLF-AUDIO-05, 07 et 10 avant l'examen (bonus) |
+| W07-C2 | Vendredi 22 janvier | 120 min | PASSAGE DE L'EXAMEN OFFICIEL : AWS Certified Cloud Practitioner (CLF-C02 - Vendredi 22 janvier 2027) |
+| W07-C3 | Samedi (matin) | 116 min | Ed Donner (LLM Engineering) : semaine 5, jour 1 : Introduction to RAG: Retrieval Augmented Generation Fundamentals ; semaine 5, jour 2 : Vectors for RAG: Introduction to LangChain and Vector Databases (leçons 106 à 116) |
+| W07-C4 | Samedi (après-midi) | 139 min | Ed Donner (LLM Engineering) : semaine 5, jour 3 : Building a Complete RAG Pipeline with LangChain and Chroma ; semaine 5, jour 4 : RAG Evaluations: Measuring Performance and Iterating on Your Pipeline (leçons 117 à 128) |
+| W07-C5 | Dimanche (matin) | 107 min | Ed Donner (LLM Engineering) : semaine 5, jour 5 : Advanced RAG Techniques: Pre-processing, Re-ranking & Evals (leçons 129 à 137) |
+| W07-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-035 (Décorateur de mesure de temps d'exécution (@timed)) ; py-045 (Détection d'anomalies par écart type (Z-Score)) |
+| W07-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-016 (Volume et montant des transactions par categorie) ; sql-017 (Comptes a haute frequence de transactions) ; sql-018 (Frequence des types d'evenements normalises) ; sql-019 (Departements a haut salaire moyen) |
+
+### S8 : du 2027-01-25 au 2027-01-31 (13 h 07 sur 14 h)
+
+IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril) + rattrapage Liora. Point d'étape : Ed Donner (LLM Engineering) leçons 138 à 179 cochées ; École Liora exercices 39 à 39 cochés.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W08-C1 | Lundi (soir) | 165 min | École Liora, sprint 12 : Airflow (Airflow avancé : DAGs avancés) |
+| W08-C2 | Mardi (soir) | 136 min | Ed Donner (LLM Engineering) : semaine 6, jour 1 : Training, Datasets, and Generalization: Your Capstone Begins ; semaine 6, jour 2 : Five-Step Strategy for Selecting and Applying LLMs to Business Problems (leçons 138 à 148) |
+| W08-C3 | Mercredi (soir) | 116 min | Ed Donner (LLM Engineering) : semaine 6, jour 3 : Building Baseline Models with Traditional ML and XGBoost ; semaine 6, jour 4 : Training Your First Neural Network and Testing Frontier Models (leçons 149 à 158) |
+| W08-C4 | Jeudi (soir) | 140 min | Ed Donner (LLM Engineering) : semaine 6, jour 5 : Fine-Tuning OpenAI Frontier Models with Supervised Fine-Tuning ; semaine 7, jour 1 : Introduction to QLoRA for Fine-Tuning Open-Source Models (leçons 159 à 170) |
+| W08-C5 | Vendredi (soir) | 110 min | Ed Donner (LLM Engineering) : semaine 7, jour 2 : Preparing Your Dataset for Fine-Tuning with Token Limits ; semaine 7, jour 3 : Fine-Tuning Hyperparameters: QLoRA Settings and Training Config (leçons 171 à 179) |
+| W08-C6 | Samedi (matin) | 60 min | Quickstart Snowflake ML #3 (Beginner) : Build an End-to-End ML Model in Snowflake (XGBoost & MLOps) |
+| W08-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-047 (Calcul de métriques de classification binaire (Confusion Matrix)) ; py-057 (Gestionnaire d'exceptions personnalisées avec code d'erreur hiérarchique) |
+| W08-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-020 (Pages les plus consultees et duree moyenne) ; sql-022 (Clients sans aucune commande (Anti-Join)) ; sql-023 (Lignes de commande avec nom et marge brute produit) ; sql-024 (Employes avec intitule de poste et nom du departement) |
+
+### S9 : du 2027-02-01 au 2027-02-07 (34 h 54 sur 35 h)
+
+IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril) + semaine école Liora. Point d'étape : Ed Donner (LLM Engineering) leçons 180 à 210 cochées ; Eden Marco (agents, RAG agentique, MCP) leçons 4 à 119 cochées ; École Liora exercices 40 à 47 cochés.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W09-C1 | Lundi (matin, école) | 120 min | École Liora, sprint 12 : Airflow (Airflow avancé : SubDAGs, Sensors et XCom) |
+| W09-C2 | Mardi (matin, école) | 210 min | École Liora, sprint 12 : Airflow (Airflow avancé : concepts avancés) |
+| W09-C3 | Mercredi (matin, école) | 210 min | École Liora, sprint 12 : Airflow (Airflow avancé : deux nouveaux opérateurs) |
+| W09-C4 | Jeudi (matin, école) | 240 min | École Liora, sprint 12 : Airflow / Déploiement avec BentoML (Airflow avancé : conclusion et évaluation, Machine Learning, modélisation, déploiement) |
+| W09-C5 | Vendredi (matin, école) | 180 min | École Liora, sprint 12 : Déploiement avec BentoML (BentoML : maîtriser les fondamentaux, BentoML : APIs et serving, BentoML : construire et déployer) |
+| W09-C6 | Lundi (après-midi) | 210 min | Ed Donner (LLM Engineering) : semaine 7, jour 4 : Monitoring Your Fine-Tuning Run with Weights & Biases ; semaine 7, jour 5 : Results Day: Running Inference on Fine-Tuned Models & Loss Calculation D ; semaine 8, jour 1 : Intro to Agentic AI & Serverless Deployment on Modal ; semaine 8, jour 2 : Building Advanced RAG with ChromaDB and Vector Stores (No LangChain) (leçons 180 à 199) |
+| W09-C7 | Mardi (après-midi) | 88 min | Ed Donner (LLM Engineering) : semaine 8, jour 3 : Structured Outputs with Pydantic and Constrained Decoding ; semaine 8, jour 4 : Building Agentic AI: Planning Agents with Tool Orchestration ; semaine 8, jour 5 : Finalizing Your Agentic Workflow and Becoming an AI Engineer (leçons 200 à 210) |
+| W09-C8 | Mercredi (après-midi) | 225 min | Eden Marco (agents, RAG agentique, MCP) : Fondations LangChain et premier agent de recherche ; Architecture des agents : boucle ReAct, outils et function calling sans framework ; RAG : ingestion, Pinecone et récupération (leçons 4 à 49) |
+| W09-C9 | Jeudi (après-midi) | 231 min | Eden Marco (agents, RAG agentique, MCP) : RAG : ingestion, Pinecone et récupération ; Projet assistant de documentation (crawling Tavily, indexation, agent de récupération, Streamlit) ; Prompt engineering, context engineering et LLM en production (leçons 50 à 74) |
+| W09-C10 | Vendredi (après-midi) | 227 min | Eden Marco (agents, RAG agentique, MCP) : Prompt engineering, context engineering et LLM en production ; Introduction à LangGraph (agent ReAct) ; Agents de réflexion et Reflexion (leçons 75 à 106) |
+| W09-C11 | Samedi (matin) | 93 min | Eden Marco (agents, RAG agentique, MCP) : Agents de réflexion et Reflexion ; RAG agentique : Corrective, Self et Adaptive RAG (leçons 107 à 119) |
+| W09-I1 | Mercredi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-059 (Tests unitaires avec Assertions personnalisées et rapport d'erreurs) ; py-060 (Débogueur de pipeline : Isolation de la première division par zéro) |
+| W09-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-026 (Transactions bancaires avec alerte de fraude confirmee) ; sql-027 (Commandes avec client inconnu ou orphelin) ; sql-028 (Sessions et formule d'abonnement actif) ; sql-029 (Produits jamais commandes) |
+
+### S10 : du 2027-02-08 au 2027-02-14 (34 h 47 sur 35 h)
+
+IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril) + semaine école Liora. Point d'étape : Eden Marco (agents, RAG agentique, MCP) leçons 120 à 209 cochées ; FastAPI (Hitesh Choudhary, Piyush Garg) leçons 1 à 35 cochées ; École Liora exercices 48 à 61 cochés.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W10-C1 | Lundi (matin, école) | 240 min | École Liora, sprint 12, sprint 13 : Déploiement avec BentoML / Drift Monitoring (Évaluation BentoML, Introduction au monitoring de machine learning, Présentation Evidently, Monitoring des modèles et test suites) |
+| W10-C2 | Mardi (matin, école) | 240 min | École Liora, sprint 13 : Drift Monitoring / Prometheus et Grafana MLOps (Bonus : intégration, Examen : mise en situation, Introduction au monitoring en MLOps, Prometheus, PromQL et exposition de métriques) |
+| W10-C3 | Mercredi (matin, école) | 240 min | École Liora, sprint 13 : Prometheus et Grafana MLOps (Introduction à Grafana : visualisation et tableaux de bord, Monitoring des performances du modèle, de l'application et de l'infrastructure, Pratiques en production et perspectives, Examen final : monitoring des dérives du modèle « Bike Sharing ») |
+| W10-C4 | Jeudi (matin, école) | 135 min | École Liora, sprint 14 : Kubernetes (Kubernetes : introduction) |
+| W10-C5 | Vendredi (matin, école) | 135 min | École Liora, sprint 14 : Kubernetes (Kubernetes : premiers pas) |
+| W10-C6 | Lundi (après-midi) | 240 min | Eden Marco (agents, RAG agentique, MCP) : RAG agentique : Corrective, Self et Adaptive RAG ; MCP : théorie, serveurs et clients ; Deep Agents, skills et middleware (leçons 120 à 151) |
+| W10-C7 | Mardi (après-midi) | 237 min | Eden Marco (agents, RAG agentique, MCP) : Deep Agents, skills et middleware ; Modèles de décision Jev et routage des modèles (TypeSafe AI) ; Annexes : composants LangChain, mémoire et IA en production ; Sécurité des agents et du code généré par l'IA (leçons 152 à 200) |
+| W10-C8 | Mercredi (après-midi) | 39 min | Eden Marco (agents, RAG agentique, MCP) : Sécurité des agents et du code généré par l'IA (leçons 201 à 209) |
+| W10-C9 | Jeudi (après-midi) | 231 min | FastAPI (Hitesh Choudhary, Piyush Garg) : Bases du backend et fonctionnement de FastAPI ; Premiers projets : API menu, validations et exceptions (leçons 1 à 19) |
+| W10-C10 | Vendredi (après-midi) | 221 min | FastAPI (Hitesh Choudhary, Piyush Garg) : Premiers projets : API menu, validations et exceptions ; Base de données avec SQLModel (projet Rangmanch) ; Coder avec l'IA, filtres, agrégations, authentification et injection de dépendances (leçons 20 à 34) |
+| W10-C11 | Samedi (matin) | 24 min | FastAPI (Hitesh Choudhary, Piyush Garg) : Coder avec l'IA, filtres, agrégations, authentification et injection de dépendances (leçon 35) |
+| W10-C12 | Samedi (après-midi) | 45 min | Quickstart Snowflake ML #5 (Beginner) : Introduction to Snowflake Feature Store with Snowflake Notebooks |
+| W10-I1 | Mercredi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-062 (Normalisation Min-Max et Standardisation Z de vecteurs de features) ; py-002 (Fusion d'intervalles temporels chevauchants) |
+| W10-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-030 (Matrice croisee departements et postes (CROSS JOIN)) ; sql-031 (Top clients par chiffre d'affaires via CTE) ; sql-034 (Panier moyen et ecart individuel via CTE) ; sql-035 (Sessions a fort volume d'evenements via CTE) |
+
+### S11 : du 2027-02-15 au 2027-02-21 (13 h 56 sur 14 h)
+
+IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril) + rattrapage Liora. Point d'étape : FastAPI (Hitesh Choudhary, Piyush Garg) leçons 36 à 75 cochées ; Amazon Bedrock (Rahul Trisal) leçons 1 à 23 cochées ; École Liora exercices 62 à 62 cochés.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W11-C1 | Lundi (soir) | 135 min | École Liora, sprint 14 : Kubernetes (Kubernetes : stockages et secrets) |
+| W11-C2 | Mardi (soir) | 144 min | FastAPI (Hitesh Choudhary, Piyush Garg) : Coder avec l'IA, filtres, agrégations, authentification et injection de dépendances ; RAG avec FastAPI et une base vectorielle (Qdrant) (leçons 36 à 46) |
+| W11-C3 | Mercredi (soir) | 150 min | FastAPI (Hitesh Choudhary, Piyush Garg) : RAG avec FastAPI et une base vectorielle (Qdrant) ; Projet IA : analyse de contrats (MongoDB, Gemini) ; Projet agent de voyage : streaming SSE, API externes, asyncio (leçons 47 à 62) |
+| W11-C4 | Jeudi (soir) | 134 min | FastAPI (Hitesh Choudhary, Piyush Garg) : Projet agent de voyage : streaming SSE, API externes, asyncio ; Projet vision : analyse d'images avec Gemini (leçons 63 à 75) |
+| W11-C5 | Vendredi (soir) | 149 min | Amazon Bedrock (Rahul Trisal) : Fondamentaux de la GenAI et Amazon Bedrock (console, paramètres d’inférence) ; Projet 1 : assistant Equipment SME (Lambda, API Gateway, Streamlit, CloudWatch, Guardrails, choix et évaluation des modèles) (leçons 1 à 17) |
+| W11-C6 | Samedi (matin) | 64 min | Amazon Bedrock (Rahul Trisal) : Projet 1 : assistant Equipment SME (Lambda, API Gateway, Streamlit, CloudWatch, Guardrails, choix et évaluation des modèles) (leçons 18 à 23) |
+| W11-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-003 (Top K éléments les plus fréquents) ; py-020 (Plus longue sous-chaîne sans répétition de caractères) |
+| W11-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-039 (Numerotation des commandes par client via ROW_NUMBER()) ; sql-040 (Classement des salaires par departement via DENSE_RANK()) ; sql-049 (Historique des offres d'abonnements par utilisateur) ; sql-052 (Pivotage des statuts de commande en colonnes) |
+
+### S12 : du 2027-02-22 au 2027-02-28 (13 h 45 sur 14 h)
+
+IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril) + rattrapage Liora. Point d'étape : Amazon Bedrock (Rahul Trisal) leçons 24 à 75 cochées ; École Liora exercices 63 à 63 cochés.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W12-C1 | Lundi (soir) | 195 min | École Liora, sprint 14 : Kubernetes (Kubernetes : déploiement d'application) |
+| W12-C2 | Mardi (soir) | 149 min | Amazon Bedrock (Rahul Trisal) : Projet 1 : assistant Equipment SME (Lambda, API Gateway, Streamlit, CloudWatch, Guardrails, choix et évaluation des modèles) ; Adapter un modèle : prompt engineering, distillation, fine-tuning, pré-entraînement continu ; Projet 2 : RAG agentique serverless (Knowledge Base, Agentic Retrieve) (leçons 24 à 40) |
+| W12-C3 | Mercredi (soir) | 144 min | Amazon Bedrock (Rahul Trisal) : Projet 2 : RAG agentique serverless (Knowledge Base, Agentic Retrieve) ; Agents et Kiro : projet 3 FleetMate (specs, MCP, steering, hooks, powers) (leçons 41 à 56) |
+| W12-C4 | Jeudi (soir) | 141 min | Amazon Bedrock (Rahul Trisal) : Agents et Kiro : projet 3 FleetMate (specs, MCP, steering, hooks, powers) ; Rappels : IA et ML, Python, Lambda, Boto3, API Gateway (leçons 57 à 69) |
+| W12-C5 | Vendredi (soir) | 76 min | Amazon Bedrock (Rahul Trisal) : Rappels : IA et ML, Python, Lambda, Boto3, API Gateway (leçons 70 à 75) |
+| W12-C6 | Samedi (matin) | 60 min | Quickstart Snowflake ML #8 (Intermediate) : Develop and Manage ML Models with Feature Store and Model Registry |
+| W12-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-025 (Chaînage de générateurs pour pipeline ETL (Pipe / Stream Processing)) ; py-026 (Générateur de fenêtrage temporel (Tumbling Window Generator)) |
+| W12-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-054 (Niveau de risque d'une transaction bancaire) ; sql-055 (Classification d'anciennete des collaborateurs) ; sql-057 (Statut reel d'un abonnement avec correction des dates echues) ; sql-060 (Duree de session en secondes et minutes) |
+
+### S13 : du 2027-03-01 au 2027-03-07 (13 h 57 sur 14 h)
+
+IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril) + rattrapage Liora. Point d'étape : Paulo Dichone (agents en production) leçons 1 à 103 cochées ; École Liora exercices 64 à 64 cochés.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W13-C1 | Lundi (soir) | 105 min | École Liora, sprint 14 : Kubernetes (Kubernetes : compléments) |
+| W13-C2 | Mardi (soir) | 137 min | Paulo Dichone (agents en production) : Fondations LangChain : LCEL, modèles, prompts, sorties structurées, projet Q&A (leçons 1 à 30) |
+| W13-C3 | Mercredi (soir) | 140 min | Paulo Dichone (agents en production) : Fondations LangChain : LCEL, modèles, prompts, sorties structurées, projet Q&A ; Chaînes, RAG avancé et mémoire (projet assistant de recherche) (leçons 31 à 49) |
+| W13-C4 | Jeudi (soir) | 148 min | Paulo Dichone (agents en production) : Chaînes, RAG avancé et mémoire (projet assistant de recherche) (leçons 50 à 73) |
+| W13-C5 | Vendredi (soir) | 142 min | Paulo Dichone (agents en production) : Chaînes, RAG avancé et mémoire (projet assistant de recherche) ; LangGraph : graphes, routage, boucles, human in the loop, checkpoints (leçons 74 à 89) |
+| W13-C6 | Samedi (matin) | 105 min | Paulo Dichone (agents en production) : LangGraph : graphes, routage, boucles, human in the loop, checkpoints (leçons 90 à 103) |
+| W13-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-027 (Parcours paresseux de pagination API (Cursor Pagination Generator)) ; py-029 (Pattern Template Method : Pipeline ETL abstrait) |
+| W13-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-062 (Commandes passees pendant le week-end) ; sql-063 (Anciennete en annees des employes) ; sql-064 (Transactions realisees sur une plage horaire donnee) ; sql-070 (Identification des doublons homonymes par nom complet) |
+
+### S14 : du 2027-03-08 au 2027-03-14 (13 h 53 sur 14 h)
+
+IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril). Point d'étape : Paulo Dichone (agents en production) leçons 104 à 155 cochées ; Zeal Vora (Docker DCA) leçons 1 à 4 cochées ; École Liora exercices 65 à 65 cochés.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W14-C1 | Lundi (soir) | 135 min | École Liora, sprint 14 : Kubernetes (Kubernetes : introduction à Helm) |
+| W14-C2 | Mardi (soir) | 148 min | Paulo Dichone (agents en production) : LangGraph : graphes, routage, boucles, human in the loop, checkpoints ; Systèmes multi-agents : superviseur, passages de relais, map-reduce, hiérarchie (leçons 104 à 114) |
+| W14-C3 | Mercredi (soir) | 143 min | Paulo Dichone (agents en production) : Systèmes multi-agents : superviseur, passages de relais, map-reduce, hiérarchie ; Production : observabilité, sécurité, tests, résilience et coûts (leçons 115 à 130) |
+| W14-C4 | Jeudi (soir) | 148 min | Paulo Dichone (agents en production) : Production : observabilité, sécurité, tests, résilience et coûts ; Projet final : API LangGraph en production (FastAPI, Docker, déploiement) (leçons 131 à 148) |
+| W14-C5 | Vendredi (soir) | 111 min | Paulo Dichone (agents en production) : Projet final : API LangGraph en production (FastAPI, Docker, déploiement) (leçons 149 à 155) |
+| W14-C6 | Samedi (matin) | 28 min | Zeal Vora (Docker DCA) : Introduction, installation et cycle de vie des conteneurs (leçons 1 à 4) |
+| W14-C7 | Samedi (après-midi) | 60 min | Quickstart Snowflake ML #9 (Intermediate) : Orchestrate ML Pipelines with ML Jobs and Task Graphs |
+| W14-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-031 (Gestionnaire de contexte personnalisé (__enter__ et __exit__)) ; py-032 (Pattern Factory pour connecteurs de stockage (S3, GCS, Local)) |
+| W14-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-074 (Verification de l'unicite des clics par seconde) ; sql-078 (Equilibre global des ecritures financieres) ; sql-079 (Comptes dormants sans transaction recente) ; sql-080 (Verification des virements suspects a montant identique) |
+
+### S15 : du 2027-03-15 au 2027-03-21 (13 h 57 sur 14 h)
+
+IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril). Point d'étape : Zeal Vora (Docker DCA) leçons 5 à 111 cochées ; École Liora exercices 66 à 67 cochés.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W15-C1 | Lundi (soir) | 120 min | École Liora, sprint 14 : Kubernetes (Kubernetes : Helm x Airflow, Kubernetes : Spark on Kubernetes) |
+| W15-C2 | Mardi (soir) | 142 min | Zeal Vora (Docker DCA) : Introduction, installation et cycle de vie des conteneurs ; Dockerfile, images, registres (leçons 5 à 22) |
+| W15-C3 | Mercredi (soir) | 146 min | Zeal Vora (Docker DCA) : Dockerfile, images, registres ; Réseau Docker (leçons 23 à 43) |
+| W15-C4 | Jeudi (soir) | 143 min | Zeal Vora (Docker DCA) : Réseau Docker ; Orchestration avec Docker Swarm (leçons 44 à 77) |
+| W15-C5 | Vendredi (soir) | 149 min | Zeal Vora (Docker DCA) : Orchestration avec Docker Swarm ; Kubernetes (pods, déploiements, services, volumes, ConfigMaps, Secrets) (leçons 78 à 105) |
+| W15-C6 | Samedi (matin) | 62 min | Zeal Vora (Docker DCA) : Kubernetes (pods, déploiements, services, volumes, ConfigMaps, Secrets) (leçons 106 à 111) |
+| W15-C7 | Samedi (après-midi) | 15 min | S'inscrire à l'examen Docker Certified Associate (DCA, 199 $) pour le vendredi 16 avril |
+| W15-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-036 (Décorateur de relance avec backoff exponentiel (@retry)) ; py-037 (Décorateur de mémoïsation avec TTL (Cache avec expiration)) |
+| W15-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-081 (Chiffre d'affaires mensuel recurrent (MRR) actif) ; sql-082 (Analyse du plan d'execution (SCAN TABLE vs SEARCH TABLE)) ; sql-083 (Scan sequentiel sur colonne non indexee) ; sql-094 (Prevention d'un produit cartesien involontaire) |
+
+### S16 : du 2027-03-22 au 2027-03-28 (13 h 51 sur 14 h)
+
+IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril). Point d'étape : Zeal Vora (Docker DCA) leçons 112 à 185 cochées ; École Liora exercices 68 à 68 cochés.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W16-C1 | Lundi (soir) | 180 min | École Liora, sprint 14 : Kubernetes (Kubernetes : évaluation) |
+| W16-C2 | Mardi (soir) | 140 min | Zeal Vora (Docker DCA) : Kubernetes (pods, déploiements, services, volumes, ConfigMaps, Secrets) (leçons 112 à 125) |
+| W16-C3 | Mercredi (soir) | 145 min | Zeal Vora (Docker DCA) : Kubernetes (pods, déploiements, services, volumes, ConfigMaps, Secrets) ; Docker Enterprise : UCP, DTR, LDAP (au programme de l'examen) (leçons 126 à 147) |
+| W16-C4 | Jeudi (soir) | 148 min | Zeal Vora (Docker DCA) : Docker Enterprise : UCP, DTR, LDAP (au programme de l'examen) ; Sécurité : namespaces, cgroups, mTLS, secrets, Content Trust (leçons 148 à 178) |
+| W16-C5 | Vendredi (soir) | 53 min | Zeal Vora (Docker DCA) : Sécurité : namespaces, cgroups, mTLS, secrets, Content Trust ; Stockage, volumes et pilotes (leçons 179 à 185) |
+| W16-C6 | Samedi (matin) | 60 min | Devoteam AI Upskilling Program : parcours Data Engineer (AI Level 1 et 2), à finir avant la fin du contrat |
+| W16-C7 | Samedi (après-midi) | 45 min | Quickstart Snowflake ML #10 (Beginner) : Getting Started with ML Observability in Snowflake |
+| W16-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-041 (Aplatissement de dictionnaire JSON hiérarchique complexe (Flatten JSON)) ; py-042 (Parser de logs Apache / Nginx par expression régulière) |
+| W16-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-097 (Generation de cle de substitution (Surrogate Key) pour dim_customers) ; sql-098 (Dimension a variation lente Type 1 (SCD Type 1)) ; sql-099 (Table de faits sans fait (Factless Fact Table) de presence aux sessions) ; sql-100 (Gestion du membre par defaut (-1) pour les cles etrangeres manquantes) |
+
+### S17 : du 2027-03-29 au 2027-04-04 (12 h 49 sur 14 h)
+
+IA générative et agentique, AWS Bedrock et Docker (Udemy Devoteam jusqu’au 2 avril). Point d'étape : Zeal Vora (Docker DCA) leçons 186 à 212 cochées ; Catalin Stefan (n8n) leçons 1 à 64 cochées.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W17-C1 | Lundi (soir) | 148 min | Zeal Vora (Docker DCA) : Stockage, volumes et pilotes ; Préparation à l'examen DCA et quiz (leçons 186 à 206) |
+| W17-C2 | Mardi (soir) | 31 min | Zeal Vora (Docker DCA) : Préparation à l'examen DCA et quiz (leçons 207 à 211) |
+| W17-C3 | Mercredi (soir) | 151 min | Zeal Vora (Docker DCA) : Préparation à l'examen DCA et quiz (leçon 212) |
+| W17-C4 | Jeudi (soir) | 142 min | Catalin Stefan (n8n) : Introduction, installation (VPS, local, cloud) et LLM ; Fondamentaux : déclencheurs, identifiants, agents IA, RAG, gestion d'erreurs ; Projets de bots : Telegram, WordPress, Reddit, Discord, Slack, X, LinkedIn, Sheets (leçons 1 à 27) |
+| W17-C5 | Vendredi (soir) | 150 min | Catalin Stefan (n8n) : Projets de bots : Telegram, WordPress, Reddit, Discord, Slack, X, LinkedIn, Sheets ; Human in the loop (Gmail, Telegram, générique) (leçons 28 à 52) |
+| W17-C6 | Samedi (matin) | 87 min | Catalin Stefan (n8n) : Human in the loop (Gmail, Telegram, générique) ; Projets avancés : scraper LinkedIn, sentiment crypto, images, mèmes (leçons 53 à 64) |
+| W17-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-043 (Anonymisation et masquage des données sensibles PII (RGPD)) ; py-044 (Fusion intelligente de deux flux d'événements désordonnés) |
+| W17-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-104 (Calcul de fraicheur des donnees (Data Freshness / SLA)) ; sql-025 (Hierarchie employes et managers (Self-Join)) ; sql-032 (Marge nette par commande via CTE chainees) ; sql-033 (Taux de fraude par compte via CTE) |
+
+### S18 : du 2027-04-05 au 2027-04-11 (15 h 57 sur 16 h)
+
+Après le contrat : Data Science et cahier des charges (compte Udemy personnel). Point d'étape : 365 Careers (Data Science Bootcamp) leçons 1 à 113 cochées.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W18-C1 | Lundi (matin) | 178 min | 365 Careers (Data Science Bootcamp) : Introduction à la data science (leçons 1 à 24) |
+| W18-C2 | Lundi (après-midi) | 178 min | 365 Careers (Data Science Bootcamp) : Introduction à la data science ; Probabilités (leçons 25 à 49) |
+| W18-C3 | Mardi (matin) | 175 min | 365 Careers (Data Science Bootcamp) : Probabilités (leçons 50 à 71) |
+| W18-C4 | Mardi (après-midi) | 174 min | 365 Careers (Data Science Bootcamp) : Probabilités ; Statistiques descriptives ; Statistiques inférentielles et tests d'hypothèses (leçons 72 à 107) |
+| W18-C5 | Mercredi (matin) | 27 min | 365 Careers (Data Science Bootcamp) : Statistiques inférentielles et tests d'hypothèses (leçons 108 à 113) |
+| W18-C6 | Mercredi (après-midi) | 120 min | Révision DCA (1/2) : relire tes notes et les « Important Pointers » des 7 domaines, puis la documentation officielle Docker sur Swarm, la sécurité et le stockage |
+| W18-C7 | Jeudi (matin) | 45 min | Quickstart Snowflake ML #11 (Intermediate) : Scale Embeddings with Snowflake Notebooks on Container Runtime |
+| W18-I1 | Mardi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-046 (Déduplication de flux avec fenêtre de rétention d'identifiants) ; py-050 (Exécution concurrente avec ThreadPoolExecutor (Map parallèle)) |
+| W18-I2 | Jeudi (fin d’après-midi, 30 min) | 30 min | Pratique SQL (30 min) : sql-036 (Ecart de salaire a la moyenne du departement via CTE) ; sql-037 (Arbre hierarchique descendant via CTE recursive) ; sql-038 (Clients multi-commandes sur plusieurs mois) ; sql-041 (Evolution salariale et augmentation via LAG()) |
+
+### S19 : du 2027-04-12 au 2027-04-18 (15 h 25 sur 16 h)
+
+EXAMEN N°2 : Docker Certified Associate (vendredi 16/04). Point d'étape : 365 Careers (Data Science Bootcamp) leçons 114 à 175 cochées ; Certification Docker DCA obtenue.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W19-C1 | Lundi (matin) | 90 min | Révision DCA (2/2) : refaire de mémoire les commandes clés (docker, swarm, kubectl), relire la fiche des pièges et vérifier le poste pour Examity |
+| W19-C2 | Vendredi 16 avril | 120 min | PASSAGE DE L'EXAMEN OFFICIEL : Docker Certified Associate (DCA - Vendredi 16 avril 2027) |
+| W19-C3 | Mardi (matin) | 176 min | 365 Careers (Data Science Bootcamp) : Statistiques inférentielles et tests d'hypothèses ; Python (leçons 114 à 150) |
+| W19-C4 | Mardi (après-midi) | 179 min | 365 Careers (Data Science Bootcamp) : Python (leçons 151 à 157) |
+| W19-C5 | Mercredi (matin) | 180 min | 365 Careers (Data Science Bootcamp) : Python (leçons 158 à 171) |
+| W19-C6 | Mercredi (après-midi) | 120 min | 365 Careers (Data Science Bootcamp) : Python (leçons 172 à 175) |
+| W19-I1 | Mardi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-055 (Mini-validateur de schéma de données (Mini-Pydantic)) ; py-056 (Logger contextuel avec identifiant de corrélation (Correlation ID)) |
+| W19-I2 | Jeudi (fin d’après-midi, 30 min) | 30 min | Pratique SQL (30 min) : sql-042 (Intervalle de temps entre evenements consecutifs via LEAD()) ; sql-043 (Solde cumule courant des transactions via SUM() OVER) ; sql-044 (Moyenne mobile glissante sur 3 transactions) ; sql-045 (Employe le mieux remunere de chaque departement) |
+
+### S20 : du 2027-04-19 au 2027-04-25 (15 h 56 sur 16 h)
+
+Après le contrat : Data Science et cahier des charges (compte Udemy personnel). Point d'étape : 365 Careers (Data Science Bootcamp) leçons 176 à 327 cochées.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W20-C1 | Lundi (matin) | 162 min | 365 Careers (Data Science Bootcamp) : Python (leçons 176 à 181) |
+| W20-C2 | Lundi (après-midi) | 173 min | 365 Careers (Data Science Bootcamp) : Python ; Statistiques avancées : régressions linéaire et logistique (leçons 182 à 206) |
+| W20-C3 | Mardi (matin) | 180 min | 365 Careers (Data Science Bootcamp) : Statistiques avancées : régressions linéaire et logistique (leçons 207 à 253) |
+| W20-C4 | Mardi (après-midi) | 176 min | 365 Careers (Data Science Bootcamp) : Statistiques avancées : régressions linéaire et logistique ; Clustering ; Data science avec ChatGPT ; Étude de cas : Naive Bayes (leçons 254 à 300) |
+| W20-C5 | Mercredi (matin) | 145 min | 365 Careers (Data Science Bootcamp) : Étude de cas : Naive Bayes ; Algèbre linéaire ; Deep learning avec TensorFlow (leçons 301 à 327) |
+| W20-C6 | Mercredi (après-midi) | 60 min | Quickstart Snowflake Devoteam : Getting Started : Data Engineering with Snowflake & Snowpark Python |
+| W20-I1 | Mardi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-061 (Similarité Cosinus vectorielle pour RAG et Embeddings) ; py-064 (Fonction d'activation Softmax avec stabilisation numérique) |
+| W20-I2 | Jeudi (fin d’après-midi, 30 min) | 30 min | Pratique SQL (30 min) : sql-046 (Premiere et derniere transaction d'un compte) ; sql-047 (Detection de double-clics rapproches via LAG()) ; sql-048 (Part en pourcentage du CA par produit) ; sql-050 (Quartiles de remuneration de l'entreprise via NTILE(4)) |
+
+### S21 : du 2027-04-26 au 2027-05-02 (15 h 59 sur 16 h)
+
+Après le contrat : Data Science et cahier des charges (compte Udemy personnel). Point d'étape : 365 Careers (Data Science Bootcamp) leçons 328 à 505 cochées.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W21-C1 | Lundi (matin) | 178 min | 365 Careers (Data Science Bootcamp) : Deep learning avec TensorFlow (leçons 328 à 373) |
+| W21-C2 | Lundi (après-midi) | 179 min | 365 Careers (Data Science Bootcamp) : Deep learning avec TensorFlow ; Intégration logicielle et API ; Étude de cas : absentéisme (Python, SQL, Tableau) (leçons 374 à 416) |
+| W21-C3 | Mardi (matin) | 176 min | 365 Careers (Data Science Bootcamp) : Étude de cas : absentéisme (Python, SQL, Tableau) (leçons 417 à 467) |
+| W21-C4 | Mardi (après-midi) | 161 min | 365 Careers (Data Science Bootcamp) : Étude de cas : absentéisme (Python, SQL, Tableau) ; Python avancé et fichiers (leçons 468 à 481) |
+| W21-C5 | Mercredi (matin) | 175 min | 365 Careers (Data Science Bootcamp) : Python avancé et fichiers (leçons 482 à 503) |
+| W21-C6 | Mercredi (après-midi) | 15 min | 365 Careers (Data Science Bootcamp) : Python avancé et fichiers (leçons 504 à 505) |
+| W21-C7 | Samedi 1er mai | 15 min | Activer l'essai Snowflake Cortex Code 30 jours (40 $ CoCo + 360 $ de compute), relais de l'essai 120 jours de Fred |
+| W21-I1 | Mardi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-065 (Recherche des K plus proches voisins (KNN / Top-K Nearest Neighbors)) ; py-066 (Simulation d'endpoint FastAPI avec validation de payload Pydantic) |
+| W21-I2 | Jeudi (fin d’après-midi, 30 min) | 30 min | Pratique SQL (30 min) : sql-066 (Delai en jours entre deux promotions salariales) ; sql-067 (Dedoublonnage des clients par email (garder le plus ancien)) ; sql-068 (Elimination des doublons de flux Kafka exacts) ; sql-069 (Detection des debits bancaires repetes a l'identique) |
+
+### S22 : du 2027-05-03 au 2027-05-09 (15 h 56 sur 16 h)
+
+Après le contrat : Data Science et cahier des charges (compte Udemy personnel). Point d'étape : 365 Careers (Data Science Bootcamp) leçons 506 à 524 cochées ; Yohan Pagnoux (cahier des charges) leçons 1 à 11 cochées ; Consulting Essentials (John Burress) leçons 1 à 48 cochées.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W22-C1 | Lundi (matin) | 82 min | 365 Careers (Data Science Bootcamp) : Python avancé et fichiers (leçons 506 à 524) |
+| W22-C2 | Lundi (après-midi) | 153 min | Yohan Pagnoux (cahier des charges) : Gestion de projet, métier de chef de projet, programmes et portefeuilles ; Cahier des charges : cadrage, veille, analyse fonctionnelle, cahier technique (leçons 1 à 4) |
+| W22-C3 | Mardi (matin) | 177 min | Yohan Pagnoux (cahier des charges) : Cahier des charges : cadrage, veille, analyse fonctionnelle, cahier technique (leçons 5 à 7) |
+| W22-C4 | Mardi (après-midi) | 149 min | Yohan Pagnoux (cahier des charges) : Cahier des charges : cadrage, veille, analyse fonctionnelle, cahier technique ; Planification, budget et recette (leçons 8 à 9) |
+| W22-C5 | Mercredi (matin) | 86 min | Yohan Pagnoux (cahier des charges) : Planification, budget et recette (leçons 10 à 11) |
+| W22-C6 | Mercredi (après-midi) | 59 min | Consulting Essentials (John Burress) : Le métier de consultant et le recrutement (leçons 1 à 16) |
+| W22-C7 | Jeudi (matin) | 58 min | Consulting Essentials (John Burress) : Le métier de consultant et le recrutement ; Entretiens de cas : structure, arbres de décision, MECE (leçons 17 à 32) |
+| W22-C8 | Jeudi (après-midi) | 58 min | Consulting Essentials (John Burress) : Entretiens de cas : structure, arbres de décision, MECE ; Méthode de résolution en 7 étapes ; Brainstorming et cas pratiques (arbres de problèmes) (leçons 33 à 46) |
+| W22-C9 | Vendredi (matin) | 14 min | Consulting Essentials (John Burress) : Brainstorming et cas pratiques (arbres de problèmes) (leçons 47 à 48) |
+| W22-C10 | Vendredi (après-midi) | 60 min | Quickstart Snowflake GenAI (Devoteam) : From Zero to Agents : Building End-to-End Data Pipelines for an AI Agent |
+| W22-I1 | Mardi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-068 (Simulateur d'Appels API avec Mock offline et gestion de quotas) ; py-069 (Découpage sémantique de texte en Chunks avec chevauchement (RAG Chunking)) |
+| W22-I2 | Jeudi (fin d’après-midi, 30 min) | 30 min | Pratique SQL (30 min) : sql-071 (Dernier etat connu d'un abonnement utilisateur (Snapshot)) ; sql-073 (Purge des doublons avec preservation de l'enregistrement le plus complet) ; sql-075 (Historique Slowly Changing Dimension (SCD Type 2)) ; sql-076 (Detection des chevauchements d'abonnements) |
+
+### S23 : du 2027-05-10 au 2027-05-16 (15 h 59 sur 16 h)
+
+Avant Wavestone : projet vitrine et métier de consultant. Point d'étape : Consulting Essentials (John Burress) leçons 49 à 117 cochées.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W23-C1 | Lundi (matin) | 54 min | Consulting Essentials (John Burress) : Brainstorming et cas pratiques (arbres de problèmes) (leçons 49 à 63) |
+| W23-C2 | Lundi (après-midi) | 57 min | Consulting Essentials (John Burress) : Brainstorming et cas pratiques (arbres de problèmes) (leçons 64 à 81) |
+| W23-C3 | Mardi (matin) | 56 min | Consulting Essentials (John Burress) : Brainstorming et cas pratiques (arbres de problèmes) ; Estimation et dimensionnement de marché (leçons 82 à 92) |
+| W23-C4 | Mardi (après-midi) | 59 min | Consulting Essentials (John Burress) : Estimation et dimensionnement de marché (leçons 93 à 105) |
+| W23-C5 | Mercredi (matin) | 57 min | Consulting Essentials (John Burress) : Estimation et dimensionnement de marché ; Analyse de rentabilité (leçons 106 à 113) |
+| W23-C6 | Mercredi (après-midi) | 16 min | Consulting Essentials (John Burress) : Analyse de rentabilité (leçons 114 à 117) |
+| W23-C7 | Jeudi (matin) | 240 min | Projet vitrine (1/6) : cadrage et architecture |
+| W23-C8 | Jeudi (après-midi) | 360 min | Projet vitrine (2/6) : RAG sur Amazon Bedrock |
+| W23-I1 | Mardi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-070 (Détection d'incohérences de schéma entre lots de données (Schema Drift)) ; py-005 (Cache LRU (Least Recently Used Cache)) |
+| W23-I2 | Jeudi (fin d’après-midi, 30 min) | 30 min | Pratique SQL (30 min) : sql-077 (Reconstitution du solde bancaire initial) ; sql-084 (Impact d'un LIKE avec wildcard en debut de chaine) ; sql-085 (Plan de jointure par boucle imbriquee (Nested Loop)) ; sql-086 (Plan d'agregation GROUP BY avec table temporaire (USE TEMP B-TREE)) |
+
+### S24 : du 2027-05-17 au 2027-05-23 (15 h 57 sur 16 h)
+
+Avant Wavestone : projet vitrine et métier de consultant. Point d'étape : Consulting Essentials (John Burress) leçons 118 à 181 cochées.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W24-C1 | Lundi (matin) | 44 min | Consulting Essentials (John Burress) : Analyse de rentabilité (leçons 118 à 126) |
+| W24-C2 | Lundi (après-midi) | 59 min | Consulting Essentials (John Burress) : Analyse de rentabilité ; Analyse de secteur et positionnement (leçons 127 à 138) |
+| W24-C3 | Mardi (matin) | 57 min | Consulting Essentials (John Burress) : Analyse de secteur et positionnement ; Entrée sur un marché (leçons 139 à 146) |
+| W24-C4 | Mardi (après-midi) | 56 min | Consulting Essentials (John Burress) : Entrée sur un marché ; Capacité et opérations (leçons 147 à 156) |
+| W24-C5 | Mercredi (matin) | 56 min | Consulting Essentials (John Burress) : Capacité et opérations (leçons 157 à 164) |
+| W24-C6 | Mercredi (après-midi) | 55 min | Consulting Essentials (John Burress) : Fusions et acquisitions (leçons 165 à 171) |
+| W24-C7 | Jeudi (matin) | 60 min | Consulting Essentials (John Burress) : Décisions d'investissement (leçons 172 à 181) |
+| W24-C8 | Jeudi (après-midi) | 60 min | Quickstart Snowflake GenAI : Getting Started with Cortex Agents (assistant commercial avec Cortex Search, Cortex Analyst et Cortex Code) |
+| W24-C9 | Vendredi (matin) | 450 min | Projet vitrine (3/6) : agent LangGraph et outils MCP |
+| W24-I1 | Mardi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-009 (Détection de cycle dans un graphe de dépendance (DAG dbt/Airflow)) |
+| W24-I2 | Jeudi (fin d’après-midi, 30 min) | 30 min | Pratique SQL (30 min) : sql-087 (Index couvrant (Covering Index concept)) ; sql-088 (Non-utilisation d'index due a une fonction sur colonne) ; sql-089 (Remplacement d'une sous-requete correlee par une jointure) ; sql-090 (Securite de NOT EXISTS vs piege de NOT IN avec valeurs NULL) |
+
+### S25 : du 2027-05-24 au 2027-05-30 (15 h 58 sur 16 h)
+
+Avant Wavestone : projet vitrine et métier de consultant. Point d'étape : Consulting Essentials (John Burress) leçons 182 à 240 cochées ; Presentation Skills (John Burress) leçons 1 à 101 cochées.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W25-C1 | Lundi (matin) | 56 min | Consulting Essentials (John Burress) : Workflows de conseil assistés par l'IA (leçons 182 à 200) |
+| W25-C2 | Lundi (après-midi) | 47 min | Consulting Essentials (John Burress) : Workflows de conseil assistés par l'IA ; Mathématiques du conseil et analyse de ratios (leçons 201 à 223) |
+| W25-C3 | Mardi (matin) | 59 min | Consulting Essentials (John Burress) : Mathématiques du conseil et analyse de ratios ; Flux de trésorerie et création de valeur ; Rôles, tendances du conseil et suite (leçons 224 à 234) |
+| W25-C4 | Mardi (après-midi) | 22 min | Consulting Essentials (John Burress) : Rôles, tendances du conseil et suite (leçons 235 à 240) |
+| W25-C5 | Mercredi (matin) | 58 min | Presentation Skills (John Burress) : Introduction et ressources ; Bases d’une présentation de conseil : titres, MECE, storyboard, principe pyramidal ; Public, page de garde, agenda, synthèse et corps des slides (leçons 1 à 27) |
+| W25-C6 | Mercredi (après-midi) | 60 min | Presentation Skills (John Burress) : Public, page de garde, agenda, synthèse et corps des slides ; Graphiques, diagrammes et tableaux (leçons 28 à 54) |
+| W25-C7 | Jeudi (matin) | 59 min | Presentation Skills (John Burress) : Graphiques, diagrammes et tableaux (leçons 55 à 72) |
+| W25-C8 | Jeudi (après-midi) | 58 min | Presentation Skills (John Burress) : Graphiques, diagrammes et tableaux ; Écrire et concevoir des slides efficaces (leçons 73 à 94) |
+| W25-C9 | Vendredi (matin) | 14 min | Presentation Skills (John Burress) : Écrire et concevoir des slides efficaces (leçons 95 à 101) |
+| W25-C10 | Samedi 29 mai | 15 min | Créer ton 2e essai Snowflake standard 30 jours (relais de l'essai Cortex Code qui expire vers le 30 mai) |
+| W25-C11 | Vendredi (après-midi) | 240 min | Projet vitrine (4/6) : API FastAPI et Docker |
+| W25-C12 | Vendredi (après-midi) | 210 min | Projet vitrine (5/6) : évaluation et garde-fous |
+| W25-I1 | Mardi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-010 (Tri topologique d'un DAG de tâches) |
+| W25-I2 | Jeudi (fin d’après-midi, 30 min) | 30 min | Pratique SQL (30 min) : sql-091 (Elimination d'un DISTINCT inutile au profit d'un EXISTS) ; sql-092 (Pushdown de predicat dans une sous-requete) ; sql-095 (Optimisation du calcul du Top 1 par groupe) ; sql-096 (Table de faits fact_orders conforme au modele en etoile) |
+
+### S26 : du 2027-05-31 au 2027-06-06 (9 h 56 sur 16 h)
+
+Avant Wavestone : projet vitrine et métier de consultant. Point d'étape : Presentation Skills (John Burress) leçons 102 à 142 cochées.
+
+| Tâche | Jour conseillé | Durée | Contenu |
+|---|---|---|---|
+| W26-C1 | Lundi (matin) | 56 min | Presentation Skills (John Burress) : Écrire et concevoir des slides efficaces ; Revue et préparation de la présentation ; Présenter à l'oral : posture, voix, questions-réponses, IA (leçons 102 à 117) |
+| W26-C2 | Lundi (après-midi) | 59 min | Presentation Skills (John Burress) : Présenter à l'oral : posture, voix, questions-réponses, IA (leçons 118 à 139) |
+| W26-C3 | Mardi (matin) | 11 min | Presentation Skills (John Burress) : Présenter à l'oral : posture, voix, questions-réponses, IA (leçons 140 à 142) |
+| W26-C4 | Mardi (après-midi) | 45 min | Bilan final : badges (CLF-C02, Docker DCA), certificats Udemy téléchargés, projet vitrine et portfolio GitHub à jour avant l’arrivée chez Wavestone |
+| W26-C5 | Mercredi (matin) | 65 min | Quickstart Snowflake Data Engineering : Getting Started with Data Engineering using Snowflake Notebooks |
+| W26-C6 | Mercredi (après-midi) | 300 min | Projet vitrine (6/6) : déploiement et livrable client |
+| W26-I1 | Mardi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-048 (Calcul de l'aire sous la courbe ROC (ROC-AUC from scratch)) |
+| W26-I2 | Jeudi (fin d’après-midi, 30 min) | 30 min | Pratique SQL (30 min) : sql-101 (Audit d'integrite referentielle (Cles orphelines)) ; sql-102 (Audit de completude (Taux de valeurs non NULL)) ; sql-103 (Reconciliation de montant (Quantite x Prix unitaire = Total)) ; sql-105 (Pipeline ELT complet (Staging vers Mart analytique)) |

@@ -15,9 +15,10 @@ describe('programme d\'écoute des podcasts', () => {
   it('lit les jours et numéros d\'écoute du catalogue', () => {
     const ep = episodes.find((e) => e.id === 'CLF-AUDIO-03')!;
     const plan = parseScheduleDays(ep);
+    // D-34 : les épisodes 1 à 6 passent en S2 (départ le vendredi 11 décembre).
     expect(plan.map((p) => [p.week, p.day, p.listen])).toEqual([
-      [1, 1, 1],
-      [1, 4, 2],
+      [2, 1, 1],
+      [2, 4, 2],
       [7, null, 3],
     ]);
   });
@@ -25,20 +26,13 @@ describe('programme d\'écoute des podcasts', () => {
   it('place la veille d\'examen le jeudi et marque les rappels au-delà de 3 comme bonus', () => {
     const p12 = parseScheduleDays(episodes.find((e) => e.id === 'CLF-AUDIO-12')!);
     expect(p12.map((p) => [p.week, p.day, p.listen])).toEqual([
-      [5, 6, 1],
+      [6, 6, 1],
       [7, 1, 2],
       [7, 3, 3],
     ]);
-    const p05 = parseScheduleDays(episodes.find((e) => e.id === 'DBT-AUDIO-05')!);
-    expect(p05.map((p) => [p.week, p.day, p.listen])).toEqual([
-      [8, 4, 1],
-      [9, 0, 2],
-      [12, null, 3],
-    ]);
-    const p15 = parseScheduleDays(episodes.find((e) => e.id === 'DBT-AUDIO-15')!);
-    expect(p15[2]).toMatchObject({ week: 12, day: 3, listen: 3 });
-    // D-27 : les épisodes DEA-C01 sont mis de côté, sans écoute planifiée.
+    // D-27 et D-34 : les épisodes DEA-C01 et dbt sont mis de côté, sans écoute planifiée.
     expect(parseScheduleDays(episodes.find((e) => e.id === 'DEA-AUDIO-16')!)).toEqual([]);
+    expect(parseScheduleDays(episodes.find((e) => e.id === 'DBT-AUDIO-05')!)).toEqual([]);
   });
 
   it('chaque épisode du catalogue (hors DEA-C01 mise de côté) a au moins 3 écoutes prévues', () => {
@@ -55,16 +49,17 @@ describe('programme d\'écoute des podcasts', () => {
     expect(extractEpisodeIds('leçons 200 à 203 + CLF-AUDIO-12')).toEqual(['CLF-AUDIO-12']);
   });
 
-  it('donne les écoutes du lundi 7 décembre et les retards', () => {
-    expect(weekdayIndex('2026-12-07')).toBe(0);
-    const t = getTodayListening(episodes, 1, 0);
+  it('donne les écoutes du lundi 14 décembre (S2) et les retards', () => {
+    expect(weekdayIndex('2026-12-14')).toBe(0);
+    expect(getTodayListening(episodes, 1, 0).today).toEqual([]);
+    const t = getTodayListening(episodes, 2, 0);
     expect(t.today.map((i) => i.episodeId)).toEqual(['CLF-AUDIO-01', 'CLF-AUDIO-02']);
-    const wed = getTodayListening(episodes, 1, 2);
+    const wed = getTodayListening(episodes, 2, 2);
     expect(wed.overdue.map((i) => i.episodeId)).toEqual(['CLF-AUDIO-01', 'CLF-AUDIO-02', 'CLF-AUDIO-03']);
   });
 
-  it('résume la semaine de la tâche W01-C3 (objectif 3 écoutes)', () => {
-    const s = summarizeTaskListening(episodes, 'CLF-AUDIO-01 à CLF-AUDIO-06', 1)!;
+  it('résume la semaine de la tâche de podcasts de S2 (objectif 3 écoutes)', () => {
+    const s = summarizeTaskListening(episodes, 'CLF-AUDIO-01 à CLF-AUDIO-06', 2)!;
     expect(s.weekTotal).toBe(14);
     expect(s.goalTotal).toBe(18);
     expect(s.later.length).toBe(4);

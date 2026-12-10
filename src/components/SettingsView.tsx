@@ -16,8 +16,8 @@ interface SettingsViewProps {
 
 const TIME_FACTOR_LABELS: Record<CourseKey, string> = {
   merico: 'Merico',
-  toth: 'Toth',
-  weigel: 'Weigel',
+  toth: 'Toth (de côté)',
+  weigel: 'Weigel (de côté)',
   llm: 'LLM Engineering',
   docker: 'Docker DCA',
   n8n: 'n8n',
@@ -26,6 +26,12 @@ const TIME_FACTOR_LABELS: Record<CourseKey, string> = {
   liora: 'École Liora',
   maarek: 'Maarek (de côté)',
   nikolai: 'Nikolai (de côté)',
+  eden: 'Agents (Eden Marco)',
+  paulo: 'Agents en production (Paulo Dichone)',
+  fastapi: 'FastAPI',
+  bedrock: 'Amazon Bedrock',
+  consulting: 'Consulting Essentials',
+  presentation: 'Presentation Skills',
 };
 
 export const SettingsView: React.FC<SettingsViewProps> = ({
@@ -283,13 +289,17 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <form onSubmit={handleSaveSettings} data-testid="settings-form" className="stack">
           <fieldset style={{ border: 'none', padding: 0, margin: 0 }}>
             <legend className="eyebrow" style={{ marginBottom: '0.5rem' }}>Charge hebdomadaire</legend>
+            <p className="muted small" style={{ margin: '0 0 0.5rem' }}>
+              Depuis D-34, chaque semaine a son propre budget dans le planning (5 h en S1, 13 à 15 h en semaine normale, 7 h aux
+              fêtes, 35 h en semaine école, 16 h après le contrat). Ces deux valeurs ne servent que si une semaine n'a pas de budget.
+            </p>
             <div className="grid-3" style={{ gap: '0.75rem' }}>
               <label className="field">
-                Plafond normal (minutes)
-                <input type="number" min={240} max={720} value={maxWeeklyMin} onChange={(e) => setMaxWeeklyMin(Number(e.target.value))} />
+                Plafond par défaut (minutes)
+                <input type="number" min={240} max={900} value={maxWeeklyMin} onChange={(e) => setMaxWeeklyMin(Number(e.target.value))} />
               </label>
               <label className="field">
-                Plafond semaine allégée (minutes)
+                Plafond par défaut d'une semaine allégée (minutes)
                 <input type="number" min={120} max={480} value={holidayWeeklyMin} onChange={(e) => setHolidayWeeklyMin(Number(e.target.value))} />
               </label>
             </div>
@@ -303,7 +313,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <input type="date" value={clfDate} onChange={(e) => setClfDate(e.target.value)} />
               </label>
               <label className="field">
-                dbt Analytics Engineering
+                dbt Analytics Engineering (mise de côté, hors planning)
                 <input type="date" value={dbtDate} onChange={(e) => setDbtDate(e.target.value)} />
               </label>
               <label className="field">
@@ -334,7 +344,27 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <fieldset style={{ border: 'none', padding: 0, margin: 0 }}>
             <legend className="eyebrow" style={{ marginBottom: '0.5rem' }}>Facteur de temps par cours</legend>
             <div className="grid-4" style={{ gap: '0.75rem' }}>
-              {(['merico', 'toth', 'weigel', 'llm', 'docker', 'n8n', 'cahier', 'datascience', 'liora', 'maarek', 'nikolai'] as CourseKey[]).map((key) => (
+              {(
+                [
+                  'merico',
+                  'llm',
+                  'eden',
+                  'fastapi',
+                  'bedrock',
+                  'paulo',
+                  'docker',
+                  'n8n',
+                  'datascience',
+                  'cahier',
+                  'consulting',
+                  'presentation',
+                  'liora',
+                  'toth',
+                  'weigel',
+                  'maarek',
+                  'nikolai',
+                ] as CourseKey[]
+              ).map((key) => (
                 <label key={key} className="field">
                   {TIME_FACTOR_LABELS[key]}
                   <input

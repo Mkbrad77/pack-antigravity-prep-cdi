@@ -14,9 +14,11 @@ test.describe('Parcours utilisateur complet (E2E Navigateur + SQLite)', () => {
     await expect(page.getByTestId('dashboard-week-heading')).toContainText('sur 26');
 
     const clfPctText = await page.getByTestId('cert-progress-pct-CLF-C02').textContent();
-    const dbtPctText = await page.getByTestId('cert-progress-pct-DBT').textContent();
+    const dcaPctText = await page.getByTestId('cert-progress-pct-DCA').textContent();
     expect(parseFloat(clfPctText || '0')).toBe(0);
-    expect(parseFloat(dbtPctText || '0')).toBe(0);
+    expect(parseFloat(dcaPctText || '0')).toBe(0);
+    // D-34 : dbt est mise de côté, plus de carte d'examen dbt.
+    await expect(page.getByTestId('cert-progress-pct-DBT')).toHaveCount(0);
 
     // 2. Cocher (terminer) la tâche W01-C2 et vérifier que la progression CLF-C02 monte
     await expect(page.getByTestId('complete-task-W01-C2')).toBeVisible();
@@ -115,7 +117,7 @@ test.describe('Parcours utilisateur complet (E2E Navigateur + SQLite)', () => {
     await request.post('/api/reset');
   });
 
-  test('Parcours Prépa IA depuis Aujourd’hui : ouvrir W01-I1, lire une fiche, marquer terminée depuis le bandeau et vérifier la case cochée', async ({
+  test('Séance Python depuis Aujourd’hui (D-34) : ouvrir W01-I1, arriver sur les exercices ciblés, puis la marquer terminée', async ({
     page,
     request,
   }) => {
@@ -125,25 +127,28 @@ test.describe('Parcours utilisateur complet (E2E Navigateur + SQLite)', () => {
     await page.goto('/');
     await expect(page.getByTestId('dashboard-week-heading')).toContainText('Semaine 1');
 
-    // 2. Ouvrir la séance W01-I1
+    // 2. Ouvrir la séance Python W01-I1 : l'atelier Python s'ouvre sur les exercices de la séance
     const w01i1Card = page.getByTestId('dashboard-task-W01-I1');
     await expect(w01i1Card).toBeVisible();
-    await w01i1Card.getByRole('button', { name: /lire les fiches/i }).click();
+    await w01i1Card.getByRole('button', { name: /Ouvrir les \d+ exercices Python/i }).click();
+    await expect(page.getByText(/Séance ciblée : W01-I1/)).toBeVisible();
 
-    // 3. Lire une fiche Prépa IA
-    await expect(page.getByTestId('prepa-ia-view')).toBeVisible();
-    await expect(page.getByTestId('prepa-session-banner')).toBeVisible();
-    await expect(page.getByTestId('prepa-fiche-read')).toBeVisible();
-    await page.getByTestId('prepa-fiche-read').click();
-
-    // 4. Marquer la séance terminée depuis le bandeau
-    await page.getByRole('button', { name: /Marquer W01-I1 terminée/i }).click();
-    await expect(page.getByTestId('prepa-session-banner')).toContainText('Séance terminée');
-
-    // 5. Revenir sur Aujourd'hui et vérifier que la tâche est cochée
+    // 3. Revenir sur Aujourd'hui et marquer la séance terminée
     await page.getByTestId('nav-tab-today').click();
+    await page.getByTestId('complete-task-W01-I1').click();
     await expect(page.getByTestId('reopen-task-W01-I1')).toBeVisible();
 
+    await request.post('/api/reset');
+  });
+
+  test('Mode avance (D-34) : le bouton Avancer remonte des tâches dans la semaine en cours', async ({ page, request }) => {
+    await request.post('/api/reset');
+    await page.goto('/');
+    await expect(page.getByTestId('advance-card')).toBeVisible();
+    await expect(page.getByTestId('advance-minutes')).toContainText("Pas d'avance");
+    await page.getByTestId('advance-button').click();
+    await expect(page.getByTestId('dashboard-reschedule-banner')).toContainText('Avance');
+    await expect(page.getByText(/Avancée depuis S\d+/).first()).toBeVisible();
     await request.post('/api/reset');
   });
 });

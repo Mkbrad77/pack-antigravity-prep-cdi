@@ -42,9 +42,26 @@ interface CoursesViewProps {
   onPlayEpisode?: (episode: PodcastEpisode) => void;
 }
 
-// D-27 : cours du planning dans l'ordre, puis les cours DEA-C01 mis de côté (les sprints Liora ont leur propre section).
-const COURSE_KEYS: CourseKey[] = ['merico', 'toth', 'weigel', 'llm', 'docker', 'n8n', 'cahier', 'datascience', 'maarek', 'nikolai'];
-const PARKED_COURSES: CourseKey[] = ['maarek', 'nikolai'];
+// D-34 : cours du planning dans l'ordre, puis les cours mis de côté (dbt, DEA-C01) ; les sprints Liora ont leur propre section.
+const COURSE_KEYS: CourseKey[] = [
+  'merico',
+  'llm',
+  'eden',
+  'fastapi',
+  'bedrock',
+  'paulo',
+  'docker',
+  'n8n',
+  'datascience',
+  'cahier',
+  'consulting',
+  'presentation',
+  'toth',
+  'weigel',
+  'maarek',
+  'nikolai',
+];
+const PARKED_COURSES: CourseKey[] = ['toth', 'weigel', 'maarek', 'nikolai'];
 const COURSE_LABEL: Record<CourseKey, string> = {
   merico: 'Merico',
   toth: 'Toth',
@@ -57,6 +74,12 @@ const COURSE_LABEL: Record<CourseKey, string> = {
   liora: 'Liora',
   maarek: 'Maarek',
   nikolai: 'Nikolai',
+  eden: 'Agents (Eden Marco)',
+  paulo: 'Agents en production',
+  fastapi: 'FastAPI',
+  bedrock: 'Amazon Bedrock',
+  consulting: 'Consulting',
+  presentation: 'Présentations',
 };
 const COURSE_CERT: Record<CourseKey, string> = {
   merico: 'CLF-C02',
@@ -70,13 +93,24 @@ const COURSE_CERT: Record<CourseKey, string> = {
   liora: 'LIORA',
   maarek: 'DEA-C01',
   nikolai: 'DEA-C01',
+  eden: 'UDEMY',
+  paulo: 'UDEMY',
+  fastapi: 'UDEMY',
+  bedrock: 'UDEMY',
+  consulting: 'UDEMY',
+  presentation: 'UDEMY',
 };
 
 const PODCAST_CERTS: Array<{ code: CertCode; label: string; weeks: string; exam: string; total: number }> = [
   { code: 'CLF-C02', label: 'AWS CLF-C02', weeks: CERT_PHASES['CLF-C02'].label, exam: '22 janv. 2027', total: 12 },
-  { code: 'DBT', label: 'dbt', weeks: CERT_PHASES.DBT.label, exam: '26 févr. 2027', total: 16 },
+  { code: 'DBT', label: 'dbt (de côté)', weeks: 'hors planning', exam: 'non planifié', total: 16 },
   { code: 'DEA-C01', label: 'AWS DEA-C01 (de côté)', weeks: 'hors planning', exam: 'non planifié', total: 16 },
 ];
+
+/** Semaine conseillée d'une ressource ; 0 = hors planning (D-34). */
+function weekBadge(week: number): string {
+  return week > 0 ? `S${week}` : 'Hors planning';
+}
 
 function formatRanges(ranges?: LectureRangeRef[]): string {
   if (!ranges || ranges.length === 0) return 'Aucune leçon associée';
@@ -293,7 +327,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                     <strong>{ready} épisode{ready > 1 ? 's' : ''} prêt{ready > 1 ? 's' : ''}</strong> sur {c.total}
                   </span>
                   <span className="muted">
-                    {c.code === 'DEA-C01' ? 'Mis de côté (D-27), hors planning' : `${c.weeks}, examen le ${c.exam}`}
+                    {c.code === 'DEA-C01' || c.code === 'DBT' ? 'Mis de côté, hors planning' : `${c.weeks}, examen le ${c.exam}`}
                   </span>
                 </div>
                 <div className="progress-track" aria-hidden="true">
@@ -558,15 +592,15 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               <div>
                 <h2 className="card-title">Parcours officiel dbt Analytics Engineering</h2>
                 <p className="muted small" style={{ margin: '0.2rem 0 0' }}>
-                  Semaines 7 à 12, examen le 26 février 2027 : modules learn.getdbt.com, guide d'étude, retours Devoteam et examens blancs.
+                  Mis de côté (D-34) : modules learn.getdbt.com, guide d'étude, retours Devoteam et examens blancs, gardés pour plus tard.
                 </p>
               </div>
-              <span className="badge badge-warning">Urgence n°1</span>
+              <span className="badge badge-neutral">De côté</span>
             </div>
             <ul className="resource-list">
               {hubData.dbt_certification_resources.map((item) => (
                 <li key={item.id} className="resource-row">
-                  <span className="mono badge badge-info">S{item.recommended_week}</span>
+                  <span className="mono badge badge-info">{weekBadge(item.recommended_week)}</span>
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <div style={{ fontWeight: 600 }}>{item.title}</div>
                     <div className="muted small">{item.description}</div>
@@ -595,7 +629,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
               {hubData.dbt_snowflake_quickstarts.map((qs) => (
                 <div key={qs.id} className="card card-sm stack-sm">
                   <div className="cluster" style={{ gap: '0.35rem' }}>
-                    <span className="mono badge badge-info">S{qs.recommended_week}</span>
+                    <span className="mono badge badge-info">{weekBadge(qs.recommended_week)}</span>
                     <span className={`badge ${qs.priority === 'core' ? 'badge-core' : 'badge-bonus'}`}>
                       {qs.priority === 'core' ? 'Obligatoire' : 'Bonus'}, {qs.est_min} min
                     </span>
@@ -653,7 +687,7 @@ export const CoursesView: React.FC<CoursesViewProps> = ({
                   <div className="stack-sm">
                     <div className="cluster" style={{ gap: '0.35rem' }}>
                       <span className="mono badge badge-neutral">
-                        n°{number}, S{qs.recommended_week}
+                        n°{number}, {weekBadge(qs.recommended_week)}
                       </span>
                       <span className={`badge ${qs.level === 'Beginner' ? 'badge-success' : 'badge-info'}`}>
                         {qs.level === 'Beginner' ? 'Débutant' : 'Intermédiaire'}

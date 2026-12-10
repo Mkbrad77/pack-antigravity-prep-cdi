@@ -102,10 +102,10 @@ export function normalizePodcastsCatalog(catalog: PodcastsCatalogData): Podcasts
 
 export function getDefaultSettings(catalogue: CatalogueData): AppSettings {
   return {
-    max_weekly_minutes: 660,
-    holiday_weekly_minutes: 360,
-    weekly_cert_budget_default_min: 480,
-    weekly_interview_budget_default_min: 120,
+    max_weekly_minutes: 840,
+    holiday_weekly_minutes: 420,
+    weekly_cert_budget_default_min: 780,
+    weekly_interview_budget_default_min: 60,
     compression_factor: 0.5,
     min_compressed_minutes: 15,
     max_compressed_minutes: 30,
@@ -812,6 +812,67 @@ export class LocalSqliteStore {
         this.db
           .prepare('INSERT INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)')
           .run(14, 'v14_docker_dca_exam_date', new Date().toISOString());
+        this.db.exec('COMMIT;');
+      } catch (err) {
+        this.db.exec('ROLLBACK;');
+        throw err;
+      }
+    }
+
+    const v15Applied = this.db
+      .prepare('SELECT version FROM schema_migrations WHERE version = 15')
+      .get() as { version: number } | undefined;
+
+    if (!v15Applied) {
+      this.db.exec('BEGIN IMMEDIATE;');
+      try {
+        // D-34 : nouveau planning (départ le vendredi 11/12/2026, dbt et préparation aux entretiens hors planning,
+        // nouveaux cours IA et consulting). Les identifiants W..-C.., W..-B.. et W..-I.. changent de contenu : leurs états
+        // et leur historique repartent de zéro. Les leçons déjà cochées, les sessions, les examens blancs, le journal
+        // d'erreurs, les flashcards, les podcasts et la Prépa IA sont conservés.
+        const now = new Date().toISOString();
+        this.db.exec(`
+          DELETE FROM task_states WHERE task_id LIKE 'W__-%';
+          DELETE FROM task_history WHERE task_id LIKE 'W__-%';
+        `);
+
+        // Cours d'Eden Marco : éléments déjà terminés sur Udemy (déclarés par Auren le 10/12/2026).
+        const seed = this.db.prepare(
+          'INSERT OR IGNORE INTO lesson_progress (course_key, item_index, done, updated_at) VALUES (?, ?, 1, ?)'
+        );
+        for (const course of this.staticData.catalogue.udemy_courses) {
+          if (course.key !== 'eden') continue;
+          for (const item of course.items) {
+            if (item.done) seed.run(course.key, item.i, now);
+          }
+        }
+
+        // Réglages : dbt sans date d'examen (mis de côté) et nouveaux plafonds par défaut, sans écraser un choix manuel.
+        const settingsRow = this.db
+          .prepare('SELECT value_json FROM settings WHERE key = ?')
+          .get('app_settings') as { value_json: string } | undefined;
+        if (settingsRow) {
+          try {
+            const parsed = JSON.parse(settingsRow.value_json) as AppSettings;
+            const dates = { ...DEFAULT_EXAM_DATES, ...(parsed.exam_dates || {}) };
+            if (dates.DBT === '2027-02-26') dates.DBT = '';
+            parsed.exam_dates = dates;
+            if (parsed.max_weekly_minutes === 660) parsed.max_weekly_minutes = 840;
+            if (parsed.holiday_weekly_minutes === 360) parsed.holiday_weekly_minutes = 420;
+            if (parsed.weekly_cert_budget_default_min === 480) parsed.weekly_cert_budget_default_min = 780;
+            if (parsed.weekly_interview_budget_default_min === 120) parsed.weekly_interview_budget_default_min = 60;
+            parsed.time_factors = { ...this.staticData.catalogue.meta.time_factors, ...(parsed.time_factors || {}) };
+            parsed.active_week_override = null;
+            this.db
+              .prepare('UPDATE settings SET value_json = ?, updated_at = ? WHERE key = ?')
+              .run(JSON.stringify(parsed), now, 'app_settings');
+          } catch {
+            // ignore parse error
+          }
+        }
+        this.db
+          .prepare('INSERT INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)')
+          .run(15, 'v15_d34_wavestone_plan', now);
         this.db.exec('COMMIT;');
       } catch (err) {
         this.db.exec('ROLLBACK;');

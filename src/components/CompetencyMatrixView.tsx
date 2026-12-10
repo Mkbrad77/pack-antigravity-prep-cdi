@@ -208,7 +208,7 @@ export const CompetencyMatrixView: React.FC<CompetencyMatrixViewProps> = ({ onNa
                 <h3 style={{ margin: '0 0 0.35rem 0', fontSize: '0.95rem', color: 'var(--text-primary)' }}>{comp.name}</h3>
                 {comp.outOfPlan && (
                   <span className="badge badge-neutral" style={{ fontSize: '0.75rem', marginBottom: '0.35rem', display: 'inline-block' }}>
-                    Hors planning (D-28)
+                    Hors planning
                   </span>
                 )}
                 <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{comp.description}</p>

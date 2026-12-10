@@ -7,7 +7,6 @@ import prepaJson from '../../content/entretiens/prepa_ia.json';
 import catalogueJson from '../../data/catalogue_formations.json';
 import { CatalogueData, PlanningEntretiensData, PlanningHebdoData } from '../../src/domain/types';
 import { buildUnifiedTasks, reschedulePlanning } from '../../src/domain/rescheduler';
-import { getTaskActionGuide } from '../../src/domain/taskNavigation';
 import { computeAllCertificationsProgress } from '../../src/domain/progression';
 import {
   buildMockSequence,
@@ -116,17 +115,6 @@ describe('D-29 : corrections de la Prépa IA', () => {
     expect(weakFirst[2].id).toBe('o2_2');
   });
 
-  it('affiche un bouton par activité pour les séances qui en ont 3 ou 4', () => {
-    const multi = tasks().filter((t) => t.prepa_ia && [t.prepa_ia.fiches.length > 0, t.prepa_ia.qcm, t.prepa_ia.oral.length > 0, t.prepa_ia.cases.length > 0].filter(Boolean).length >= 3);
-    expect(multi.length).toBeGreaterThanOrEqual(8);
-    for (const t of multi) {
-      const g = getTaskActionGuide(t);
-      const n = 1 + (g.secondaryButton ? 1 : 0) + (g.extraButtons?.length ?? 0);
-      expect(n, t.id).toBeGreaterThanOrEqual(3);
-      expect(g.primaryButton.prepaTaskId).toBe(t.id);
-    }
-  });
-
   it('ne contient plus de tiret cadratin et corrige les fiches signalées (MWAA, AI Act, jour 12)', () => {
     const raw = fs.readFileSync(path.resolve(process.cwd(), 'content/entretiens/prepa_ia.json'), 'utf-8');
     expect(raw).not.toContain('—');
@@ -143,26 +131,6 @@ describe('D-29 : corrections de la Prépa IA', () => {
 });
 
 describe('D-29 : planning entretiens et moteur', () => {
-  it('ajoute 4 séances Data Engineering proches de Snowflake et dbt en S23 à S26, sans Spark ni Kafka', () => {
-    const de = tasks().filter((t) => t.category === 'interview' && ['W14-I3', 'W15-I4', 'D29-ORCH', 'D29-ELT'].includes(t.plan_ref || ''));
-    expect(de.map((t) => t.original_week)).toEqual([23, 25, 26, 26]);
-    for (const t of de) {
-      const g = getTaskActionGuide(t);
-      expect(g.primaryButton.interviewCategory, t.id).toBe('de');
-    }
-    const titles = tasks().filter((t) => t.category === 'interview').map((t) => t.title).join(' ');
-    expect(titles).not.toMatch(/Spark|Kafka/);
-  });
-
-  it('place un mini entretien blanc en S13 et le blanc complet en S25, suivi des points faibles en S26', () => {
-    const all = tasks();
-    const j5 = all.find((t) => t.prepa_ia?.mode === 'revision')!;
-    expect(j5.original_week).toBe(13);
-    expect(getTaskActionGuide(j5).secondaryButton?.prepaMode).toBe('blanc');
-    expect(all.find((t) => t.prepa_ia?.mode === 'blanc')!.original_week).toBe(25);
-    expect(all.find((t) => t.prepa_ia?.mode === 'points')!.original_week).toBe(26);
-  });
-
   it("ne reporte jamais une tâche de certification après son examen, et n'utilise les fêtes qu'en dernier recours", () => {
     const t0 = tasks();
     const clfTask = t0.find((t) => t.cert_code === 'CLF-C02' && t.original_week === 6 && t.priority === 'core' && t.type !== 'certification')!;

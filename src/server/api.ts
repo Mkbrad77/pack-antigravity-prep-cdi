@@ -379,7 +379,9 @@ export async function handleApiRequest(
                       ? 'compress'
                       : change.action === 'promote'
                         ? 'promote'
-                        : 'postpone',
+                        : change.action === 'advance'
+                          ? 'advance'
+                          : 'postpone',
                 from_week: change.fromWeek,
                 to_week: change.toWeek,
                 old_duration_min: change.oldDurationMin,

@@ -4,6 +4,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  FastForward,
   Headphones,
   Layers,
   Play,
@@ -18,7 +19,8 @@ import { certColor, CERT_SHORT_LABEL } from '../ui/navigation';
 import { TaskCard } from './TaskCard';
 import { TodayListeningCard } from './ListeningPlan';
 import { weekdayIndex } from '../domain/podcastSchedule';
-import { ActiveCertCode, CERT_PHASES, CONTRACT_END_ISO } from '../domain/phases';
+import { ActiveCertCode, CERT_PHASES, CONTRACT_END_ISO, CONTRACT_END_WEEK } from '../domain/phases';
+import { computeAdvanceMinutes, getAdvanceCapMinutes, selectTasksToPullForward } from '../domain/rescheduler';
 
 interface DashboardViewProps {
   state: AppStateResponse;
@@ -37,16 +39,24 @@ interface DashboardViewProps {
   onPlayQueue?: (episode: PodcastEpisode, queue: string[]) => void;
   onMarkListened?: (episode: PodcastEpisode) => void;
   activeEpisodeId?: string | null;
+  /** D-34 : remonte les prochaines tâches dans la semaine en cours (mode avance). */
+  onAdvance?: () => Promise<void>;
 }
 
 const WEEKDAYS_FR = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
-// D-32 : certifications actives suivies par le moteur (CLF-C02, dbt, Docker DCA). La DEA-C01 reste mise de côté.
-const CERT_ORDER: ActiveCertCode[] = ['CLF-C02', 'DBT', 'DCA'];
+// D-34 : certifications actives suivies par le moteur (CLF-C02, Docker DCA). DEA-C01 et dbt sont mises de côté.
+const CERT_ORDER: ActiveCertCode[] = ['CLF-C02', 'DCA'];
 const CERT_WEEKS: Record<ActiveCertCode, string> = {
   'CLF-C02': CERT_PHASES['CLF-C02'].label,
-  DBT: CERT_PHASES.DBT.label,
   DCA: CERT_PHASES.DCA.label,
 };
+
+function formatHours(min: number): string {
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  if (h === 0) return `${m} min`;
+  return m === 0 ? `${h} h` : `${h} h ${String(m).padStart(2, '0')}`;
+}
 
 function daysBetween(fromIso: string, toIso: string): number {
   const d1 = new Date(`${fromIso}T00:00:00Z`).getTime();
@@ -94,7 +104,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onPlayQueue,
   onMarkListened,
   activeEpisodeId,
+  onAdvance,
 }) => {
+  const [advancing, setAdvancing] = React.useState(false);
   const todayIso = getEffectiveTodayIso(state.settings);
   const weeks = state.staticData.planningHebdo.weeks;
   const totalWeeks = weeks.length;
@@ -152,6 +164,25 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   }, [state.podcasts, activeEpisodeId]);
 
   const contractEndDays = daysBetween(todayIso, CONTRACT_END_ISO);
+
+  // D-34 : mode avance (tâches des semaines suivantes déjà faites, et prochaines tâches à remonter).
+  const advanceMinutes = useMemo(() => computeAdvanceMinutes(state.tasks, thisWeek), [state.tasks, thisWeek]);
+  const advanceCap = getAdvanceCapMinutes(thisWeek, state.staticData.planningHebdo, state.settings);
+  const nextPull = useMemo(
+    () => selectTasksToPullForward(state.tasks, thisWeek, state.staticData.planningHebdo, state.settings),
+    [state.tasks, thisWeek, state.staticData.planningHebdo, state.settings]
+  );
+  const nextPullMin = nextPull.reduce((sum, t) => sum + t.effective_est_min, 0);
+  const handleAdvance = async () => {
+    if (!onAdvance) return;
+    setAdvancing(true);
+    try {
+      await onAdvance();
+      setActiveWeek(thisWeek);
+    } finally {
+      setAdvancing(false);
+    }
+  };
   const dueCards = state.dueFlashcards.length;
 
   const renderTask = (task: UnifiedTask) => (
@@ -402,6 +433,50 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </p>
           </section>
 
+          {/* Mode avance (D-34) */}
+          <section className="card" aria-labelledby="advance-heading" data-testid="advance-card">
+            <h2 id="advance-heading" className="section-title" style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+              <FastForward size={18} aria-hidden /> Avance
+            </h2>
+            <p className="small" style={{ margin: '0 0 0.5rem' }}>
+              {advanceMinutes > 0 ? (
+                <>
+                  Tu as <strong className="mono" data-testid="advance-minutes">{formatHours(advanceMinutes)}</strong> d'avance : tâches des
+                  semaines suivantes déjà faites.
+                </>
+              ) : (
+                <span data-testid="advance-minutes">Pas d'avance pour l'instant : les semaines suivantes sont intactes.</span>
+              )}
+            </p>
+            {nextPull.length > 0 ? (
+              <p className="muted small" style={{ margin: '0 0 0.6rem' }}>
+                Prochaine tâche à avancer : <strong style={{ color: 'var(--text-primary)' }}>{nextPull[0].title}</strong> (S
+                {nextPull[0].target_week}, {nextPull[0].effective_est_min} min)
+                {nextPull.length > 1 ? `, puis ${nextPull.length - 1} autre${nextPull.length > 2 ? 's' : ''}` : ''}. Total ajouté :{' '}
+                {formatHours(nextPullMin)}, sans dépasser {formatHours(advanceCap)} dans la semaine.
+              </p>
+            ) : (
+              <p className="muted small" style={{ margin: '0 0 0.6rem' }}>
+                Rien à avancer cette semaine : la semaine atteint déjà {formatHours(advanceCap)}, ou il ne reste plus de tâche.
+              </p>
+            )}
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              data-testid="advance-button"
+              disabled={!onAdvance || nextPull.length === 0 || advancing}
+              onClick={handleAdvance}
+            >
+              <FastForward size={16} aria-hidden /> {advancing ? 'Avance en cours' : 'Avancer'}
+            </button>
+            <p className="muted small" style={{ margin: '0.6rem 0 0' }}>
+              {thisWeek <= CONTRACT_END_WEEK
+                ? "Jusqu'au 2 avril, l'avance sert d'abord aux cours prévus après le contrat (Consulting, Présentations, cahier des charges, Data Science) : chaque cours fini avant reste gratuit."
+                : "L'avance s'accumule en fin de parcours : tu pourras finir plus tôt ou garder des semaines libres avant Wavestone."}{' '}
+              Les dates d'examen ne bougent jamais.
+            </p>
+          </section>
+
           {/* Reprise podcast */}
           {podcastToResume && (
             <section className="card" aria-labelledby="podcast-heading" style={{ ['--cert-color' as string]: certColor(podcastToResume.ep.cert_code) } as React.CSSProperties}>
@@ -465,21 +540,23 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="disclosure-body text-secondary small">
           <ul style={{ margin: '0 0 0.75rem', paddingLeft: '1.2rem', lineHeight: 1.65 }}>
             <li>
-              <strong>Lundi, mardi et jeudi soir :</strong> tâches certifications et Quickstarts Snowflake (
-              <code>W{String(activeWeek).padStart(2, '0')}-C1</code> à <code>C4</code>) : cours Udemy, parcours learn.getdbt.com ou Quickstart Snowflake ML.
+              <strong>Tâches du planning</strong> (<code>W{String(activeWeek).padStart(2, '0')}-C1</code>, <code>C2</code>...) : chacune
+              indique son jour conseillé (soir en semaine, week-end, matin pour l'école Liora).
             </li>
             <li>
-              <strong>Mercredi soir :</strong> première tâche entretiens (<code>W{String(activeWeek).padStart(2, '0')}-I1</code>) : cours puis 2 ou 3 exercices ciblés.
+              <strong>Pratique Python</strong> (<code>W{String(activeWeek).padStart(2, '0')}-I1</code>) et <strong>pratique SQL</strong> (
+              <code>W{String(activeWeek).padStart(2, '0')}-I2</code>) : 30 min chacune, le bouton ouvre directement les exercices.
             </li>
             <li>
-              <strong>Samedi matin :</strong> deuxième tâche entretiens (<code>W{String(activeWeek).padStart(2, '0')}-I2</code>) : Étape 1 (cours), puis Étape 2 (exercices déjà filtrés).
+              <strong>Snowflake :</strong> un Quickstart toutes les deux semaines (semaines paires).
             </li>
             <li>
-              <strong>Dimanche matin (tâche I3 ou bonus) :</strong> Quickstart Snowflake ML ou troisième tâche entretiens.
+              <strong>En avance ?</strong> Le bouton « Avancer » remonte les prochaines tâches dans la semaine en cours.
             </li>
           </ul>
           <p style={{ margin: '0 0 0.6rem' }}>
-            Rythme : jusqu'à 11 h par semaine, 6 h maximum pendant les semaines allégées des fêtes (S7 et S8).
+            Rythme : 13 à 15 h par semaine jusqu'au 2 avril, 7 h pendant les fêtes (S3 et S4), 35 h en semaine école, 16 h après le
+            contrat.
           </p>
           <div className="cluster">
             <button type="button" className="btn btn-secondary btn-sm" onClick={() => onNavigateToTarget({ tab: 'courses', coursesSubTab: 'snowflake_dbt', label: 'Snowflake' })}>

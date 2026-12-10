@@ -173,7 +173,7 @@ describe('D-30 : replanification, plafonds d’examen et persistance de priorit�
   it('3.5 : une tâche bonus promue reste core après rechargement depuis SQLite et après export/import de sauvegarde', async () => {
     const store = new LocalSqliteStore(':memory:');
     const res = await handleApiRequest(store, getDefaultNodeRuntime(), 'POST', '/api/reschedule', async () => ({
-      trigger: { type: 'low_mock_score', week: 10, certCode: 'DBT', scorePct: 70 },
+      trigger: { type: 'low_mock_score', week: 6, certCode: 'CLF-C02', scorePct: 70 },
     }));
     expect(res.status).toBe(200);
     const report = (res.payload as { rescheduleReport: { changes: Array<{ taskId: string; action: string }> } })

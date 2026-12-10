@@ -123,8 +123,14 @@ export const TaskCard: React.FC<TaskCardProps> = ({
       <div className="cluster" style={{ gap: '0.35rem' }}>
         <span className="badge badge-cert" style={{ ['--cert-color' as string]: accent } as React.CSSProperties}>
           {task.category === 'interview'
-            ? 'Entretien'
-            : task.cert_code === 'DBT'
+            ? task.practice
+              ? task.practice.kind === 'python'
+                ? 'Python'
+                : 'SQL'
+              : 'Entretien'
+            : task.type === 'projet'
+              ? 'Projet'
+              : task.cert_code === 'DBT'
               ? 'dbt'
               : task.cert_code ||
                 (task.type === 'liora' || task.course_key === 'liora'
@@ -145,9 +151,12 @@ export const TaskCard: React.FC<TaskCardProps> = ({
             {STATUS_LABELS[task.status] || task.status}
           </span>
         )}
-        {task.original_week !== task.target_week && (
-          <span className="badge badge-warning">Déplacée de S{task.original_week}</span>
-        )}
+        {task.original_week !== task.target_week &&
+          (task.target_week < task.original_week ? (
+            <span className="badge badge-success">Avancée depuis S{task.original_week}</span>
+          ) : (
+            <span className="badge badge-warning">Déplacée de S{task.original_week}</span>
+          ))}
         <span className="mono muted small" style={{ marginLeft: 'auto' }}>
           {task.id}
         </span>

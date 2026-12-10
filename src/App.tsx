@@ -169,7 +169,7 @@ export const App: React.FC = () => {
   const nextExam = useMemo(() => {
     if (!state) return null;
     const todayIso = getEffectiveTodayIso(state.settings);
-    const order: CertCode[] = ['CLF-C02', 'DBT', 'DCA', 'DEA-C01'];
+    const order: CertCode[] = ['CLF-C02', 'DCA'];
     for (const code of order) {
       const days = daysBetween(todayIso, state.settings.exam_dates[code]);
       if (days >= 0) return { code, days };
@@ -468,6 +468,7 @@ export const App: React.FC = () => {
               onPlayQueue={playEpisode}
               onMarkListened={markListened}
               activeEpisodeId={activePodcastEpisodeId}
+              onAdvance={() => handleTriggerReschedule({ type: 'pull_forward', week: currentWeek })}
             />
           )}
 

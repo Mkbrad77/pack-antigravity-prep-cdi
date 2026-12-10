@@ -61,17 +61,17 @@ function isDockerTask(t: UnifiedTask): boolean {
 }
 
 describe('D-32 : Docker DCA reconnu comme examen par le moteur de replanification', () => {
-  it('déclare la phase DCA (S13 à S19), sa date d examen (2027-04-16) et son statut actif', () => {
+  it('déclare la phase DCA (S14 à S19 depuis D-34), sa date d examen (2027-04-16) et son statut actif', () => {
     expect(ACTIVE_CERTS).toContain('DCA');
     expect(CERT_PHASES.DCA).toEqual({
       code: 'DCA',
-      fromWeek: 13,
+      fromWeek: 14,
       toWeek: 19,
       examWeek: 19,
-      label: 'S13 à S19',
+      label: 'S14 à S19',
     });
     expect(DEFAULT_EXAM_DATES.DCA).toBe('2027-04-16');
-    for (let w = 13; w <= 19; w++) {
+    for (let w = 14; w <= 19; w++) {
       expect(certForWeek(w)).toBe('DCA');
     }
     expect(certForWeek(20)).toBeNull();
@@ -125,7 +125,7 @@ describe('D-32 : Docker DCA reconnu comme examen par le moteur de replanificatio
 
   it('conserve le guidage Udemy Docker pour les leçons et le guide d examen pour W19-C2, sans onglet DCA vide', () => {
     const tasks = buildUnifiedTasks(plan, interviews);
-    for (const id of ['W14-C4', 'W17-C1', 'W18-C2']) {
+    for (const id of ['W14-C6', 'W16-C2', 'W17-C2']) {
       const task = tasks.find((t) => t.id === id);
       expect(task, `Tâche ${id} absente`).toBeDefined();
       const guide = getTaskActionGuide(task!);

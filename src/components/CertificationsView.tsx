@@ -533,10 +533,10 @@ export const CertificationsView: React.FC<CertificationsViewProps> = ({
         </div>
       )}
 
-      {selectedCert === 'DEA-C01' && (
+      {(selectedCert === 'DEA-C01' || selectedCert === 'DBT') && (
         <div className="callout callout-warning small" role="note" style={{ marginBottom: '0.75rem' }}>
-          Certification mise de côté (D-27) : elle n'est plus dans le planning. Chapitres, fiches, banque de questions et
-          podcasts restent disponibles pour la replanifier plus tard.
+          Certification mise de côté ({selectedCert === 'DBT' ? 'D-34' : 'D-27'}) : elle n'est plus dans le planning. Chapitres,
+          fiches, banque de questions et podcasts restent disponibles pour la replanifier plus tard.
         </div>
       )}
 
