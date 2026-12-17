@@ -130,8 +130,8 @@ export const TodayListeningCard: React.FC<TodayListeningCardProps> = ({
           </h2>
           <p className="muted small" style={{ margin: '0.15rem 0 0' }}>
             {data.today.length > 0
-              ? `${todayDone} sur ${data.today.length} faite${todayDone > 1 ? 's' : ''}. Objectif : ${LISTEN_GOAL} écoutes par épisode.`
-              : `Objectif : ${LISTEN_GOAL} écoutes par épisode, réparties sur la semaine.`}
+              ? `${todayDone} sur ${data.today.length} faite${todayDone > 1 ? 's' : ''}. Objectif : ${LISTEN_GOAL} écoutes par épisode, en trajet ou à la salle (hors budget).`
+              : `Objectif : ${LISTEN_GOAL} écoutes par épisode, réparties sur la semaine, en trajet ou à la salle (hors budget).`}
           </p>
         </div>
         {playableQueue.length > 0 && (
@@ -315,7 +315,7 @@ export const WeekListeningGrid: React.FC<WeekListeningGridProps> = ({
         )}
       </ul>
       <p className="muted small" style={{ margin: '0.5rem 0 0' }}>
-        Objectif {LISTEN_GOAL} écoutes par épisode : <strong className="mono">{s.goalDone}/{s.goalTotal}</strong>.
+        Écoutes faites sur l'objectif de ces épisodes ({LISTEN_GOAL} par épisode, 3 pour 02 et 12) : <strong className="mono">{s.goalDone}/{s.goalTotal}</strong>. Temps d'écoute compté à part, hors budget.
         {s.later.length > 0 &&
           ` ${s.later.length} écoute${s.later.length > 1 ? 's' : ''} de rappel prévue${s.later.length > 1 ? 's' : ''} plus tard (${Array.from(new Set(s.later.map((l) => `S${l.week}`))).join(', ')}).`}
       </p>

@@ -84,6 +84,8 @@ export interface WeekLoadSummary {
   interviewMinutes: number;
   totalActiveMinutes: number;
   remainingMarginMinutes: number;
+  /** D-36 : minutes d'écoute de podcasts de la semaine, comptées à part (hors budget). */
+  listeningMinutes: number;
 }
 
 export interface RescheduleResult {
@@ -104,6 +106,19 @@ const COURSE_CERT: Partial<Record<CourseKey, CertCode>> = {
   maarek: 'DEA-C01',
   nikolai: 'DEA-C01',
 };
+
+/**
+ * D-36 : les podcasts s'écoutent dans les transports ou à la salle. Leurs minutes sont comptées à part : elles ne
+ * comptent ni dans le budget de la semaine, ni dans la surcharge, ni dans le mode avance.
+ */
+export function isOffBudgetTask(t: Pick<UnifiedTask, 'type'>): boolean {
+  return t.type === 'podcast';
+}
+
+/** Minutes d'une tâche qui comptent dans le budget de la semaine (0 pour une écoute de podcast). */
+export function budgetMinutes(t: Pick<UnifiedTask, 'type' | 'effective_est_min'>): number {
+  return isOffBudgetTask(t) ? 0 : t.effective_est_min;
+}
 
 /** Dernière semaine du planning (26 depuis D-27). */
 export function getLastPlanningWeek(planningHebdo?: PlanningHebdoData): number {
@@ -295,9 +310,12 @@ export function computeWeekLoadSummary(
   let coreCertMinutes = 0;
   let bonusCertMinutes = 0;
   let interviewMinutes = 0;
+  let listeningMinutes = 0;
 
   for (const t of weekTasks) {
-    if (t.category === 'certification') {
+    if (isOffBudgetTask(t)) {
+      listeningMinutes += t.effective_est_min;
+    } else if (t.category === 'certification') {
       if (t.priority === 'core') coreCertMinutes += t.effective_est_min;
       else bonusCertMinutes += t.effective_est_min;
     } else {
@@ -317,6 +335,7 @@ export function computeWeekLoadSummary(
     interviewMinutes,
     totalActiveMinutes,
     remainingMarginMinutes,
+    listeningMinutes,
   };
 }
 
@@ -405,15 +424,15 @@ export function getAdvanceCapMinutes(
 /** Minutes d'avance (D-34) : tâches prévues après la semaine en cours et déjà terminées. */
 export function computeAdvanceMinutes(tasks: UnifiedTask[], currentWeek: number): number {
   return tasks
-    .filter((t) => t.status === 'done' && t.original_week > currentWeek)
+    .filter((t) => t.status === 'done' && t.original_week > currentWeek && !isOffBudgetTask(t))
     .reduce((sum, t) => sum + t.effective_est_min, 0);
 }
 
 function isPullable(t: UnifiedTask, week: number): boolean {
   if (t.status === 'done' || t.status === 'skipped') return false;
   if (t.target_week <= week) return false;
-  // Les examens et les séances de pratique hebdomadaires ne bougent pas.
-  if (t.type === 'certification' || t.category === 'interview') return false;
+  // Les examens, les séances de pratique hebdomadaires et les écoutes de podcasts (calées sur le cours, D-36) ne bougent pas.
+  if (t.type === 'certification' || t.category === 'interview' || isOffBudgetTask(t)) return false;
   return true;
 }
 
@@ -434,7 +453,7 @@ export function selectTasksToPullForward(
   const cap = getAdvanceCapMinutes(week, planningHebdo, settings);
   const weekTotal = tasks
     .filter((t) => t.target_week === week && t.status !== 'skipped')
-    .reduce((sum, t) => sum + t.effective_est_min, 0);
+    .reduce((sum, t) => sum + budgetMinutes(t), 0);
   const capRoom = cap - weekTotal;
   if (capRoom <= 0) return [];
   const step = typeof maxMinutes === 'number' ? maxMinutes : ADVANCE_STEP_MIN;
@@ -547,6 +566,7 @@ export function reschedulePlanning(
           t.status !== 'done' &&
           t.status !== 'skipped' &&
           t.type !== 'certification' &&
+          !isOffBudgetTask(t) &&
           t.cert_code !== movedExamCertCode
       )
       .sort((a, b) => moveOrder(a) - moveOrder(b) || b.id.localeCompare(a.id));
@@ -568,7 +588,7 @@ export function reschedulePlanning(
       let placedWeek: number | null = null;
       for (const w of candidates) {
         const wLoad = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
-        if (wLoad.totalActiveMinutes + mTask.effective_est_min <= wLoad.maxMinutes) {
+        if (wLoad.totalActiveMinutes + budgetMinutes(mTask) <= wLoad.maxMinutes) {
           placedWeek = w;
           break;
         }
@@ -577,7 +597,7 @@ export function reschedulePlanning(
       if (placedWeek === null) {
         for (const w of candidates) {
           const wLoad = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
-          if (wLoad.coreCertMinutes + wLoad.interviewMinutes + mTask.effective_est_min <= wLoad.maxMinutes) {
+          if (wLoad.coreCertMinutes + wLoad.interviewMinutes + budgetMinutes(mTask) <= wLoad.maxMinutes) {
             const freed = skipBonusTasksInWeek(
               w,
               `Libération de capacité en Semaine ${w} pour accueillir la tâche reportée ${mTask.id}.`
@@ -684,7 +704,7 @@ export function reschedulePlanning(
         // Essai 1 : Trouver une semaine candidate (a partir de startCandidate) ayant de la marge directe sans toucher aux bonus
         for (const w of candidates) {
           const load = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
-          if (load.totalActiveMinutes + task.effective_est_min <= load.maxMinutes) {
+          if (load.totalActiveMinutes + budgetMinutes(task) <= load.maxMinutes) {
             task.target_week = w;
             task.status = 'postponed';
             const newLoad = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
@@ -714,7 +734,7 @@ export function reschedulePlanning(
           for (const w of candidates) {
             const load = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
             const corePlusInterview = load.coreCertMinutes + load.interviewMinutes;
-            if (corePlusInterview + task.effective_est_min <= load.maxMinutes) {
+            if (corePlusInterview + budgetMinutes(task) <= load.maxMinutes) {
               const freed = skipBonusTasksInWeek(
                 w,
                 `Libération de capacité en Semaine ${w} pour absorber la tâche Core ${task.id}.`
@@ -838,7 +858,7 @@ export function reschedulePlanning(
       let placed = false;
       for (const w of candidates) {
         const load = computeWeekLoadSummary(w, tasks, planningHebdo, settings);
-        if (load.totalActiveMinutes + certTask.effective_est_min <= load.maxMinutes) {
+        if (load.totalActiveMinutes + budgetMinutes(certTask) <= load.maxMinutes) {
           certTask.target_week = w;
           certTask.status = 'postponed';
           const updatedLoad = computeWeekLoadSummary(w, tasks, planningHebdo, settings);

@@ -49,7 +49,8 @@ describe('formations AWS Skill Builder du planning', () => {
       interview.set(w.week, w.tasks.reduce((a, t) => a + (t.est_min || 0), 0));
     }
     for (const w of (planningHebdo as unknown as PlanningHebdoData).weeks) {
-      const cert = w.tasks.reduce((a, t) => a + t.est_min, 0);
+      // D-36 : les écoutes de podcasts sont comptées à part, hors budget.
+      const cert = w.tasks.reduce((a, t) => a + (t.type === 'podcast' ? 0 : t.est_min), 0);
       const cap = getWeekMaxMinutes(w.week, planningHebdo as unknown as PlanningHebdoData, { max_weekly_minutes: 660, holiday_weekly_minutes: 360 }).maxMinutes;
       expect(cert + (interview.get(w.week) || 0), `S${w.week}`).toBeLessThanOrEqual(cap);
     }

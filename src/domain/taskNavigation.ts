@@ -606,11 +606,11 @@ export function getTaskActionGuide(task: UnifiedTask): TaskActionGuide {
   if (task.type === 'podcast' || titleLower.includes('podcast')) {
     return {
       whereLabel: `Podcasts (${certCode})`,
-      recommendedDay: 'Quotidien (matin ou soir, dans les transports ou en marchant, à 1,25x)',
+      recommendedDay: 'Les jours prévus, dans les transports ou à la salle (hors budget)',
       steps: [
         `Étape 1 : ouvre les podcasts ${certCode} avec le bouton ci-dessous. Le lecteur reste accessible en bas de l'écran, même écran verrouillé.`,
-        `Étape 2 (écoute active) : écoute les épisodes au programme (${task.lectures || task.title}) une première fois le jour des leçons, puis réécoute-les à 1,25x ou 1,5x pour ancrer chaque piège d'examen.`,
-        `Étape 3 (validation) : une fois les épisodes écoutés, marque la tâche comme terminée.`,
+        `Étape 2 (écoute) : suis le calendrier de la semaine (${task.lectures || task.title}). 1re écoute à 1x, 2e et 3e à 1,25x, 4e à 1,5x juste avant l'examen. Ce temps d'écoute est compté à part, hors budget.`,
+        `Étape 3 (validation) : quand toutes les écoutes de la semaine sont cochées dans le lecteur, marque la tâche comme terminée.`,
       ],
       primaryButton: {
         tab: 'courses',

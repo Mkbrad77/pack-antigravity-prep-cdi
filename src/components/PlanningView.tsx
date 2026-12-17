@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ChevronDown, RefreshCw } from 'lucide-react';
 import { AppStateResponse, RescheduleApiResponse } from '../apiClient';
 import { PodcastEpisode, UnifiedTask } from '../domain/types';
-import { RescheduleTrigger } from '../domain/rescheduler';
+import { isOffBudgetTask, RescheduleTrigger } from '../domain/rescheduler';
 import { TaskNavigationTarget } from '../domain/taskNavigation';
 import { certColor } from '../ui/navigation';
 import { CERT_PHASES, CONTRACT_END_WEEK, FORMATIONS_PHASE, RESERVE_PHASE, WAVESTONE_PHASE, certForWeek } from '../domain/phases';
@@ -200,9 +200,11 @@ export const PlanningView: React.FC<PlanningViewProps> = ({
           const wSummary = state.weekSummaries[week.week];
           const allWeekTasks = tasksByWeek[week.week] || [];
           const activeTasks = allWeekTasks.filter((t) => t.status !== 'skipped');
+          // D-36 : les écoutes de podcasts sont comptées à part, hors budget.
           const completedMin = activeTasks
-            .filter((t) => t.status === 'done')
+            .filter((t) => t.status === 'done' && !isOffBudgetTask(t))
             .reduce((sum, t) => sum + t.effective_est_min, 0);
+          const listeningMin = wSummary?.listeningMinutes ?? 0;
           const plannedMin = wSummary?.totalActiveMinutes ?? 0;
           const pct = plannedMin > 0 ? Math.min(100, Math.round((completedMin / plannedMin) * 100)) : 0;
           const doneCount = activeTasks.filter((t) => t.status === 'done').length;
@@ -251,6 +253,15 @@ export const PlanningView: React.FC<PlanningViewProps> = ({
                       {plannedMin}/{wSummary?.maxMinutes ?? 600} min
                     </span>
                   </span>
+                  {listeningMin > 0 && (
+                    <span
+                      className="muted small"
+                      data-testid={`planning-week-listening-${week.week}`}
+                      title="Podcasts écoutés dans les transports ou à la salle : comptés à part, hors budget"
+                    >
+                      + {formatHours(listeningMin)} d'écoute à part
+                    </span>
+                  )}
                   <span className="progress-track" style={{ display: 'block', margin: 0 }} aria-hidden="true">
                     <span className="progress-fill" style={{ display: 'block', width: `${pct}%`, background: 'var(--accent-green)' }} />
                   </span>
@@ -309,7 +320,8 @@ export const PlanningView: React.FC<PlanningViewProps> = ({
             Règles appliquées (D-34) : 5 h en S1, 13 à 15 h par semaine jusqu'au 2 avril, 7 h en semaine allégée (fêtes), 35 h en semaine
             école Liora et 16 h après le contrat. Les tâches bonus sont sacrifiées en premier, l'examen le plus proche est protégé (CLF-C02
             en S{CERT_PHASES['CLF-C02'].examWeek}, Docker DCA en S{CERT_PHASES.DCA.examWeek}) et les séances de pratique Python et SQL peuvent être
-            comprimées. Les semaines S{CONTRACT_END_WEEK} et S{RESERVE_PHASE.toWeek} gardent de la marge pour rattraper.
+            comprimées. Les semaines S{CONTRACT_END_WEEK} et S{RESERVE_PHASE.toWeek} gardent de la marge pour rattraper. Les écoutes de podcasts
+            (D-36) sont comptées à part : elles ne pèsent pas sur le plafond de la semaine.
           </p>
           <div className="grid-2">
             <div className="card card-sm">

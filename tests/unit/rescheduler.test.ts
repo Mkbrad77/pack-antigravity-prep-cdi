@@ -69,7 +69,7 @@ describe('Moteur de replanification dynamique (planning D-34 : CLF 22/01, Docker
   it('plafonds par semaine (D-34) : 5 h en S1, 13 à 15 h en semaine normale, 7 h aux fêtes, 35 h en semaine école, 16 h après le contrat', () => {
     expect(lastWeek).toBe(26);
     expect(capOf(1)).toBe(300);
-    expect(capOf(2)).toBe(891);
+    expect(capOf(2)).toBe(840);
     expect(capOf(7)).toBe(780);
     expect(capOf(3)).toBe(420);
     expect(capOf(4)).toBe(420);

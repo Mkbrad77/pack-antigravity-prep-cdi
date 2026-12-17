@@ -1,4 +1,4 @@
-# Architecture technique (état au 10 décembre 2026, décisions D-27 à D-35)
+# Architecture technique (état au 17 décembre 2026, décisions D-27 à D-36)
 
 Ce document décrit l'appli telle qu'elle est aujourd'hui. La version d'origine (Phase 2, octobre 2026 : schéma v1, 22 semaines, serveur autonome, moteur SQL dans le navigateur prévu) est archivée dans `docs/archive/ARCHITECTURE_PHASE2_2026-10.md`. L'historique des choix est dans `docs/DECISIONS.md`.
 
@@ -24,10 +24,10 @@ Un seul code métier sert les deux modes : seules la source de contenu, la base 
 ## 2. Données statiques et données utilisateur
 
 **Statiques (versionnées dans Git, jamais modifiées par l'appli) :**
-- `data/planning_hebdo.json` : 26 semaines (S1 = 7 décembre 2026, travaillée du vendredi 11 au dimanche 13 ; S26 = 31 mai au 6 juin 2027), type de semaine, budget de chaque semaine (`max_minutes`), tâches de cours, Liora, Quickstarts, podcasts, projet vitrine, examens (planning D-34).
+- `data/planning_hebdo.json` : 26 semaines (S1 = 7 décembre 2026, travaillée du vendredi 11 au dimanche 13 ; S26 = 31 mai au 6 juin 2027), type de semaine, budget de chaque semaine (`max_minutes`), tâches de cours, Liora, Quickstarts, podcasts, projet vitrine, examens (planning D-34). Depuis D-36, une tâche podcast par semaine de S2 à S7, comptée à part (hors budget).
 - `data/planning_entretiens.json` : depuis D-34, 2 séances de pratique de 30 min par semaine (`practice` : Python puis SQL, avec la liste des exercices) ; depuis D-35, environ 55 min de Prépa IA par semaine de S2 à S22 (`prepa_ia` : fiches ou QCM d'un jour). Le champ `plan_ref` reste géré pour les anciens plannings.
 - `data/catalogue_formations.json` : 17 formations (13 planifiées ; Toth et Weigel mis de côté avec dbt, Maarek et Nikolai avec DEA-C01), leçons et durées. Seul le cours d'Eden Marco a des éléments `done` (reprise en cours de route, D-34).
-- `data/podcasts_catalog.json`, `data/snowflake_dbt_resources.json`, `data/skillbuilder_aws.json`.
+- `data/podcasts_catalog.json` (calendrier d'écoute jour par jour dans `schedule_days`, objectif `listen_goal` depuis D-36), `data/snowflake_dbt_resources.json`, `data/skillbuilder_aws.json`.
 - `content/` : chapitres et banques des certifications, cours d'entretien (`content/entretiens/courses`, 56 chapitres), 49 exercices Python, 105 exercices SQL, 309 questions d'entretien, Prépa IA (`content/entretiens/prepa_ia.json`).
 
 **Utilisateur (SQLite) :** états des tâches et historique, leçons cochées, séances, examens blancs, journal d'erreurs, flashcards, réglages, progression Prépa IA, écoutes de podcasts, simulations d'entretien, tentatives de compétences.
@@ -57,14 +57,14 @@ La sauvegarde JSON (`exportBackup` / `importBackup`, validée par `src/domain/ba
 ## 4. Moteurs métier (`src/domain`)
 
 - **Phases et examens** (`phases.ts`) : CLF-C02 (S1 à S7, examen le 22 janvier 2027), Docker DCA (S14 à S19, 16 avril). dbt et DEA-C01 mises de côté. Fin du contrat : S17 (2 avril). Cours à racheter après le contrat (`BUY_AFTER_CONTRACT_COURSES`) et plafond du mode avance (`ADVANCE_WEEK_CAP_MIN`, 15 h).
-- **Tâches unifiées et replanification** (`rescheduler.ts`) : `buildUnifiedTasks` fusionne le planning et les états enregistrés ; `getWeekMaxMinutes` donne le plafond réel de chaque semaine ; `reschedulePlanning` applique les scénarios (report, semaine ratée, fatigue en semaine d'examen, score blanc faible, échec). Règles : jamais de dépassement de plafond, bonus sacrifiés en premier, aucune tâche de certification après son examen, semaines de fêtes en dernier recours (`orderedCandidateWeeks`), compression des séances de pratique, explication en français de chaque décision. Mode avance (D-34) : `computeAdvanceMinutes`, `selectTasksToPullForward` et le déclencheur `pull_forward` (bouton « Avancer » de l'écran Aujourd'hui).
+- **Tâches unifiées et replanification** (`rescheduler.ts`) : `buildUnifiedTasks` fusionne le planning et les états enregistrés ; `getWeekMaxMinutes` donne le plafond réel de chaque semaine ; `reschedulePlanning` applique les scénarios (report, semaine ratée, fatigue en semaine d'examen, score blanc faible, échec). Règles : jamais de dépassement de plafond, bonus sacrifiés en premier, aucune tâche de certification après son examen, semaines de fêtes en dernier recours (`orderedCandidateWeeks`), compression des séances de pratique, explication en français de chaque décision. Mode avance (D-34) : `computeAdvanceMinutes`, `selectTasksToPullForward` et le déclencheur `pull_forward` (bouton « Avancer » de l'écran Aujourd'hui). Écoutes de podcasts (D-36) : `isOffBudgetTask` et `budgetMinutes` les sortent du budget, de la surcharge et du mode avance ; `computeWeekLoadSummary` les renvoie à part (`listeningMinutes`).
 - **Progression pondérée** (`progression.ts`) : par minutes estimées, par cours et par certification (dbt : Toth et Weigel ; DCA : cours Docker).
 - **Préparation aux examens** (`readiness.ts`) : indicateur « Prêt pour l'examen » à partir des examens blancs.
 - **Navigation des tâches** (`taskNavigation.ts`) : guide « Comment faire » et boutons qui ouvrent le bon écran ; les séances Python et SQL ouvrent l'atelier filtré sur leurs exercices (`getPracticeGuide`, D-34).
 - **Prépa IA** (`prepaIa.ts`) : cartes dues et nouvelles (8 par jour), SM-2, points faibles, entretien blanc.
 - **Répétition espacée** (`spacedRepetition.ts`) : SM-2, carte maîtrisée si `repetitions >= 3` et `interval_days >= 14`.
 - **Simulateur et compétences** (`interviewSimulator.ts`, `competencies.ts`, D-33) : sélection des questions par rôle et par niveau, 20 compétences avec leur lieu d'entraînement.
-- **Podcasts** (`podcastSchedule.ts`), **SQL** (`sqlDatasets.ts`, `sqlComparison.ts`), **dates** (`dates.ts`, date effective et date simulée).
+- **Podcasts** (`podcastSchedule.ts` : calendrier lu dans le catalogue, objectif par épisode `episodeListenGoal`, 4 par défaut depuis D-36), **SQL** (`sqlDatasets.ts`, `sqlComparison.ts`), **dates** (`dates.ts`, date effective et date simulée).
 
 ---
 

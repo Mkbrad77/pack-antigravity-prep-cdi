@@ -13,7 +13,7 @@ import {
   PlanningHebdoData,
   UnifiedTask,
 } from '../../src/domain/types';
-import { buildUnifiedTasks, getWeekMaxMinutes, reschedulePlanning } from '../../src/domain/rescheduler';
+import { budgetMinutes, buildUnifiedTasks, getWeekMaxMinutes, reschedulePlanning } from '../../src/domain/rescheduler';
 import { DEFAULT_READINESS_RULES, evaluateCertificationReadiness } from '../../src/domain/readiness';
 import { ACTIVE_CERTS, CERT_PHASES, DEFAULT_EXAM_DATES, certForWeek } from '../../src/domain/phases';
 import { computeAllCertificationsProgress } from '../../src/domain/progression';
@@ -46,7 +46,7 @@ function assertAllWeekCapsRespected(tasks: UnifiedTask[]) {
   for (let w = 1; w <= plan.weeks.length; w++) {
     const used = tasks
       .filter((t) => t.target_week === w && t.status !== 'skipped')
-      .reduce((acc, t) => acc + t.effective_est_min, 0);
+      .reduce((acc, t) => acc + budgetMinutes(t), 0);
     const cap = getWeekMaxMinutes(w, plan, baseSettings).maxMinutes;
     expect(used, `Semaine S${w} (${used} min) dépasse le plafond (${cap} min)`).toBeLessThanOrEqual(cap);
   }

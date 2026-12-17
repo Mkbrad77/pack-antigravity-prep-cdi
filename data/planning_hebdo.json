@@ -3,9 +3,9 @@
     "start_date": "2026-12-07",
     "end_date": "2027-06-06",
     "total_weeks": 26,
-    "weekly_budget_hours": "5 h la semaine 1 (vendredi 11 au dimanche 13 décembre) ; 13 à 15 h (780 à 900 min) les semaines normales jusqu'au 2 avril 2027 ; 7 h (420 min) les semaines des fêtes (S3 Noël, S4 Nouvel An) ; environ 35 h (2100 min, jusqu'à 2160 avec la Prépa IA) les semaines école (S5, S6, S9, S10 : environ 17 h de sprints Liora) ; 16 h (960 min, jusqu'à 17 h les semaines de Prépa IA) par semaine après le contrat (S18 à S26). Chaque budget comprend 2 séances de 30 min de Python et SQL et, de S2 à S22, environ 55 min de Prépa IA (D-35).",
+    "weekly_budget_hours": "5 h la semaine 1 (vendredi 11 au dimanche 13 décembre) ; 13 à 15 h (780 à 900 min) les semaines normales jusqu'au 2 avril 2027 ; 7 h (420 min) les semaines des fêtes (S3 Noël, S4 Nouvel An) ; environ 35 h (2100 min, jusqu'à 2160 avec la Prépa IA) les semaines école (S5, S6, S9, S10 : environ 17 h de sprints Liora) ; 16 h (960 min, jusqu'à 17 h les semaines de Prépa IA) par semaine après le contrat (S18 à S26). Chaque budget comprend 2 séances de 30 min de Python et SQL et, de S2 à S22, environ 55 min de Prépa IA (D-35). Les podcasts CLF (environ 2 h à 2 h 50 par semaine de S2 à S7) sont écoutés en plus, hors budget (D-36).",
     "priority_order": [
-      "1. AWS Certified Cloud Practitioner (CLF-C02) : S1 à S7 (examen le vendredi 22 janvier 2027), Merico, Skill Builder, 12 podcasts CLF, examens pratiques en S6 et S7",
+      "1. AWS Certified Cloud Practitioner (CLF-C02) : S1 à S7 (examen le vendredi 22 janvier 2027), Merico, Skill Builder, 12 podcasts CLF (écoutés chaque semaine de S2 à S7, hors budget), examens pratiques en S6 et S7",
       "2. École Liora : sprints 10 à 14 (88 h), dès décembre (sprint 10 en S2 à S5), la moitié des semaines école, puis rattrapage jusqu'en S15 (fin de la formation le 27 mars)",
       "3. IA générative et agentique avant le 2 avril (Udemy Devoteam gratuit), dans l'ordre : Ed Donner (LLM Engineering), Eden Marco (agents, RAG agentique, MCP), FastAPI, Amazon Bedrock, Paulo Dichone (agents en production)",
       "4. Docker Certified Associate : cours avant le 2 avril, révisions en S18 et S19, examen le vendredi 16 avril 2027 ; n8n terminé avant le 2 avril",
@@ -45,7 +45,8 @@
       "dbt_parked_rule": "D-34 : la certification dbt Analytics Engineering est mise de côté (cours Toth et Weigel, 16 podcasts dbt, dbt Learn, contenus de certification conservés hors planning).",
       "interviews_parked_rule": "D-34 : Auren est embauché chez Wavestone (BU AI, arrivée le 7 juin 2027). D-35 : la préparation aux entretiens reste légère dans le planning : 2 séances de 30 min de Python et SQL par semaine, plus environ 55 min de Prépa IA par semaine de S2 à S22 (fiches et QCM, avec des QCM de rappel), pour garder les concepts en tête.",
       "snowflake_rule": "D-34 : un Quickstart Snowflake toutes les deux semaines (S2, S4, ..., S26), avec le même calendrier des comptes d’essai.",
-      "advance_rule": "D-34 : mode avance. Les tâches des semaines futures déjà faites comptent comme de l'avance ; le bouton Avancer remonte environ 2 h de prochaines tâches par clic dans la semaine en cours, sans dépasser 15 h (ou le budget de la semaine s'il est plus élevé). Les examens ne bougent jamais."
+      "advance_rule": "D-34 : mode avance. Les tâches des semaines futures déjà faites comptent comme de l'avance ; le bouton Avancer remonte environ 2 h de prochaines tâches par clic dans la semaine en cours, sans dépasser 15 h (ou le budget de la semaine s'il est plus élevé). Les examens ne bougent jamais.",
+      "listening_rule": "D-36 : les 12 podcasts CLF sont écoutés chaque semaine de S2 à S7 (environ 14 h au total), dans les transports ou à la salle. Chaque épisode est écouté 4 fois (3 pour CLF-AUDIO-02 et 12) : la 1re écoute la semaine où Merico traite le sujet, la 2e vers J+3, la 3e la semaine suivante, la 4e à 1.5x juste avant l'examen. Les tâches podcast sont comptées à part : elles ne comptent ni dans le budget hebdomadaire, ni dans la surcharge, ni dans le mode avance."
     },
     "playback_speed": {
       "merico": 1.25,
@@ -66,7 +67,7 @@
       "consulting": 1.25,
       "presentation": 1.25
     },
-    "updated_at": "2026-12-10",
+    "updated_at": "2026-12-17",
     "exams": [
       {
         "code": "CLF-C02",
@@ -139,7 +140,7 @@
       "theme": "Merico CLF-C02 leçons 33 à 62 + École Liora exercices 1 à 4 + Quickstart Snowflake + révisions CLF-C02 + Python et SQL (2 x 30 min) + Prépa IA (fiches et QCM)",
       "light_week": false,
       "week_kind": "normal",
-      "max_minutes": 891,
+      "max_minutes": 840,
       "exam": null,
       "cert_budget_min": 771,
       "interview_budget_min": 120,
@@ -227,13 +228,13 @@
           "id": "W02-C6",
           "priority": "core",
           "type": "podcast",
-          "title": "Podcasts NotebookLM (Écoute récursive Mobile/Transports) : CLF-AUDIO-01 à CLF-AUDIO-06 (Fondations, CAF, Responsabilité Partagée, IAM, Sécurité, Compute)",
+          "title": "Écoute CLF (trajets, salle, hors budget) : CLF-AUDIO-01, 04 & 06 (Fondations, IAM, Compute)",
           "resource": "Studio Audio Mobile intégré (public/audios/clf-c02/)",
-          "lectures": "CLF-AUDIO-01 à CLF-AUDIO-06 (Écoute 1 Découverte + Écoute 2 J+3)",
+          "lectures": "5 écoutes : 01 1re jeu., 04 1re ven., 01 2e sam., 06 1re sam., 04 2e dim.",
           "video_min": 0,
-          "est_min": 90,
-          "deliverable": "Épisodes CLF-AUDIO-01 à 06 écoutés au moins 2 fois chacun sur mobile",
-          "recommended_day": "Samedi (matin)"
+          "est_min": 123,
+          "deliverable": "Les 5 écoutes de la semaine cochées dans le lecteur (temps d'écoute compté à part, hors budget)",
+          "recommended_day": "Chaque jour prévu (trajets ou salle de sport)"
         },
         {
           "id": "W02-C7",
@@ -358,6 +359,18 @@
           "est_min": 96,
           "deliverable": "Leçons 80 à 87 du cours Merico CLF-C02 cochées",
           "recommended_day": "Mercredi (soir)"
+        },
+        {
+          "id": "W03-C4",
+          "priority": "core",
+          "type": "podcast",
+          "title": "Écoute CLF (trajets, salle, hors budget) : CLF-AUDIO-06, 07 & 10 (Compute, Achats EC2, Réseau VPC) ; rappels CLF-AUDIO-01, 04 & 06",
+          "resource": "Studio Audio Mobile intégré (public/audios/clf-c02/)",
+          "lectures": "8 écoutes : 06 2e lun., 07 1re lun., 01 3e mar., 10 1re mer., 04 3e jeu., 07 2e jeu., 10 2e sam., 06 3e dim.",
+          "video_min": 0,
+          "est_min": 151,
+          "deliverable": "Les 8 écoutes de la semaine cochées dans le lecteur (temps d'écoute compté à part, hors budget)",
+          "recommended_day": "Chaque jour prévu (trajets ou salle de sport)"
         }
       ]
     },
@@ -423,6 +436,18 @@
           "recommended_day": "Mercredi (soir)"
         },
         {
+          "id": "W04-C6",
+          "priority": "core",
+          "type": "podcast",
+          "title": "Écoute CLF (trajets, salle, hors budget) : CLF-AUDIO-08 & 09 (Stockage, Bases de données) ; rappels CLF-AUDIO-07 & 10",
+          "resource": "Studio Audio Mobile intégré (public/audios/clf-c02/)",
+          "lectures": "6 écoutes : 08 1re lun., 07 3e mar., 09 1re mer., 08 2e jeu., 10 3e jeu., 09 2e sam.",
+          "video_min": 0,
+          "est_min": 119,
+          "deliverable": "Les 6 écoutes de la semaine cochées dans le lecteur (temps d'écoute compté à part, hors budget)",
+          "recommended_day": "Chaque jour prévu (trajets ou salle de sport)"
+        },
+        {
           "id": "W04-C4",
           "priority": "core",
           "type": "quickstart",
@@ -458,7 +483,7 @@
       "theme": "Merico CLF-C02 leçons 121 à 198 + Ed Donner (LLM Engineering) leçons 1 à 19 + École Liora exercices 9 à 26 + révisions CLF-C02 + Python et SQL (2 x 30 min) + Prépa IA (fiches et QCM)",
       "light_week": false,
       "week_kind": "school",
-      "max_minutes": 2143,
+      "max_minutes": 2100,
       "exam": null,
       "cert_budget_min": 2023,
       "interview_budget_min": 120,
@@ -611,13 +636,13 @@
           "id": "W05-C10",
           "priority": "core",
           "type": "podcast",
-          "title": "Podcasts NotebookLM (Écoute récursive Mobile/Transports) : CLF-AUDIO-07 à CLF-AUDIO-11 (Achats EC2, Stockage S3/EBS/EFS, BD & Analytics, Réseau VPC, Facturation & Support)",
+          "title": "Écoute CLF (trajets, salle, hors budget) : CLF-AUDIO-02, 03, 05 & 11 (CAF et migration, Responsabilité partagée, Sécurité, Facturation) ; rappels CLF-AUDIO-08 & 09",
           "resource": "Studio Audio Mobile intégré (public/audios/clf-c02/)",
-          "lectures": "CLF-AUDIO-07 à CLF-AUDIO-11 (Écoute 1 + Écoute 2 J+3)",
+          "lectures": "9 écoutes : 08 3e lun., 03 1re mar., 09 3e mar., 05 1re mer., 11 1re jeu., 02 1re ven., 03 2e ven., 05 2e sam., 11 2e dim.",
           "video_min": 0,
-          "est_min": 90,
-          "deliverable": "Épisodes CLF-AUDIO-07 à 11 maîtrisés",
-          "recommended_day": "Vendredi (après-midi)"
+          "est_min": 168,
+          "deliverable": "Les 9 écoutes de la semaine cochées dans le lecteur (temps d'écoute compté à part, hors budget)",
+          "recommended_day": "Chaque jour prévu (trajets ou salle de sport)"
         },
         {
           "id": "W05-C11",
@@ -869,13 +894,13 @@
           "id": "W06-C10",
           "priority": "core",
           "type": "podcast",
-          "title": "Podcasts NotebookLM : CLF-AUDIO-12 (Les 25 pièges CLF-C02) et rappels de CLF-AUDIO-01 à CLF-AUDIO-06",
+          "title": "Écoute CLF (trajets, salle, hors budget) : CLF-AUDIO-02 & 12 (CAF et migration, Pièges) ; rappels CLF-AUDIO-01, 02, 03, 04, 05, 06 & 11",
           "resource": "Studio Audio Mobile intégré (public/audios/clf-c02/)",
-          "lectures": "CLF-AUDIO-12 (Écoute 1) + rappels",
+          "lectures": "10 écoutes : 01 4e lun., 02 2e lun., 03 3e mar., 04 4e mar., 05 3e mer., 06 4e mer., 11 3e jeu., 12 1re jeu., 02 3e ven., 12 2e dim.",
           "video_min": 0,
-          "est_min": 45,
-          "deliverable": "CLF-AUDIO-12 écouté et pièges notés dans les flashcards",
-          "recommended_day": "Samedi (matin)"
+          "est_min": 162,
+          "deliverable": "Les 10 écoutes de la semaine cochées dans le lecteur (temps d'écoute compté à part, hors budget)",
+          "recommended_day": "Chaque jour prévu (trajets ou salle de sport)"
         },
         {
           "id": "W06-C11",
@@ -950,12 +975,12 @@
           "id": "W07-B1",
           "priority": "bonus",
           "type": "revision",
-          "title": "Relecture des 4 Fiches Express CLF-C02 et réécoute accélérée (1.5x) de CLF-AUDIO-05, 07 et 10 avant l'examen",
-          "resource": "Fiches Express CLF-C02 + Studio Audio",
+          "title": "Relecture des 4 Fiches Express CLF-C02 avant l'examen",
+          "resource": "Fiches Express CLF-C02",
           "lectures": "Domaines 1 à 4",
           "video_min": 0,
-          "est_min": 40,
-          "deliverable": "Verrouillage des points de sécurité, d'achats EC2 et de réseau VPC avant l'épreuve",
+          "est_min": 25,
+          "deliverable": "Points de sécurité, d'achats EC2 et de réseau VPC relus avant l'épreuve",
           "recommended_day": "Mercredi (soir)"
         },
         {
@@ -1020,6 +1045,18 @@
           "url": "https://devoteamlearning.udemy.com/course/llm-engineering-master-ai-and-large-language-models/",
           "cert_code": null,
           "recommended_day": "Dimanche (matin)"
+        },
+        {
+          "id": "W07-C6",
+          "priority": "core",
+          "type": "podcast",
+          "title": "Écoute CLF (trajets, salle, hors budget) : rappels CLF-AUDIO-03, 05, 07, 08, 09, 10, 11 & 12",
+          "resource": "Studio Audio Mobile intégré (public/audios/clf-c02/)",
+          "lectures": "8 écoutes : 07 4e lun., 08 4e lun., 09 4e mar., 10 4e mar., 03 4e mer., 05 4e mer., 11 4e mer., 12 3e jeu.",
+          "video_min": 0,
+          "est_min": 111,
+          "deliverable": "Les 8 écoutes de la semaine cochées dans le lecteur (temps d'écoute compté à part, hors budget)",
+          "recommended_day": "Chaque jour prévu (trajets ou salle de sport)"
         }
       ]
     },

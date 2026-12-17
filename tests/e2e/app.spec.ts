@@ -7,6 +7,8 @@ test.describe('Parcours utilisateur complet (E2E Navigateur + SQLite)', () => {
   }) => {
     // Nettoyage initial pour partir d'un état vierge reproductible (0 % partout)
     await request.post('/api/reset');
+    // Date fixée en S1 : le test ne dépend pas de la date du jour (D-36).
+    await request.post('/api/settings', { data: { simulated_today: '2026-12-11' } });
 
     // 1. Ouvrir l'application et vérifier la Semaine 1 (7 décembre 2026) + progression initiale à 0 %
     await page.goto('/');
@@ -122,6 +124,7 @@ test.describe('Parcours utilisateur complet (E2E Navigateur + SQLite)', () => {
     request,
   }) => {
     await request.post('/api/reset');
+    await request.post('/api/settings', { data: { simulated_today: '2026-12-11' } });
 
     // 1. Ouvrir Aujourd'hui
     await page.goto('/');
@@ -164,6 +167,19 @@ test.describe('Parcours utilisateur complet (E2E Navigateur + SQLite)', () => {
     await page.getByRole('button', { name: /Marquer W02-I3 terminée/i }).click();
     await page.getByTestId('nav-tab-today').click();
     await expect(page.getByTestId('reopen-task-W02-I3')).toBeVisible();
+    await request.post('/api/reset');
+  });
+  test('Podcasts CLF (D-36) : écoute du jeudi 17 décembre, comptée à part du budget de la semaine', async ({ page, request }) => {
+    await request.post('/api/reset');
+    await request.post('/api/settings', { data: { simulated_today: '2026-12-17' } });
+    await page.goto('/');
+    await expect(page.getByTestId('dashboard-week-heading')).toContainText('Semaine 2');
+    await expect(page.getByTestId('week-planned-minutes')).toHaveText('801 min');
+    await expect(page.getByTestId('week-listening-minutes')).toContainText('2 h 03');
+    await expect(page.getByTestId('week-listening-minutes')).toContainText('hors budget');
+    await expect(page.getByTestId('today-listening-card')).toContainText('Les fondations');
+    await page.getByTestId('nav-tab-planning').click();
+    await expect(page.getByTestId('planning-week-listening-2')).toContainText("2 h 03 d'écoute à part");
     await request.post('/api/reset');
   });
 });

@@ -1,7 +1,7 @@
 # Règles Permanentes du Projet (Antigravity & Gemini)
 
 **Projet :** Pack Préparation Intensive CDI Data & AI (Auren Moyo)  
-**Date :** 10 décembre 2026 (planning D-34, départ le vendredi 11 décembre 2026)
+**Date :** 17 décembre 2026 (planning D-34, départ le vendredi 11 décembre 2026 ; podcasts D-36)
 
 ---
 
@@ -26,7 +26,7 @@ Auren est embauché chez Wavestone (BU AI, consultant junior, arrivée le 7 juin
 **Organisation réelle du planning (D-34, voir `data/planning_hebdo.json` et `src/domain/phases.ts`) :**
 Source de vérité : `data/planning_hebdo.json`, `data/planning_entretiens.json` (séances Python et SQL) et `src/domain/phases.ts`. Les durées viennent de `data/catalogue_formations.json` (vidéo x coefficient / vitesse de lecture, plus quiz et exercices ; durées de la plateforme pour Liora).
 Calendrier : 26 semaines du lundi 7 décembre 2026 au dimanche 6 juin 2027 ; la semaine 1 n'est travaillée que du vendredi 11 au dimanche 13 décembre.
-1. **Semaines 1 à 7 : AWS Cloud Practitioner (`CLF-C02`)**, examen le **vendredi 22 janvier 2027**. Merico leçons 1 à 203, revues Skill Builder (S2 et S5), 12 podcasts CLF (S2, S5, S6), examens pratiques en S6 et S7.
+1. **Semaines 1 à 7 : AWS Cloud Practitioner (`CLF-C02`)**, examen le **vendredi 22 janvier 2027**. Merico leçons 1 à 203, revues Skill Builder (S2 et S5), 12 podcasts CLF (une tâche d'écoute chaque semaine de S2 à S7, 4 écoutes par épisode, comptée à part, hors budget : D-36), examens pratiques en S6 et S7.
 2. **École Liora (sprints 10 à 14, 88 h)** : sprint 10 dès S2, la moitié des semaines école (S5, S6 = 4 au 15 janvier ; S9, S10 = 1er au 12 février), puis rattrapage jusqu'en S16 (fin de la formation le 27 mars).
 3. **Avant le 2 avril (Udemy Devoteam gratuit), dans l'ordre :** Ed Donner, Eden Marco, FastAPI, Amazon Bedrock, Paulo Dichone, Docker DCA, n8n (n8n doit être fini avant la fin du contrat).
 4. **Docker DCA :** cours avant le 2 avril, révisions en S18 et S19, examen le **vendredi 16 avril 2027 (S19)**.
@@ -43,7 +43,7 @@ Calendrier : 26 semaines du lundi 7 décembre 2026 au dimanche 6 juin 2027 ; la 
 
 ## Contraintes de Temps et de Charge
 
-- 5 heures en semaine 1 (vendredi 11 au dimanche 13 décembre), puis 13 à 15 heures par semaine (780 à 900 min) jusqu'au 2 avril 2027 ; 35 heures en semaine école Liora ; 16 heures par semaine après le contrat.
+- 5 heures en semaine 1 (vendredi 11 au dimanche 13 décembre), puis 13 à 15 heures par semaine (780 à 900 min) jusqu'au 2 avril 2027 ; 35 heures en semaine école Liora ; 16 heures par semaine après le contrat. Seule exception (D-36) : l'écoute des podcasts CLF, faite dans les transports ou à la salle, est comptée à part (tâches de type `podcast`, `isOffBudgetTask`).
 - **7 heures par semaine maximum pendant les semaines des fêtes (S3 Noël et S4 Nouvel An : 420 min max)**. Ne jamais augmenter la charge de travail sur ces semaines.
 - Ne jamais créer de dette de travail impossible à rattraper.
 

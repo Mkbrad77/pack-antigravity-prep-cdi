@@ -9,7 +9,7 @@ Ce guide explique comment démarrer et utiliser chaque jour votre application, s
 
 > **Navigation (depuis novembre 2026)** : 5 entrées en bas de l'écran sur téléphone (ou à gauche sur PC) : **Aujourd'hui**, **Planning**, **Cours**, **Pratique**, **Podcasts**. Révision espacée, Journal des séances, Compétences et Réglages sont dans le menu profil, en haut à droite. Le thème clair s'active depuis ce même menu.
 >
-> **Podcasts au quotidien** : la carte « À écouter aujourd'hui » de l'écran Aujourd'hui liste les épisodes du jour (objectif : 3 écoutes par épisode). « Tout écouter » les enchaîne ; chaque écoute terminée est comptée automatiquement. Le détail de la semaine est dans « Comment faire » de la tâche podcast.
+> **Podcasts au quotidien** : la carte « À écouter aujourd'hui » de l'écran Aujourd'hui liste les épisodes du jour (objectif : 4 écoutes par épisode, 3 pour 02 et 12 ; D-36). De S2 à S7, l'écoute (environ 2 h à 2 h 50 par semaine) se fait dans les transports ou à la salle : elle est comptée à part, hors budget, et affichée sous la jauge de la semaine. « Tout écouter » les enchaîne ; chaque écoute terminée est comptée automatiquement. Le détail de la semaine est dans « Comment faire » de la tâche podcast.
 
 ## 1. Démarrage en une commande (100 % hors connexion)
 
@@ -35,6 +35,7 @@ L'application démarre sur `http://127.0.0.1:5173` et n'est accessible que depui
    - **CORE (obligatoire)** : à traiter en priorité absolue.
    - **BONUS (sacrifiable)** : à faire uniquement si le bloc `core` est terminé et que la jauge hebdomadaire reste sous le budget de la semaine : 5 h en S1, 13 à 15 h jusqu'au 2 avril, 7 h aux fêtes (S3, S4), 35 h en semaine école Liora (S5, S6, S9, S10), 16 h après la fin du contrat (S18 à S26). Le budget réel de chaque semaine est affiché dans le Planning.
    - **Python et SQL** (`W..-I1` et `W..-I2`) : deux séances de 30 min ; le bouton ouvre directement les exercices de la séance, du plus simple au plus avancé.
+   - **Podcasts CLF** (de S2 à S7, D-36) : une tâche d'écoute par semaine, comptée à part (hors budget). La 1re écoute d'un épisode tombe la semaine où Merico traite le sujet, la dernière juste avant l'examen.
    - **Prépa IA** (de S2 à S22, D-35) : environ 55 min par semaine, quelques fiches le week-end et un petit QCM en semaine ; les semaines sans nouveau QCM, le QCM d'un jour déjà vu revient en rappel.
 3. Chaque tâche indique le **nom exact du cours** et les **numéros de leçons** à suivre sur Udemy ou AWS Skill Builder (exemple : `Merico CLF-C02 (leçons 36 à 45)`).
 

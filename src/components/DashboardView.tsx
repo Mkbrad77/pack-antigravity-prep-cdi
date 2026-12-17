@@ -20,7 +20,7 @@ import { TaskCard } from './TaskCard';
 import { TodayListeningCard } from './ListeningPlan';
 import { weekdayIndex } from '../domain/podcastSchedule';
 import { ActiveCertCode, CERT_PHASES, CONTRACT_END_ISO, CONTRACT_END_WEEK } from '../domain/phases';
-import { computeAdvanceMinutes, getAdvanceCapMinutes, selectTasksToPullForward } from '../domain/rescheduler';
+import { computeAdvanceMinutes, getAdvanceCapMinutes, isOffBudgetTask, selectTasksToPullForward } from '../domain/rescheduler';
 
 interface DashboardViewProps {
   state: AppStateResponse;
@@ -131,9 +131,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const coreTasks = weekTasks.filter((t) => t.priority === 'core');
   const bonusTasks = weekTasks.filter((t) => t.priority === 'bonus');
 
+  // D-36 : les écoutes de podcasts sont comptées à part, hors budget.
   const completedTasksMin = weekTasks
-    .filter((t) => t.status === 'done')
+    .filter((t) => t.status === 'done' && !isOffBudgetTask(t))
     .reduce((acc, t) => acc + t.effective_est_min, 0);
+  const listeningTasks = weekTasks.filter((t) => isOffBudgetTask(t) && t.status !== 'skipped');
+  const listeningMin = listeningTasks.reduce((acc, t) => acc + t.effective_est_min, 0);
+  const listeningDoneMin = listeningTasks.filter((t) => t.status === 'done').reduce((acc, t) => acc + t.effective_est_min, 0);
   const weekSessionsMin = state.studySessions
     .filter((s) => s.week_number === activeWeek)
     .reduce((acc, s) => acc + s.duration_min, 0);
@@ -299,6 +303,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             {weekSessionsMin > 0 ? `, ${weekSessionsMin} min de séances enregistrées` : ''}
             {weekMeta?.checkpoint ? `. Objectif : ${weekMeta.checkpoint}` : ''}
           </div>
+          {listeningMin > 0 && (
+            <div className="muted small" data-testid="week-listening-minutes" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+              <Headphones size={14} aria-hidden />
+              <span>
+                Écoute cette semaine : <strong className="mono">{formatHours(listeningMin)}</strong> en plus, dans les transports ou à la salle (hors budget)
+                {listeningDoneMin > 0 ? `, ${formatHours(listeningDoneMin)} déjà faites` : ''}.
+              </span>
+            </div>
+          )}
         </div>
       </section>
 
@@ -552,6 +565,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               semaine (le QCM d'un jour déjà vu revient en rappel les semaines sans nouveau QCM).
             </li>
             <li>
+              <strong>Podcasts CLF</strong> (de S2 à S7) : environ 2 h à 2 h 50 par semaine, dans les transports ou à la salle, comptés à
+              part (hors budget). Chaque épisode est écouté 4 fois, la dernière juste avant l'examen ; la carte « À écouter aujourd'hui »
+              donne les écoutes du jour.
+            </li>
+            <li>
               <strong>Snowflake :</strong> un Quickstart toutes les deux semaines (semaines paires).
             </li>
             <li>
@@ -560,7 +578,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </ul>
           <p style={{ margin: '0 0 0.6rem' }}>
             Rythme : 13 à 15 h par semaine jusqu'au 2 avril, 7 h pendant les fêtes (S3 et S4), 35 h en semaine école, 16 h après le
-            contrat.
+            contrat, plus l'écoute des podcasts CLF jusqu'à l'examen.
           </p>
           <div className="cluster">
             <button type="button" className="btn btn-secondary btn-sm" onClick={() => onNavigateToTarget({ tab: 'courses', coursesSubTab: 'snowflake_dbt', label: 'Snowflake' })}>

@@ -17,8 +17,11 @@ import {
   UnifiedTask,
 } from '../../src/domain/types';
 import {
+  budgetMinutes,
   buildUnifiedTasks,
   computeAdvanceMinutes,
+  computeWeekLoadSummary,
+  isOffBudgetTask,
   getAdvanceCapMinutes,
   getWeekMaxMinutes,
   reschedulePlanning,
@@ -36,6 +39,7 @@ import {
 } from '../../src/domain/phases';
 import { computeItemEstimatedMinutes, getItemIndicesForLectureRange } from '../../src/domain/progression';
 import { getTaskActionGuide } from '../../src/domain/taskNavigation';
+import { buildListeningPlan, summarizeTaskListening } from '../../src/domain/podcastSchedule';
 import { DEFAULT_READINESS_RULES } from '../../src/domain/readiness';
 import { LocalSqliteStore } from '../../src/server/db';
 import { getDefaultNodeRuntime } from '../../src/server/apiRuntime';
@@ -81,7 +85,8 @@ describe('D-34 : planning Wavestone (départ le vendredi 11 décembre 2026)', ()
     const all = tasks();
     for (const w of plan.weeks) {
       const cap = getWeekMaxMinutes(w.week, plan, settings).maxMinutes;
-      const total = all.filter((t) => t.original_week === w.week).reduce((a, t) => a + t.initial_est_min, 0);
+      // D-36 : les écoutes de podcasts sont comptées à part, hors budget.
+      const total = all.filter((t) => t.original_week === w.week && t.type !== 'podcast').reduce((a, t) => a + t.initial_est_min, 0);
       expect(total, `S${w.week}`).toBeLessThanOrEqual(cap);
       if (w.week === 1) continue;
       if ([3, 4].includes(w.week)) expect(cap, `S${w.week}`).toBe(420);
@@ -249,14 +254,14 @@ describe('D-34 : planning Wavestone (départ le vendredi 11 décembre 2026)', ()
     expect(all.find((t) => /essai Snowflake 120 jours/.test(t.title))!.original_week).toBe(4);
   });
 
-  it('met les 16 podcasts dbt de côté et cale les 12 podcasts CLF sur S2, S5 et S6 avant l’examen', () => {
+  it('met les 16 podcasts dbt de côté et cale les 12 podcasts CLF entre S2 et S7 (D-36)', () => {
     const eps = (podcastsJson as unknown as { episodes: PodcastEpisode[] }).episodes;
     for (const ep of eps.filter((e) => e.cert_code === 'DBT' || e.cert_code === 'DEA-C01')) {
       expect(ep.parked, ep.id).toBe(true);
       expect(ep.primary_week, ep.id).toBe(0);
     }
     for (const ep of eps.filter((e) => e.cert_code === 'CLF-C02')) {
-      expect([2, 5, 6], ep.id).toContain(ep.primary_week);
+      expect(ep.primary_week, ep.id).toBeGreaterThanOrEqual(2);
       expect(Math.max(...ep.review_weeks), ep.id).toBeLessThanOrEqual(7);
     }
   });
@@ -394,5 +399,87 @@ describe('D-34 : migration v15 de la base', () => {
     expect(guide).toContain('D-34');
     expect(guide).toMatch(/Avancer/);
     expect(guide).not.toMatch(/\u2014/);
+  });
+});
+
+describe('D-36 : podcasts CLF chaque semaine jusqu’à l’examen, comptés à part (hors budget)', () => {
+  const eps = (podcastsJson as unknown as { episodes: PodcastEpisode[] }).episodes.map((e) => ({ ...e, listen_count: 0 }));
+  const clf = eps.filter((e) => e.cert_code === 'CLF-C02');
+  const speed = (n: number) => (n === 1 ? 1 : n === 4 ? 1.5 : 1.25);
+  const listens = buildListeningPlan(clf);
+
+  it('prévoit une tâche d’écoute chaque semaine de S2 à S7, et aucune ailleurs', () => {
+    const all = tasks();
+    for (const w of plan.weeks) {
+      const pods = all.filter((t) => t.original_week === w.week && t.type === 'podcast');
+      expect(pods.length, `S${w.week}`).toBe(w.week >= 2 && w.week <= 7 ? 1 : 0);
+    }
+  });
+
+  it('chaque tâche cite toutes les écoutes de sa semaine, avec leur vraie durée (1x, 1.25x, 1.5x)', () => {
+    let total = 0;
+    for (const t of tasks().filter((x) => x.type === 'podcast')) {
+      const inWeek = listens.filter((l) => l.week === t.original_week);
+      const summary = summarizeTaskListening(clf, t.title, t.original_week)!;
+      expect(summary.weekTotal, t.id).toBe(inWeek.length);
+      const est = inWeek.reduce((a, l) => a + (clf.find((e) => e.id === l.episodeId) as unknown as { est_min: number }).est_min / speed(l.listen), 0);
+      expect(Math.abs(t.initial_est_min - est), t.id).toBeLessThanOrEqual(1);
+      expect(t.priority, t.id).toBe('core');
+      total += t.initial_est_min;
+    }
+    expect(total).toBe(834);
+  });
+
+  it('4 écoutes par épisode (3 pour 02 et 12), la 1re avant la dernière semaine et la dernière avant l’examen', () => {
+    for (const ep of clf) {
+      const own = listens.filter((l) => l.episodeId === ep.id);
+      const goal = ['CLF-AUDIO-02', 'CLF-AUDIO-12'].includes(ep.id) ? 3 : 4;
+      expect(own.map((l) => l.listen), ep.id).toEqual(Array.from({ length: goal }, (_, i) => i + 1));
+      expect(own.every((l) => !l.bonus && l.day !== null), ep.id).toBe(true);
+      const last = own[own.length - 1];
+      expect(last.week * 10 + (last.day as number), ep.id).toBeLessThanOrEqual(7 * 10 + 3);
+      expect(own[0].week, ep.id).toBe(ep.primary_week);
+    }
+    // Pas d’écoute le jour de Noël (S3 vendredi) ni le 1er janvier (S4 vendredi).
+    expect(listens.filter((l) => [3, 4].includes(l.week) && l.day === 4)).toEqual([]);
+  });
+
+  it('suit l’ordre des leçons Merico : sécurité et facturation en S5, stockage et bases de données en S4', () => {
+    const first = (id: string) => listens.find((l) => l.episodeId === id && l.listen === 1)!.week;
+    expect(['CLF-AUDIO-01', 'CLF-AUDIO-04', 'CLF-AUDIO-06'].map(first)).toEqual([2, 2, 2]);
+    expect(['CLF-AUDIO-07', 'CLF-AUDIO-10'].map(first)).toEqual([3, 3]);
+    expect(['CLF-AUDIO-08', 'CLF-AUDIO-09'].map(first)).toEqual([4, 4]);
+    expect(['CLF-AUDIO-02', 'CLF-AUDIO-03', 'CLF-AUDIO-05', 'CLF-AUDIO-11'].map(first)).toEqual([5, 5, 5, 5]);
+    expect(first('CLF-AUDIO-12')).toBe(6);
+  });
+
+  it('ne compte pas l’écoute dans le budget, la surcharge ni le mode avance', () => {
+    const all = tasks();
+    for (let w = 2; w <= 7; w++) {
+      const s = computeWeekLoadSummary(w, all, plan, settings);
+      const pod = all.filter((t) => t.original_week === w && t.type === 'podcast').reduce((a, t) => a + t.effective_est_min, 0);
+      const desk = all.filter((t) => t.original_week === w && t.type !== 'podcast').reduce((a, t) => a + t.effective_est_min, 0);
+      expect(s.listeningMinutes, `S${w}`).toBe(pod);
+      expect(s.totalActiveMinutes, `S${w}`).toBe(desk);
+      expect(s.totalActiveMinutes, `S${w}`).toBeLessThanOrEqual(s.maxMinutes);
+    }
+    // Budgets D-34 rendus en S2 et S5 (la Prépa IA y tient sans les podcasts).
+    expect(getWeekMaxMinutes(2, plan, settings).maxMinutes).toBe(840);
+    expect(getWeekMaxMinutes(5, plan, settings).maxMinutes).toBe(2100);
+    expect(budgetMinutes(all.find((t) => t.id === 'W03-C4')!)).toBe(0);
+    expect(isOffBudgetTask(all.find((t) => t.id === 'W03-C1')!)).toBe(false);
+
+    // Une écoute faite en avance ne compte pas comme avance, et le mode avance ne remonte jamais une écoute.
+    const withDone = all.map((t) => (t.id === 'W03-C4' ? { ...t, status: 'done' as const } : t));
+    expect(computeAdvanceMinutes(withDone, 2)).toBe(0);
+    const pulled = selectTasksToPullForward(all, 2, plan, settings, 5000);
+    expect(pulled.some((t) => t.type === 'podcast')).toBe(false);
+  });
+
+  it('garde la relecture des fiches express en bonus de S7, sans podcast dedans', () => {
+    const b1 = tasks().find((t) => t.id === 'W07-B1')!;
+    expect(b1.priority).toBe('bonus');
+    expect(b1.title).not.toMatch(/AUDIO/);
+    expect(b1.initial_est_min).toBe(25);
   });
 });

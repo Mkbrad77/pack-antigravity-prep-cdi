@@ -636,6 +636,8 @@ export interface PodcastEpisode {
   /** Épisode mis de côté (D-27, DEA-C01) : aucune écoute planifiée. */
   parked?: boolean;
   schedule_days: string;
+  /** Nombre d'écoutes visé (D-36 : 4, ou 3 pour CLF-AUDIO-02 et 12). */
+  listen_goal?: number;
   course_lectures: string;
   keywords: string[];
   summary: string;

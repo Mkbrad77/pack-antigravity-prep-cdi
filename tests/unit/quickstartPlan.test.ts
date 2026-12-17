@@ -3,7 +3,7 @@ import planningHebdo from '../../data/planning_hebdo.json';
 import planningEntretiens from '../../data/planning_entretiens.json';
 import resources from '../../data/snowflake_dbt_resources.json';
 import { PlanningEntretiensData, PlanningHebdoData, SnowflakeDbtResourcesData } from '../../src/domain/types';
-import { buildUnifiedTasks, getWeekMaxMinutes } from '../../src/domain/rescheduler';
+import { budgetMinutes, buildUnifiedTasks, getWeekMaxMinutes } from '../../src/domain/rescheduler';
 import { getTaskActionGuide } from '../../src/domain/taskNavigation';
 
 const plan = planningHebdo as unknown as PlanningHebdoData;
@@ -13,7 +13,7 @@ const hub = resources as unknown as SnowflakeDbtResourcesData;
 const weekLoad = (week: number, coreOnly = false) =>
   tasks
     .filter((t) => t.original_week === week && (!coreOnly || t.priority === 'core'))
-    .reduce((sum, t) => sum + t.effective_est_min, 0);
+    .reduce((sum, t) => sum + budgetMinutes(t), 0);
 
 describe('Quickstarts Snowflake toutes les deux semaines (D-34)', () => {
   it('prévoit un Quickstart obligatoire chaque semaine paire de S2 à S26, aucun les semaines impaires', () => {

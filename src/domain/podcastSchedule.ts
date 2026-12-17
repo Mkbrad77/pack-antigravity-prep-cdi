@@ -4,13 +4,18 @@ import { PodcastEpisode } from './types';
 // (data/podcasts_catalog.json). Aucune donnée n'est inventée : on ne fait que
 // lire le texte existant ("Semaine 1 : Lundi (Écoute 1), Jeudi (Écoute 2)...").
 
-/** Objectif retenu par Auren : 3 écoutes par épisode. */
-export const LISTEN_GOAL = 3;
+/** Objectif par défaut (D-36) : 4 écoutes par épisode, la dernière juste avant l'examen. */
+export const LISTEN_GOAL = 4;
+
+/** Objectif d'un épisode : `listen_goal` du catalogue (3 pour CLF-AUDIO-02 et 12), sinon LISTEN_GOAL. */
+export function episodeListenGoal(episode: { listen_goal?: number } | undefined): number {
+  return typeof episode?.listen_goal === 'number' && episode.listen_goal > 0 ? episode.listen_goal : LISTEN_GOAL;
+}
 
 export const DAY_NAMES = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 export const DAY_SHORT = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 
-/** Jour de la veille de l'examen (examens le vendredi : CLF S7, dbt S12). */
+/** Jour de la veille de l'examen (examens le vendredi : CLF-C02 en S7). */
 const EXAM_EVE_DAY = 3; // jeudi
 
 export interface ScheduledListen {
@@ -18,9 +23,9 @@ export interface ScheduledListen {
   week: number;
   /** 0 = lundi ... 6 = dimanche ; null = « dans la semaine », jour libre. */
   day: number | null;
-  /** Numéro de l'écoute (1, 2, 3, puis 4 pour un rappel supplémentaire). */
+  /** Numéro de l'écoute (1 à 4). */
   listen: number;
-  /** Écoute au-delà de l'objectif de 3 (rappel facultatif avant l'examen). */
+  /** Écoute au-delà de l'objectif de l'épisode (rappel facultatif). */
   bonus: boolean;
   label: string;
 }
@@ -28,7 +33,7 @@ export interface ScheduledListen {
 const DAY_RE = /\b(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\b/i;
 
 export function parseScheduleDays(
-  episode: Pick<PodcastEpisode, 'id' | 'schedule_days' | 'primary_week'> & { parked?: boolean }
+  episode: Pick<PodcastEpisode, 'id' | 'schedule_days' | 'primary_week'> & { parked?: boolean; listen_goal?: number }
 ): ScheduledListen[] {
   // Épisodes mis de côté (D-27, DEA-C01) : aucune écoute planifiée.
   if (episode.parked || !episode.primary_week) return [];
@@ -37,6 +42,7 @@ export function parseScheduleDays(
   const out: ScheduledListen[] = [];
   let currentWeek = episode.primary_week;
   let nextListen = 1;
+  const goal = episodeListenGoal(episode);
 
   for (const seg of segments) {
     const weekMatch = seg.match(/semaine\s+(\d{1,2})/i);
@@ -63,7 +69,7 @@ export function parseScheduleDays(
       week: currentWeek,
       day,
       listen,
-      bonus: listen > LISTEN_GOAL,
+      bonus: listen > goal,
       label: isEve ? "veille d'examen" : !dayMatch ? 'rappel' : '',
     });
   }
@@ -177,8 +183,9 @@ export function summarizeTaskListening(
   const weekDone = inWeek.filter((i) => isListenDone(i, episodes)).length;
   const goalDone = ids.reduce((acc, id) => {
     const ep = episodes.find((e) => e.id === id);
-    return acc + Math.min(LISTEN_GOAL, ep?.listen_count || 0);
+    return acc + Math.min(episodeListenGoal(ep), ep?.listen_count || 0);
   }, 0);
+  const goalTotal = ids.reduce((acc, id) => acc + episodeListenGoal(episodes.find((e) => e.id === id)), 0);
   return {
     episodeIds: ids,
     byDay,
@@ -187,7 +194,7 @@ export function summarizeTaskListening(
     weekDone,
     weekTotal: inWeek.length,
     goalDone,
-    goalTotal: ids.length * LISTEN_GOAL,
+    goalTotal,
   };
 }
 

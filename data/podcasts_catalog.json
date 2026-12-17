@@ -1,8 +1,8 @@
 {
   "metadata": {
     "title": "Catalogue des 44 Podcasts & Débats Techniques NotebookLM (CLF-C02, dbt, DEA-C01)",
-    "updated_at": "2026-12-10",
-    "sp_repetition_rule": "Chaque épisode suit un cycle de 3 écoutes récursives : Écoute 1 (Découverte à 1.0x le jour du cours), Écoute 2 (Consolidation à 1.25x à J+3), Écoute 3 (Rappel rapide & Pièges à 1.25x/1.5x le week-end et avant l'examen)."
+    "updated_at": "2026-12-17",
+    "sp_repetition_rule": "D-36 : chaque épisode CLF est écouté 4 fois (3 pour CLF-AUDIO-02 et CLF-AUDIO-12) : Écoute 1 (découverte à 1x, la semaine où Merico traite le sujet), Écoute 2 (consolidation à 1.25x, environ J+3), Écoute 3 (rappel à 1.25x, la semaine suivante), Écoute 4 (rappel rapide à 1.5x juste avant l'examen). L'écoute se fait dans les transports ou à la salle : elle est comptée à part, hors du budget hebdomadaire."
   },
   "episodes": [
     {
@@ -16,14 +16,15 @@
       "kind": "Macro-Thème",
       "est_min": 25,
       "primary_week": 2,
-      "review_weeks": [2, 7],
-      "schedule_days": "Semaine 2 : Lundi (Écoute 1), Jeudi (Écoute 2), Dimanche (Écoute 3)",
+      "review_weeks": [2, 3, 6],
+      "schedule_days": "Semaine 2 : Jeudi (Écoute 1), Samedi (Écoute 2) + Semaine 3 : Mardi (Écoute 3) + Semaine 6 : Lundi (Écoute 4)",
       "keywords": ["fondations", "architecture", "well-architected", "infrastructure", "globale", "avantages"],
       "key_traps": [
         "Ne pas confondre Haute Disponibilité (Multi-AZ), Tolérance aux pannes (zéro interruption), Scalabilité et Élasticité.",
         "Les 4 critères officiels de choix d'une Région AWS : Conformité/Gouvernance, Latence utilisateur, Disponibilité des services, Coûts (jamais la langue parlée).",
         "Associer chaque mot-clé d'énoncé au bon pilier parmi les 6 piliers du Well-Architected Framework."
-      ]
+      ],
+      "listen_goal": 4
     },
     {
       "id": "CLF-AUDIO-02",
@@ -35,14 +36,15 @@
       "level": "Niveau 1 : Fondamental",
       "kind": "Micro-Thème",
       "est_min": 22,
-      "primary_week": 2,
-      "review_weeks": [2, 7],
-      "schedule_days": "Semaine 2 : Lundi soir (Écoute 1), Jeudi (Écoute 2), Dimanche (Écoute 3)",
+      "primary_week": 5,
+      "review_weeks": [5, 6],
+      "schedule_days": "Semaine 5 : Vendredi (Écoute 1) + Semaine 6 : Lundi (Écoute 2), Vendredi (Écoute 3)",
       "keywords": ["migrations", "caf", "adoption", "perspectives", "echouent"],
       "key_traps": [
         "Ne jamais confondre les 6 perspectives du CAF (Business, People, Governance, Platform, Security, Operations) avec les 6 piliers Well-Architected.",
         "Distinguer Rehost (Lift & Shift vers EC2) vs Replatform (migrer vers RDS/Beanstalk sans changer le cœur applicatif) vs Refactor (réécrire en Serverless)."
-      ]
+      ],
+      "listen_goal": 3
     },
     {
       "id": "CLF-AUDIO-03",
@@ -54,14 +56,15 @@
       "level": "Niveau 2 : Intermédiaire",
       "kind": "Micro-Thème",
       "est_min": 22,
-      "primary_week": 2,
-      "review_weeks": [2, 7],
-      "schedule_days": "Semaine 2 : Mardi (Écoute 1), Vendredi (Écoute 2) + Semaine 7 (Rappel)",
+      "primary_week": 5,
+      "review_weeks": [5, 6, 7],
+      "schedule_days": "Semaine 5 : Mardi (Écoute 1), Vendredi (Écoute 2) + Semaine 6 : Mardi (Écoute 3) + Semaine 7 : Mercredi (Écoute 4)",
       "keywords": ["responsabilite", "partagee", "shared", "iaas", "paas"],
       "key_traps": [
         "Sur EC2 (IaaS), le patching de l'OS invité (Linux/Windows) et les Security Groups sont à 100 % à la charge du client.",
         "Sur RDS (Managed), AWS patche l'OS et gère les sauvegardes automatiques, mais le client gère le schéma SQL, les accès IAM/DB et l'activation du chiffrement."
-      ]
+      ],
+      "listen_goal": 4
     },
     {
       "id": "CLF-AUDIO-04",
@@ -74,14 +77,15 @@
       "kind": "Micro-Thème",
       "est_min": 32,
       "primary_week": 2,
-      "review_weeks": [2, 7],
-      "schedule_days": "Semaine 2 : Mercredi (Écoute 1), Samedi (Écoute 2) + Semaine 7 (Rappel)",
+      "review_weeks": [2, 3, 6],
+      "schedule_days": "Semaine 2 : Vendredi (Écoute 1), Dimanche (Écoute 2) + Semaine 3 : Jeudi (Écoute 3) + Semaine 6 : Mardi (Écoute 4)",
       "keywords": ["iam", "regles", "identity", "organizations", "scp", "mfa"],
       "key_traps": [
         "Un Deny explicite (Explicit Deny) dans une politique IAM ou une SCP l'emporte TOUJOURS sur n'importe quel Allow.",
         "Une application sur EC2 ou Lambda ne doit jamais utiliser d'Access Keys en dur : elle doit assumer un IAM Role (jetons temporaires STS).",
         "Un IAM Group ne contient que des IAM Users (jamais d'autres groupes ni d'instances EC2)."
-      ]
+      ],
+      "listen_goal": 4
     },
     {
       "id": "CLF-AUDIO-05",
@@ -93,15 +97,16 @@
       "level": "Niveau 3 : Avancé & Pièges",
       "kind": "Micro-Thème Critique",
       "est_min": 18,
-      "primary_week": 2,
-      "review_weeks": [2, 7],
-      "schedule_days": "Semaine 2 : Jeudi (Écoute 1), Dimanche (Écoute 2) + Semaine 7 (Veille d'examen)",
+      "primary_week": 5,
+      "review_weeks": [5, 6, 7],
+      "schedule_days": "Semaine 5 : Mercredi (Écoute 1), Samedi (Écoute 2) + Semaine 6 : Mercredi (Écoute 3) + Semaine 7 : Mercredi (Écoute 4)",
       "keywords": ["securite", "comparatif", "guardduty", "inspector", "macie", "waf", "shield"],
       "key_traps": [
         "GuardDuty = menaces ML sur logs (CloudTrail, VPC Flow, DNS) ; Inspector = vulnérabilités CVE sur EC2/ECR/Lambda ; Macie = données sensibles PII sur S3.",
         "WAF = pare-feu applicatif couche 7 (SQLi, XSS) ; Shield = protection DDoS couches 3/4 (Standard gratuit vs Advanced payant avec SRT 24/7).",
         "AWS Artifact = télécharger les rapports SOC/ISO d'AWS ; AWS Audit Manager = collecter automatiquement des preuves pour vos propres audits."
-      ]
+      ],
+      "listen_goal": 4
     },
     {
       "id": "CLF-AUDIO-06",
@@ -114,14 +119,15 @@
       "kind": "Macro-Thème",
       "est_min": 20,
       "primary_week": 2,
-      "review_weeks": [2, 7],
-      "schedule_days": "Semaine 2 : Vendredi (Écoute 1), Dimanche (Écoute 2) + Semaine 7 (Rappel)",
+      "review_weeks": [2, 3, 6],
+      "schedule_days": "Semaine 2 : Samedi (Écoute 1) + Semaine 3 : Lundi (Écoute 2), Dimanche (Écoute 3) + Semaine 6 : Mercredi (Écoute 4)",
       "keywords": ["calcul", "compute", "ec2", "lambda", "fargate", "ecs", "eks"],
       "key_traps": [
         "AWS Fargate est le moteur serverless pour conteneurs (ECS et EKS) sans gestion d'instances EC2.",
         "AWS Lambda est limité à 15 minutes d'exécution maximum par invocation.",
         "Elastic Beanstalk est un PaaS (vous gérez le code, AWS provisionne EC2/ELB/RDS) tandis que Lightsail fournit des VPS simples à tarif mensuel fixe."
-      ]
+      ],
+      "listen_goal": 4
     },
     {
       "id": "CLF-AUDIO-07",
@@ -133,15 +139,16 @@
       "level": "Niveau 3 : Avancé & Pièges",
       "kind": "Micro-Thème Critique",
       "est_min": 20,
-      "primary_week": 5,
-      "review_weeks": [5, 7],
-      "schedule_days": "Semaine 5 : Lundi (Écoute 1), Jeudi (Écoute 2), Dimanche (Écoute 3)",
+      "primary_week": 3,
+      "review_weeks": [3, 4, 7],
+      "schedule_days": "Semaine 3 : Lundi (Écoute 1), Jeudi (Écoute 2) + Semaine 4 : Mardi (Écoute 3) + Semaine 7 : Lundi (Écoute 4)",
       "keywords": ["options", "achat", "ec2", "spot", "savings", "reserved", "dedicated"],
       "key_traps": [
         "Compute Savings Plans s'applique à EC2, Fargate ET Lambda (jusqu'à 66 % de réduction), alors que EC2 Instance Savings Plans est lié à une famille dans une région (jusqu'à 72 %).",
         "Dedicated Hosts donne la visibilité sur les sockets et cœurs physiques pour les licences BYOL liées au matériel, contrairement à Dedicated Instances.",
         "Spot Instances offre jusqu'à 90 % de remise mais peut être interrompu avec un préavis de 2 minutes."
-      ]
+      ],
+      "listen_goal": 4
     },
     {
       "id": "CLF-AUDIO-08",
@@ -153,14 +160,15 @@
       "level": "Niveau 2 : Intermédiaire",
       "kind": "Micro-Thème",
       "est_min": 28,
-      "primary_week": 5,
-      "review_weeks": [5, 7],
-      "schedule_days": "Semaine 5 : Mardi (Écoute 1), Vendredi (Écoute 2), Dimanche (Écoute 3)",
+      "primary_week": 4,
+      "review_weeks": [4, 5, 7],
+      "schedule_days": "Semaine 4 : Lundi (Écoute 1), Jeudi (Écoute 2) + Semaine 5 : Lundi (Écoute 3) + Semaine 7 : Lundi (Écoute 4)",
       "keywords": ["stockage", "s3", "glacier", "ebs", "efs", "fsx"],
       "key_traps": [
         "S3 One Zone-IA stocke les données dans une seule AZ (idéal pour des données facilement recréables comme des miniatures), tandis que S3 Standard-IA réplique sur au moins 3 AZ.",
         "EBS est rattaché à une seule AZ, tandis qu'EFS est un système de fichiers NFS partagé entre des centaines d'instances EC2 à travers plusieurs AZ."
-      ]
+      ],
+      "listen_goal": 4
     },
     {
       "id": "CLF-AUDIO-09",
@@ -172,14 +180,15 @@
       "level": "Niveau 2 : Intermédiaire",
       "kind": "Micro-Thème",
       "est_min": 20,
-      "primary_week": 5,
-      "review_weeks": [5, 7],
-      "schedule_days": "Semaine 5 : Mercredi (Écoute 1), Samedi (Écoute 2) + Semaine 7 (Rappel)",
+      "primary_week": 4,
+      "review_weeks": [4, 5, 7],
+      "schedule_days": "Semaine 4 : Mercredi (Écoute 1), Samedi (Écoute 2) + Semaine 5 : Mardi (Écoute 3) + Semaine 7 : Mardi (Écoute 4)",
       "keywords": ["bases", "donnees", "analytique", "rds", "aurora", "dynamodb", "redshift", "athena"],
       "key_traps": [
         "RDS Multi-AZ assure la Haute Disponibilité (réplication synchrone vers une instance standby non lisible), tandis que RDS Read Replicas (réplication asynchrone) sert à scaler les lectures.",
         "Aurora réplique automatiquement 6 copies des données sur 3 Availability Zones."
-      ]
+      ],
+      "listen_goal": 4
     },
     {
       "id": "CLF-AUDIO-10",
@@ -191,15 +200,16 @@
       "level": "Niveau 3 : Avancé & Pièges",
       "kind": "Micro-Thème Critique",
       "est_min": 21,
-      "primary_week": 5,
-      "review_weeks": [5, 7],
-      "schedule_days": "Semaine 5 : Jeudi (Écoute 1), Dimanche (Écoute 2) + Semaine 7 (Rappel)",
+      "primary_week": 3,
+      "review_weeks": [3, 4, 7],
+      "schedule_days": "Semaine 3 : Mercredi (Écoute 1), Samedi (Écoute 2) + Semaine 4 : Jeudi (Écoute 3) + Semaine 7 : Mardi (Écoute 4)",
       "keywords": ["reseau", "vpc", "nacl", "cloudfront", "direct connect", "endpoints"],
       "key_traps": [
         "Security Group = niveau instance, Stateful, règles Allow uniquement. Network ACL = niveau Subnet, Stateless, règles Allow et Deny.",
         "Gateway VPC Endpoints (gratuits) ne supportent que S3 et DynamoDB ; tous les autres services utilisent des Interface Endpoints (PrivateLink).",
         "CloudFront met en cache dans les Edge Locations ; Global Accelerator fournit 2 IP statiques Anycast sans cache."
-      ]
+      ],
+      "listen_goal": 4
     },
     {
       "id": "CLF-AUDIO-11",
@@ -212,13 +222,14 @@
       "kind": "Micro-Thème",
       "est_min": 20,
       "primary_week": 5,
-      "review_weeks": [5, 7],
-      "schedule_days": "Semaine 5 : Vendredi (Écoute 1), Dimanche (Écoute 2) + Semaine 7 (Rappel)",
+      "review_weeks": [5, 6, 7],
+      "schedule_days": "Semaine 5 : Jeudi (Écoute 1), Dimanche (Écoute 2) + Semaine 6 : Jeudi (Écoute 3) + Semaine 7 : Mercredi (Écoute 4)",
       "keywords": ["factures", "astronomiques", "facturation", "budgets", "cost explorer", "support"],
       "key_traps": [
         "Pricing Calculator = estimer avant déploiement ; Cost Explorer = analyser les 12 derniers mois et prévoir les 12 prochains ; AWS Budgets = alerter quand un seuil est franchi.",
         "Business Support = minimum pour la production (24/7, tous les checks Trusted Advisor, < 1h). Enterprise On-Ramp = pool de TAM (< 30 min). Enterprise = TAM dédié (< 15 min)."
-      ]
+      ],
+      "listen_goal": 4
     },
     {
       "id": "CLF-AUDIO-12",
@@ -232,13 +243,14 @@
       "est_min": 15,
       "primary_week": 6,
       "review_weeks": [6, 7],
-      "schedule_days": "Semaine 6 Dimanche (Écoute 1) + Semaine 7 Mardi (Écoute 2) & Jeudi veille d'examen (Écoute 3)",
+      "schedule_days": "Semaine 6 : Jeudi (Écoute 1), Dimanche (Écoute 2) + Semaine 7 : Jeudi veille d'examen (Écoute 3)",
       "keywords": ["pieges", "examen", "clf-c02", "cloudwatch", "cloudtrail", "config", "rekognition", "textract"],
       "key_traps": [
         "CloudWatch (métriques/logs de performance) vs CloudTrail (qui a appelé quelle API et quand) vs AWS Config (historique de configuration et conformité).",
         "SQS (file d'attente Pull pour découpler) vs SNS (Pub/Sub Push vers plusieurs abonnés).",
         "Bedrock (API Serverless Foundation Models GenAI) vs SageMaker (construire/entraîner ses propres modèles ML) vs Textract (OCR documents) vs Comprehend (NLP sentiments) vs Kendra (recherche d'entreprise)."
-      ]
+      ],
+      "listen_goal": 3
     },
     {
       "id": "DBT-AUDIO-01",

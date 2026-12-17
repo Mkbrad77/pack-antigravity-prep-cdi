@@ -1,6 +1,6 @@
-# Planning hebdomadaire D-34 et D-35 : préparation Wavestone (11 décembre 2026 au 6 juin 2027)
+# Planning hebdomadaire D-34 à D-36 : préparation Wavestone (11 décembre 2026 au 6 juin 2027)
 
-Version lisible de `data/planning_hebdo.json` et `data/planning_entretiens.json`, générée le 10 décembre 2026. Les durées sont des estimations : vidéo x coefficient du cours / vitesse de lecture (1,25x), plus quiz et exercices ; durées de la plateforme pour Liora ; 10 min par fiche et 1 min par question de QCM pour la Prépa IA.
+Version lisible de `data/planning_hebdo.json` et `data/planning_entretiens.json`, mise à jour le 17 décembre 2026 (D-36). Les durées sont des estimations : vidéo x coefficient du cours / vitesse de lecture (1,25x), plus quiz et exercices ; durées de la plateforme pour Liora ; 10 min par fiche et 1 min par question de QCM pour la Prépa IA ; podcasts à 1x (1re écoute), 1,25x (2e et 3e) et 1,5x (4e).
 
 ## 1. Repères
 
@@ -14,9 +14,22 @@ Version lisible de `data/planning_hebdo.json` et `data/planning_entretiens.json`
 | Fin du premier cycle de Prépa IA | dimanche 9 mai 2027 (S22) |
 | Arrivée chez Wavestone | lundi 7 juin 2027 |
 
-Budgets : 5 h en S1, 13 à 15 h par semaine jusqu'au 2 avril, 7 h aux fêtes (S3, S4), environ 35 h en semaine école Liora (S5, S6, S9, S10), 16 h après le contrat (jusqu'à 17 h les semaines de Prépa IA). Chaque budget comprend 2 séances de 30 min de Python et de SQL et, de S2 à S22, environ 55 min de Prépa IA (fiches et QCM). Mis de côté : dbt (D-34) et DEA-C01 (D-27).
+Budgets : 5 h en S1, 13 à 15 h par semaine jusqu'au 2 avril, 7 h aux fêtes (S3, S4), environ 35 h en semaine école Liora (S5, S6, S9, S10), 16 h après le contrat (jusqu'à 17 h les semaines de Prépa IA). Chaque budget comprend 2 séances de 30 min de Python et de SQL et, de S2 à S22, environ 55 min de Prépa IA (fiches et QCM). Les podcasts CLF (D-36, environ 2 h à 2 h 50 par semaine de S2 à S7, 14 h en tout) s'écoutent dans les transports ou à la salle : ils sont comptés à part, hors budget. Mis de côté : dbt (D-34) et DEA-C01 (D-27).
 
 Cours à racheter sur un compte Udemy personnel après le 2 avril : Data Science Bootcamp, cahier des charges, Consulting Essentials, Presentation Skills (sauf si le mode avance permet de les finir avant).
+
+## Podcasts CLF : calendrier d'écoute (D-36)
+
+Chaque épisode est écouté 4 fois (3 pour 02 et 12) : la 1re la semaine où Merico traite le sujet, la 2e vers J+3, la 3e la semaine suivante, la 4e à 1,5x juste avant l'examen. Écoute dans les transports ou à la salle, comptée à part. Notation : épisode, numéro d'écoute, jour.
+
+| Semaine | Écoute | Écoutes prévues |
+|---|---|---|
+| S2 | 123 min | 01 1re jeu., 04 1re ven., 01 2e sam., 06 1re sam., 04 2e dim. |
+| S3 | 151 min | 06 2e lun., 07 1re lun., 01 3e mar., 10 1re mer., 04 3e jeu., 07 2e jeu., 10 2e sam., 06 3e dim. |
+| S4 | 119 min | 08 1re lun., 07 3e mar., 09 1re mer., 08 2e jeu., 10 3e jeu., 09 2e sam. |
+| S5 | 168 min | 08 3e lun., 03 1re mar., 09 3e mar., 05 1re mer., 11 1re jeu., 02 1re ven., 03 2e ven., 05 2e sam., 11 2e dim. |
+| S6 | 162 min | 01 4e lun., 02 2e lun., 03 3e mar., 04 4e mar., 05 3e mer., 06 4e mer., 11 3e jeu., 12 1re jeu., 02 3e ven., 12 2e dim. |
+| S7 | 111 min | 07 4e lun., 08 4e lun., 09 4e mar., 10 4e mar., 03 4e mer., 05 4e mer., 11 4e mer., 12 3e jeu. |
 
 ## 2. Semaine par semaine
 
@@ -31,7 +44,7 @@ CLF-C02 : préparation (semaine 1/7) (démarrage le vendredi 11 décembre). Poin
 | W01-I1 | Samedi (matin, 30 min) | 30 min | Pratique Python (30 min) : py-001 (Two Sum : Indices de la somme cible) ; py-006 (Validation de parenthèses et balises imbriquées) |
 | W01-I2 | Dimanche (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-001 (Clients actifs en France) ; sql-002 (Commandes superieures a 100 EUR validees) ; sql-003 (Produits Accessoires ou Audio abordables) ; sql-004 (Clients avec email manquant ou NULL) ; sql-005 (Commandes avec statut invalide ou manquant) |
 
-### S2 : du 2026-12-14 au 2026-12-20 (14 h 51 sur 14 h 51)
+### S2 : du 2026-12-14 au 2026-12-20 (13 h 21 sur 14 h, plus 2 h 03 d'écoute à part)
 
 CLF-C02 : préparation (semaine 2/7). Point d'étape : Merico CLF-C02 leçons 33 à 62 cochées ; École Liora exercices 1 à 4 cochés.
 
@@ -42,7 +55,7 @@ CLF-C02 : préparation (semaine 2/7). Point d'étape : Merico CLF-C02 leçons 33
 | W02-C3 | Mercredi (soir) | 143 min | Merico CLF-C02 : EC2, AMI, sécurité, ELB, Auto Scaling, tarification (leçons 33 à 46) |
 | W02-C4 | Jeudi (soir) | 150 min | Merico CLF-C02 : EC2, AMI, sécurité, ELB, Auto Scaling, tarification ; VPC et connectivité hybride (leçons 47 à 61) |
 | W02-C5 | Vendredi (soir) | 3 min | Merico CLF-C02 : VPC et connectivité hybride (leçon 62) |
-| W02-C6 | Samedi (matin) | 90 min | Podcasts NotebookLM (Écoute récursive Mobile/Transports) : CLF-AUDIO-01 à CLF-AUDIO-06 (Fondations, CAF, Responsabilité Partagée, IAM, Sécurité, Compute) |
+| W02-C6 | Chaque jour prévu (trajets ou salle de sport) | 123 min | Écoute CLF (trajets, salle, hors budget) : CLF-AUDIO-01, 04 & 06 (Fondations, IAM, Compute) |
 | W02-C7 | Samedi (après-midi) | 100 min | AWS Skill Builder (CLF-C02, français) : Exam Prep Overview, Exam Prep Plan Overview et Domain 1 Review (Concepts du cloud) |
 | W02-C8 | Dimanche (matin) | 25 min | Snowflake (1/2) : créer ton essai Snowflake standard 30 jours + Quickstart « A Getting Started Guide With Snowflake Notebooks » |
 | W02-C9 | Dimanche (après-midi) | 20 min | Snowflake (2/2) : Quickstart « Getting Started With User-Defined SQL Functions » (UDF et UDTF) |
@@ -50,7 +63,7 @@ CLF-C02 : préparation (semaine 2/7). Point d'étape : Merico CLF-C02 leçons 33
 | W02-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-006 (Employes actifs a haute remuneration) ; sql-007 (Transactions suspectes ou signalees) ; sql-008 (Sessions mobiles ou tablettes) ; sql-009 (Comptes a decouvert ou suspendus) |
 | W02-I3 | Dimanche (après-midi) | 60 min | Prépa IA J1 : Fondamentaux du ML (fiches 1 à 6) |
 
-### S3 : du 2026-12-21 au 2026-12-27 (6 h 47 sur 7 h)
+### S3 : du 2026-12-21 au 2026-12-27 (6 h 47 sur 7 h, plus 2 h 31 d'écoute à part)
 
 CLF-C02 : préparation (semaine 3/7) (semaine des fêtes, 7 h). Point d'étape : Merico CLF-C02 leçons 63 à 87 cochées ; École Liora exercices 5 à 6 cochés.
 
@@ -59,10 +72,11 @@ CLF-C02 : préparation (semaine 3/7) (semaine des fêtes, 7 h). Point d'étape :
 | W03-C1 | Lundi (soir) | 120 min | École Liora, sprint 10 : Onboarding MLOps (Exemples d'architectures, Cadrage projet) |
 | W03-C2 | Mardi (soir) | 131 min | Merico CLF-C02 : VPC et connectivité hybride ; Route 53, CloudFront, Local Zone, Outposts, Wavelength (leçons 63 à 79) |
 | W03-C3 | Mercredi (soir) | 96 min | Merico CLF-C02 : Route 53, CloudFront, Local Zone, Outposts, Wavelength ; Stockage : EBS, S3, EFS, FSx (leçons 80 à 87) |
+| W03-C4 | Chaque jour prévu (trajets ou salle de sport) | 151 min | Écoute CLF (trajets, salle, hors budget) : CLF-AUDIO-06, 07 & 10 (Compute, Achats EC2, Réseau VPC) ; rappels CLF-AUDIO-01, 04 & 06 |
 | W03-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-013 (Modélisation d'enregistrement immuable (namedtuple vs dataclass)) ; py-016 (Union et intersection d'ensembles de clés clients) |
 | W03-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-010 (Evenements de parcours de commande) ; sql-021 (Detail des commandes avec identite client (INNER JOIN)) ; sql-051 (Segmentation des clients selon volume d'achat) ; sql-053 (Normalisation geographique des pays) |
 
-### S4 : du 2026-12-28 au 2027-01-03 (6 h 56 sur 7 h)
+### S4 : du 2026-12-28 au 2027-01-03 (6 h 56 sur 7 h, plus 1 h 59 d'écoute à part)
 
 CLF-C02 : préparation (semaine 4/7) (semaine des fêtes, 7 h). Point d'étape : Merico CLF-C02 leçons 88 à 120 cochées ; École Liora exercices 7 à 8 cochés.
 
@@ -71,12 +85,13 @@ CLF-C02 : préparation (semaine 4/7) (semaine des fêtes, 7 h). Point d'étape :
 | W04-C1 | Lundi (soir) | 75 min | École Liora, sprint 10 : Onboarding MLOps / Linux & Bash MLOps (Bilan d'onboarding, Introduction à Linux) |
 | W04-C2 | Mardi (soir) | 142 min | Merico CLF-C02 : Stockage : EBS, S3, EFS, FSx ; Bases de données : RDS, DynamoDB, DMS, ElastiCache (leçons 88 à 107) |
 | W04-C3 | Mercredi (soir) | 79 min | Merico CLF-C02 : Bases de données : RDS, DynamoDB, DMS, ElastiCache (leçons 108 à 120) |
+| W04-C6 | Chaque jour prévu (trajets ou salle de sport) | 119 min | Écoute CLF (trajets, salle, hors budget) : CLF-AUDIO-08 & 09 (Stockage, Bases de données) ; rappels CLF-AUDIO-07 & 10 |
 | W04-C4 | Jeudi (soir) | 45 min | Quickstart Snowflake ML #1 (Beginner) : Getting Started with Snowflake Notebooks on Container Runtime |
 | W04-C5 | Samedi 2 janvier | 15 min | Activer l'essai Snowflake 120 jours de Fred (400 $, AWS us-west-2), relais de l'essai standard 30 jours |
 | W04-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-017 (Aplatissement de matrice et filtrage par compréhension) ; py-018 (Compréhension de dictionnaire : Inversion clé/valeur avec gestion des doublons) |
 | W04-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-056 (Regroupement des plateformes desktop vs mobile) ; sql-058 (Ratio de remise appliquee sur les articles) ; sql-059 (Extraction annee et mois des commandes) ; sql-061 (Detection d'incoherence temporelle (fin avant debut)) |
 
-### S5 : du 2027-01-04 au 2027-01-10 (35 h 43 sur 35 h 43)
+### S5 : du 2027-01-04 au 2027-01-10 (34 h 13 sur 35 h, plus 2 h 48 d'écoute à part)
 
 CLF-C02 : préparation (semaine 5/7) + semaine école Liora. Point d'étape : Merico CLF-C02 leçons 121 à 198 cochées ; Ed Donner (LLM Engineering) leçons 1 à 19 cochées ; École Liora exercices 9 à 26 cochés.
 
@@ -91,7 +106,7 @@ CLF-C02 : préparation (semaine 5/7) + semaine école Liora. Point d'étape : Me
 | W05-C7 | Mardi (après-midi) | 239 min | Merico CLF-C02 : Sécurité : responsabilité partagée, IAM, Organizations, KMS, Macie, GuardDuty, etc. ; Développer et déployer : CodeCommit, CloudFormation, CDK ; Monitoring : CloudWatch, CloudTrail, Trusted Advisor ; Facturation, tarification, support (leçons 144 à 178) |
 | W05-C8 | Mercredi (après-midi) | 113 min | Merico CLF-C02 : Facturation, tarification, support ; Migration, Snow, Transfer, Disaster Recovery ; Well-Architected, bonnes pratiques, CAF (leçons 179 à 198) |
 | W05-C9 | Jeudi (après-midi) | 184 min | Ed Donner (LLM Engineering) : semaine 1, jour 1 : Running Your First LLM Locally with Ollama and Open Source Models ; semaine 1, jour 2 : LLM Engineering Building Blocks: Models, Tools & Techniques (leçons 1 à 19) |
-| W05-C10 | Vendredi (après-midi) | 90 min | Podcasts NotebookLM (Écoute récursive Mobile/Transports) : CLF-AUDIO-07 à CLF-AUDIO-11 (Achats EC2, Stockage S3/EBS/EFS, BD & Analytics, Réseau VPC, Facturation & Support) |
+| W05-C10 | Chaque jour prévu (trajets ou salle de sport) | 168 min | Écoute CLF (trajets, salle, hors budget) : CLF-AUDIO-02, 03, 05 & 11 (CAF et migration, Responsabilité partagée, Sécurité, Facturation) ; rappels CLF-AUDIO-08 & 09 |
 | W05-C11 | Samedi (matin) | 65 min | AWS Skill Builder (CLF-C02, français) : Domain 3 Review (Technologies et services cloud) |
 | W05-C12 | Samedi (après-midi) | 65 min | AWS Skill Builder (CLF-C02, français) : Domain 2 Review (Sécurité et conformité) |
 | W05-C13 | Dimanche (matin) | 70 min | AWS Skill Builder (CLF-C02, français) : Domain 4 Review (Facturation, tarification et support) et Exam Prep Summary |
@@ -100,7 +115,7 @@ CLF-C02 : préparation (semaine 5/7) + semaine école Liora. Point d'étape : Me
 | W05-I3 | Samedi (après-midi) | 20 min | Prépa IA J1 : Fondamentaux du ML (fiches 7 à 8) |
 | W05-I4 | Samedi (après-midi) | 40 min | Prépa IA J2 : Modèles classiques (fiches 1 à 4) |
 
-### S6 : du 2027-01-11 au 2027-01-17 (34 h 51 sur 35 h)
+### S6 : du 2027-01-11 au 2027-01-17 (34 h 06 sur 35 h, plus 2 h 42 d'écoute à part)
 
 CLF-C02 : préparation (semaine 6/7) + semaine école Liora. Point d'étape : Ed Donner (LLM Engineering) leçons 20 à 105 cochées ; École Liora exercices 27 à 38 cochés.
 
@@ -115,7 +130,7 @@ CLF-C02 : préparation (semaine 6/7) + semaine école Liora. Point d'étape : Ed
 | W06-C7 | Mercredi (après-midi) | 194 min | Ed Donner (LLM Engineering) : semaine 2, jour 5 : Introduction to Agentic AI and Building Multi-Tool Workflows ; semaine 3, jour 1 : Introduction to Hugging Face Platform: Models, Datasets, and Spaces ; semaine 3, jour 2 : Introduction to Hugging Face Pipelines for Quick AI Inference ; semaine 3, jour 3 : Tokenizers: How LLMs Convert Text to Numbers (leçons 57 à 75) |
 | W06-C8 | Jeudi (après-midi) | 231 min | Ed Donner (LLM Engineering) : semaine 3, jour 4 : Deep Dive into Transformers, Quantization, and Neural Networks ; semaine 3, jour 5 : Visualizing Token-by-Token Inference in GPT Models ; semaine 4, jour 1 : Choosing the Right LLM: Model Selection Strategy and Basics ; semaine 4, jour 2 : Navigating AI Leaderboards: Artificial Analysis, HuggingFace & More ; semaine 4, jour 3 : Selecting LLMs for Code Generation: Python to C++ with Cursor (leçons 76 à 98) |
 | W06-C9 | Vendredi (après-midi) | 75 min | Ed Donner (LLM Engineering) : semaine 4, jour 4 : Open Source Models for Code Generation: Qwen, DeepSeek & Ollama ; semaine 4, jour 5 : Model Evaluation: Technical Metrics vs Business Outcomes (leçons 99 à 105) |
-| W06-C10 | Samedi (matin) | 45 min | Podcasts NotebookLM : CLF-AUDIO-12 (Les 25 pièges CLF-C02) et rappels de CLF-AUDIO-01 à CLF-AUDIO-06 |
+| W06-C10 | Chaque jour prévu (trajets ou salle de sport) | 162 min | Écoute CLF (trajets, salle, hors budget) : CLF-AUDIO-02 & 12 (CAF et migration, Pièges) ; rappels CLF-AUDIO-01, 02, 03, 04, 05, 06 & 11 |
 | W06-C11 | Samedi (après-midi) | 105 min | Merico CLF-C02 : Examens pratiques 1 à 3 (3 x 25 questions) avec correction |
 | W06-C12 | Dimanche (matin) | 45 min | Quickstart Snowflake ML #2 (Beginner) : Getting Started with ML Development in Snowflake (Snowpark ML) |
 | W06-I1 | Mercredi (fin d’après-midi, 30 min) | 30 min | Pratique Python (30 min) : py-022 (Vérification de palindrome ignorant la casse et la ponctuation) ; py-023 (Générateur de lots pour ingestion de données (Batch Generator)) |
@@ -123,18 +138,19 @@ CLF-C02 : préparation (semaine 6/7) + semaine école Liora. Point d'étape : Ed
 | W06-I3 | Jeudi (fin d’après-midi, 15 min) | 19 min | Prépa IA J1 : Fondamentaux du ML (QCM de 19 questions) |
 | W06-I4 | Samedi (après-midi) | 30 min | Prépa IA J2 : Modèles classiques (fiches 5 à 7) |
 
-### S7 : du 2027-01-18 au 2027-01-24 (11 h 56 sur 13 h)
+### S7 : du 2027-01-18 au 2027-01-24 (11 h 41 sur 13 h, plus 1 h 51 d'écoute à part)
 
 EXAMEN N°1 : AWS Cloud Practitioner (vendredi 22/01). Point d'étape : Ed Donner (LLM Engineering) leçons 106 à 137 cochées ; Certification AWS CLF-C02 obtenue (score >= 700/1000).
 
 | Tâche | Jour conseillé | Durée | Contenu |
 |---|---|---|---|
 | W07-C1 | Lundi (soir) | 134 min | Merico CLF-C02 : Examens pratiques 4 et 5, leçons 199 à 203 (CAF, planifier l'examen) + Official Practice Question Set |
-| W07-B1 | Mercredi (soir) | 40 min | Relecture des 4 Fiches Express CLF-C02 et réécoute accélérée (1.5x) de CLF-AUDIO-05, 07 et 10 avant l'examen (bonus) |
+| W07-B1 | Mercredi (soir) | 25 min | Relecture des 4 Fiches Express CLF-C02 avant l'examen (bonus) |
 | W07-C2 | Vendredi 22 janvier | 120 min | PASSAGE DE L'EXAMEN OFFICIEL : AWS Certified Cloud Practitioner (CLF-C02 - Vendredi 22 janvier 2027) |
 | W07-C3 | Samedi (matin) | 116 min | Ed Donner (LLM Engineering) : semaine 5, jour 1 : Introduction to RAG: Retrieval Augmented Generation Fundamentals ; semaine 5, jour 2 : Vectors for RAG: Introduction to LangChain and Vector Databases (leçons 106 à 116) |
 | W07-C4 | Samedi (après-midi) | 139 min | Ed Donner (LLM Engineering) : semaine 5, jour 3 : Building a Complete RAG Pipeline with LangChain and Chroma ; semaine 5, jour 4 : RAG Evaluations: Measuring Performance and Iterating on Your Pipeline (leçons 117 à 128) |
 | W07-C5 | Dimanche (matin) | 107 min | Ed Donner (LLM Engineering) : semaine 5, jour 5 : Advanced RAG Techniques: Pre-processing, Re-ranking & Evals (leçons 129 à 137) |
+| W07-C6 | Chaque jour prévu (trajets ou salle de sport) | 111 min | Écoute CLF (trajets, salle, hors budget) : rappels CLF-AUDIO-03, 05, 07, 08, 09, 10, 11 & 12 |
 | W07-I1 | Mercredi (soir, 30 min) | 30 min | Pratique Python (30 min) : py-035 (Décorateur de mesure de temps d'exécution (@timed)) ; py-045 (Détection d'anomalies par écart type (Z-Score)) |
 | W07-I2 | Samedi (matin, 30 min) | 30 min | Pratique SQL (30 min) : sql-016 (Volume et montant des transactions par categorie) ; sql-017 (Comptes a haute frequence de transactions) ; sql-018 (Frequence des types d'evenements normalises) ; sql-019 (Departements a haut salaire moyen) |
 
